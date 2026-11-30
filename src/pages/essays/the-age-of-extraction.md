@@ -61,7 +61,7 @@ Two people can come home to identical apartments. One rents, one owns. The rente
 
 The U.S. dollar, the world’s leading reserve currency, is fiat money. The number printed on a hundred-dollar bill stays put while its purchasing power changes. If inflation runs at __the Federal Reserve’s 2 percent target__ ([2](#source-3)), that bill will buy about half as much in 35 years.
 
-The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Next month’s rent is still due every single month. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn cannot.
+The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Rent's still due every single month. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn cannot.
 
 ## Compounding Humanity, Not Debt
 
@@ -110,11 +110,15 @@ Maybe I’m a dreamer. Maybe getting enough of us to give each other the room I�
 
 I do know I want to look back on my life someday and feel full. I don’t know if happy is the word for it. I want to remember things that made me furious, things I still laugh about, things I had no idea would matter to me until years later. I want to have people I can call up and say, “Do you remember that?” And I want to hear what they remember, because it’ll probably be a little different from what I do.
 
-I love planning. I’m considerably less fond of getting to the part where I have to make the thing. There’s a skill to taking an idea you can keep perfect in your head and making some imperfect version of it that another person can actually use. I know that. I’ve written about it in this very essay. And I still catch myself thinking a little longer because thinking is the part I feel like I know how to do.
+I love planning. I’m considerably less fond of getting to the part where I have to make the thing. Where I have to *do* the thing.
+
+There’s a skill to taking an idea you can keep perfect in your head and making some imperfect version of it that another person can actually use. **And** it takes some nerve to put it in their hands in the first place, and some grace to hear what they have to say about it. Especially when, how do I put this kindly, they seem a lot less impressed by the whole thing than you’d hoped. That can sting! You know how much thought and time went into it. They know what it was like to use the thing you made. There’s something in that I can only learn from them, if I can stand to listen.
+
+***And*** then you have to go back and make it a little better. And put it in somebody’s hands again. And do that for as long as it takes. I’ve written about how much I admire that kind of work in this very essay. And I still catch myself thinking a little longer because thinking is the part I feel like I know how to do.
 
 At the end of the day, I’m responsible for what I do and what I leave undone. I can spend as much hot air as I like figuring out whose fault something is. In my limited experience, even when I got the satisfaction of being right, it bought me very little and sometimes cost me quite a lot.
 
-And I say that as a guy who got through college without having to worry about much of anything serious. I had help. I had room to screw up. And boy, did I find ways to squander some of that. Anyhow. I still have room to decide what I do next, and I want to spend more of it figuring out how to help build the kind of world I just spent this whole essay saying I wanted to live in.
+And I say that as a guy who got through college without having to worry about much of anything serious. I had help. I had room to screw up. And boy, did I find ways to squander some of that. I have many many deep regrets, but I cannot change the past. I must exist in the present. Anyhow. I still have room to decide what I do next, and I want to spend more of it figuring out how to help build the kind of world I just spent this whole essay saying I wanted to live in.
 
 So I wrote this down. Maybe you got to some sentence in here and thought, Oh, you too? I’ve had that happen to me, reading something a stranger wrote, watching a TV show or a movie, listening to a song. I’ll be sitting there, alone, looking at a screen or with headphones on, and suddenly I have to give myself a timeout to process my own feelings.
 
