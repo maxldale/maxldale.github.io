@@ -4,11 +4,17 @@ const publishableKey = 'sb_publishable_TsGpykW_YXxWxpkMiKMuAQ_GiArBWZX';
 const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
 ---
 
+<p id="highlight-reading-cue" class="mt-6 text-sm text-zinc-400" hidden>
+  Select text to highlight a passage.
+</p>
 <section id="essay-highlights" class="my-6 text-sm text-zinc-300" hidden>
+<p id="highlight-intro" class="mb-2 text-zinc-400" hidden>
+  Saved passages count toward the shared highlights. Reader names are never shown.
+</p>
   <label><input type="checkbox" id="show-reader-highlights" /> Show reader highlights</label>
   <p id="highlight-status" role="status"></p>
   <details id="highlight-counts" hidden>
-    <summary>Highlight counts</summary>
+    <summary>Highlighted passages</summary>
     <ul></ul>
   </details>
   <details id="my-highlights" hidden>
@@ -43,6 +49,8 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   ::highlight(resonated-2) { background: #483575; color: #fff; }
   ::highlight(resonated-3) { background: #60449a; color: #fff; }
   ::highlight(resonated-4) { background: #7652b3; color: #fff; }
+  ::highlight(resonated-passage) { background: #5b21b6; color: #fff; }
+  ::highlight(resonated-my-passage) { background: #fbbf24; color: #211504; }
 </style>
 
 <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -55,6 +63,8 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   if (panel && article && window.supabase && window.CSS?.highlights && window.Highlight) {
     const db = window.supabase.createClient(url, publishableKey);
     const show = panel.querySelector('#show-reader-highlights');
+    const readingCue = document.querySelector('#highlight-reading-cue');
+const intro = panel.querySelector('#highlight-intro');
     const counts = panel.querySelector('#highlight-counts');
     const mine = panel.querySelector('#my-highlights');
     const status = panel.querySelector('#highlight-status');
@@ -116,7 +126,48 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
       }
     }
 
+function jumpToPassage(ranges, personal = false) {
+  const rects = ranges.flatMap(range => Array.from(range.getClientRects()));
+  if (!rects.length) return;
+
+  const passage = new Highlight(...ranges);
+  CSS.highlights.delete('resonated-passage');
+CSS.highlights.delete('resonated-my-passage');
+
+passage.priority = personal ? 2 : 0;
+CSS.highlights.set(
+  personal ? 'resonated-my-passage' : 'resonated-passage',
+  passage,
+);
+
+  const top = Math.min(...rects.map(rect => rect.top));
+  const bottom = Math.max(...rects.map(rect => rect.bottom));
+  window.scrollTo({
+    top: window.scrollY + (top + bottom - window.innerHeight) / 2,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth',
+  });
+}
+
     async function loadMine(token) {
+        function placeHighlightPanel(hasPersonalHighlights) {
+  const before = article.getBoundingClientRect();
+  readingCue.hidden = hasPersonalHighlights;
+  intro.hidden = hasPersonalHighlights;
+
+  if (hasPersonalHighlights) {
+    if (article.previousElementSibling !== panel) article.before(panel);
+  } else if (article.nextElementSibling !== panel) {
+    article.after(panel);
+  }
+
+  // Keep the current text in view when the controls move.
+  if (before.top < 0 && before.bottom > 0) {
+    const offset = article.getBoundingClientRect().top - before.top;
+    if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
+  }
+}
       const rows = await request('mine', {}, token);
       const highlights = new Highlight();
       highlights.priority = 1;
@@ -124,18 +175,31 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
       list.replaceChildren();
 
       for (const { id, parts } of rows) {
-        parts.map(rangeFor).filter(Boolean).forEach(range => highlights.add(range));
+        const ranges = parts.map(rangeFor);
+const canJump = ranges.length > 0 && ranges.every(Boolean);
+if (canJump) ranges.forEach(range => highlights.add(range));
 
         const item = document.createElement('li');
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.textContent = 'Remove';
-        item.append(parts.map(part => part[3]).join(' ') + ' ', remove);
+        const quote = parts.map(part => part[3]).join(' ');
+
+if (canJump) {
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.textContent = quote;
+  jump.onclick = () => jumpToPassage(ranges, true);
+  item.append(jump, ' ', remove);
+} else {
+  item.append(quote + ' ', remove);
+}
         remove.onclick = async () => {
           remove.disabled = true;
           try {
             const currentToken = await getToken();
             await request('remove', { id }, currentToken);
+            CSS.highlights.delete('resonated-my-passage');
             await loadMine(currentToken);
             if (show.checked) await loadHeat();
             status.textContent = 'Highlight removed.';
@@ -149,38 +213,55 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
 
       mine.hidden = !rows.length;
       CSS.highlights.set('resonated-mine', highlights);
+      placeHighlightPanel(rows.length > 0);
     }
 
-    async function loadHeat() {
-      const version = ++heatRequest;
-      counts.hidden = true;
-      for (let level = 1; level <= 4; level++) CSS.highlights.delete('resonated-' + level);
-      if (!show.checked) return;
+async function loadHeat() {
+  const version = ++heatRequest;
+  counts.hidden = true;
+  CSS.highlights.delete('resonated-passage');
 
-      try {
-        const rows = await request('heat');
-        if (version !== heatRequest) return;
-        const bins = Array.from({ length: 4 }, () => new Highlight());
-        const list = counts.querySelector('ul');
-        list.replaceChildren();
+  for (let level = 1; level <= 4; level++) {
+    CSS.highlights.delete('resonated-' + level);
+  }
+  if (!show.checked) return;
 
-        for (const { sentence, votes } of rows) {
-          const [key, start, end] = sentence.split(':');
-          const range = rangeFor([key, Number(start), Number(end)]);
-          if (!range) continue;
-          bins[votes >= 10 ? 3 : votes >= 5 ? 2 : votes >= 2 ? 1 : 0].add(range);
-          const item = document.createElement('li');
-          item.textContent = votes + ' × ' + range.toString().trim();
-          list.append(item);
-        }
+  try {
+    const rows = await request('passages');
+    if (version !== heatRequest) return;
 
-        bins.forEach((bin, index) => CSS.highlights.set('resonated-' + (index + 1), bin));
-        counts.hidden = !list.childElementCount;
-        status.textContent = list.childElementCount ? '' : 'No reader highlights yet.';
-      } catch (error) {
-        if (version === heatRequest) status.textContent = error.message;
-      }
+    const bins = Array.from({ length: 4 }, (_, index) => {
+      const highlight = new Highlight();
+      highlight.priority = index - 4;
+      return highlight;
+    });
+    const list = counts.querySelector('ul');
+    list.replaceChildren();
+
+    for (const { parts, votes } of rows) {
+      const ranges = parts.map(rangeFor);
+      if (!ranges.length || ranges.some(range => !range)) continue;
+
+      const bin = bins[votes >= 10 ? 3 : votes >= 5 ? 2 : votes >= 2 ? 1 : 0];
+      ranges.forEach(range => bin.add(range));
+
+      const quote = ranges.map(range => range.toString().trim()).join(' ');
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `${votes} ${votes === 1 ? 'reader' : 'readers'} · ${quote}`;
+      button.onclick = () => jumpToPassage(ranges);
+      item.append(button);
+      list.append(item);
     }
+
+    bins.forEach((bin, index) => CSS.highlights.set('resonated-' + (index + 1), bin));
+    counts.hidden = !list.childElementCount;
+    status.textContent = list.childElementCount ? '' : 'No reader highlights yet.';
+  } catch (error) {
+    if (version === heatRequest) status.textContent = error.message;
+  }
+}
 
     document.addEventListener('selectionchange', () => {
       if (busy) return;
@@ -241,13 +322,16 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
         fail('Verification timed out. Please try again.');
       }, 45_000);
 
+console.info(
+  '[Cloudflare Turnstile] Starting verification. Console messages from ' +
+  'normal?lang=… or challenges.cloudflare.com come from the widget iframe.'
+);
       widget = window.turnstile.render(challenge, {
         sitekey: siteKey,
         retry: 'never',
         callback: resolve,
         'error-callback': code => {
           fail(`Verification failed (Turnstile ${code}).`);
-          return true;
         },
         'expired-callback': () => fail('Verification expired. Please try again.'),
         'timeout-callback': () => fail('Verification timed out. Please try again.'),
@@ -292,10 +376,20 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
     };
 
     show.onchange = loadHeat;
-    panel.hidden = false;
-    const { data } = await db.auth.getSession();
-    if (data.session) {
-      loadMine(data.session.access_token).catch(error => { status.textContent = error.message; });
-    }
+    try {
+  const { data, error } = await db.auth.getSession();
+  if (error) throw error;
+
+  if (data.session) {
+    await loadMine(data.session.access_token);
+  } else {
+    placeHighlightPanel(false);
+  }
+} catch (error) {
+  placeHighlightPanel(false);
+  status.textContent = error.message;
+} finally {
+  panel.hidden = false;
+}
   }
 </script>
