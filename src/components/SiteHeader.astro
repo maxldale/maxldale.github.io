@@ -6,6 +6,7 @@ interface Props {
 const { showEssays = false } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 const homePrefix = isHome ? '' : '/';
+const showVisibleEssaysLink = showEssays && !isHome;
 ---
 
 <header class="sticky top-0 z-50 w-full bg-zinc-900 px-6 py-4 text-sm text-white shadow-md">
@@ -13,12 +14,12 @@ const homePrefix = isHome ? '' : '/';
     <a href="/" class="text-xl font-bold">maxldale</a>
 
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      {showEssays ? (
+      {showVisibleEssaysLink ? (
         <a href="/essays/" class="hover:underline">Essays</a>
       ) : isHome && (
         <button
           type="button"
-          class="cursor-default opacity-0"
+          class="cursor-pointer text-zinc-900 hover:text-zinc-900"
           tabindex="-1"
           aria-hidden="true"
           data-essays-easter-egg
