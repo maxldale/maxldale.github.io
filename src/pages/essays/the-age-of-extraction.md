@@ -93,7 +93,7 @@ That’s how I think we keep the well from running dry. Give enough people the f
 
 ## For taking the time to engage with my opinion, I would like to extend my genuine gratitude.
 
-Please be kind to eachother. Peace be upon you all.
+Please be kind to each other. Peace be upon you all.
 
 ## Sources
 
