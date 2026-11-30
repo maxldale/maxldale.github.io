@@ -328,13 +328,20 @@ console.info(
   '[Cloudflare Turnstile] Starting verification. Console messages from ' +
   'normal?lang=… or challenges.cloudflare.com come from the widget iframe.'
 );
+let retryCount = 0;
       widget = window.turnstile.render(challenge, {
         sitekey: siteKey,
-        retry: 'never',
+        retry: 'auto',
         callback: resolve,
         'error-callback': code => {
-          fail(`Verification failed (Turnstile ${code}).`);
-        },
+  if (String(code) === '300030' && retryCount < 2) {
+    retryCount += 1;
+    return false;
+  }
+
+  fail(`Cloudflare Turnstile verification failed (code ${code}).`);
+  return false;
+},
         'expired-callback': () => fail('Verification expired. Please try again.'),
         'timeout-callback': () => fail('Verification timed out. Please try again.'),
       });
