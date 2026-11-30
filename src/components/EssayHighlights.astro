@@ -43,6 +43,12 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
     padding: .5rem .8rem;
     text-align: center;
   }
+  @media (pointer: coarse) {
+  #highlight-action {
+    top: max(1rem, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
   #essay-highlights button { text-decoration: underline; }
   #essay-highlights li { margin-top: .4rem; }
   ::highlight(resonated-mine) { background: #a16207; color: #fff; }
