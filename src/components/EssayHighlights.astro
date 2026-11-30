@@ -328,7 +328,7 @@ function verificationError(message) {
       !navigator.brave;
 
   const hint = !mobile && chrome
-    ? 'Turnstile can fail in desktop Chrome on this site. Please try a different browser, such as Edge.'
+    ? 'Turnstile can fail in desktop Chrome on this site. Please try a different browser, such as Firefox.'
     : 'Please try again.';
 
   return new Error(`${message} ${hint}`);
@@ -347,7 +347,7 @@ function verificationError(message) {
       const fail = message => reject(verificationError(message));
 
       verificationTimeout = setTimeout(() => {
-        fail('Verification timed out. Please try again.');
+        fail('Verification timed out.');
       }, 45_000);
 
 console.info(
