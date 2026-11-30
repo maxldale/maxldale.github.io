@@ -1,6 +1,9 @@
 ---
+// @ts-expect-error -- Astro handles global CSS side-effect imports at build time.
 import '../styles/global.css';
 import EssayHighlights from '../components/EssayHighlights.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title?: string;
@@ -27,6 +30,7 @@ const pageTitle = frontmatter?.title ?? title;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="min-h-screen bg-zinc-900 text-zinc-100">
+    <SiteHeader showEssays={true} />
     <main class="mx-auto max-w-3xl px-6 pt-10 pb-16 sm:px-10 sm:pt-16">
       {frontmatter ? (
         <article>
@@ -50,6 +54,7 @@ const pageTitle = frontmatter?.title ?? title;
         </>
       )}
     </main>
+    <SiteFooter />
   </body>
 </html>
 
