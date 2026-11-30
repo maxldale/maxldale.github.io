@@ -417,7 +417,7 @@ if (
       }, 45_000);
 
       console.info(
-        "[Cloudflare Turnstile] Starting verification. Console messages from " +
+        "[Essay Highlights] Starting Cloudflare Turnstile verification. Console messages from " +
           "normal?lang=… or challenges.cloudflare.com come from the widget iframe.",
       );
 
