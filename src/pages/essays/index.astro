@@ -1,0 +1,16 @@
+---
+import EssaysLayout from '../../layouts/EssaysLayout.astro';
+import { frontmatter, url } from './the-age-of-extraction.md';
+---
+
+<EssaysLayout title="Essays">
+  <ul class="mt-8 border-y border-zinc-700">
+    <li class="py-6">
+      <time datetime={frontmatter.date} class="text-sm text-zinc-400">{frontmatter.month}</time>
+      <h2 class="mt-2 font-serif text-2xl font-bold">
+        <a href={url} class="underline underline-offset-4">{frontmatter.title}</a>
+      </h2>
+      <p class="mt-2 text-zinc-300">{frontmatter.subtitle}</p>
+    </li>
+  </ul>
+</EssaysLayout>

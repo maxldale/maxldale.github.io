@@ -1,0 +1,84 @@
+---
+layout: ../../layouts/EssaysLayout.astro
+title: The Age of Extraction
+subtitle: How Corporate Short-Termism, Tech Bloat, and Currency Debasement Are Hollowing Out the Future
+category: Economy & Culture
+month: November 2026
+date: '2026-11'
+---
+
+A few weeks ago, a major business publication ran a headline claiming millennials are finally “satisfied” at work because they have stopped expecting more.
+
+Read that sentence again. In a healthy economy, job satisfaction comes from fair pay, upward mobility, and meaningful work. When executives point to a satisfaction score as proof that workers are getting a fair deal, even as wages stagnate and prospects shrink, that’s a masterclass in modern corporate doublespeak. The absence of hope gets rebranded as contentment, and a workforce with fewer options becomes a permission slip to keep asking for more while giving less.
+
+Once you notice that sleight of hand, you start seeing the exact same pattern everywhere. Whether you look at Silicon Valley’s bloated apps, Wall Street’s quarterly obsession, or Washington’s runaway debt, our institutions are running the same playbook: extract maximum value today, push the bill onto tomorrow, and rebrand the decay as progress.
+
+## The Enshittification of Everything
+
+Look at the digital tools we use every day. Tech companies built empires by turning good ideas into fast, clean products that genuinely improved daily life. An idea can be brilliant on paper. The achievement is making it work well enough that millions of people choose to build part of their lives around it.
+
+That takes money, and the people who put it up have good reason to expect a return. The people who spent years building the product deserve to share in its success, too. At some point the balance goes off a cliff. Once enough people rely on what you built, making it a little worse can pay better than making it a little better.
+
+First you pay for a subscription. Then it starts running ads. For a little extra, you can upgrade to the subscription you already had. They even call it an upgrade. That’s what strip-mining user goodwill looks like on a bill.
+
+Sometimes the price stays the same. You open an app to see what your friends are up to, and there’s a short-form video feed you can’t turn off. A few swipes later, you’re reading an argument between strangers that you never asked to see. Outrage keeps you scrolling, and the next earnings report gets to call that engagement.
+
+The same companies that can turn an argument between strangers into an engagement metric now want us to take their word for what counts as progress. Give a next-token prediction engine enough hardware and it can take a chunk of busywork off your plate. It can also churn out more synthetic noise than anyone has time to sift through.
+
+Now suppose AI really does save you five hours a week. Do you get to go home early on Friday? Does your team finally get time to train the new hire? Or does management decide your team can get by with one fewer person? Before we call it progress, I’d like to know who gets those hours back.
+
+## Finite Players in an Infinite Game
+
+Why do corporate leaders keep squeezing the people they’ll need as customers next year?
+
+Because modern leadership is trapped in a finite game. Corporate executives answer to boards and shareholders. Elected officials _should be_ answering to their constituents. A quarter can decide who gets a bonus. An election can decide who keeps their seat. The people who live with those decisions may be dealing with them for generations.
+
+An executive can know a decision will do harm, sign off anyway, and be rewarded for it because the costs fall on workers, customers, and the communities that have to live with the damage. Some of the bill comes due decades later. Some of it never stops coming.
+
+Hold down wages and raise subscription fees, and more of the gains can flow to shareholders and executives while workers have less left to spend. Each company can count on someone else’s workers having money left over. When enough companies do the same thing, the system starts eating its own seed corn.
+
+A public servant who plants only trees whose shade they’ll sit under has forgotten who planted the trees they sit under now. Some of those trees may have to come down. The people who planted them couldn’t have known everything we’d need, any more than we can know what the next generation will need. Public service asks us to tend what people count on today, change what no longer serves them, and plant for those who aren’t here yet to ask.
+
+Washington can cut taxes or launch a new spending program in time for the next election. The interest bill can outlast the people who made the decision. In fiscal year 2026, the federal deficit was about __$2 trillion__<sup>Table 1 on pg. 1</sup>, and net interest on the public debt came to about __$1.14 trillion__<sup>Table 3 on pg. 5</sup> ([1](#source-1)). The question for the people who inherit those payments is what we built for them with the money we borrowed.
+
+## The Stealth Tax of Debasement
+
+Two people can come home to identical apartments. One rents, one owns. The renter may pay less, have someone to call when the heat goes out, and be free to move when a better job comes along. Those are good reasons to rent. From inside the apartment, the two lives might look much the same. Both households make plans in dollars. They can know what they owe next month down to the cent. Ten years out, they can only estimate how far those same dollars will go.
+
+The U.S. dollar, the world’s leading reserve currency, is fiat money. The number printed on a hundred-dollar bill stays put while its purchasing power changes. If inflation runs at __the Federal Reserve’s 2 percent target__ ([2](#source-2)), that bill will buy about half as much in 35 years.
+
+The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Next month’s rent is still due on the first. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn can’t.
+
+## Compounding Humanity, Not Debt
+
+It’s hard to picture what a small gain can become after decades of compounding. A retirement calculator makes it easier to see. Give two people the same monthly savings plan and let one start ten years earlier. The gap may look modest at first. A few decades later, you can see why those early years mattered.
+
+The same principle can guide what we build for the people coming after us. A small gain this year gives next year’s gain something to build on. The same thing can happen with the conditions people grow up in. A library that stays open after school gives a kid somewhere to go and someone to ask for help. A clinic that stays open after work means a parent can get their child seen without giving up a shift. Those are small decisions for the people making them. They can change what a family has room to do for years.
+
+Each generation ought to inherit a little more room to live. It should be a little easier to get an education, to get care when you need it, and to weather a bad month without losing what took years to build. Those gains can compound because people carry them forward. A kid who grows up with adults who have time for them has seen what it looks like to show up for somebody. Given some time and stability of their own, they have a better chance of doing the same.
+
+That obligation belongs to all of us, whether we have children or not. Grandparents, aunts and uncles, cousins, neighbors, communities, and friends can all give someone the feeling that there’s a place where they’re expected and where they’d be missed. That kind of belonging takes time. It grows out of seeing the same people often enough that they get to know you, and you get to know them. It can be a difficult non-linear process.
+
+Sometimes you spend years keeping part of yourself quiet because you’ve never seen anyone express it openly and be welcomed. Then you see someone do it. You learn something about what’s possible for you, and someday, just by being yourself around someone else, you might give them the same chance.
+
+Think of a time when someone made it easier for you to be yourself. Maybe they said something out loud that you’d only ever thought in private, and you got to see the people around them welcome what they had to say. Maybe you’re still waiting to see that happen. Either way, what would it take to make a moment like that more likely in the places where you spend your life?
+
+We can inherit somebody else’s fear so early that it feels like our own judgment. Sometimes it takes getting to know someone to realize we’d already been taught what to think of them.
+
+We’ve had generations to learn what people can become when they have room to be themselves around one another. Something you’ve spent half your life trying to imagine may already be ordinary to someone else. I wonder what the people coming after us might discover if we gave them more time and more places to find each other.
+
+## What Happens When the Well Runs Dry?
+
+I think we still have an extraordinary amount of room to make life better for each other. What scares me is how much suffering can pile up while, from where I sit, most things still seem to work. I see a fraction of what people are living through, and even that much is hard to take in. Some of what people are enduring right now will go on shaping the lives of their children and grandchildren. And we’re still making decisions that add to it.
+
+We tell people to feel lucky to have a job they can barely live on. They watch the companies with the most power help finance the campaigns of the people meant to hold them accountable. After a while, it gets harder to believe you have any say in what happens next. And when so much of your energy goes into getting through the week, how much is left to even get curious about what else you could do?
+
+I want to contribute to something I believe in. I think a lot of people do. If we valued people’s labor enough to pay them a wage they could live well on, invested in what they could learn, and made sure they could change jobs without gambling their health or their home, I think people would line up to take part. I’d be proud to help build something bigger than myself alongside people who were there because they wanted to be.
+
+That’s how I think we keep the well from running dry. Give enough people the freedom to find work they care about, get good at it, and pass on what they learn, and they’ll open up possibilities for each other that none of them could have imagined alone. I think we’d feel that wealth in how much more we’d have to give each other, and how much more the people who come after us would have to work with.
+
+## Sources
+
+1. <span id="source-1"></span>Congressional Budget Office, [Monthly Budget Review:
+Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf)
+2. <span id="source-2"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)

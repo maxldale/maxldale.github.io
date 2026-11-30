@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  frontmatter?: {
+    title: string;
+    subtitle: string;
+    category: string;
+    month: string;
+    date: string;
+  };
+}
+
+const { title, frontmatter } = Astro.props;
+const pageTitle = frontmatter?.title ?? title;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle} | Maxl Dale</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen bg-zinc-900 text-zinc-100">
+    <main class="mx-auto max-w-3xl px-6 pt-10 pb-16 sm:px-10 sm:pt-16">
+      {frontmatter ? (
+        <article>
+          <header class="border-b border-zinc-700 pb-8">
+            <a href="/essays/" class="text-sm text-zinc-300 underline underline-offset-4">Essays</a>
+            <p class="mt-8 text-sm text-zinc-400">
+              Opinion · {frontmatter.category} · <time datetime={frontmatter.date}>{frontmatter.month}</time>
+            </p>
+            <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl">{pageTitle}</h1>
+            <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{frontmatter.subtitle}</p>
+          </header>
+          <div class="essay-body mt-8 font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
+            <slot />
+          </div>
+        </article>
+      ) : (
+        <>
+          <h1 class="font-serif text-4xl font-bold tracking-tight sm:text-6xl">{pageTitle}</h1>
+          <slot />
+        </>
+      )}
+    </main>
+  </body>
+</html>
+
+<style>
+  .essay-body :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .essay-body :global(h2) {
+    margin-block: 1.8em 0.55em;
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-zinc-100);
+  }
+</style>
