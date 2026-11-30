@@ -122,4 +122,4 @@ Crazy how that works. It's an amazing sensation.
 
 Please be kind to each other.
 
-Finally, a moment of genuine gratitude, from me to you, for taking the time to engage with my opinion.
+Finally, a moment of genuine gratitude, from me to you, for taking the time to engage with my opinion. Thank you.
