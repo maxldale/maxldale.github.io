@@ -95,7 +95,7 @@ That’s how I think we keep the well from running dry. Give enough people the f
 
 1. <span id="source-1"></span>Congressional Budget Office, [Monthly Budget Review:
 Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf)
-2. <span id="source-2"></span>FiscalData.Treasury.gov, [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
+2. <span id="source-2"></span>Fiscal Data (on behalf of The Department of the Treasury and the Bureau of the Fiscal Service), [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
 3. <span id="source-3"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
 
 
