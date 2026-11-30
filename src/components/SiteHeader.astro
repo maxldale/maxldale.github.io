@@ -1,40 +1,73 @@
 ---
 interface Props {
-  showEssays?: boolean;
+    showSectionLink?: boolean;
 }
 
-const { showEssays = false } = Astro.props;
-const isHome = Astro.url.pathname === '/';
-const homePrefix = isHome ? '' : '/';
-const showVisibleEssaysLink = showEssays && !isHome;
+const { showSectionLink = false } = Astro.props;
+const isHome = Astro.url.pathname === "/";
+const homePrefix = isHome ? "" : "/";
 ---
 
 <header class="sticky top-0 z-50 w-full bg-zinc-900 px-6 py-4 text-sm text-white shadow-md">
-  <nav aria-label="Main navigation" class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
-    <a href="/" class="text-xl font-bold">maxldale</a>
+    <nav
+        aria-label="Main navigation"
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2"
+    >
+        <a href="/" class="text-xl font-bold">
+            maxldale
+        </a>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      {showVisibleEssaysLink ? (
-        <a href="/essays/" class="hover:underline">Essays</a>
-      ) : isHome && (
-        <button
-          type="button"
-          class="cursor-default text-zinc-900 hover:text-zinc-900"
-          tabindex="-1"
-          aria-hidden="true"
-          data-essays-easter-egg
-        >Essays</button>
-      )}
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {(isHome || showSectionLink) && (
+                <Fragment>
+                    {isHome ? (
+                        <button
+                            type="button"
+                            class="h-5 w-11 cursor-default"
+                            tabindex="-1"
+                            aria-hidden="true"
+                        ></button>
+                    ) : (
+                        <a class="hover:underline" hidden></a>
+                    )}
+                    <script is:inline>
+                        const target = document.currentScript?.previousElementSibling;
+                        const destination = () => atob("L2Vzc2F5cy8=");
 
-      <a href={homePrefix + '#about'} data-nav-target={isHome ? 'about' : undefined} class="hover:underline">About</a>
-      <a href={homePrefix + '#projects'} data-nav-target={isHome ? 'projects' : undefined} class="hover:underline">Projects</a>
-      <a href={homePrefix + '#contact'} data-nav-target={isHome ? 'contact' : undefined} class="hover:underline">Contact</a>
-    </div>
-  </nav>
+                        if (target instanceof HTMLAnchorElement) {
+                            target.href = destination();
+                            target.textContent = atob("RXNzYXlz");
+                            target.hidden = false;
+                        } else if (target instanceof HTMLButtonElement) {
+                            target.addEventListener("click", () => {
+                                window.location.assign(destination());
+                            });
+                        }
+                    </script>
+                </Fragment>
+            )}
+
+            <a
+                href={homePrefix + "#about"}
+                data-nav-target={isHome ? "about" : undefined}
+                class="hover:underline"
+            >
+                About
+            </a>
+            <a
+                href={homePrefix + "#projects"}
+                data-nav-target={isHome ? "projects" : undefined}
+                class="hover:underline"
+            >
+                Projects
+            </a>
+            <a
+                href={homePrefix + "#contact"}
+                data-nav-target={isHome ? "contact" : undefined}
+                class="hover:underline"
+            >
+                Contact
+            </a>
+        </div>
+    </nav>
 </header>
-
-<script>
-  document.querySelector('[data-essays-easter-egg]')?.addEventListener('click', () => {
-    window.location.assign('/essays/');
-  });
-</script>
