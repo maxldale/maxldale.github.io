@@ -91,13 +91,14 @@ I want to contribute to something I believe in. I think a lot of people do. If w
 
 That’s how I think we keep the well from running dry. Give enough people the freedom to find work they care about, get good at it, and pass on what they learn, and they’ll open up possibilities for each other that none of them could have ever even imagined or dreamed of alone. And I think we’d feel that wealth in how much more we’d have to offer one another, and how much more the people who come after us would have to work with.
 
-## For taking the time to engage with my opinion, I would like to extend my genuine gratitude.
-
-Please be kind to each other. Peace be upon you all.
-
 ## Sources
 
 1. <span id="source-1"></span>Congressional Budget Office, [Monthly Budget Review:
 Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf)
 2. <span id="source-2"></span>FiscalData.Treasury.gov, [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
 3. <span id="source-3"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
+
+
+## For taking the time to engage with my opinion, I would like to extend my genuine gratitude.
+
+Please be kind to each other.
