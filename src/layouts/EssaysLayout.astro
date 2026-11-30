@@ -52,6 +52,23 @@ const pageTitle = frontmatter?.title ?? title;
 </html>
 
 <style>
+  .essay-body :global(a) {
+    color: var(--color-sky-300);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.14em;
+    transition: color 140ms ease;
+  }
+
+  .essay-body :global(a:visited) {
+    color: var(--color-sky-300);
+  }
+
+  .essay-body :global(a:hover),
+  .essay-body :global(a:focus-visible) {
+    color: var(--color-sky-200);
+  }
+
   .essay-body :global(p + p) {
     margin-top: 1em;
   }
@@ -62,5 +79,27 @@ const pageTitle = frontmatter?.title ?? title;
     font-weight: 700;
     line-height: 1.2;
     color: var(--color-zinc-100);
+  }
+
+  .essay-body :global(ol),
+  .essay-body :global(ul) {
+    margin-top: 1em;
+    padding-left: 1.4em;
+  }
+
+  .essay-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .essay-body :global(ul) {
+    list-style: disc;
+  }
+
+  .essay-body :global(li + li) {
+    margin-top: 0.45em;
+  }
+
+  .essay-body :global(li::marker) {
+    color: var(--color-zinc-300);
   }
 </style>
