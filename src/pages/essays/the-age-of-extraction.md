@@ -51,7 +51,7 @@ It "works" if each company can count on someone else’s workers having money le
 
 A public servant who plants _only_ trees whose shade they’ll sit under has forgotten who planted the trees they sit under now. And some of those trees may have to come down. The people who planted them couldn’t _possibly_ have known everything we’d need, any more than we can know what the next generation or the generation after that will need. Public service asks us to tend to what people count on today, change what no longer serves them, and plant for our children and those who aren’t here yet to ask.
 
-Washington can cut taxes or launch a new spending program in time for the next election. The interest bill can outlast the people who made the decision. In fiscal year 2026, the federal deficit was about __$2 trillion__<sup>Table 1 on pg. 1</sup>, and net interest on the public debt came to about __$1.14 trillion__<sup>Table 3 on pg. 5</sup> ([1](#source-1)). The question for the people who inherit those payments is handing over what we were able to build for them with the $40.77 trillion we borrowed ([3](#source-2)) is this:
+Washington can cut taxes or launch a new spending program in time for the next election. The interest bill can outlast the people who made the decision. In fiscal year 2026, the federal deficit was about __$2 trillion__<sup>Table 1 on pg. 1</sup>, and net interest on the public debt came to about __$1.14 trillion__<sup>Table 3 on pg. 5</sup> ([1](#source-1)). The question for the people who inherit those payments is handing over what we were able to build for them with the __$40,770,711,005,867.60 (40.77 trillion)__<sup>Record Date 11/25/2026</sup> we borrowed ([3](#source-2)) is this:
 
 Was it worth it?
 
