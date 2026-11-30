@@ -1,0 +1,290 @@
+const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
+
+<section id="essay-highlights" class="my-6 text-sm text-zinc-300" hidden>
+  <label><input type="checkbox" id="show-reader-highlights" /> Show reader highlights</label>
+  <p id="highlight-status" role="status"></p>
+  <details id="highlight-counts" hidden>
+    <summary>Highlight counts</summary>
+    <ul></ul>
+  </details>
+  <details id="my-highlights" hidden>
+    <summary>My highlights</summary>
+    <ul></ul>
+  </details>
+  <aside id="highlight-action" hidden>
+    <button type="button">This resonated</button>
+    <div id="highlight-challenge"></div>
+  </aside>
+</section>
+
+<style is:global>
+  #highlight-action {
+    position: fixed;
+    z-index: 10;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 1rem);
+    background: #27272a;
+    border: 1px solid #a1a1aa;
+    border-radius: .5rem;
+    padding: .5rem .8rem;
+    text-align: center;
+  }
+  #essay-highlights button { text-decoration: underline; }
+  #essay-highlights li { margin-top: .4rem; }
+  ::highlight(resonated-mine) { background: #a16207; color: #fff; }
+  ::highlight(resonated-1) { background: #302650; color: #fff; }
+  ::highlight(resonated-2) { background: #483575; color: #fff; }
+  ::highlight(resonated-3) { background: #60449a; color: #fff; }
+  ::highlight(resonated-4) { background: #7652b3; color: #fff; }
+</style>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<script is:inline type="module">
+  const url = 'https://YOUR-PROJECT.supabase.co';
+  const publishableKey = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+  const siteKey = 'YOUR_TURNSTILE_SITE_KEY';
+
+  const panel = document.querySelector('#essay-highlights');
+  const article = document.querySelector('.essay-body');
+
+  if (panel && article && window.supabase && window.CSS?.highlights && window.Highlight) {
+    const db = window.supabase.createClient(url, publishableKey);
+    const show = panel.querySelector('#show-reader-highlights');
+    const counts = panel.querySelector('#highlight-counts');
+    const mine = panel.querySelector('#my-highlights');
+    const status = panel.querySelector('#highlight-status');
+    const action = panel.querySelector('#highlight-action');
+    const save = action.querySelector('button');
+    const challenge = action.querySelector('#highlight-challenge');
+    const blocks = new Map();
+    const occurrences = new Map();
+    let pending;
+    let busy = false;
+    let heatRequest = 0;
+    let widget;
+
+    // Match the paragraph text and occurrence numbering used by the Edge Function.
+    for (const block of article.querySelectorAll('p')) {
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(block.textContent));
+      const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+      const occurrence = (occurrences.get(hash) ?? 0) + 1;
+      occurrences.set(hash, occurrence);
+      blocks.set(hash + '-' + occurrence, block);
+    }
+
+    async function request(op, body = {}, token) {
+      const response = await fetch(url + '/functions/v1/essay-highlights', {
+        method: 'POST',
+        headers: {
+          apikey: publishableKey,
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: 'Bearer ' + token } : {}),
+        },
+        body: JSON.stringify({ op, ...body }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Highlights are temporarily unavailable.');
+      return result;
+    }
+
+    function rangeFor([key, start, end]) {
+      const block = blocks.get(key);
+      if (!block || end > block.textContent.length) return;
+
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let offset = 0;
+      let started = false;
+
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const next = offset + node.length;
+        if (!started && start < next) {
+          range.setStart(node, start - offset);
+          started = true;
+        }
+        if (started && end <= next) {
+          range.setEnd(node, end - offset);
+          return range;
+        }
+        offset = next;
+      }
+    }
+
+    async function loadMine(token) {
+      const rows = await request('mine', {}, token);
+      const highlights = new Highlight();
+      highlights.priority = 1;
+      const list = mine.querySelector('ul');
+      list.replaceChildren();
+
+      for (const { id, parts } of rows) {
+        parts.map(rangeFor).filter(Boolean).forEach(range => highlights.add(range));
+
+        const item = document.createElement('li');
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Remove';
+        item.append(parts.map(part => part[3]).join(' ') + ' ', remove);
+        remove.onclick = async () => {
+          remove.disabled = true;
+          try {
+            const currentToken = await getToken();
+            await request('remove', { id }, currentToken);
+            await loadMine(currentToken);
+            if (show.checked) await loadHeat();
+            status.textContent = 'Highlight removed.';
+          } catch (error) {
+            remove.disabled = false;
+            status.textContent = error.message;
+          }
+        };
+        list.append(item);
+      }
+
+      mine.hidden = !rows.length;
+      CSS.highlights.set('resonated-mine', highlights);
+    }
+
+    async function loadHeat() {
+      const version = ++heatRequest;
+      counts.hidden = true;
+      for (let level = 1; level <= 4; level++) CSS.highlights.delete('resonated-' + level);
+      if (!show.checked) return;
+
+      try {
+        const rows = await request('heat');
+        if (version !== heatRequest) return;
+        const bins = Array.from({ length: 4 }, () => new Highlight());
+        const list = counts.querySelector('ul');
+        list.replaceChildren();
+
+        for (const { sentence, votes } of rows) {
+          const [key, start, end] = sentence.split(':');
+          const range = rangeFor([key, Number(start), Number(end)]);
+          if (!range) continue;
+          bins[votes >= 10 ? 3 : votes >= 5 ? 2 : votes >= 2 ? 1 : 0].add(range);
+          const item = document.createElement('li');
+          item.textContent = votes + ' × ' + range.toString().trim();
+          list.append(item);
+        }
+
+        bins.forEach((bin, index) => CSS.highlights.set('resonated-' + (index + 1), bin));
+        counts.hidden = !list.childElementCount;
+        status.textContent = list.childElementCount ? '' : 'No reader highlights yet.';
+      } catch (error) {
+        if (version === heatRequest) status.textContent = error.message;
+      }
+    }
+
+    document.addEventListener('selectionchange', () => {
+      if (busy) return;
+      const selection = window.getSelection();
+      // A tap on the save button can collapse the visible selection.
+      if (!selection?.rangeCount || selection.isCollapsed) return;
+      const range = selection.getRangeAt(0);
+      pending = undefined;
+
+      if (article.contains(range.startContainer) && article.contains(range.endContainer)) {
+        const parts = [];
+        for (const [key, block] of blocks) {
+          if (!range.intersectsNode(block)) continue;
+          const from = document.createRange();
+          from.selectNodeContents(block);
+          if (block.contains(range.startContainer)) from.setEnd(range.startContainer, range.startOffset);
+          const start = block.contains(range.startContainer) ? from.toString().length : 0;
+          if (block.contains(range.endContainer)) from.setEnd(range.endContainer, range.endOffset);
+          const end = block.contains(range.endContainer) ? from.toString().length : block.textContent.length;
+          const quote = block.textContent.slice(start, end);
+          if (quote.trim()) parts.push([key, start, end, quote]);
+        }
+
+        if (parts.length) {
+          pending = { id: crypto.randomUUID(), parts };
+          save.textContent = 'This resonated';
+        }
+      }
+
+      action.hidden = !pending;
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!busy && !action.contains(event.target)) {
+        pending = undefined;
+        action.hidden = true;
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !busy) {
+        pending = undefined;
+        action.hidden = true;
+      }
+    });
+
+    async function getToken() {
+      const { data, error } = await db.auth.getSession();
+      if (error) throw error;
+      if (data.session) return data.session.access_token;
+      if (!window.turnstile) throw new Error('Verification could not load. Try again in a moment.');
+
+      const captchaToken = await new Promise((resolve, reject) => {
+        const fail = () => reject(new Error('Verification failed. Please try again.'));
+        widget = window.turnstile.render(challenge, {
+          sitekey: siteKey,
+          callback: resolve,
+          'error-callback': fail,
+          'expired-callback': fail,
+          'timeout-callback': fail,
+        });
+      });
+
+      const result = await db.auth.signInAnonymously({ options: { captchaToken } });
+      if (result.error) throw result.error;
+      return result.data.session.access_token;
+    }
+
+    save.onpointerdown = event => {
+      if (event.pointerType === 'mouse') event.preventDefault();
+    };
+
+    save.onclick = async () => {
+      if (!pending || busy) return;
+      const selection = pending;
+      busy = save.disabled = true;
+      save.textContent = 'Saving…';
+      status.textContent = '';
+
+      try {
+        const token = await getToken();
+        await request('save', selection, token);
+        pending = undefined;
+        action.hidden = true;
+        window.getSelection()?.removeAllRanges();
+        status.textContent = 'Highlight saved.';
+        await Promise.allSettled([loadMine(token), ...(show.checked ? [loadHeat()] : [])]);
+      } catch (error) {
+        status.textContent = error.message;
+        save.textContent = 'Try again';
+      } finally {
+        if (widget !== undefined) {
+          window.turnstile.remove(widget);
+          widget = undefined;
+        }
+        busy = save.disabled = false;
+        if (!pending) save.textContent = 'This resonated';
+      }
+    };
+
+    show.onchange = loadHeat;
+    panel.hidden = false;
+    const { data } = await db.auth.getSession();
+    if (data.session) {
+      loadMine(data.session.access_token).catch(error => { status.textContent = error.message; });
+    }
+  }
+</script>
