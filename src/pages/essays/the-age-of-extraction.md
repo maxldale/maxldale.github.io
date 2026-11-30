@@ -98,7 +98,24 @@ Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR
 2. <span id="source-2"></span>Fiscal Data (on behalf of The Department of the Treasury and the Bureau of the Fiscal Service), [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
 3. <span id="source-3"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
 
+## Here I Am Again
 
-## For taking the time to engage with my opinion, I would like to extend my genuine gratitude.
+I’ve been thinking about some version of this for most of my life. I used to change my mind more easily. I think I was more forgiving, too. These days I’m a little more desperate to understand how things got this way, and what I’m supposed to do with what I think I understand. Some of that is about the world. Some of it is about trying to make sense of myself in it. There are days when the whole exercise feels futile. And, well, here I am again.
+
+It can be painful to sit with yourself long enough to find out why you do some of the things you do. Sometimes it’s a relief. Sometimes it’s horrifying. You can spend years learning how to get through a conversation without saying what you actually think, and then one day realize you don’t know how to say it even when somebody genuinely wants to hear it. So you try. You say it badly. You think about it for three days. Maybe you try again.
+
+Here I am. Here you are. Do you ever feel like I do? How would I know if I really understood what you meant when you said yes?
+
+Maybe I’m a dreamer. Maybe getting enough of us to give each other the room I’ve been writing about is harder than I can begin to imagine. Maybe it never happens. I don’t know what I’d do differently today if I knew for sure.
+
+I do know I want to look back on my life someday and feel full. I don’t know if happy is the word for it. I want to remember things that made me furious, things I still laugh about, things I had no idea would matter to me until years later. I want to have people I can call up and say, “Do you remember that?” And I want to hear what they remember, because it’ll probably be a little different from what I do.
+
+I love planning. I’m considerably less fond of getting to the part where I have to make the thing. There’s a skill to taking an idea you can keep perfect in your head and making some imperfect version of it that another person can actually use. I know that. I’ve written about it in this very essay. And I still catch myself thinking a little longer because thinking is the part I feel like I know how to do.
+
+So I wrote this down. Maybe you got to some sentence in here and thought, Oh, you too? I’ve had that happen to me, reading something a stranger wrote, watching a TV show or a movie, listening to a song. I’ll be sitting there, alone, looking at a screen or with headphones on, and suddenly I have to give myself a timeout to process my own feelings.
+
+Crazy how that works.
 
 Please be kind to each other.
+
+Finally, a moment of genuine gratitude, from me to you, for taking the time to engage with my opinion.
