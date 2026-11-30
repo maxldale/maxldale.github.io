@@ -112,9 +112,13 @@ I do know I want to look back on my life someday and feel full. I don’t know i
 
 I love planning. I’m considerably less fond of getting to the part where I have to make the thing. There’s a skill to taking an idea you can keep perfect in your head and making some imperfect version of it that another person can actually use. I know that. I’ve written about it in this very essay. And I still catch myself thinking a little longer because thinking is the part I feel like I know how to do.
 
+At the end of the day, I’m responsible for what I do and what I leave undone. I can spend as much hot air as I like figuring out whose fault something is. In my limited experience, even when I got the satisfaction of being right, it bought me very little and sometimes cost me quite a lot.
+
+And I say that as a guy who got through college without having to worry about much of anything serious. I had help. I had room to screw up. And boy, did I find ways to squander some of that. Anyhow. I still have room to decide what I do next, and I want to spend more of it figuring out how to help build the kind of world I just spent this whole essay saying I wanted to live in.
+
 So I wrote this down. Maybe you got to some sentence in here and thought, Oh, you too? I’ve had that happen to me, reading something a stranger wrote, watching a TV show or a movie, listening to a song. I’ll be sitting there, alone, looking at a screen or with headphones on, and suddenly I have to give myself a timeout to process my own feelings.
 
-Crazy how that works.
+Crazy how that works. It's an amazing sensation.
 
 Please be kind to each other.
 
