@@ -91,7 +91,8 @@ I want to contribute to something I believe in. I think a lot of people do. If w
 
 That’s how I think we keep the well from running dry. Give enough people the freedom to find work they care about, get good at it, and pass on what they learn, and they’ll open up possibilities for each other that none of them could have ever even imagined or dreamed of alone. And I think we’d feel that wealth in how much more we’d have to offer one another, and how much more the people who come after us would have to work with.
 
-# For taking the time to engage with my opinion, I genuinely appreciate you taking time out of your day to read this: __Thank you.__
+### For taking the time to engage with my opinion, I would like to extend my genuine gratitude.
+
 Please be kind to eachother. Peace be upon you all.
 
 ## Sources
