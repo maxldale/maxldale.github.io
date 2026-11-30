@@ -61,7 +61,7 @@ Two people can come home to identical apartments. One rents, one owns. The rente
 
 The U.S. dollar, the world’s leading reserve currency, is fiat money. The number printed on a hundred-dollar bill stays put while its purchasing power changes. If inflation runs at __the Federal Reserve’s 2 percent target__ ([2](#source-3)), that bill will buy about half as much in 35 years.
 
-The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Next month’s rent is still due every single month. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn can not.
+The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Next month’s rent is still due every single month. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn cannot.
 
 ## Compounding Humanity, Not Debt
 
