@@ -51,7 +51,7 @@ It "works" if each company can count on someone else’s workers having money le
 
 A public servant who plants _only_ trees whose shade they’ll sit under has forgotten who planted the trees they sit under now. And some of those trees may have to come down. The people who planted them couldn’t _possibly_ have known everything we’d need, any more than we can know what the next generation or the generation after that will need. Public service asks us to tend to what people count on today, change what no longer serves them, and plant for our children and those who aren’t here yet to ask.
 
-Washington can cut taxes or launch a new spending program in time for the next election. The interest bill can outlast the people who made the decision. In fiscal year 2026, the federal deficit was about __$2 trillion__<sup>Table 1 on pg. 1</sup>, and net interest on the public debt came to about __$1.14 trillion__<sup>Table 3 on pg. 5</sup> ([1](#source-1)). The question for the people who inherit those payments is handing over what we were able to build for them with the money we borrowed is this:
+Washington can cut taxes or launch a new spending program in time for the next election. The interest bill can outlast the people who made the decision. In fiscal year 2026, the federal deficit was about __$2 trillion__<sup>Table 1 on pg. 1</sup>, and net interest on the public debt came to about __$1.14 trillion__<sup>Table 3 on pg. 5</sup> ([1](#source-1)). The question for the people who inherit those payments is handing over what we were able to build for them with the $40.77 trillion we borrowed ([3](#source-2)) is this:
 
 Was it worth it?
 
@@ -59,7 +59,7 @@ Was it worth it?
 
 Two people can come home to identical apartments. One rents, one owns. The renter may pay less, have someone to call when the heat goes out free of charge, and be free to move when a better job comes along. Those are some good reasons to rent. From inside the apartment, the two lives might look much the same. Both households make plans in dollars. They can know what they owe next month down to the cent. Ten years out, they can only estimate how far those same dollars will go.
 
-The U.S. dollar, the world’s leading reserve currency, is fiat money. The number printed on a hundred-dollar bill stays put while its purchasing power changes. If inflation runs at __the Federal Reserve’s 2 percent target__ ([2](#source-2)), that bill will buy about half as much in 35 years.
+The U.S. dollar, the world’s leading reserve currency, is fiat money. The number printed on a hundred-dollar bill stays put while its purchasing power changes. If inflation runs at __the Federal Reserve’s 2 percent target__ ([2](#source-3)), that bill will buy about half as much in 35 years.
 
 The difference between paying to use something and owning it becomes sharper when prices rise faster than paychecks. Twenty years of rent bought twenty years of somewhere to live. Next month’s rent is still due every single month. An owner with equity has something they can sell or borrow against. What they own can buy them time precisely when what they earn can not.
 
@@ -95,4 +95,5 @@ That’s how I think we keep the well from running dry. Give enough people the f
 
 1. <span id="source-1"></span>Congressional Budget Office, [Monthly Budget Review:
 Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf)
-2. <span id="source-2"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
+2. <span id="source-2"></span>FiscalData.Treasury.gov, [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
+3. <span id="source-3"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
