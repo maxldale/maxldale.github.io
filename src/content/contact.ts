@@ -1,6 +1,6 @@
 
 export const contactData = {
-	location:"Baden-Wuerttemberg, Germany",
+	location:"Howard County, Maryland",
 	publicEmail:"maxl.dale.11+maxldale.com@gmail.com",
 	linkedInLink:"https://www.linkedin.com/in/maximiliandale/",
 	gitHubLink:"https://github.com/maxldale",
