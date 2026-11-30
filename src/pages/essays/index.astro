@@ -1,16 +1,26 @@
 ---
 import EssaysLayout from '../../layouts/EssaysLayout.astro';
-import essay from './the-age-of-extraction.md';
+
+type EssayFrontmatter = {
+  date: string;
+  month: string;
+  title: string;
+  subtitle: string;
+};
+
+const essays: Array<{ frontmatter: EssayFrontmatter; url: string }> = await Astro.glob('./*.md');
 ---
 
 <EssaysLayout title="Essays">
   <ul class="mt-8 border-y border-zinc-700">
-    <li class="py-6">
-      <time datetime={essay.frontmatter.date} class="text-sm text-zinc-400">{essay.frontmatter.month}</time>
-      <h2 class="mt-2 font-serif text-2xl font-bold">
-        <a href={essay.url} class="underline underline-offset-4">{essay.frontmatter.title}</a>
-      </h2>
-      <p class="mt-2 text-zinc-300">{essay.frontmatter.subtitle}</p>
-    </li>
+    {essays.map((essay) => (
+      <li class="py-6">
+        <time datetime={essay.frontmatter.date} class="text-sm text-zinc-400">{essay.frontmatter.month}</time>
+        <h2 class="mt-2 font-serif text-2xl font-bold">
+          <a href={essay.url} class="underline underline-offset-4">{essay.frontmatter.title}</a>
+        </h2>
+        <p class="mt-2 text-zinc-300">{essay.frontmatter.subtitle}</p>
+      </li>
+    ))}
   </ul>
 </EssaysLayout>
