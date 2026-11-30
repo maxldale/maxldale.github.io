@@ -316,15 +316,35 @@ async function loadHeat() {
       }
     });
 
+function verificationError(message) {
+  const ua = navigator.userAgent;
+  const mobile = navigator.userAgentData?.mobile ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+
+  const chrome = navigator.userAgentData?.brands
+    ? navigator.userAgentData.brands.some(({ brand }) => brand === 'Google Chrome')
+    : /\bChrome\//.test(ua) &&
+      !/\b(?:Edg|OPR|Vivaldi|Electron|SamsungBrowser|YaBrowser)\//.test(ua) &&
+      !navigator.brave;
+
+  const hint = !mobile && chrome
+    ? 'Turnstile can fail in desktop Chrome on this site. Please try a different browser, such as Edge.'
+    : 'Please try again.';
+
+  return new Error(`${message} ${hint}`);
+}
+
     async function getToken() {
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
       if (data.session) return data.session.access_token;
-      if (!window.turnstile) throw new Error('Verification could not load. Try again in a moment.');
+      if (!window.turnstile) {
+  throw verificationError('Verification could not load.');
+}
 
       let verificationTimeout;
       const captchaToken = await new Promise((resolve, reject) => {
-      const fail = message => reject(new Error(message));
+      const fail = message => reject(verificationError(message));
 
       verificationTimeout = setTimeout(() => {
         fail('Verification timed out. Please try again.');
@@ -348,8 +368,8 @@ let retryCount = 0;
   fail(`Cloudflare Turnstile verification failed (code ${code}).`);
   return false;
 },
-        'expired-callback': () => fail('Verification expired. Please try again.'),
-        'timeout-callback': () => fail('Verification timed out. Please try again.'),
+        'expired-callback': () => fail('Verification expired.'),
+        'timeout-callback': () => fail('Verification timed out.'),
       });
     }).finally(() => clearTimeout(verificationTimeout));
 
