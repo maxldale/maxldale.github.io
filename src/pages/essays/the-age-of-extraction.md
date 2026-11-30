@@ -100,7 +100,7 @@ Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR
 
 ## Here I Am Again
 
-I’ve been thinking about some version of this for most of my life. I used to change my mind more easily. I think I was more forgiving, too. These days I’m a little more desperate to understand how things got this way, and what I’m supposed to do with what I think I understand. Some of that is about the world. Some of it is about trying to make sense of myself in it. There are days when the whole exercise feels futile. And, well, here I am again.
+I’ve been thinking about some version of this for most of my life (the scope, naturally, has broadened of course .. quite significantly as I've gone through adulthood). I used to change my mind more easily. I think I was more forgiving, too. These days I’m a little more desperate to understand how things got this way, and what I’m supposed to do with what I think I understand. Some of that is about the world. Some of it is about trying to make sense of myself in it. There are days when the whole exercise feels futile. And, well, here I am again.
 
 It can be painful to sit with yourself long enough to find out why you do some of the things you do. Sometimes it’s a relief. Sometimes it’s horrifying. You can spend years learning how to get through a conversation without saying what you actually think, and then one day realize you don’t know how to say it even when somebody genuinely wants to hear it. So you try. You say it badly. You think about it for three days. Maybe you try again.
 
