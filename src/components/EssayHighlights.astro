@@ -150,7 +150,6 @@ CSS.highlights.set(
   });
 }
 
-    async function loadMine(token) {
         function placeHighlightPanel(hasPersonalHighlights) {
   const before = article.getBoundingClientRect();
   readingCue.hidden = hasPersonalHighlights;
@@ -168,6 +167,7 @@ CSS.highlights.set(
     if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
   }
 }
+    async function loadMine(token) {
       const rows = await request('mine', {}, token);
       const highlights = new Highlight();
       highlights.priority = 1;
