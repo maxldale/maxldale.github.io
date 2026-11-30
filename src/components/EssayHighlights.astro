@@ -24,6 +24,7 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   <aside id="highlight-action" hidden>
     <button type="button">This resonated</button>
     <div id="highlight-challenge"></div>
+    <p id="highlight-save-error" role="status"></p>
   </aside>
 </section>
 
@@ -70,6 +71,7 @@ const intro = panel.querySelector('#highlight-intro');
     const status = panel.querySelector('#highlight-status');
     const action = panel.querySelector('#highlight-action');
     const save = action.querySelector('button');
+    const saveError = action.querySelector('#highlight-save-error');
     const challenge = action.querySelector('#highlight-challenge');
     const blocks = new Map();
     const occurrences = new Map();
@@ -353,6 +355,7 @@ console.info(
       busy = save.disabled = true;
       save.textContent = 'Saving…';
       status.textContent = '';
+        saveError.textContent = '';
 
       try {
         const token = await getToken();
@@ -363,9 +366,10 @@ console.info(
         status.textContent = 'Highlight saved.';
         await Promise.allSettled([loadMine(token), ...(show.checked ? [loadHeat()] : [])]);
       } catch (error) {
-        status.textContent = error.message;
-        save.textContent = 'Try again';
-      } finally {
+  saveError.textContent = error.message;
+  console.warn('[Essay highlights] Save failed:', error.message);
+  save.textContent = 'Try again';
+} finally {
         if (widget !== undefined) {
           window.turnstile.remove(widget);
           widget = undefined;
