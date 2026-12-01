@@ -17,7 +17,7 @@ Once you notice that sleight of hand, you start seeing that exact same pattern e
 
 ## The Enshittification of Everything
 
-Think about at the digital tools we use every day. Tech companies built empires by turning good ideas into fast, clean products that genuinely enrich our daily lives. Starting with an idea that is brilliant on paper, the achievement is in the execution - making it work well enough for long enough such that millions of people chose to build part of their lives around it.
+Think about the digital tools we use every day. Tech companies built empires by turning good ideas into fast, clean products that genuinely enrich our daily lives. Starting with an idea that is brilliant on paper, the achievement is in the execution - making it work well enough for long enough such that millions of people chose to build part of their lives around it.
 
 That takes money, and the people who put up that money have very good reason to expect a return for their risk. At the same time, the people who spent years building the product deserve to share in its success, too. But at some point the balance always seems to just go off a cliff. Once enough people rely on what you built, it seems to quickly become apparent that making it a little worse can pay better immediately over making it a little better for later.
 
@@ -71,7 +71,7 @@ The same principle can guide what we build for the people coming after us. A sma
 
 Each generation ought to inherit a little more room to live. It should be a little easier to get an education, to get care when you need it, and to weather a bad month without losing what took years to build. Those gains can compound because people carry them forward. A kid who grows up with adults who have time for them has seen what it looks like to show up for somebody. Given some time and stability of their own, they have a better chance of doing the same.
 
-That obligation belongs to all of us, whether we have children or not. Grandparents, aunts and uncles, cousins, neighbors, communities, and friends can all give someone the feeling that there’s a place where they’re expected and where they’d be missed. That kind of belonging takes time. It grows out of seeing the same people often enough that they get to know you, and you get to know them. It can be a difficult, tumultuous, non-linear process. Some things are not meant to be.
+That obligation belongs to all of us, whether we have children or not. Grandparents, aunts and uncles, cousins, neighbors, communities, and friends can all give someone the feeling that there’s a place where they’re expected and where they’d be missed. That kind of belonging takes time. It grows out of seeing the same people often enough that they get to know you, and you get to know them. It can be a difficult, tumultuous, non-linear process. Some things are not meant to be. Some things are worth everything so they **can** be.
 
 Sometimes you spend years keeping part of yourself quiet because you’ve never seen anyone express it openly and be welcomed. Then you see someone do it. You learn something about what’s possible for you, and someday, just by being yourself around someone else, you might give them the same chance.
 
@@ -96,7 +96,7 @@ That’s how I think we keep the well from running dry. Give enough people the f
 1. <span id="source-1"></span>Congressional Budget Office, [Monthly Budget Review:
 Summary for Fiscal Year 2026](https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf)
 2. <span id="source-2"></span>Fiscal Data (on behalf of The Department of the Treasury and the Bureau of the Fiscal Service), [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny)
-3. <span id="source-3"></span>Board of Governers of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
+3. <span id="source-3"></span>Board of Governors of the Federal Reserve System, [FAQ: Why does the Federal Reserve aim for inflation of 2 percent over the longer run?](https://www.federalreserve.gov/faqs/economy_14400.htm)
 
 ## Here I Am Again
 
@@ -118,7 +118,7 @@ There’s a skill to taking an idea you can keep perfect in your head and making
 
 At the end of the day, I’m responsible for what I do and what I leave undone. I can spend as much hot air as I like figuring out whose fault something is. In my limited experience, even when I got the satisfaction of being right, it bought me very little and sometimes cost me quite a lot.
 
-And I say that as a guy who got through college without having to worry about much of anything serious. I had help. I had room to screw up. And boy, did I find ways to squander some of that. I have many many deep regrets, but I cannot change the past. I must exist in the present. I should plan for the future. Self-isolation in exchange for temporary inner-peace is not my ticket get me to where I want to go, but it _can_ buy me time. Anyhow. I still have room to decide what I do next, and I want to spend more of it figuring out how to help build the kind of world I just spent this whole essay saying I wanted to live in.
+And I say that as a guy who got through college without having to worry about much of anything serious. I had help. I had room to screw up. And boy, did I find ways to squander some of that. I have many many deep regrets, but I cannot change the past. I must exist in the present. I should plan for the future. Self-isolation in exchange for temporary inner-peace is not my ticket to get me to where I want to go, but it _can_ buy me time. Anyhow. I still have room to decide what I do next, and I want to spend more of it figuring out how to help build the kind of world I just spent this whole essay saying I wanted to live in.
 
 So I wrote this down. Maybe you got to some sentence in here and thought, Oh, you too? I’ve had that happen to me, reading something a stranger wrote, watching a TV show or a movie, listening to a song. I’ll be sitting there, alone, looking at a screen or with headphones on, and suddenly I have to give myself a timeout to process my own feelings.
 
