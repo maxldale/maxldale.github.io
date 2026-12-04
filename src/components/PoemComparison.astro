@@ -1,0 +1,82 @@
+---
+interface StanzaPair {
+  original: string[];
+  variant: string[];
+}
+
+interface Props {
+  originalTitle: string;
+  originalAuthor: string;
+  variantTitle: string;
+  stanzas: StanzaPair[];
+}
+
+const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props as Props;
+
+// Normalize punctuation/curly quotes when checking if a line is identical
+const normalize = (str: string) =>
+  str.trim().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+---
+
+<section aria-label="Side-by-side poem comparison" class="font-serif">
+  {/* Column Headers (Sticky on desktop so you always know which column is which) */}
+  <div class="hidden lg:grid lg:grid-cols-2 lg:gap-12 border-b border-zinc-800 pb-4 mb-8 sticky top-0 bg-zinc-900/95 backdrop-blur-xs z-10 pt-2">
+    <div>
+      <h2 class="text-xl font-bold text-zinc-300">{originalTitle}</h2>
+      <p class="font-sans text-xs uppercase tracking-wider text-zinc-500 mt-1">{originalAuthor}</p>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-zinc-100">{variantTitle}</h2>
+      <p class="font-sans text-xs uppercase tracking-wider text-zinc-400 mt-1">Maxl Dale Variant</p>
+    </div>
+  </div>
+
+  {/* Stanza Rows */}
+  <div class="space-y-10 lg:space-y-12">
+    {stanzas.map((stanza: StanzaPair, stanzaIdx: number) => (
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-12 border-b border-zinc-800/60 pb-10 lg:border-none lg:pb-0">
+        {/* Left Column: Original */}
+        <div>
+          {stanzaIdx === 0 && (
+            <div class="mb-3 lg:hidden">
+              <h2 class="text-lg font-bold text-zinc-300">{originalTitle}</h2>
+              <p class="font-sans text-xs uppercase tracking-wider text-zinc-500">{originalAuthor}</p>
+            </div>
+          )}
+          <div class="space-y-1.5 text-base leading-relaxed text-zinc-400 sm:text-lg">
+            {stanza.original.map((line: string) => (
+              <p>{line}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column: Your Variant */}
+        <div class="border-l-2 border-zinc-800 pl-4 lg:border-l lg:border-zinc-800/80 lg:pl-8">
+          {stanzaIdx === 0 && (
+            <div class="mb-3 lg:hidden">
+              <h2 class="text-lg font-bold text-zinc-100">{variantTitle}</h2>
+              <p class="font-sans text-xs uppercase tracking-wider text-zinc-400">Maxl Dale Variant</p>
+            </div>
+          )}
+          <div class="space-y-1.5 text-base leading-relaxed sm:text-lg">
+            {stanza.variant.map((line: string, lineIdx: number) => {
+              const origLine = stanza.original[lineIdx] ?? '';
+              const isIdentical = normalize(line) === normalize(origLine);
+              return (
+                <p
+                  class={
+                    isIdentical
+                      ? 'text-zinc-500 transition-colors duration-150 hover:text-zinc-300'
+                      : 'text-zinc-100'
+                  }
+                >
+                  {line}
+                </p>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
