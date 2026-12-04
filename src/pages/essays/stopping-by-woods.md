@@ -31,7 +31,7 @@ stanzas:
       - The mountain air, sharp and clear,
       - No engines hum — just snowshoes near
       - Beneath the moon and star-strewn sky
-      - The clearest evening in a year.
+      - The clearest evening of the year.
 
   - original:
       - He gives his harness bells a shake
