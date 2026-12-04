@@ -9,7 +9,7 @@ originalTitle: If—
 originalAuthor: Rudyard Kipling
 originalYear: '1910'
 originalSource: Rewards and Fairies
-variantTitle: If we all—
+variantTitle: The If Wall— (If w[e ]all)
 stanzas:
   - original:
       - If you can keep your head when all about you
