@@ -32,7 +32,7 @@ const formatLine = (str: string) =>
 
 <section aria-label="Side-by-side poem comparison" class="font-serif">
   {/* Column Headers */}
-  <div class="hidden lg:grid lg:grid-cols-2 lg:gap-12 border-b border-zinc-800 pb-4 mb-8 sticky top-0 bg-zinc-900/95 backdrop-blur-xs z-10 pt-2">
+  <div class="hidden lg:grid lg:grid-cols-2 lg:gap-8 border-b border-zinc-800 pb-4 mb-8 sticky top-0 bg-zinc-900/95 backdrop-blur-xs z-10 pt-2">
     <div>
       <h2 class="text-xl font-bold text-zinc-300">{originalTitle}</h2>
       <p class="font-sans text-xs uppercase tracking-wider text-zinc-500 mt-1">{originalAuthor}</p>
@@ -46,7 +46,7 @@ const formatLine = (str: string) =>
   {/* Stanza Rows */}
   <div class="space-y-10 lg:space-y-12">
     {stanzas.map((stanza: StanzaPair, stanzaIdx: number) => (
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-12 border-b border-zinc-800/60 pb-10 lg:border-none lg:pb-0">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 border-b border-zinc-800/60 pb-10 lg:border-none lg:pb-0">
         {/* Left Column: Original */}
         <div>
           {stanzaIdx === 0 && (
@@ -63,7 +63,7 @@ const formatLine = (str: string) =>
         </div>
 
         {/* Right Column: Your Variant */}
-        <div class="border-l-2 border-zinc-800 pl-4 lg:border-l lg:border-zinc-800/80 lg:pl-8">
+        <div class="border-l-2 border-zinc-800 pl-4 lg:border-l lg:border-zinc-800/80 lg:pl-6">
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
               <h2 class="text-lg font-bold text-zinc-100">{variantTitle}</h2>
