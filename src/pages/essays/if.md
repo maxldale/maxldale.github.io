@@ -81,7 +81,7 @@ stanzas:
       - If you can work a crowd and still stay true,
       - Or sit with power—yet stand with humankind,
       - If neither praise nor malice can unmake you,
-      - If everyone matters, but no one too much;
+      - If everyone matters, yet none leave you blind;
       - If you can fill the unforgiving minute
       - With sixty seconds’ worth of distance run,
       - Yours is the Earth and everything that’s in it,
