@@ -1,121 +1,148 @@
 ---
 // @ts-expect-error -- Astro handles global CSS side-effect imports at build time.
-import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import PoemComparison from '../components/PoemComparison.astro';
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import PoemComparison from "../components/PoemComparison.astro";
 
 interface StanzaPair {
-  original: string[];
-  variant: string[];
+    original: string[];
+    variant: string[];
 }
 
 interface Props {
-  frontmatter: {
-    title: string;
-    subtitle: string;
-    category: string;
-    month: string;
-    date: string;
-    originalTitle: string;
-    originalAuthor: string;
-    originalYear?: string;
-    originalSource?: string;
-    variantTitle: string;
-    stanzas: StanzaPair[];
-  };
+    frontmatter: {
+        title: string;
+        subtitle: string;
+        category: string;
+        month: string;
+        date: string;
+        originalTitle: string;
+        originalAuthor: string;
+        originalYear?: string;
+        originalSource?: string;
+        variantTitle: string;
+        stanzas: StanzaPair[];
+    };
 }
 
 const { frontmatter } = Astro.props as Props;
+
+const formattedTitle = frontmatter.title.replace(
+    /(\([^)]+\))/g,
+    '<span class="sm:whitespace-nowrap">$1</span>',
+);
 ---
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>{frontmatter.title} | Maxl Dale</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body class="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col">
-    <SiteHeader showSectionLink={true} />
-    <main class="mx-auto w-full max-w-6xl px-6 pt-10 pb-16 sm:px-10 sm:pt-16 flex-1">
-      <article>
-        {/* Header constrained to max-w-3xl to match EssaysLayout.astro */}
-        <header class="mx-auto max-w-3xl border-b border-zinc-700 pb-8">
-          <a href="/essays/" class="text-sm text-zinc-300 underline underline-offset-4">Essays</a>
-          <p class="mt-8 text-sm text-zinc-400">
-            Transformations · {frontmatter.category} · <time datetime={frontmatter.date}>{frontmatter.month}</time>
-          </p>
-          <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl">{frontmatter.title}</h1>
-          <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{frontmatter.subtitle}</p>
-        </header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex" />
+        <title>{frontmatter.title} | Maxl Dale</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    </head>
+    <body class="min-h-screen bg-zinc-900 text-zinc-100 flex flex-col">
+        <SiteHeader showSectionLink={true} />
+        <main class="mx-auto w-full max-w-6xl px-6 pt-10 pb-16 sm:px-10 sm:pt-16 flex-1">
+            <article>
+                {/* Header constrained to max-w-3xl to match EssaysLayout.astro */}
+                <header class="mx-auto max-w-3xl border-b border-zinc-700 pb-8">
+                    <a
+                        href="/essays/"
+                        class="text-sm text-zinc-300 underline underline-offset-4"
+                    >
+                        Essays
+                    </a>
+                    <p class="mt-8 text-sm text-zinc-400">
+                        Transformations · {frontmatter.category} ·{" "}
+                        <time datetime={frontmatter.date}>
+                            {frontmatter.month}
+                        </time>
+                    </p>
+                    <h1
+                        class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl"
+                        set:html={formattedTitle}
+                    />
+                    <p class="mt-4 text-lg text-zinc-300 sm:text-xl">
+                        {frontmatter.subtitle}
+                    </p>
+                </header>
 
-        {/* Markdown Body (Optional intro prose written in the .md file) */}
-        <div class="essay-body mx-auto mt-8 max-w-3xl font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
-          <slot />
-        </div>
+                {/* Markdown Body (Optional intro prose written in the .md file) */}
+                <div class="essay-body mx-auto mt-8 max-w-3xl font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
+                    <slot />
+                </div>
 
-        {/* Side-by-Side Comparison rendered from frontmatter.stanzas */}
-        <div class="mt-12">
-          <PoemComparison
-            originalTitle={frontmatter.originalTitle}
-            originalAuthor={frontmatter.originalAuthor}
-            variantTitle={frontmatter.variantTitle}
-            stanzas={frontmatter.stanzas}
-          />
-        </div>
+                {/* Side-by-Side Comparison rendered from frontmatter.stanzas */}
+                <div class="mt-12">
+                    <PoemComparison
+                        originalTitle={frontmatter.originalTitle}
+                        originalAuthor={frontmatter.originalAuthor}
+                        variantTitle={frontmatter.variantTitle}
+                        stanzas={frontmatter.stanzas}
+                    />
+                </div>
 
-        {/* Attribution & Legend Footer */}
-        <footer class="mx-auto mt-14 max-w-3xl border-t border-zinc-800 pt-6 text-sm text-zinc-400">
-          <p>
-            Original text: <span class="text-zinc-300">“{frontmatter.originalTitle}”</span> by {frontmatter.originalAuthor}
-            {frontmatter.originalYear && ` (${frontmatter.originalYear})`}
-            {frontmatter.originalSource && `, ${frontmatter.originalSource}`}. Public domain.
-          </p>
-          <p class="mt-2 flex items-center gap-4 text-xs text-zinc-500">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-2 w-2 rounded-full bg-zinc-100"></span> Rewritten line
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-2 w-2 rounded-full bg-zinc-500"></span> Unchanged from original
-            </span>
-          </p>
-        </footer>
-      </article>
-    </main>
-    <SiteFooter />
-  </body>
+                {/* Attribution & Legend Footer */}
+                <footer class="mx-auto mt-14 max-w-3xl border-t border-zinc-800 pt-6 text-sm text-zinc-400">
+                    <p>
+                        Original text:{" "}
+                        <span class="text-zinc-300">
+                            “{frontmatter.originalTitle}”
+                        </span>{" "}
+                        by {frontmatter.originalAuthor}
+                        {frontmatter.originalYear &&
+                            ` (${frontmatter.originalYear})`}
+                        {frontmatter.originalSource &&
+                            `, ${frontmatter.originalSource}`}
+                        . Public domain.
+                    </p>
+                    <p class="mt-2 flex items-center gap-4 text-xs text-zinc-500">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-zinc-100"></span>{" "}
+                            Rewritten line
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2 w-2 rounded-full bg-zinc-500"></span>{" "}
+                            Unchanged from original
+                        </span>
+                    </p>
+                </footer>
+            </article>
+        </main>
+        <SiteFooter />
+    </body>
 </html>
 
 <style>
-  .essay-body :global(a) {
-    color: var(--color-sky-300);
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.14em;
-    transition: color 140ms ease;
-  }
+    .essay-body :global(a) {
+        color: var(--color-sky-300);
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.14em;
+        transition: color 140ms ease;
+    }
 
-  .essay-body :global(a:visited) {
-    color: var(--color-sky-300);
-  }
+    .essay-body :global(a:visited) {
+        color: var(--color-sky-300);
+    }
 
-  .essay-body :global(a:hover),
-  .essay-body :global(a:focus-visible) {
-    color: var(--color-sky-200);
-  }
+    .essay-body :global(a:hover),
+    .essay-body :global(a:focus-visible) {
+        color: var(--color-sky-200);
+    }
 
-  .essay-body :global(p + p) {
-    margin-top: 1em;
-  }
+    .essay-body :global(p + p) {
+        margin-top: 1em;
+    }
 
-  .essay-body :global(h2) {
-    margin-block: 1.8em 0.55em;
-    font-size: 1.4em;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-zinc-100);
-  }
+    .essay-body :global(h2) {
+        margin-block: 1.8em 0.55em;
+        font-size: 1.4em;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--color-zinc-100);
+    }
 </style>
