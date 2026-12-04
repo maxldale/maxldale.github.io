@@ -78,8 +78,8 @@ stanzas:
       - Yours is the Earth and everything that’s in it,
       - And—which is more—you’ll be a Man, my son!
     variant:
-      - If you can work a crowd and keep your principles,
-      - Or sit with power—and still show up for humankind,
+      - If you can work a crowd and still stay true,
+      - Or sit with power—yet stand up for humankind,
       - If neither praise nor malice can unmake you,
       - If everyone matters, but no one too much;
       - If you can fill the unforgiving minute
