@@ -18,7 +18,7 @@ stanzas:
       - To watch the woods fill up with snow.
     variant:
       - Whose land this is, I think I know.
-      - The ridge looks out across the town below;
+      - The ridge above the town below;
       - They will not see me stopping here
       - To watch the woods fill up with snow.
 
