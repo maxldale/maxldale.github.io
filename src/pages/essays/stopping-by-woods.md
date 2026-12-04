@@ -20,7 +20,7 @@ stanzas:
       - Whose land this is, I think I know.
       - The ridge looks out across the town below;
       - They will not see me stopping here
-      - To watch the woods fill with snow.
+      - To watch the woods fill up with snow.
 
   - original:
       - My little horse must think it queer
@@ -28,10 +28,10 @@ stanzas:
       - Between the woods and frozen lake
       - The darkest evening of the year.
     variant:
-      - The mountain air is sharp and clear,
-      - No engines hum—just snowshoes near
+      - The mountain air, sharp and clear,
+      - No engines hum — just snowshoes near
       - Beneath the moon and star-strewn sky
-      - The clearest evening of the year.
+      - The clearest evening in a year.
 
   - original:
       - He gives his harness bells a shake
@@ -50,7 +50,7 @@ stanzas:
       - And miles to go before I sleep,
       - And miles to go before I sleep.
     variant:
-      - The woods are lovely, dark and deep,
+      - The woods are lovely, dark, and deep,
       - But I have promises to keep,
       - And miles to go before I can sleep,
       - And miles I *can* go before I sleep.
