@@ -13,13 +13,25 @@ interface Props {
 
 const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props as Props;
 
-// Normalize punctuation/curly quotes when checking if a line is identical
+// Normalize punctuation, quotes, and inline italics markers when checking for identical lines
 const normalize = (str: string) =>
-  str.trim().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+  str
+    .trim()
+    .replace(/[*_]/g, '')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"');
+
+// Safely convert *italics* in frontmatter strings to <em> tags
+const formatLine = (str: string) =>
+  str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 ---
 
 <section aria-label="Side-by-side poem comparison" class="font-serif">
-  {/* Column Headers (Sticky on desktop so you always know which column is which) */}
+  {/* Column Headers */}
   <div class="hidden lg:grid lg:grid-cols-2 lg:gap-12 border-b border-zinc-800 pb-4 mb-8 sticky top-0 bg-zinc-900/95 backdrop-blur-xs z-10 pt-2">
     <div>
       <h2 class="text-xl font-bold text-zinc-300">{originalTitle}</h2>
@@ -45,7 +57,7 @@ const normalize = (str: string) =>
           )}
           <div class="space-y-1.5 text-base leading-relaxed text-zinc-400 sm:text-lg">
             {stanza.original.map((line: string) => (
-              <p>{line}</p>
+              <p set:html={formatLine(line)} />
             ))}
           </div>
         </div>
@@ -69,9 +81,8 @@ const normalize = (str: string) =>
                       ? 'text-zinc-500 transition-colors duration-150 hover:text-zinc-300'
                       : 'text-zinc-100'
                   }
-                >
-                  {line}
-                </p>
+                  set:html={formatLine(line)}
+                />
               );
             })}
           </div>
