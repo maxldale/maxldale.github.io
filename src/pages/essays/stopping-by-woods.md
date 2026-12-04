@@ -39,10 +39,10 @@ stanzas:
       - The only other sound’s the sweep
       - Of easy wind and downy flake.
     variant:
-      - A small fire breathes, an embered sigh,
-      - And hugs the cold, a warm goodbye;
+      - A small fire breathes — an embered sigh,
+      - And hugs the cold — a warm goodbye;
       - A hush falls through the timber deep,
-      - As drifting flakes softly float on by.
+      - As drifting flakes float softly by.
 
   - original:
       - The woods are lovely, dark and deep,
