@@ -9,7 +9,7 @@ originalTitle: Stopping by Woods on a Snowy Evening
 originalAuthor: Robert Frost
 originalYear: '1923'
 originalSource: New Hampshire
-variantTitle: Stopping by Woods (Red Lodge Variant)
+variantTitle: Above the Lodge, Below the Pass
 stanzas:
   - original:
       - Whose woods these are I think I know.
