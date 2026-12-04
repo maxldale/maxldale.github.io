@@ -42,7 +42,7 @@ stanzas:
       - A small fire breathes, an embered sigh,
       - And hugs the cold, a warm goodbye;
       - A hush falls through the timber deep,
-      - As drifting flakes float softly by.
+      - As drifting flakes softly float on by.
 
   - original:
       - The woods are lovely, dark and deep,
