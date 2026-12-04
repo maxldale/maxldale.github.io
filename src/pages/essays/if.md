@@ -45,7 +45,7 @@ stanzas:
       - If you can meet with Triumph and Disaster
       - And treat those two impostors just the same;
       - If you can bear to hear the truth you’ve spoken
-      - Twisted by tongues to make a mess of the fools,
+      - Twisted by tongues to make a mess of fools,
       - Or watch the things you gave your life to, broken,
       - 'And stoop and build ’em up with worn-out tools:'
 
@@ -79,7 +79,7 @@ stanzas:
       - And—which is more—you’ll be a Man, my son!
     variant:
       - If you can work a crowd and keep your principles,
-      - Or sit with power—and still show up for your fellow human,
+      - Or sit with power—and still show up for humankind,
       - If neither praise nor malice can unmake you,
       - If everyone matters, but no one too much;
       - If you can fill the unforgiving minute
