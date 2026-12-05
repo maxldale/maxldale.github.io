@@ -22,16 +22,16 @@ interface Props {
   lyrics: LyricLine[];
 }
 
-const { youtubeId, title, artist, lyrics = [] } = Astro.props;
+const { youtubeId, title, artist, lyrics } = Astro.props;
 
 const processedLyrics = lyrics.map((line: LyricLine) => {
   const words: LyricWord[] =
     line.words && line.words.length > 0
       ? line.words
       : line.text
-          .split(/\s+/)
+          ?.split(/\s+/)
           .filter(Boolean)
-          .map((w) => ({ time: line.time, text: w }));
+          .map((w) => ({ time: line.time, text: w })) ?? [];
   return {
     ...line,
     words,
