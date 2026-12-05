@@ -15,7 +15,7 @@ interface Props {
 const { youtubeId, title, artist, lyrics } = Astro.props;
 const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
 
-const embedBase = ['https://youtube-nocookie.com', 'embed', youtubeId].join('/');
+const embedBase = ['https://www.youtube-nocookie.com', 'embed', youtubeId].join('/');
 const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
 ---
 
