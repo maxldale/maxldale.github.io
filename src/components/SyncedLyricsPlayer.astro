@@ -20,71 +20,76 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
 ---
 
 <div
-  class="w-full"
+  class="grid grid-cols-2 gap-8 w-full"
   data-synced-player
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
 >
-  {/* Fixed Video Container - Never resizes */}
-  <div
-    id={`video-container-${youtubeId}`}
-    class="fixed z-50 w-96 h-56 overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl pointer-events-auto"
-    style="left: 1rem; bottom: 1rem;"
-  >
-    <iframe
-      id={`yt-player-${youtubeId}`}
-      src={embedUrl}
-      title={`${title} — ${artist}`}
-      class="h-full w-full border-0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-    ></iframe>
-  </div>
+  {/* Left Column: Sticky Video */}
+  <div class="col-span-1 flex flex-col gap-3">
+    {/* Video Container - Sticky, centered, respects footer */}
+    <div
+      id={`video-container-${youtubeId}`}
+      class="sticky z-50 aspect-video overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
+      style="top: 50%; transform: translateY(-50%);"
+      data-video-container
+    >
+      <iframe
+        id={`yt-player-${youtubeId}`}
+        src={embedUrl}
+        title={`${title} — ${artist}`}
+        class="h-full w-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
 
-  {/* Controls Bar - Fixed above video */}
-  <div class="fixed z-40 flex flex-wrap items-center gap-2 text-xs text-zinc-400" style="left: 1rem; bottom: 14.5rem;">
-    <span>
-      {hasTimestamps
-        ? 'Click any line to jump to that moment.'
-        : 'Scroll freely through the lyrics alongside the video.'}
-    </span>
-    {hasTimestamps && (
-      <button
-        type="button"
-        data-sync-toggle
-        aria-pressed="true"
-        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
-      >
-        <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
-        <span data-sync-label>Auto-scroll: On</span>
-      </button>
-    )}
-  </div>
-
-  {/* Full-Width Lyrics Flow */}
-  <div
-    data-lyrics-container
-    class="space-y-3 w-full pr-96"
-    style="padding-top: 1rem; padding-bottom: 30rem;"
-  >
-    {lyrics.map((line: LyricLine, idx: number) => (
-      <div>
-        {line.section && (
-          <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
-            {line.section}
-          </p>
-        )}
+    {/* Controls Bar - Below video */}
+    <div class="sticky z-40 flex flex-wrap items-center gap-2 text-xs text-zinc-400" style="top: calc(50% + 15rem);">
+      <span>
+        {hasTimestamps
+          ? 'Click any line to jump.'
+          : 'Scroll with the video.'}
+      </span>
+      {hasTimestamps && (
         <button
           type="button"
-          data-lyric-line
-          data-index={idx}
-          data-time={line.time}
-          class="w-full rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+          data-sync-toggle
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
         >
-          {line.text}
+          <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
+          <span data-sync-label>Auto-scroll: On</span>
         </button>
-      </div>
-    ))}
+      )}
+    </div>
+  </div>
+
+  {/* Right Column: Lyrics Flow */}
+  <div class="col-span-1">
+    <div
+      data-lyrics-container
+      class="space-y-3 w-full"
+    >
+      {lyrics.map((line: LyricLine, idx: number) => (
+        <div>
+          {line.section && (
+            <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
+              {line.section}
+            </p>
+          )}
+          <button
+            type="button"
+            data-lyric-line
+            data-index={idx}
+            data-time={line.time}
+            class="w-full rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+          >
+            {line.text}
+          </button>
+        </div>
+      ))}
+    </div>
   </div>
 </div>
 
@@ -104,7 +109,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       const videoId = root.dataset.youtubeId!;
       const hasTimestamps = root.dataset.hasTimestamps === 'true';
       const lineButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lyric-line]'));
-      const videoContainer = document.getElementById(`video-container-${videoId}`) as HTMLElement;
+      const videoContainer = document.querySelector(`[data-video-container]`) as HTMLElement;
       const syncToggle = root.querySelector<HTMLButtonElement>('[data-sync-toggle]');
       const syncLabel = root.querySelector<HTMLElement>('[data-sync-label]');
       const syncDot = root.querySelector<HTMLElement>('[data-sync-dot]');
@@ -125,12 +130,10 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       };
 
       const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
-        if (!targetLineElement || !videoContainer) return;
+        if (!targetLineElement) return;
         
-        // Video is fixed at bottom-left with height h-56 (14rem = 224px)
-        // Video center is at: viewportHeight - (1rem + 14rem + 7rem)
-        // = viewportHeight - 22rem = viewportHeight - 352px
-        const videoCenterY = window.innerHeight - 352;
+        // Video is sticky at top: 50% (viewport center), so align with that
+        const videoCenterY = window.innerHeight / 2;
         
         // Get lyric line center in viewport coordinates
         const lineRect = targetLineElement.getBoundingClientRect();
@@ -213,10 +216,33 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
             player.seekTo(time, true);
             player.playVideo();
             setAutoScroll(true);
-            scrollPageToAlignLyric(btn);
+            setTimeout(() => scrollPageToAlignLyric(btn), 100);
           }
         });
       });
+
+      // Handle footer collision - move video up if needed
+      const checkFooterCollision = () => {
+        if (!videoContainer) return;
+        const footer = document.querySelector('footer');
+        if (!footer) return;
+
+        const footerRect = footer.getBoundingClientRect();
+        const containerRect = videoContainer.getBoundingClientRect();
+
+        // If video overlaps footer, adjust top position
+        if (containerRect.bottom > footerRect.top) {
+          const overlap = containerRect.bottom - footerRect.top + 16; // 16px gap
+          const newTop = `calc(50% - ${overlap}px)`;
+          videoContainer.style.top = newTop;
+        } else {
+          videoContainer.style.top = '50%';
+        }
+      };
+
+      window.addEventListener('scroll', checkFooterCollision);
+      window.addEventListener('resize', checkFooterCollision);
+      checkFooterCollision();
     });
   };
 
