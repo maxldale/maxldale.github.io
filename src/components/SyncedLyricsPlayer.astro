@@ -14,6 +14,7 @@ interface Props {
 
 const { youtubeId, title, artist, lyrics } = Astro.props;
 const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
+const embedUrl = `https://youtube-nocookie.com{youtubeId}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
 ---
 
 <div
@@ -25,7 +26,14 @@ const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
   {/* Left Column: Sticky Video Embed */}
   <div class="sticky top-0 z-20 bg-zinc-950/95 pt-2 pb-4 backdrop-blur-xs lg:top-8 lg:col-span-7 lg:bg-transparent lg:p-0">
     <div class="aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl">
-      <div id={`yt-player-${youtubeId}`} class="h-full w-full"></div>
+      <iframe
+        id={`yt-player-${youtubeId}`}
+        src={embedUrl}
+        title={`${title} — ${artist}`}
+        class="h-full w-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
     </div>
 
     {/* Controls & Sync Status Bar */}
@@ -129,13 +137,6 @@ const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
       });
 
       const player = new window.YT.Player(`yt-player-${videoId}`, {
-        videoId,
-        host: 'https://www.youtube-nocookie.com',
-        playerVars: {
-          rel: 0,
-          modestbranding: 1,
-          cc_load_policy: 0,
-        },
         events: {
           onStateChange: (event: any) => {
             if (!hasTimestamps) return;
@@ -191,10 +192,11 @@ const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
   if (window.YT && window.YT.Player) {
     initPlayers();
   } else {
-    const existingScript = document.querySelector('script[src="https://youtube.com"]');
+    const apiUrl = 'https://youtube.com';
+    const existingScript = document.querySelector(`script[src="${apiUrl}"]`);
     if (!existingScript) {
       const tag = document.createElement('script');
-      tag.src = 'https://youtube.com';
+      tag.src = apiUrl;
       document.head.appendChild(tag);
     }
     const prevReady = window.onYouTubeIframeAPIReady;
