@@ -1,0 +1,112 @@
+---
+import SyncedLyricsPlayer from '../components/SyncedLyricsPlayer.astro';
+
+interface LyricLine {
+  time: number;
+  text: string;
+  section?: string;
+}
+
+interface Props {
+  frontmatter: {
+    title: string;
+    artist: string;
+    year?: string;
+    category?: string;
+    month?: string;
+    youtubeId: string;
+    subtitle?: string;
+    themes?: string[];
+    contentWarning?: string;
+    lyrics: LyricLine[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+const {
+  title,
+  artist,
+  year,
+  category,
+  month,
+  youtubeId,
+  subtitle,
+  themes = [],
+  contentWarning,
+  lyrics = [],
+} = frontmatter;
+---
+
+<!doctype html>
+<html lang="en" class="dark bg-zinc-950 text-zinc-100 antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — {artist}</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-zinc-700 selection:text-white">
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      {/* Breadcrumb / Meta Header */}
+      <header class="mb-8 max-w-3xl">
+        <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium tracking-wider text-zinc-400 uppercase">
+          {category && <span>{category}</span>}
+          {category && month && <span aria-hidden="true">•</span>}
+          {month && <span>{month}</span>}
+        </div>
+
+        <h1 class="font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          {title}
+        </h1>
+
+        <p class="mt-2 text-lg font-medium text-zinc-300">
+          {artist} {year && <span class="text-zinc-500">({year})</span>}
+        </p>
+
+        {subtitle && (
+          <p class="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+            {subtitle}
+          </p>
+        )}
+
+        {themes.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-2" aria-label="Themes">
+            {themes.map((theme: string) => (
+              <span class="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-300">
+                {theme}
+              </span>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* Optional Content Warning Banner */}
+      {contentWarning && (
+        <div
+          role="alert"
+          class="mb-8 flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3.5 text-sm text-amber-200/90"
+        >
+          <span class="mt-0.5 font-bold text-amber-400" aria-hidden="true">!</span>
+          <div>
+            <span class="font-semibold text-amber-300">Content Advisory: </span>
+            <span>{contentWarning}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Synced Video & Lyrics Section */}
+      <section aria-label="Video and Synchronized Lyrics">
+        <SyncedLyricsPlayer
+          youtubeId={youtubeId}
+          title={title}
+          artist={artist}
+          lyrics={lyrics}
+        />
+      </section>
+
+      {/* Editorial Essay Body (Markdown content below frontmatter) */}
+      <article class="prose prose-invert prose-zinc mt-14 max-w-3xl border-t border-zinc-800/80 pt-10 font-serif leading-relaxed text-zinc-300">
+        <slot />
+      </article>
+    </main>
+  </body>
+</html>
