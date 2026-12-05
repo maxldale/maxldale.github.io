@@ -15,62 +15,70 @@ interface Props {
 const { youtubeId, title, artist, lyrics } = Astro.props;
 const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
 
-const embedBase = ['https://www.youtube-nocookie.com', 'embed', youtubeId].join('/');
-const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
+const embedBase = 'https://www.youtube-nocookie.com/embed';
+const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
 ---
 
 <div
-  class="grid grid-cols-2 gap-8 w-full"
+  class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch w-full"
   data-synced-player
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
 >
-  {/* Left Column: Sticky Video */}
-  <div class="col-span-1 flex flex-col gap-3">
-    {/* Video Container - Sticky, centered, respects footer */}
+  {/* Left Column: Grid track spans full height so sticky wrapper can travel top-to-bottom */}
+  <div class="lg:col-span-7">
     <div
-      id={`video-container-${youtubeId}`}
-      class="rounded-xl border border-zinc-800 bg-black shadow-2xl"
-      style="aspect-ratio: 16/9;"
-      data-video-container
+      data-sticky-wrapper
+      class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
+      style="top: 16px;"
     >
-      <iframe
-        id={`yt-player-${youtubeId}`}
-        src={embedUrl}
-        title={`${title} — ${artist}`}
-        class="h-full w-full border-0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-    </div>
+      {/* YouTube Iframe Wrapper */}
+      <div
+        id={`video-container-${youtubeId}`}
+        data-video-container
+        class="aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
+      >
+        <iframe
+          id={`yt-player-${youtubeId}`}
+          src={embedUrl}
+          title={`${title} — ${artist}`}
+          class="h-full w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
 
-    {/* Controls Bar - Below video */}
-    <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-      <span>
-        {hasTimestamps
-          ? 'Click any line to jump.'
-          : 'Scroll with the video.'}
-      </span>
-      {hasTimestamps && (
-        <button
-          type="button"
-          data-sync-toggle
-          aria-pressed="true"
-          class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
-        >
-          <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
-          <span data-sync-label>Auto-scroll: On</span>
-        </button>
-      )}
+      {/* Controls Bar */}
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+        <span>
+          {hasTimestamps
+            ? 'Click any line to jump.'
+            : 'Scroll with the video.'}
+        </span>
+        {hasTimestamps && (
+          <button
+            type="button"
+            data-sync-toggle
+            aria-pressed="true"
+            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
+          >
+            <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
+            <span data-sync-label>Auto-scroll: On</span>
+          </button>
+        )}
+      </div>
     </div>
   </div>
 
-  {/* Right Column: Lyrics Flow */}
-  <div class="col-span-1">
+  {/* Right Column: Dynamically Padded Lyrics Flow */}
+  <div
+    class="lg:col-span-5"
+    role="region"
+    aria-label={`Lyrics for ${title} by ${artist}`}
+  >
     <div
       data-lyrics-container
-      class="space-y-3 w-full"
-      style="padding-top: 0; padding-bottom: 0;"
+      class="w-full space-y-3"
     >
       {lyrics.map((line: LyricLine, idx: number) => (
         <div>
@@ -109,8 +117,10 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
 
       const videoId = root.dataset.youtubeId!;
       const hasTimestamps = root.dataset.hasTimestamps === 'true';
+      const stickyWrapper = root.querySelector<HTMLElement>('[data-sticky-wrapper]');
+      const videoContainer = root.querySelector<HTMLElement>('[data-video-container]');
+      const lyricsContainer = root.querySelector<HTMLElement>('[data-lyrics-container]');
       const lineButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lyric-line]'));
-      const videoContainer = document.querySelector(`[data-video-container]`) as HTMLElement;
       const syncToggle = root.querySelector<HTMLButtonElement>('[data-sync-toggle]');
       const syncLabel = root.querySelector<HTMLElement>('[data-sync-label]');
       const syncDot = root.querySelector<HTMLElement>('[data-sync-dot]');
@@ -118,7 +128,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       let autoScroll = true;
       let activeIndex = -1;
       let timer: number | undefined;
-      let isUserScrolling = false;
+      let isProgrammaticScroll = false;
 
       const setAutoScroll = (enabled: boolean) => {
         autoScroll = enabled;
@@ -130,71 +140,78 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
           : 'h-2 w-2 rounded-full bg-amber-400';
       };
 
-      const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
-        if (!targetLineElement) return;
-        
-        // Get the video center position relative to viewport
-        const videoRect = videoContainer.getBoundingClientRect();
-        const videoCenterViewportY = videoRect.top + videoRect.height / 2;
-        
-        // Get lyric line position relative to viewport
-        const lineRect = targetLineElement.getBoundingClientRect();
-        const lineCenterViewportY = lineRect.top + lineRect.height / 2;
-        
-        // Calculate how much to scroll to center the lyric on the video center
-        const scrollDelta = lineCenterViewportY - videoCenterViewportY;
-        window.scrollBy({ top: scrollDelta, behavior: 'smooth' });
-      };
+      const recalculateGeometry = () => {
+        if (!stickyWrapper || !videoContainer || !lyricsContainer || lineButtons.length === 0) return;
 
-      const calculateLyricPadding = () => {
-        const lyricsContainer = root.querySelector('[data-lyrics-container]') as HTMLElement;
-        if (!lyricsContainer || !videoContainer) return;
+        const isDesktop = window.innerWidth >= 1024;
 
-        // Distance from start of page to video element
-        const videoRect = videoContainer.getBoundingClientRect();
-        const videoPageTop = window.scrollY + videoRect.top;
-        const videoCenterPageY = videoPageTop + videoRect.height / 2;
+        if (!isDesktop) {
+          stickyWrapper.style.top = '0px';
+          lyricsContainer.style.paddingTop = '16px';
+          lyricsContainer.style.paddingBottom = '32px';
+          return;
+        }
 
-        // Distance from start of page to lyrics container
+        const iframeRect = videoContainer.getBoundingClientRect();
+        const stickyTop = Math.max(16, (window.innerHeight - iframeRect.height) / 2);
+        stickyWrapper.style.top = `${stickyTop}px`;
+
+        lyricsContainer.style.paddingTop = '0px';
+        lyricsContainer.style.paddingBottom = '0px';
+
+        const freshIframeRect = videoContainer.getBoundingClientRect();
+        const wrapperRect = stickyWrapper.getBoundingClientRect();
+        const firstLyricRect = lineButtons[0].getBoundingClientRect();
+        const lastLyricRect = lineButtons[lineButtons.length - 1].getBoundingClientRect();
         const lyricsRect = lyricsContainer.getBoundingClientRect();
-        const lyricsPageTop = window.scrollY + lyricsRect.top;
 
-        // Top padding positions first lyric at video center
-        const topPadding = Math.max(0, videoCenterPageY - lyricsPageTop);
+        const iframeCenterDocY = window.scrollY + freshIframeRect.top + freshIframeRect.height / 2;
+        const firstLyricCenterDocY = window.scrollY + firstLyricRect.top + firstLyricRect.height / 2;
+        const topPadding = Math.max(0, iframeCenterDocY - firstLyricCenterDocY);
 
-        // Bottom padding allows last lyric to scroll to video center (half viewport height)
-        const bottomPadding = window.innerHeight / 2;
+        const iframeCenterFromWrapperTop = (freshIframeRect.top - wrapperRect.top) + freshIframeRect.height / 2;
+        const spaceBelowIframeCenterInWrapper = wrapperRect.height - iframeCenterFromWrapperTop;
+        const lastLyricCenterToLyricsBottom = lyricsRect.bottom - (lastLyricRect.top + lastLyricRect.height / 2);
+        const bottomPadding = Math.max(0, spaceBelowIframeCenterInWrapper - lastLyricCenterToLyricsBottom);
 
         lyricsContainer.style.paddingTop = `${topPadding}px`;
         lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
       };
 
-      // Calculate padding after a small delay to allow layout to settle
-      setTimeout(calculateLyricPadding, 100);
-      
-      // Only recalculate on actual resize, not constantly
-      let resizeTimeout: number | undefined;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = window.setTimeout(calculateLyricPadding, 200);
-      });
+      const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
+        if (!targetLineElement || !videoContainer) return;
 
-      // Detect user scroll to disable auto-scroll
-      let scrollTimeout: number | undefined;
-      window.addEventListener('wheel', () => {
-        isUserScrolling = true;
-        if (autoScroll) setAutoScroll(false);
-        
-        clearTimeout(scrollTimeout);
-        scrollTimeout = window.setTimeout(() => {
-          isUserScrolling = false;
-        }, 500);
-      }, { passive: true });
+        const isDesktop = window.innerWidth >= 1024;
+        const lineRect = targetLineElement.getBoundingClientRect();
+        const lineCenterDocY = window.scrollY + lineRect.top + lineRect.height / 2;
 
-      window.addEventListener('touchmove', () => {
-        isUserScrolling = true;
-        if (autoScroll) setAutoScroll(false);
-      }, { passive: true });
+        const targetViewportY = isDesktop
+          ? window.innerHeight / 2
+          : videoContainer.getBoundingClientRect().bottom +
+            (window.innerHeight - videoContainer.getBoundingClientRect().bottom) / 2;
+
+        const targetScrollY = Math.max(0, lineCenterDocY - targetViewportY);
+
+        isProgrammaticScroll = true;
+        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+        window.setTimeout(() => {
+          isProgrammaticScroll = false;
+        }, 650);
+      };
+
+      recalculateGeometry();
+      const resizeObserver = new ResizeObserver(() => recalculateGeometry());
+      if (videoContainer) resizeObserver.observe(videoContainer);
+      if (lyricsContainer) resizeObserver.observe(lyricsContainer);
+      window.addEventListener('resize', recalculateGeometry, { passive: true });
+
+      const handleManualScroll = () => {
+        if (!isProgrammaticScroll && autoScroll) {
+          setAutoScroll(false);
+        }
+      };
+      window.addEventListener('wheel', handleManualScroll, { passive: true });
+      window.addEventListener('touchmove', handleManualScroll, { passive: true });
 
       syncToggle?.addEventListener('click', () => {
         setAutoScroll(!autoScroll);
@@ -212,7 +229,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
               timer = window.setInterval(() => {
                 const currentTime = player.getCurrentTime();
                 let nextIndex = -1;
-                
+
                 for (let i = 0; i < lineButtons.length; i++) {
                   const t = Number(lineButtons[i].dataset.time || 0);
                   if (currentTime >= t) nextIndex = i;
@@ -230,7 +247,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
                     activeEl.classList.remove('text-zinc-400');
                     activeEl.classList.add('bg-zinc-800/80', 'text-zinc-100', 'font-medium');
                     activeEl.setAttribute('aria-current', 'true');
-                    if (autoScroll && !isUserScrolling) {
+                    if (autoScroll) {
                       scrollPageToAlignLyric(activeEl);
                     }
                   }
@@ -251,7 +268,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
             player.seekTo(time, true);
             player.playVideo();
             setAutoScroll(true);
-            setTimeout(() => scrollPageToAlignLyric(btn), 100);
+            scrollPageToAlignLyric(btn);
           }
         });
       });
@@ -261,7 +278,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
   if (window.YT && window.YT.Player) {
     initPlayers();
   } else {
-    const apiUrl = ['https://youtube.com', 'iframe_api'].join('/');
+    const apiUrl = 'https://www.youtube.com/iframe_api';
     const existingScript = document.querySelector(`script[src="${apiUrl}"]`);
     if (!existingScript) {
       const tag = document.createElement('script');
