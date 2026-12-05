@@ -1,4 +1,8 @@
 ---
+// @ts-expect-error -- Astro handles global CSS side-effect imports at build time.
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface LyricWord {
   time: number;
@@ -71,8 +75,9 @@ const embedUrl = `${embedBase}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load
       @import '../styles/global.css';
     </style>
   </head>
-  <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
-    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased flex flex-col">
+    <SiteHeader showSectionLink={false} />
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 flex-1">
       {/* Header Metadata */}
       <header class="mb-8 max-w-3xl space-y-3">
         <h1 class="font-serif text-3xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
@@ -624,5 +629,6 @@ const embedUrl = `${embedBase}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load
         };
       }
     </script>
+    <SiteFooter />
   </body>
 </html>
