@@ -17,81 +17,1119 @@ lyrics:
   - section: "Intro"
     time: 0
     text: "[Instrumental]"
+    words:
+      - { time: 0, text: "[Instrumental]" }
   - section: "Part 1: The Morning Routine"
     time: 16
     text: "Woke up in a bad place, should probably get up so I'm not late, stared at my phone for the past 8 minutes at nothing, my head aches."
+    words:
+      - { time: 16.0, text: "Woke" }
+      - { time: 16.29, text: "up" }
+      - { time: 16.57, text: "in" }
+      - { time: 16.86, text: "a" }
+      - { time: 17.14, text: "bad" }
+      - { time: 17.43, text: "place," }
+      - { time: 17.71, text: "should" }
+      - { time: 18.0, text: "probably" }
+      - { time: 18.29, text: "get" }
+      - { time: 18.57, text: "up" }
+      - { time: 18.86, text: "so" }
+      - { time: 19.14, text: "I'm" }
+      - { time: 19.43, text: "not" }
+      - { time: 19.71, text: "late," }
+      - { time: 20.0, text: "stared" }
+      - { time: 20.29, text: "at" }
+      - { time: 20.57, text: "my" }
+      - { time: 20.86, text: "phone" }
+      - { time: 21.14, text: "for" }
+      - { time: 21.43, text: "the" }
+      - { time: 21.71, text: "past" }
+      - { time: 22.0, text: "8" }
+      - { time: 22.29, text: "minutes" }
+      - { time: 22.57, text: "at" }
+      - { time: 22.86, text: "nothing," }
+      - { time: 23.14, text: "my" }
+      - { time: 23.43, text: "head" }
+      - { time: 23.71, text: "aches." }
   - time: 24
     text: "Bottle's empty by the lampshade, I'm out of Excedrin again, great. Too early to tell, but at this rate, I'm thinking this might be a bad day."
+    words:
+      - { time: 24.0, text: "Bottle's" }
+      - { time: 24.3, text: "empty" }
+      - { time: 24.59, text: "by" }
+      - { time: 24.89, text: "the" }
+      - { time: 25.19, text: "lampshade," }
+      - { time: 25.48, text: "I'm" }
+      - { time: 25.78, text: "out" }
+      - { time: 26.07, text: "of" }
+      - { time: 26.37, text: "Excedrin" }
+      - { time: 26.67, text: "again," }
+      - { time: 26.96, text: "great." }
+      - { time: 27.26, text: "Too" }
+      - { time: 27.56, text: "early" }
+      - { time: 27.85, text: "to" }
+      - { time: 28.15, text: "tell," }
+      - { time: 28.44, text: "but" }
+      - { time: 28.74, text: "at" }
+      - { time: 29.04, text: "this" }
+      - { time: 29.33, text: "rate," }
+      - { time: 29.63, text: "I'm" }
+      - { time: 29.93, text: "thinking" }
+      - { time: 30.22, text: "this" }
+      - { time: 30.52, text: "might" }
+      - { time: 30.81, text: "be" }
+      - { time: 31.11, text: "a" }
+      - { time: 31.41, text: "bad" }
+      - { time: 31.7, text: "day." }
   - time: 32
     text: "I walk out the bedroom, my roommate's asleep on the couch with her two-faced boyfriend who lives here, but don't pay a penny for rent, but he still stays."
+    words:
+      - { time: 32.0, text: "I" }
+      - { time: 32.28, text: "walk" }
+      - { time: 32.55, text: "out" }
+      - { time: 32.83, text: "the" }
+      - { time: 33.1, text: "bedroom," }
+      - { time: 33.38, text: "my" }
+      - { time: 33.66, text: "roommate's" }
+      - { time: 33.93, text: "asleep" }
+      - { time: 34.21, text: "on" }
+      - { time: 34.48, text: "the" }
+      - { time: 34.76, text: "couch" }
+      - { time: 35.03, text: "with" }
+      - { time: 35.31, text: "her" }
+      - { time: 35.59, text: "two-faced" }
+      - { time: 35.86, text: "boyfriend" }
+      - { time: 36.14, text: "who" }
+      - { time: 36.41, text: "lives" }
+      - { time: 36.69, text: "here," }
+      - { time: 36.97, text: "but" }
+      - { time: 37.24, text: "don't" }
+      - { time: 37.52, text: "pay" }
+      - { time: 37.79, text: "a" }
+      - { time: 38.07, text: "penny" }
+      - { time: 38.34, text: "for" }
+      - { time: 38.62, text: "rent," }
+      - { time: 38.9, text: "but" }
+      - { time: 39.17, text: "he" }
+      - { time: 39.45, text: "still" }
+      - { time: 39.72, text: "stays." }
   - time: 40
     text: "She says he's broke, I'm like, \"No way, probably sells drugs,\" but she won't say. Told me he dabbles in real estate—I mean, I don't believe it, but okay."
+    words:
+      - { time: 40.0, text: "She" }
+      - { time: 40.28, text: "says" }
+      - { time: 40.55, text: "he's" }
+      - { time: 40.83, text: "broke," }
+      - { time: 41.1, text: "I'm" }
+      - { time: 41.38, text: "like," }
+      - { time: 41.66, text: "\"No" }
+      - { time: 41.93, text: "way," }
+      - { time: 42.21, text: "probably" }
+      - { time: 42.48, text: "sells" }
+      - { time: 42.76, text: "drugs,\"" }
+      - { time: 43.03, text: "but" }
+      - { time: 43.31, text: "she" }
+      - { time: 43.59, text: "won't" }
+      - { time: 43.86, text: "say." }
+      - { time: 44.14, text: "Told" }
+      - { time: 44.41, text: "me" }
+      - { time: 44.69, text: "he" }
+      - { time: 44.97, text: "dabbles" }
+      - { time: 45.24, text: "in" }
+      - { time: 45.52, text: "real" }
+      - { time: 45.79, text: "estate—I" }
+      - { time: 46.07, text: "mean," }
+      - { time: 46.34, text: "I" }
+      - { time: 46.62, text: "don't" }
+      - { time: 46.9, text: "believe" }
+      - { time: 47.17, text: "it," }
+      - { time: 47.45, text: "but" }
+      - { time: 47.72, text: "okay." }
   - time: 48
     text: "Okay, pull out the driveway, notice my gas tank's on E again—well, of course it is. Guess I probably should stop at the gas station."
+    words:
+      - { time: 48.0, text: "Okay," }
+      - { time: 48.28, text: "pull" }
+      - { time: 48.56, text: "out" }
+      - { time: 48.84, text: "the" }
+      - { time: 49.12, text: "driveway," }
+      - { time: 49.4, text: "notice" }
+      - { time: 49.68, text: "my" }
+      - { time: 49.96, text: "gas" }
+      - { time: 50.24, text: "tank's" }
+      - { time: 50.52, text: "on" }
+      - { time: 50.8, text: "E" }
+      - { time: 51.08, text: "again—well," }
+      - { time: 51.36, text: "of" }
+      - { time: 51.64, text: "course" }
+      - { time: 51.92, text: "it" }
+      - { time: 52.2, text: "is." }
+      - { time: 52.48, text: "Guess" }
+      - { time: 52.76, text: "I" }
+      - { time: 53.04, text: "probably" }
+      - { time: 53.32, text: "should" }
+      - { time: 53.6, text: "stop" }
+      - { time: 53.88, text: "at" }
+      - { time: 54.16, text: "the" }
+      - { time: 54.44, text: "gas" }
+      - { time: 54.72, text: "station." }
   - section: "Part 2: The Gas Station"
     time: 55
     text: "So I take a right, pull up to the pump. While it's pumpin', I look at my ashtray, then remember I need to get cigarettes (cigarettes)—anything to help my mind state."
+    words:
+      - { time: 55.0, text: "So" }
+      - { time: 55.26, text: "I" }
+      - { time: 55.52, text: "take" }
+      - { time: 55.77, text: "a" }
+      - { time: 56.03, text: "right," }
+      - { time: 56.29, text: "pull" }
+      - { time: 56.55, text: "up" }
+      - { time: 56.81, text: "to" }
+      - { time: 57.06, text: "the" }
+      - { time: 57.32, text: "pump." }
+      - { time: 57.58, text: "While" }
+      - { time: 57.84, text: "it's" }
+      - { time: 58.1, text: "pumpin'," }
+      - { time: 58.35, text: "I" }
+      - { time: 58.61, text: "look" }
+      - { time: 58.87, text: "at" }
+      - { time: 59.13, text: "my" }
+      - { time: 59.39, text: "ashtray," }
+      - { time: 59.65, text: "then" }
+      - { time: 59.9, text: "remember" }
+      - { time: 60.16, text: "I" }
+      - { time: 60.42, text: "need" }
+      - { time: 60.68, text: "to" }
+      - { time: 60.94, text: "get" }
+      - { time: 61.19, text: "cigarettes" }
+      - { time: 61.45, text: "(cigarettes)—anything" }
+      - { time: 61.71, text: "to" }
+      - { time: 61.97, text: "help" }
+      - { time: 62.23, text: "my" }
+      - { time: 62.48, text: "mind" }
+      - { time: 62.74, text: "state." }
   - time: 63
     text: "So I park and walk inside. Wait, I should probably get something to drink and eat, I guess. So I find and grab a couple bags of chips. Where's the candy aisle? Oh yeah, here it is."
+    words:
+      - { time: 63.0, text: "So" }
+      - { time: 63.22, text: "I" }
+      - { time: 63.43, text: "park" }
+      - { time: 63.65, text: "and" }
+      - { time: 63.86, text: "walk" }
+      - { time: 64.08, text: "inside." }
+      - { time: 64.3, text: "Wait," }
+      - { time: 64.51, text: "I" }
+      - { time: 64.73, text: "should" }
+      - { time: 64.95, text: "probably" }
+      - { time: 65.16, text: "get" }
+      - { time: 65.38, text: "something" }
+      - { time: 65.59, text: "to" }
+      - { time: 65.81, text: "drink" }
+      - { time: 66.03, text: "and" }
+      - { time: 66.24, text: "eat," }
+      - { time: 66.46, text: "I" }
+      - { time: 66.68, text: "guess." }
+      - { time: 66.89, text: "So" }
+      - { time: 67.11, text: "I" }
+      - { time: 67.32, text: "find" }
+      - { time: 67.54, text: "and" }
+      - { time: 67.76, text: "grab" }
+      - { time: 67.97, text: "a" }
+      - { time: 68.19, text: "couple" }
+      - { time: 68.41, text: "bags" }
+      - { time: 68.62, text: "of" }
+      - { time: 68.84, text: "chips." }
+      - { time: 69.05, text: "Where's" }
+      - { time: 69.27, text: "the" }
+      - { time: 69.49, text: "candy" }
+      - { time: 69.7, text: "aisle?" }
+      - { time: 69.92, text: "Oh" }
+      - { time: 70.14, text: "yeah," }
+      - { time: 70.35, text: "here" }
+      - { time: 70.57, text: "it" }
+      - { time: 70.78, text: "is." }
   - time: 71
     text: "Which one should I get? Should I grab the Starburst or... change it up and maybe grab the Twix? Mmmm, grab the Starburst. Then I started walkin' as I pass the garbage and I reach the fridge."
+    words:
+      - { time: 71.0, text: "Which" }
+      - { time: 71.22, text: "one" }
+      - { time: 71.43, text: "should" }
+      - { time: 71.65, text: "I" }
+      - { time: 71.86, text: "get?" }
+      - { time: 72.08, text: "Should" }
+      - { time: 72.3, text: "I" }
+      - { time: 72.51, text: "grab" }
+      - { time: 72.73, text: "the" }
+      - { time: 72.95, text: "Starburst" }
+      - { time: 73.16, text: "or..." }
+      - { time: 73.38, text: "change" }
+      - { time: 73.59, text: "it" }
+      - { time: 73.81, text: "up" }
+      - { time: 74.03, text: "and" }
+      - { time: 74.24, text: "maybe" }
+      - { time: 74.46, text: "grab" }
+      - { time: 74.68, text: "the" }
+      - { time: 74.89, text: "Twix?" }
+      - { time: 75.11, text: "Mmmm," }
+      - { time: 75.32, text: "grab" }
+      - { time: 75.54, text: "the" }
+      - { time: 75.76, text: "Starburst." }
+      - { time: 75.97, text: "Then" }
+      - { time: 76.19, text: "I" }
+      - { time: 76.41, text: "started" }
+      - { time: 76.62, text: "walkin'" }
+      - { time: 76.84, text: "as" }
+      - { time: 77.05, text: "I" }
+      - { time: 77.27, text: "pass" }
+      - { time: 77.49, text: "the" }
+      - { time: 77.7, text: "garbage" }
+      - { time: 77.92, text: "and" }
+      - { time: 78.14, text: "I" }
+      - { time: 78.35, text: "reach" }
+      - { time: 78.57, text: "the" }
+      - { time: 78.78, text: "fridge." }
   - time: 79
     text: "I hear someone yelling at the front of the store. Probably just a homeless guy getting bored, probably just a customer whose card didn't work and now he wants to start a war."
+    words:
+      - { time: 79.0, text: "I" }
+      - { time: 79.24, text: "hear" }
+      - { time: 79.48, text: "someone" }
+      - { time: 79.73, text: "yelling" }
+      - { time: 79.97, text: "at" }
+      - { time: 80.21, text: "the" }
+      - { time: 80.45, text: "front" }
+      - { time: 80.7, text: "of" }
+      - { time: 80.94, text: "the" }
+      - { time: 81.18, text: "store." }
+      - { time: 81.42, text: "Probably" }
+      - { time: 81.67, text: "just" }
+      - { time: 81.91, text: "a" }
+      - { time: 82.15, text: "homeless" }
+      - { time: 82.39, text: "guy" }
+      - { time: 82.64, text: "getting" }
+      - { time: 82.88, text: "bored," }
+      - { time: 83.12, text: "probably" }
+      - { time: 83.36, text: "just" }
+      - { time: 83.61, text: "a" }
+      - { time: 83.85, text: "customer" }
+      - { time: 84.09, text: "whose" }
+      - { time: 84.33, text: "card" }
+      - { time: 84.58, text: "didn't" }
+      - { time: 84.82, text: "work" }
+      - { time: 85.06, text: "and" }
+      - { time: 85.3, text: "now" }
+      - { time: 85.55, text: "he" }
+      - { time: 85.79, text: "wants" }
+      - { time: 86.03, text: "to" }
+      - { time: 86.27, text: "start" }
+      - { time: 86.52, text: "a" }
+      - { time: 86.76, text: "war." }
   - time: 87
     text: "Man, I can't afford to keep buying energy drinks every day. I shut the door then turn around, and as I'm heading towards the counter with my drink I hear, \"Hey, open up the drawer!\""
+    words:
+      - { time: 87.0, text: "Man," }
+      - { time: 87.26, text: "I" }
+      - { time: 87.51, text: "can't" }
+      - { time: 87.77, text: "afford" }
+      - { time: 88.03, text: "to" }
+      - { time: 88.29, text: "keep" }
+      - { time: 88.54, text: "buying" }
+      - { time: 88.8, text: "energy" }
+      - { time: 89.06, text: "drinks" }
+      - { time: 89.31, text: "every" }
+      - { time: 89.57, text: "day." }
+      - { time: 89.83, text: "I" }
+      - { time: 90.09, text: "shut" }
+      - { time: 90.34, text: "the" }
+      - { time: 90.6, text: "door" }
+      - { time: 90.86, text: "then" }
+      - { time: 91.11, text: "turn" }
+      - { time: 91.37, text: "around," }
+      - { time: 91.63, text: "and" }
+      - { time: 91.89, text: "as" }
+      - { time: 92.14, text: "I'm" }
+      - { time: 92.4, text: "heading" }
+      - { time: 92.66, text: "towards" }
+      - { time: 92.91, text: "the" }
+      - { time: 93.17, text: "counter" }
+      - { time: 93.43, text: "with" }
+      - { time: 93.69, text: "my" }
+      - { time: 93.94, text: "drink" }
+      - { time: 94.2, text: "I" }
+      - { time: 94.46, text: "hear," }
+      - { time: 94.71, text: "\"Hey," }
+      - { time: 94.97, text: "open" }
+      - { time: 95.23, text: "up" }
+      - { time: 95.49, text: "the" }
+      - { time: 95.74, text: "drawer!\"" }
   - section: "Part 3: The Robbery"
     time: 96
     text: "Crouching on the floor, peek around the aisle, gun is on the forehead of the man that's behind the counter. Now my heart is poundin' and I'm praying to the Lord I don't die today."
+    words:
+      - { time: 96.0, text: "Crouching" }
+      - { time: 96.23, text: "on" }
+      - { time: 96.46, text: "the" }
+      - { time: 96.69, text: "floor," }
+      - { time: 96.91, text: "peek" }
+      - { time: 97.14, text: "around" }
+      - { time: 97.37, text: "the" }
+      - { time: 97.6, text: "aisle," }
+      - { time: 97.83, text: "gun" }
+      - { time: 98.06, text: "is" }
+      - { time: 98.29, text: "on" }
+      - { time: 98.51, text: "the" }
+      - { time: 98.74, text: "forehead" }
+      - { time: 98.97, text: "of" }
+      - { time: 99.2, text: "the" }
+      - { time: 99.43, text: "man" }
+      - { time: 99.66, text: "that's" }
+      - { time: 99.89, text: "behind" }
+      - { time: 100.11, text: "the" }
+      - { time: 100.34, text: "counter." }
+      - { time: 100.57, text: "Now" }
+      - { time: 100.8, text: "my" }
+      - { time: 101.03, text: "heart" }
+      - { time: 101.26, text: "is" }
+      - { time: 101.49, text: "poundin'" }
+      - { time: 101.71, text: "and" }
+      - { time: 101.94, text: "I'm" }
+      - { time: 102.17, text: "praying" }
+      - { time: 102.4, text: "to" }
+      - { time: 102.63, text: "the" }
+      - { time: 102.86, text: "Lord" }
+      - { time: 103.09, text: "I" }
+      - { time: 103.31, text: "don't" }
+      - { time: 103.54, text: "die" }
+      - { time: 103.77, text: "today." }
   - time: 104
     text: "I can't die today, I got things to do, trying not to shake, plotting my escape. Where's my cell phone at? Left it in my car—icing on the cake. I start crawling, I can hear 'em yelling."
+    words:
+      - { time: 104.0, text: "I" }
+      - { time: 104.24, text: "can't" }
+      - { time: 104.49, text: "die" }
+      - { time: 104.73, text: "today," }
+      - { time: 104.97, text: "I" }
+      - { time: 105.22, text: "got" }
+      - { time: 105.46, text: "things" }
+      - { time: 105.7, text: "to" }
+      - { time: 105.95, text: "do," }
+      - { time: 106.19, text: "trying" }
+      - { time: 106.43, text: "not" }
+      - { time: 106.68, text: "to" }
+      - { time: 106.92, text: "shake," }
+      - { time: 107.16, text: "plotting" }
+      - { time: 107.41, text: "my" }
+      - { time: 107.65, text: "escape." }
+      - { time: 107.89, text: "Where's" }
+      - { time: 108.14, text: "my" }
+      - { time: 108.38, text: "cell" }
+      - { time: 108.62, text: "phone" }
+      - { time: 108.86, text: "at?" }
+      - { time: 109.11, text: "Left" }
+      - { time: 109.35, text: "it" }
+      - { time: 109.59, text: "in" }
+      - { time: 109.84, text: "my" }
+      - { time: 110.08, text: "car—icing" }
+      - { time: 110.32, text: "on" }
+      - { time: 110.57, text: "the" }
+      - { time: 110.81, text: "cake." }
+      - { time: 111.05, text: "I" }
+      - { time: 111.3, text: "start" }
+      - { time: 111.54, text: "crawling," }
+      - { time: 111.78, text: "I" }
+      - { time: 112.03, text: "can" }
+      - { time: 112.27, text: "hear" }
+      - { time: 112.51, text: "'em" }
+      - { time: 112.76, text: "yelling." }
   - time: 113
     text: "\"I want every penny, I want every dime, yeah! Once you finish with the cash, open up the back, throw some cigarettes inside.\" \"Yeah, which ones do you want? Which ones do you want?\""
+    words:
+      - { time: 113.0, text: "\"I" }
+      - { time: 113.26, text: "want" }
+      - { time: 113.53, text: "every" }
+      - { time: 113.79, text: "penny," }
+      - { time: 114.06, text: "I" }
+      - { time: 114.32, text: "want" }
+      - { time: 114.59, text: "every" }
+      - { time: 114.85, text: "dime," }
+      - { time: 115.12, text: "yeah!" }
+      - { time: 115.38, text: "Once" }
+      - { time: 115.65, text: "you" }
+      - { time: 115.91, text: "finish" }
+      - { time: 116.18, text: "with" }
+      - { time: 116.44, text: "the" }
+      - { time: 116.71, text: "cash," }
+      - { time: 116.97, text: "open" }
+      - { time: 117.24, text: "up" }
+      - { time: 117.5, text: "the" }
+      - { time: 117.76, text: "back," }
+      - { time: 118.03, text: "throw" }
+      - { time: 118.29, text: "some" }
+      - { time: 118.56, text: "cigarettes" }
+      - { time: 118.82, text: "inside.\"" }
+      - { time: 119.09, text: "\"Yeah," }
+      - { time: 119.35, text: "which" }
+      - { time: 119.62, text: "ones" }
+      - { time: 119.88, text: "do" }
+      - { time: 120.15, text: "you" }
+      - { time: 120.41, text: "want?" }
+      - { time: 120.68, text: "Which" }
+      - { time: 120.94, text: "ones" }
+      - { time: 121.21, text: "do" }
+      - { time: 121.47, text: "you" }
+      - { time: 121.74, text: "want?\"" }
   - time: 122
     text: "\"I'm not picky, give me any kind—give me all of 'em! Yeah, just toss 'em in. Keep it moving though, I'm running low on time, and I'd advise ya to move a little quicker.\""
+    words:
+      - { time: 122.0, text: "\"I'm" }
+      - { time: 122.24, text: "not" }
+      - { time: 122.47, text: "picky," }
+      - { time: 122.71, text: "give" }
+      - { time: 122.94, text: "me" }
+      - { time: 123.18, text: "any" }
+      - { time: 123.41, text: "kind—give" }
+      - { time: 123.65, text: "me" }
+      - { time: 123.88, text: "all" }
+      - { time: 124.12, text: "of" }
+      - { time: 124.35, text: "'em!" }
+      - { time: 124.59, text: "Yeah," }
+      - { time: 124.82, text: "just" }
+      - { time: 125.06, text: "toss" }
+      - { time: 125.29, text: "'em" }
+      - { time: 125.53, text: "in." }
+      - { time: 125.76, text: "Keep" }
+      - { time: 126.0, text: "it" }
+      - { time: 126.24, text: "moving" }
+      - { time: 126.47, text: "though," }
+      - { time: 126.71, text: "I'm" }
+      - { time: 126.94, text: "running" }
+      - { time: 127.18, text: "low" }
+      - { time: 127.41, text: "on" }
+      - { time: 127.65, text: "time," }
+      - { time: 127.88, text: "and" }
+      - { time: 128.12, text: "I'd" }
+      - { time: 128.35, text: "advise" }
+      - { time: 128.59, text: "ya" }
+      - { time: 128.82, text: "to" }
+      - { time: 129.06, text: "move" }
+      - { time: 129.29, text: "a" }
+      - { time: 129.53, text: "little" }
+      - { time: 129.76, text: "quicker.\"" }
   - time: 130
     text: "\"Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture. What, you don't believe me? I'm just playin' with ya—well, no I'm not (no I'm not).\""
+    words:
+      - { time: 130.0, text: "\"Trust" }
+      - { time: 130.2, text: "me," }
+      - { time: 130.4, text: "I" }
+      - { time: 130.6, text: "don't" }
+      - { time: 130.8, text: "wanna" }
+      - { time: 131.0, text: "have" }
+      - { time: 131.2, text: "to" }
+      - { time: 131.4, text: "pull" }
+      - { time: 131.6, text: "the" }
+      - { time: 131.8, text: "trigger." }
+      - { time: 132.0, text: "I've" }
+      - { time: 132.2, text: "done" }
+      - { time: 132.4, text: "it" }
+      - { time: 132.6, text: "before," }
+      - { time: 132.8, text: "it's" }
+      - { time: 133.0, text: "not" }
+      - { time: 133.2, text: "a" }
+      - { time: 133.4, text: "pretty" }
+      - { time: 133.6, text: "picture." }
+      - { time: 133.8, text: "What," }
+      - { time: 134.0, text: "you" }
+      - { time: 134.2, text: "don't" }
+      - { time: 134.4, text: "believe" }
+      - { time: 134.6, text: "me?" }
+      - { time: 134.8, text: "I'm" }
+      - { time: 135.0, text: "just" }
+      - { time: 135.2, text: "playin'" }
+      - { time: 135.4, text: "with" }
+      - { time: 135.6, text: "ya—well," }
+      - { time: 135.8, text: "no" }
+      - { time: 136.0, text: "I'm" }
+      - { time: 136.2, text: "not" }
+      - { time: 136.4, text: "(no" }
+      - { time: 136.6, text: "I'm" }
+      - { time: 136.8, text: "not).\"" }
   - time: 137
     text: "\"Just do what I say, 'cause if you even think of tryin' to pull a fast one on me, promise you'll be sorry. Oh, my driver's calling, I can't miss my pickup.\" That's when I did—"
+    words:
+      - { time: 137.0, text: "\"Just" }
+      - { time: 137.22, text: "do" }
+      - { time: 137.44, text: "what" }
+      - { time: 137.67, text: "I" }
+      - { time: 137.89, text: "say," }
+      - { time: 138.11, text: "'cause" }
+      - { time: 138.33, text: "if" }
+      - { time: 138.56, text: "you" }
+      - { time: 138.78, text: "even" }
+      - { time: 139.0, text: "think" }
+      - { time: 139.22, text: "of" }
+      - { time: 139.44, text: "tryin'" }
+      - { time: 139.67, text: "to" }
+      - { time: 139.89, text: "pull" }
+      - { time: 140.11, text: "a" }
+      - { time: 140.33, text: "fast" }
+      - { time: 140.56, text: "one" }
+      - { time: 140.78, text: "on" }
+      - { time: 141.0, text: "me," }
+      - { time: 141.22, text: "promise" }
+      - { time: 141.44, text: "you'll" }
+      - { time: 141.67, text: "be" }
+      - { time: 141.89, text: "sorry." }
+      - { time: 142.11, text: "Oh," }
+      - { time: 142.33, text: "my" }
+      - { time: 142.56, text: "driver's" }
+      - { time: 142.78, text: "calling," }
+      - { time: 143.0, text: "I" }
+      - { time: 143.22, text: "can't" }
+      - { time: 143.44, text: "miss" }
+      - { time: 143.67, text: "my" }
+      - { time: 143.89, text: "pickup.\"" }
+      - { time: 144.11, text: "That's" }
+      - { time: 144.33, text: "when" }
+      - { time: 144.56, text: "I" }
+      - { time: 144.78, text: "did—" }
   - section: "Part 4: Escalation"
     time: 145
     text: "Something stupid, and my jacket knocked over a can of soup and then it got quiet. Did he hear me moving? Shh. Hold my breath, he must've heard me do it, huh? I'm assuming the—"
+    words:
+      - { time: 145.0, text: "Something" }
+      - { time: 145.23, text: "stupid," }
+      - { time: 145.46, text: "and" }
+      - { time: 145.69, text: "my" }
+      - { time: 145.91, text: "jacket" }
+      - { time: 146.14, text: "knocked" }
+      - { time: 146.37, text: "over" }
+      - { time: 146.6, text: "a" }
+      - { time: 146.83, text: "can" }
+      - { time: 147.06, text: "of" }
+      - { time: 147.29, text: "soup" }
+      - { time: 147.51, text: "and" }
+      - { time: 147.74, text: "then" }
+      - { time: 147.97, text: "it" }
+      - { time: 148.2, text: "got" }
+      - { time: 148.43, text: "quiet." }
+      - { time: 148.66, text: "Did" }
+      - { time: 148.89, text: "he" }
+      - { time: 149.11, text: "hear" }
+      - { time: 149.34, text: "me" }
+      - { time: 149.57, text: "moving?" }
+      - { time: 149.8, text: "Shh." }
+      - { time: 150.03, text: "Hold" }
+      - { time: 150.26, text: "my" }
+      - { time: 150.49, text: "breath," }
+      - { time: 150.71, text: "he" }
+      - { time: 150.94, text: "must've" }
+      - { time: 151.17, text: "heard" }
+      - { time: 151.4, text: "me" }
+      - { time: 151.63, text: "do" }
+      - { time: 151.86, text: "it," }
+      - { time: 152.09, text: "huh?" }
+      - { time: 152.31, text: "I'm" }
+      - { time: 152.54, text: "assuming" }
+      - { time: 152.77, text: "the—" }
   - time: 153
     text: "Noise must've made him turn his head enough to let the guy that was at gunpoint grab his own gun—now they both got weapons. Maybe I should help him, sneak up slow and deck him. Time to go, time to go, time to go!"
+    words:
+      - { time: 153.0, text: "Noise" }
+      - { time: 153.2, text: "must've" }
+      - { time: 153.41, text: "made" }
+      - { time: 153.61, text: "him" }
+      - { time: 153.82, text: "turn" }
+      - { time: 154.02, text: "his" }
+      - { time: 154.23, text: "head" }
+      - { time: 154.43, text: "enough" }
+      - { time: 154.64, text: "to" }
+      - { time: 154.84, text: "let" }
+      - { time: 155.05, text: "the" }
+      - { time: 155.25, text: "guy" }
+      - { time: 155.45, text: "that" }
+      - { time: 155.66, text: "was" }
+      - { time: 155.86, text: "at" }
+      - { time: 156.07, text: "gunpoint" }
+      - { time: 156.27, text: "grab" }
+      - { time: 156.48, text: "his" }
+      - { time: 156.68, text: "own" }
+      - { time: 156.89, text: "gun—now" }
+      - { time: 157.09, text: "they" }
+      - { time: 157.3, text: "both" }
+      - { time: 157.5, text: "got" }
+      - { time: 157.7, text: "weapons." }
+      - { time: 157.91, text: "Maybe" }
+      - { time: 158.11, text: "I" }
+      - { time: 158.32, text: "should" }
+      - { time: 158.52, text: "help" }
+      - { time: 158.73, text: "him," }
+      - { time: 158.93, text: "sneak" }
+      - { time: 159.14, text: "up" }
+      - { time: 159.34, text: "slow" }
+      - { time: 159.55, text: "and" }
+      - { time: 159.75, text: "deck" }
+      - { time: 159.95, text: "him." }
+      - { time: 160.16, text: "Time" }
+      - { time: 160.36, text: "to" }
+      - { time: 160.57, text: "go," }
+      - { time: 160.77, text: "time" }
+      - { time: 160.98, text: "to" }
+      - { time: 161.18, text: "go," }
+      - { time: 161.39, text: "time" }
+      - { time: 161.59, text: "to" }
+      - { time: 161.8, text: "go!" }
   - time: 162
     text: "It's goin' be a bloody miracle, now or never, God, if I had any blessings coming in my future, could you send them to my present? Peek around the edge, then I start running at him."
+    words:
+      - { time: 162.0, text: "It's" }
+      - { time: 162.19, text: "goin'" }
+      - { time: 162.39, text: "be" }
+      - { time: 162.58, text: "a" }
+      - { time: 162.78, text: "bloody" }
+      - { time: 162.97, text: "miracle," }
+      - { time: 163.17, text: "now" }
+      - { time: 163.36, text: "or" }
+      - { time: 163.56, text: "never," }
+      - { time: 163.75, text: "God," }
+      - { time: 163.94, text: "if" }
+      - { time: 164.14, text: "I" }
+      - { time: 164.33, text: "had" }
+      - { time: 164.53, text: "any" }
+      - { time: 164.72, text: "blessings" }
+      - { time: 164.92, text: "coming" }
+      - { time: 165.11, text: "in" }
+      - { time: 165.31, text: "my" }
+      - { time: 165.5, text: "future," }
+      - { time: 165.69, text: "could" }
+      - { time: 165.89, text: "you" }
+      - { time: 166.08, text: "send" }
+      - { time: 166.28, text: "them" }
+      - { time: 166.47, text: "to" }
+      - { time: 166.67, text: "my" }
+      - { time: 166.86, text: "present?" }
+      - { time: 167.06, text: "Peek" }
+      - { time: 167.25, text: "around" }
+      - { time: 167.44, text: "the" }
+      - { time: 167.64, text: "edge," }
+      - { time: 167.83, text: "then" }
+      - { time: 168.03, text: "I" }
+      - { time: 168.22, text: "start" }
+      - { time: 168.42, text: "running" }
+      - { time: 168.61, text: "at" }
+      - { time: 168.81, text: "him." }
   - time: 169
     text: "He don't see me coming, does he? Steppin' closer, grab his neck and hold 'em, squeezing on his throat, I'm tryin' to choke 'em, then his elbow hits my nose and think he broke it, I—"
+    words:
+      - { time: 169.0, text: "He" }
+      - { time: 169.25, text: "don't" }
+      - { time: 169.5, text: "see" }
+      - { time: 169.75, text: "me" }
+      - { time: 170.0, text: "coming," }
+      - { time: 170.25, text: "does" }
+      - { time: 170.5, text: "he?" }
+      - { time: 170.75, text: "Steppin'" }
+      - { time: 171.0, text: "closer," }
+      - { time: 171.25, text: "grab" }
+      - { time: 171.5, text: "his" }
+      - { time: 171.75, text: "neck" }
+      - { time: 172.0, text: "and" }
+      - { time: 172.25, text: "hold" }
+      - { time: 172.5, text: "'em," }
+      - { time: 172.75, text: "squeezing" }
+      - { time: 173.0, text: "on" }
+      - { time: 173.25, text: "his" }
+      - { time: 173.5, text: "throat," }
+      - { time: 173.75, text: "I'm" }
+      - { time: 174.0, text: "tryin'" }
+      - { time: 174.25, text: "to" }
+      - { time: 174.5, text: "choke" }
+      - { time: 174.75, text: "'em," }
+      - { time: 175.0, text: "then" }
+      - { time: 175.25, text: "his" }
+      - { time: 175.5, text: "elbow" }
+      - { time: 175.75, text: "hits" }
+      - { time: 176.0, text: "my" }
+      - { time: 176.25, text: "nose" }
+      - { time: 176.5, text: "and" }
+      - { time: 176.75, text: "think" }
+      - { time: 177.0, text: "he" }
+      - { time: 177.25, text: "broke" }
+      - { time: 177.5, text: "it," }
+      - { time: 177.75, text: "I—" }
   - time: 178
     text: "Think he broke it, my blood is leaking all over my clothes. I tried not to let go, but my hands begin to slip and bullets start to fly."
+    words:
+      - { time: 178.0, text: "Think" }
+      - { time: 178.21, text: "he" }
+      - { time: 178.41, text: "broke" }
+      - { time: 178.62, text: "it," }
+      - { time: 178.83, text: "my" }
+      - { time: 179.03, text: "blood" }
+      - { time: 179.24, text: "is" }
+      - { time: 179.45, text: "leaking" }
+      - { time: 179.66, text: "all" }
+      - { time: 179.86, text: "over" }
+      - { time: 180.07, text: "my" }
+      - { time: 180.28, text: "clothes." }
+      - { time: 180.48, text: "I" }
+      - { time: 180.69, text: "tried" }
+      - { time: 180.9, text: "not" }
+      - { time: 181.1, text: "to" }
+      - { time: 181.31, text: "let" }
+      - { time: 181.52, text: "go," }
+      - { time: 181.72, text: "but" }
+      - { time: 181.93, text: "my" }
+      - { time: 182.14, text: "hands" }
+      - { time: 182.34, text: "begin" }
+      - { time: 182.55, text: "to" }
+      - { time: 182.76, text: "slip" }
+      - { time: 182.97, text: "and" }
+      - { time: 183.17, text: "bullets" }
+      - { time: 183.38, text: "start" }
+      - { time: 183.59, text: "to" }
+      - { time: 183.79, text: "fly." }
   - time: 184
     text: "[Shot, shot, shot]"
+    words:
+      - { time: 184.0, text: "[Shot," }
+      - { time: 184.33, text: "shot," }
+      - { time: 184.67, text: "shot]" }
   - section: "Part 5: The Reveal"
     time: 185
     text: "Can't see out my eyes. Cashier still alive? I can't tell, I'm tryin' to crawl away. Here comes another guy, he runs inside—"
+    words:
+      - { time: 185.0, text: "Can't" }
+      - { time: 185.3, text: "see" }
+      - { time: 185.61, text: "out" }
+      - { time: 185.91, text: "my" }
+      - { time: 186.22, text: "eyes." }
+      - { time: 186.52, text: "Cashier" }
+      - { time: 186.83, text: "still" }
+      - { time: 187.13, text: "alive?" }
+      - { time: 187.43, text: "I" }
+      - { time: 187.74, text: "can't" }
+      - { time: 188.04, text: "tell," }
+      - { time: 188.35, text: "I'm" }
+      - { time: 188.65, text: "tryin'" }
+      - { time: 188.96, text: "to" }
+      - { time: 189.26, text: "crawl" }
+      - { time: 189.57, text: "away." }
+      - { time: 189.87, text: "Here" }
+      - { time: 190.17, text: "comes" }
+      - { time: 190.48, text: "another" }
+      - { time: 190.78, text: "guy," }
+      - { time: 191.09, text: "he" }
+      - { time: 191.39, text: "runs" }
+      - { time: 191.7, text: "inside—" }
   - time: 192
     text: "Like, \"Where's the money? Did you get the money? Where's the bag you brought?\" \"Hey, I don't know, I think it's still behind the counter, prolly by the cashier I just shot.\" \"Hey—\""
+    words:
+      - { time: 192.0, text: "Like," }
+      - { time: 192.24, text: "\"Where's" }
+      - { time: 192.48, text: "the" }
+      - { time: 192.73, text: "money?" }
+      - { time: 192.97, text: "Did" }
+      - { time: 193.21, text: "you" }
+      - { time: 193.45, text: "get" }
+      - { time: 193.7, text: "the" }
+      - { time: 193.94, text: "money?" }
+      - { time: 194.18, text: "Where's" }
+      - { time: 194.42, text: "the" }
+      - { time: 194.67, text: "bag" }
+      - { time: 194.91, text: "you" }
+      - { time: 195.15, text: "brought?\"" }
+      - { time: 195.39, text: "\"Hey," }
+      - { time: 195.64, text: "I" }
+      - { time: 195.88, text: "don't" }
+      - { time: 196.12, text: "know," }
+      - { time: 196.36, text: "I" }
+      - { time: 196.61, text: "think" }
+      - { time: 196.85, text: "it's" }
+      - { time: 197.09, text: "still" }
+      - { time: 197.33, text: "behind" }
+      - { time: 197.58, text: "the" }
+      - { time: 197.82, text: "counter," }
+      - { time: 198.06, text: "prolly" }
+      - { time: 198.3, text: "by" }
+      - { time: 198.55, text: "the" }
+      - { time: 198.79, text: "cashier" }
+      - { time: 199.03, text: "I" }
+      - { time: 199.27, text: "just" }
+      - { time: 199.52, text: "shot.\"" }
+      - { time: 199.76, text: "\"Hey—\"" }
   - time: 200
     text: "\"Who's this on the floor? Who's this on the floor?\" \"I don't know.\" \"Well, did they call the cops?\" He runs up to me, then he grabs my shoulder. As he flips me over, then my jaw, it drops 'cause—"
+    words:
+      - { time: 200.0, text: "\"Who's" }
+      - { time: 200.2, text: "this" }
+      - { time: 200.4, text: "on" }
+      - { time: 200.6, text: "the" }
+      - { time: 200.8, text: "floor?" }
+      - { time: 201.0, text: "Who's" }
+      - { time: 201.2, text: "this" }
+      - { time: 201.4, text: "on" }
+      - { time: 201.6, text: "the" }
+      - { time: 201.8, text: "floor?\"" }
+      - { time: 202.0, text: "\"I" }
+      - { time: 202.2, text: "don't" }
+      - { time: 202.4, text: "know.\"" }
+      - { time: 202.6, text: "\"Well," }
+      - { time: 202.8, text: "did" }
+      - { time: 203.0, text: "they" }
+      - { time: 203.2, text: "call" }
+      - { time: 203.4, text: "the" }
+      - { time: 203.6, text: "cops?\"" }
+      - { time: 203.8, text: "He" }
+      - { time: 204.0, text: "runs" }
+      - { time: 204.2, text: "up" }
+      - { time: 204.4, text: "to" }
+      - { time: 204.6, text: "me," }
+      - { time: 204.8, text: "then" }
+      - { time: 205.0, text: "he" }
+      - { time: 205.2, text: "grabs" }
+      - { time: 205.4, text: "my" }
+      - { time: 205.6, text: "shoulder." }
+      - { time: 205.8, text: "As" }
+      - { time: 206.0, text: "he" }
+      - { time: 206.2, text: "flips" }
+      - { time: 206.4, text: "me" }
+      - { time: 206.6, text: "over," }
+      - { time: 206.8, text: "then" }
+      - { time: 207.0, text: "my" }
+      - { time: 207.2, text: "jaw," }
+      - { time: 207.4, text: "it" }
+      - { time: 207.6, text: "drops" }
+      - { time: 207.8, text: "'cause—" }
   - time: 208
     text: "I thought his voice sounded real familiar. He's got a mask on, but the shirt he's wearing is the same one he had on this morning. Staring in my eyes, I know he knows I know, embarrassed, he—"
+    words:
+      - { time: 208.0, text: "I" }
+      - { time: 208.21, text: "thought" }
+      - { time: 208.42, text: "his" }
+      - { time: 208.63, text: "voice" }
+      - { time: 208.84, text: "sounded" }
+      - { time: 209.05, text: "real" }
+      - { time: 209.26, text: "familiar." }
+      - { time: 209.47, text: "He's" }
+      - { time: 209.68, text: "got" }
+      - { time: 209.89, text: "a" }
+      - { time: 210.11, text: "mask" }
+      - { time: 210.32, text: "on," }
+      - { time: 210.53, text: "but" }
+      - { time: 210.74, text: "the" }
+      - { time: 210.95, text: "shirt" }
+      - { time: 211.16, text: "he's" }
+      - { time: 211.37, text: "wearing" }
+      - { time: 211.58, text: "is" }
+      - { time: 211.79, text: "the" }
+      - { time: 212.0, text: "same" }
+      - { time: 212.21, text: "one" }
+      - { time: 212.42, text: "he" }
+      - { time: 212.63, text: "had" }
+      - { time: 212.84, text: "on" }
+      - { time: 213.05, text: "this" }
+      - { time: 213.26, text: "morning." }
+      - { time: 213.47, text: "Staring" }
+      - { time: 213.68, text: "in" }
+      - { time: 213.89, text: "my" }
+      - { time: 214.11, text: "eyes," }
+      - { time: 214.32, text: "I" }
+      - { time: 214.53, text: "know" }
+      - { time: 214.74, text: "he" }
+      - { time: 214.95, text: "knows" }
+      - { time: 215.16, text: "I" }
+      - { time: 215.37, text: "know," }
+      - { time: 215.58, text: "embarrassed," }
+      - { time: 215.79, text: "he—" }
   - time: 216
     text: "Stands above me and says, \"Sorry, Erin, but I don't have a choice.\" He holds the barrel up to my head, I scream, \"You can't be serious!\" He shakes his head and says, \"I'm sorry,\" then the gun—"
+    words:
+      - { time: 216.0, text: "Stands" }
+      - { time: 216.21, text: "above" }
+      - { time: 216.42, text: "me" }
+      - { time: 216.63, text: "and" }
+      - { time: 216.84, text: "says," }
+      - { time: 217.05, text: "\"Sorry," }
+      - { time: 217.26, text: "Erin," }
+      - { time: 217.47, text: "but" }
+      - { time: 217.68, text: "I" }
+      - { time: 217.89, text: "don't" }
+      - { time: 218.11, text: "have" }
+      - { time: 218.32, text: "a" }
+      - { time: 218.53, text: "choice.\"" }
+      - { time: 218.74, text: "He" }
+      - { time: 218.95, text: "holds" }
+      - { time: 219.16, text: "the" }
+      - { time: 219.37, text: "barrel" }
+      - { time: 219.58, text: "up" }
+      - { time: 219.79, text: "to" }
+      - { time: 220.0, text: "my" }
+      - { time: 220.21, text: "head," }
+      - { time: 220.42, text: "I" }
+      - { time: 220.63, text: "scream," }
+      - { time: 220.84, text: "\"You" }
+      - { time: 221.05, text: "can't" }
+      - { time: 221.26, text: "be" }
+      - { time: 221.47, text: "serious!\"" }
+      - { time: 221.68, text: "He" }
+      - { time: 221.89, text: "shakes" }
+      - { time: 222.11, text: "his" }
+      - { time: 222.32, text: "head" }
+      - { time: 222.53, text: "and" }
+      - { time: 222.74, text: "says," }
+      - { time: 222.95, text: "\"I'm" }
+      - { time: 223.16, text: "sorry,\"" }
+      - { time: 223.37, text: "then" }
+      - { time: 223.58, text: "the" }
+      - { time: 223.79, text: "gun—" }
   - time: 224
     text: "[Gunshot]"
+    words:
+      - { time: 224, text: "[Gunshot]" }
   - time: 237
     text: "[Muffled shots]"
+    words:
+      - { time: 237.0, text: "[Muffled" }
+      - { time: 241.0, text: "shots]" }
   - time: 245
     text: "[Instrumental]"
+    words:
+      - { time: 245, text: "[Instrumental]" }
   - section: "Outro: The 911 Call"
     time: 254
     text: "Cashier yells to ask if I'm okay, he's dialing 911. I run over to him, grab his phone and try to help him up. (\"911, what's your emergency?\")"
+    words:
+      - { time: 254.0, text: "Cashier" }
+      - { time: 254.29, text: "yells" }
+      - { time: 254.57, text: "to" }
+      - { time: 254.86, text: "ask" }
+      - { time: 255.14, text: "if" }
+      - { time: 255.43, text: "I'm" }
+      - { time: 255.71, text: "okay," }
+      - { time: 256.0, text: "he's" }
+      - { time: 256.29, text: "dialing" }
+      - { time: 256.57, text: "911." }
+      - { time: 256.86, text: "I" }
+      - { time: 257.14, text: "run" }
+      - { time: 257.43, text: "over" }
+      - { time: 257.71, text: "to" }
+      - { time: 258.0, text: "him," }
+      - { time: 258.29, text: "grab" }
+      - { time: 258.57, text: "his" }
+      - { time: 258.86, text: "phone" }
+      - { time: 259.14, text: "and" }
+      - { time: 259.43, text: "try" }
+      - { time: 259.71, text: "to" }
+      - { time: 260.0, text: "help" }
+      - { time: 260.29, text: "him" }
+      - { time: 260.57, text: "up." }
+      - { time: 260.86, text: "(\"911," }
+      - { time: 261.14, text: "what's" }
+      - { time: 261.43, text: "your" }
+      - { time: 261.71, text: "emergency?\")" }
   - time: 262
     text: "\"There's been a robbery, the cashier was shot, he needs an ambulance! He looks kind of pale, I think he might've lost a lot of blood.\""
+    words:
+      - { time: 262.0, text: "\"There's" }
+      - { time: 262.27, text: "been" }
+      - { time: 262.54, text: "a" }
+      - { time: 262.81, text: "robbery," }
+      - { time: 263.08, text: "the" }
+      - { time: 263.35, text: "cashier" }
+      - { time: 263.62, text: "was" }
+      - { time: 263.88, text: "shot," }
+      - { time: 264.15, text: "he" }
+      - { time: 264.42, text: "needs" }
+      - { time: 264.69, text: "an" }
+      - { time: 264.96, text: "ambulance!" }
+      - { time: 265.23, text: "He" }
+      - { time: 265.5, text: "looks" }
+      - { time: 265.77, text: "kind" }
+      - { time: 266.04, text: "of" }
+      - { time: 266.31, text: "pale," }
+      - { time: 266.58, text: "I" }
+      - { time: 266.85, text: "think" }
+      - { time: 267.12, text: "he" }
+      - { time: 267.38, text: "might've" }
+      - { time: 267.65, text: "lost" }
+      - { time: 267.92, text: "a" }
+      - { time: 268.19, text: "lot" }
+      - { time: 268.46, text: "of" }
+      - { time: 268.73, text: "blood.\"" }
   - time: 269
     text: "(\"Okay, help is on the way. Has anybody else been injured?\") \"Yeah, the robbers, there were two of 'em.\" (\"Can you tell me their condition? Are they still alive?\") \"Well, I'm not really sure, but they don't look so good.\""
+    words:
+      - { time: 269.0, text: "(\"Okay," }
+      - { time: 269.23, text: "help" }
+      - { time: 269.45, text: "is" }
+      - { time: 269.68, text: "on" }
+      - { time: 269.9, text: "the" }
+      - { time: 270.12, text: "way." }
+      - { time: 270.35, text: "Has" }
+      - { time: 270.57, text: "anybody" }
+      - { time: 270.8, text: "else" }
+      - { time: 271.02, text: "been" }
+      - { time: 271.25, text: "injured?\")" }
+      - { time: 271.48, text: "\"Yeah," }
+      - { time: 271.7, text: "the" }
+      - { time: 271.93, text: "robbers," }
+      - { time: 272.15, text: "there" }
+      - { time: 272.38, text: "were" }
+      - { time: 272.6, text: "two" }
+      - { time: 272.82, text: "of" }
+      - { time: 273.05, text: "'em.\"" }
+      - { time: 273.27, text: "(\"Can" }
+      - { time: 273.5, text: "you" }
+      - { time: 273.73, text: "tell" }
+      - { time: 273.95, text: "me" }
+      - { time: 274.18, text: "their" }
+      - { time: 274.4, text: "condition?" }
+      - { time: 274.62, text: "Are" }
+      - { time: 274.85, text: "they" }
+      - { time: 275.07, text: "still" }
+      - { time: 275.3, text: "alive?\")" }
+      - { time: 275.52, text: "\"Well," }
+      - { time: 275.75, text: "I'm" }
+      - { time: 275.98, text: "not" }
+      - { time: 276.2, text: "really" }
+      - { time: 276.43, text: "sure," }
+      - { time: 276.65, text: "but" }
+      - { time: 276.88, text: "they" }
+      - { time: 277.1, text: "don't" }
+      - { time: 277.32, text: "look" }
+      - { time: 277.55, text: "so" }
+      - { time: 277.77, text: "good.\"" }
   - time: 278
     text: "\"I'm pretty sure they're dead, yeah, I think they're dead.\" (\"Alright, take a deep breath. Everything's going to be okay. You're going to be alright.\")"
+    words:
+      - { time: 278.0, text: "\"I'm" }
+      - { time: 278.32, text: "pretty" }
+      - { time: 278.64, text: "sure" }
+      - { time: 278.96, text: "they're" }
+      - { time: 279.28, text: "dead," }
+      - { time: 279.6, text: "yeah," }
+      - { time: 279.92, text: "I" }
+      - { time: 280.24, text: "think" }
+      - { time: 280.56, text: "they're" }
+      - { time: 280.88, text: "dead.\"" }
+      - { time: 281.2, text: "(\"Alright," }
+      - { time: 281.52, text: "take" }
+      - { time: 281.84, text: "a" }
+      - { time: 282.16, text: "deep" }
+      - { time: 282.48, text: "breath." }
+      - { time: 282.8, text: "Everything's" }
+      - { time: 283.12, text: "going" }
+      - { time: 283.44, text: "to" }
+      - { time: 283.76, text: "be" }
+      - { time: 284.08, text: "okay." }
+      - { time: 284.4, text: "You're" }
+      - { time: 284.72, text: "going" }
+      - { time: 285.04, text: "to" }
+      - { time: 285.36, text: "be" }
+      - { time: 285.68, text: "alright.\")" }
   - time: 286
     text: "[Sirens approach]"
+    words:
+      - { time: 286.0, text: "[Sirens" }
+      - { time: 289.0, text: "approach]" }
 ---
-
