@@ -1,4 +1,5 @@
 ---
+
 interface LyricWord {
   time: number;
   text: string;
@@ -66,6 +67,9 @@ const embedUrl = `${embedBase}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}{artist ? ` — ${artist}` : ''}</title>
+    <style is:global>
+      @import '../styles/global.css';
+    </style>
   </head>
   <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
