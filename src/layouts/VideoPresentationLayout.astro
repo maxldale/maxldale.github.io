@@ -22,7 +22,7 @@ interface Props {
   lyrics: LyricLine[];
 }
 
-const { youtubeId, title, artist, lyrics } = Astro.props;
+const { youtubeId, title, artist, lyrics = [] } = Astro.props;
 
 const processedLyrics = lyrics.map((line: LyricLine) => {
   const words: LyricWord[] =
