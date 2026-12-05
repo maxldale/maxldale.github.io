@@ -133,47 +133,51 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
         if (!targetLineElement) return;
         
-        // Get the video center position relative to document
+        // Get the video center position relative to viewport
         const videoRect = videoContainer.getBoundingClientRect();
-        const videoCenterY = videoRect.top + videoRect.height / 2;
+        const videoCenterViewportY = videoRect.top + videoRect.height / 2;
         
-        // Get lyric line center in viewport coordinates
+        // Get lyric line position relative to viewport
         const lineRect = targetLineElement.getBoundingClientRect();
-        const lineCenterY = lineRect.top + lineRect.height / 2;
+        const lineCenterViewportY = lineRect.top + lineRect.height / 2;
         
-        // Calculate how much to scroll to align them
-        const scrollDelta = lineCenterY - videoCenterY;
+        // Calculate how much to scroll to center the lyric on the video center
+        const scrollDelta = lineCenterViewportY - videoCenterViewportY;
         window.scrollBy({ top: scrollDelta, behavior: 'smooth' });
       };
 
       const calculateLyricPadding = () => {
-        if (!videoContainer) return;
         const lyricsContainer = root.querySelector('[data-lyrics-container]') as HTMLElement;
-        if (!lyricsContainer) return;
+        if (!lyricsContainer || !videoContainer) return;
 
-        // Get video center position relative to document
+        // Distance from start of page to video element
         const videoRect = videoContainer.getBoundingClientRect();
-        const videoAbsoluteTop = window.scrollY + videoRect.top;
-        const videoCenterAbsolute = videoAbsoluteTop + videoRect.height / 2;
+        const videoPageTop = window.scrollY + videoRect.top;
+        const videoCenterPageY = videoPageTop + videoRect.height / 2;
 
-        // Get lyrics container position
+        // Distance from start of page to lyrics container
         const lyricsRect = lyricsContainer.getBoundingClientRect();
-        const lyricsAbsoluteTop = window.scrollY + lyricsRect.top;
+        const lyricsPageTop = window.scrollY + lyricsRect.top;
 
-        // Top padding: distance from lyrics container to video center minus half viewport
-        const topPadding = Math.max(0, videoCenterAbsolute - lyricsAbsoluteTop);
+        // Top padding positions first lyric at video center
+        const topPadding = Math.max(0, videoCenterPageY - lyricsPageTop);
 
-        // Bottom padding: allow last lyric to reach video center
-        // This should be viewport height so the last lyric can scroll to center
+        // Bottom padding allows last lyric to scroll to video center (half viewport height)
         const bottomPadding = window.innerHeight / 2;
 
         lyricsContainer.style.paddingTop = `${topPadding}px`;
         lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
       };
 
-      // Calculate on init and when layout changes
-      calculateLyricPadding();
-      window.addEventListener('resize', calculateLyricPadding);
+      // Calculate padding after a small delay to allow layout to settle
+      setTimeout(calculateLyricPadding, 100);
+      
+      // Only recalculate on actual resize, not constantly
+      let resizeTimeout: number | undefined;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = window.setTimeout(calculateLyricPadding, 200);
+      });
 
       // Detect user scroll to disable auto-scroll
       let scrollTimeout: number | undefined;
