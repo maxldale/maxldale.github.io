@@ -142,7 +142,6 @@ lyrics:
     text: "Just another story to tell when the morning comes"
   - time: 0
     text: "Oh well, oh well"
-    time: 0
   - time: 0
     text: "Just another story to tell"
   - time: 0
