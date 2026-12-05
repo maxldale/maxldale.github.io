@@ -126,9 +126,9 @@ const {
 </html>
 
 <script>
-  document.querySelectorAll('[data-warning-close]').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-warning-close]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const warning = btn.closest('[data-content-warning]');
+      const warning = btn.closest('[data-content-warning]') as HTMLElement | null;
       if (warning) {
         warning.style.display = 'none';
       }

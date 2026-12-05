@@ -1,8 +1,8 @@
 ---
 interface LyricLine {
-  time: number; // start time in seconds
+  time: number;
   text: string;
-  section?: string; // optional e.g. "Verse 1", "Chorus"
+  section?: string;
 }
 
 interface Props {
@@ -20,75 +20,71 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
 ---
 
 <div
-  class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start"
+  class="w-full"
   data-synced-player
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
 >
-  {/* Left Column: Sticky Video Embed */}
-  <div class="sticky top-0 z-20 bg-zinc-950/95 pt-2 pb-4 backdrop-blur-xs lg:top-8 lg:col-span-7 lg:bg-transparent lg:p-0">
-    <div class="aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl">
-      <iframe
-        id={`yt-player-${youtubeId}`}
-        src={embedUrl}
-        title={`${title} — ${artist}`}
-        class="h-full w-full border-0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-    </div>
-
-    {/* Controls & Sync Status Bar */}
-    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-      <span>
-        {hasTimestamps
-          ? 'Click any line to jump to that moment.'
-          : 'Scroll freely through the lyrics alongside the video.'}
-      </span>
-      {hasTimestamps && (
-        <button
-          type="button"
-          data-sync-toggle
-          aria-pressed="true"
-          class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
-        >
-          <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
-          <span data-sync-label>Auto-scroll: On</span>
-        </button>
-      )}
-    </div>
+  {/* Fixed Video Container - Never resizes */}
+  <div
+    id={`video-container-${youtubeId}`}
+    class="fixed z-50 w-96 h-56 overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl pointer-events-auto"
+    style="left: 1rem; bottom: 1rem;"
+  >
+    <iframe
+      id={`yt-player-${youtubeId}`}
+      src={embedUrl}
+      title={`${title} — ${artist}`}
+      class="h-full w-full border-0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
   </div>
 
-  {/* Right Column: Accessible, Free-Scrolling Lyrics */}
+  {/* Controls Bar - Fixed above video */}
+  <div class="fixed z-40 flex flex-wrap items-center gap-2 text-xs text-zinc-400" style="left: 1rem; bottom: 14.5rem;">
+    <span>
+      {hasTimestamps
+        ? 'Click any line to jump to that moment.'
+        : 'Scroll freely through the lyrics alongside the video.'}
+    </span>
+    {hasTimestamps && (
+      <button
+        type="button"
+        data-sync-toggle
+        aria-pressed="true"
+        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
+      >
+        <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
+        <span data-sync-label>Auto-scroll: On</span>
+      </button>
+    )}
+  </div>
+
+  {/* Full-Width Lyrics Flow */}
   <div
-    class="lg:col-span-5"
-    role="region"
-    aria-label={`Lyrics for ${title} by ${artist}`}
+    data-lyrics-container
+    class="space-y-3 w-full pr-96"
+    style="padding-top: 1rem; padding-bottom: 30rem;"
   >
-    <div
-      data-lyrics-container
-      class="space-y-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5 sm:p-6"
-      style="max-height: 60vh; overflow-y: auto; padding-bottom: 60vh;"
-    >
-      {lyrics.map((line: LyricLine, idx: number) => (
-        <div>
-          {line.section && (
-            <p class="mt-4 mb-2 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
-              {line.section}
-            </p>
-          )}
-          <button
-            type="button"
-            data-lyric-line
-            data-index={idx}
-            data-time={line.time}
-            class="w-full rounded-lg px-2.5 py-1.5 text-left font-serif text-base leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 sm:text-lg"
-          >
-            {line.text}
-          </button>
-        </div>
-      ))}
-    </div>
+    {lyrics.map((line: LyricLine, idx: number) => (
+      <div>
+        {line.section && (
+          <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
+            {line.section}
+          </p>
+        )}
+        <button
+          type="button"
+          data-lyric-line
+          data-index={idx}
+          data-time={line.time}
+          class="w-full rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/60 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+        >
+          {line.text}
+        </button>
+      </div>
+    ))}
   </div>
 </div>
 
@@ -108,6 +104,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       const videoId = root.dataset.youtubeId!;
       const hasTimestamps = root.dataset.hasTimestamps === 'true';
       const lineButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lyric-line]'));
+      const videoContainer = document.getElementById(`video-container-${videoId}`) as HTMLElement;
       const syncToggle = root.querySelector<HTMLButtonElement>('[data-sync-toggle]');
       const syncLabel = root.querySelector<HTMLElement>('[data-sync-label]');
       const syncDot = root.querySelector<HTMLElement>('[data-sync-dot]');
@@ -115,16 +112,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       let autoScroll = true;
       let activeIndex = -1;
       let timer: number | undefined;
-
-      const scrollLyricsIntoView = (activeEl: HTMLElement) => {
-        const container = root.querySelector('[data-lyrics-container]') as HTMLElement;
-        if (!container || !activeEl) return;
-        const containerHeight = container.clientHeight;
-        const elementTop = activeEl.offsetTop;
-        const elementHeight = activeEl.clientHeight;
-        const scrollPosition = elementTop - (containerHeight / 2) + (elementHeight / 2);
-        container.scrollTo({ top: scrollPosition, behavior: 'smooth' });
-      };
+      let isUserScrolling = false;
 
       const setAutoScroll = (enabled: boolean) => {
         autoScroll = enabled;
@@ -136,16 +124,44 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
           : 'h-2 w-2 rounded-full bg-amber-400';
       };
 
-      const pauseOnUserScroll = () => {
-        if (autoScroll) setAutoScroll(false);
+      const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
+        if (!targetLineElement || !videoContainer) return;
+        
+        // Video is fixed at bottom-left with height h-56 (14rem = 224px)
+        // Video center is at: viewportHeight - (1rem + 14rem + 7rem)
+        // = viewportHeight - 22rem = viewportHeight - 352px
+        const videoCenterY = window.innerHeight - 352;
+        
+        // Get lyric line center in viewport coordinates
+        const lineRect = targetLineElement.getBoundingClientRect();
+        const lineCenterY = lineRect.top + lineRect.height / 2;
+        
+        // Calculate how much to scroll to align them
+        const scrollDelta = lineCenterY - videoCenterY;
+        window.scrollBy({ top: scrollDelta, behavior: 'smooth' });
       };
-      window.addEventListener('wheel', pauseOnUserScroll, { passive: true });
-      window.addEventListener('touchmove', pauseOnUserScroll, { passive: true });
+
+      // Detect user scroll to disable auto-scroll
+      let scrollTimeout: number | undefined;
+      window.addEventListener('wheel', () => {
+        isUserScrolling = true;
+        if (autoScroll) setAutoScroll(false);
+        
+        clearTimeout(scrollTimeout);
+        scrollTimeout = window.setTimeout(() => {
+          isUserScrolling = false;
+        }, 500);
+      }, { passive: true });
+
+      window.addEventListener('touchmove', () => {
+        isUserScrolling = true;
+        if (autoScroll) setAutoScroll(false);
+      }, { passive: true });
 
       syncToggle?.addEventListener('click', () => {
         setAutoScroll(!autoScroll);
         if (autoScroll && activeIndex >= 0) {
-          scrollLyricsIntoView(lineButtons[activeIndex]);
+          scrollPageToAlignLyric(lineButtons[activeIndex]);
         }
       });
 
@@ -158,6 +174,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
               timer = window.setInterval(() => {
                 const currentTime = player.getCurrentTime();
                 let nextIndex = -1;
+                
                 for (let i = 0; i < lineButtons.length; i++) {
                   const t = Number(lineButtons[i].dataset.time || 0);
                   if (currentTime >= t) nextIndex = i;
@@ -175,8 +192,8 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
                     activeEl.classList.remove('text-zinc-400');
                     activeEl.classList.add('bg-zinc-800/80', 'text-zinc-100', 'font-medium');
                     activeEl.setAttribute('aria-current', 'true');
-                    if (autoScroll) {
-                      scrollLyricsIntoView(activeEl);
+                    if (autoScroll && !isUserScrolling) {
+                      scrollPageToAlignLyric(activeEl);
                     }
                   }
                 }
@@ -196,6 +213,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
             player.seekTo(time, true);
             player.playVideo();
             setAutoScroll(true);
+            scrollPageToAlignLyric(btn);
           }
         });
       });
