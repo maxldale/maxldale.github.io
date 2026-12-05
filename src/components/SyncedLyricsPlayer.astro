@@ -30,8 +30,8 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
     {/* Video Container - Sticky, centered, respects footer */}
     <div
       id={`video-container-${youtubeId}`}
-      class="sticky z-50 aspect-video overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
-      style="top: 50%; transform: translateY(-50%);"
+      class="rounded-xl border border-zinc-800 bg-black shadow-2xl"
+      style="aspect-ratio: 16/9;"
       data-video-container
     >
       <iframe
@@ -45,7 +45,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
     </div>
 
     {/* Controls Bar - Below video */}
-    <div class="sticky z-40 flex flex-wrap items-center gap-2 text-xs text-zinc-400" style="top: calc(50% + 15rem);">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
       <span>
         {hasTimestamps
           ? 'Click any line to jump.'
@@ -69,7 +69,8 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
   <div class="col-span-1">
     <div
       data-lyrics-container
-      class="space-y-3 w-full pt-[50vh] pb-[50vh]"
+      class="space-y-3 w-full"
+      style="padding-top: 0; padding-bottom: 0;"
     >
       {lyrics.map((line: LyricLine, idx: number) => (
         <div>
@@ -132,8 +133,9 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
         if (!targetLineElement) return;
         
-        // Video is sticky at top: 50% (viewport center), so align with that
-        const videoCenterY = window.innerHeight / 2;
+        // Get the video center position relative to document
+        const videoRect = videoContainer.getBoundingClientRect();
+        const videoCenterY = videoRect.top + videoRect.height / 2;
         
         // Get lyric line center in viewport coordinates
         const lineRect = targetLineElement.getBoundingClientRect();
@@ -143,6 +145,35 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
         const scrollDelta = lineCenterY - videoCenterY;
         window.scrollBy({ top: scrollDelta, behavior: 'smooth' });
       };
+
+      const calculateLyricPadding = () => {
+        if (!videoContainer) return;
+        const lyricsContainer = root.querySelector('[data-lyrics-container]') as HTMLElement;
+        if (!lyricsContainer) return;
+
+        // Get video center position relative to document
+        const videoRect = videoContainer.getBoundingClientRect();
+        const videoAbsoluteTop = window.scrollY + videoRect.top;
+        const videoCenterAbsolute = videoAbsoluteTop + videoRect.height / 2;
+
+        // Get lyrics container position
+        const lyricsRect = lyricsContainer.getBoundingClientRect();
+        const lyricsAbsoluteTop = window.scrollY + lyricsRect.top;
+
+        // Top padding: distance from lyrics container to video center minus half viewport
+        const topPadding = Math.max(0, videoCenterAbsolute - lyricsAbsoluteTop);
+
+        // Bottom padding: allow last lyric to reach video center
+        // This should be viewport height so the last lyric can scroll to center
+        const bottomPadding = window.innerHeight / 2;
+
+        lyricsContainer.style.paddingTop = `${topPadding}px`;
+        lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
+      };
+
+      // Calculate on init and when layout changes
+      calculateLyricPadding();
+      window.addEventListener('resize', calculateLyricPadding);
 
       // Detect user scroll to disable auto-scroll
       let scrollTimeout: number | undefined;
@@ -220,29 +251,6 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
           }
         });
       });
-
-      // Handle footer collision - move video up if needed
-      const checkFooterCollision = () => {
-        if (!videoContainer) return;
-        const footer = document.querySelector('footer');
-        if (!footer) return;
-
-        const footerRect = footer.getBoundingClientRect();
-        const containerRect = videoContainer.getBoundingClientRect();
-
-        // If video overlaps footer, adjust top position
-        if (containerRect.bottom > footerRect.top) {
-          const overlap = containerRect.bottom - footerRect.top + 16; // 16px gap
-          const newTop = `calc(50% - ${overlap}px)`;
-          videoContainer.style.top = newTop;
-        } else {
-          videoContainer.style.top = '50%';
-        }
-      };
-
-      window.addEventListener('scroll', checkFooterCollision);
-      window.addEventListener('resize', checkFooterCollision);
-      checkFooterCollision();
     });
   };
 
