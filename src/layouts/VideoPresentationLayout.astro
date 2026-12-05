@@ -1,5 +1,7 @@
 ---
 import SyncedLyricsPlayer from '../components/SyncedLyricsPlayer.astro';
+// ... rest of your layout
+
 
 interface LyricLine {
   time: number;
@@ -43,6 +45,9 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} — {artist}</title>
+    <style is:global>
+      @import '../styles/global.css';
+    </style>
   </head>
   <body class="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-zinc-700 selection:text-white">
     <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">

@@ -14,7 +14,9 @@ interface Props {
 
 const { youtubeId, title, artist, lyrics } = Astro.props;
 const hasTimestamps = lyrics.some((l: LyricLine) => l.time > 0);
-const embedUrl = `https://youtube-nocookie.com{youtubeId}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
+
+const embedBase = ['https://youtube-nocookie.com', 'embed', youtubeId].join('/');
+const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_policy=0`;
 ---
 
 <div
@@ -192,7 +194,7 @@ const embedUrl = `https://youtube-nocookie.com{youtubeId}?enablejsapi=1&rel=0&mo
   if (window.YT && window.YT.Player) {
     initPlayers();
   } else {
-    const apiUrl = 'https://youtube.com';
+    const apiUrl = ['https://youtube.com', 'iframe_api'].join('/');
     const existingScript = document.querySelector(`script[src="${apiUrl}"]`);
     if (!existingScript) {
       const tag = document.createElement('script');
