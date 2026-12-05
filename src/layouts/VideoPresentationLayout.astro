@@ -16,15 +16,29 @@ interface ProcessedLyricLine extends LyricLine {
 }
 
 interface Props {
-  youtubeId: string;
-  title: string;
-  artist: string;
-  lyrics: LyricLine[];
+  youtubeId?: string;
+  title?: string;
+  artist?: string;
+  subtitle?: string;
+  themes?: string[];
+  contentWarning?: string;
+  lyrics?: LyricLine[];
+  frontmatter?: Record<string, any>;
 }
 
-const { youtubeId, title, artist, lyrics } = Astro.props;
+const data = Astro.props.frontmatter ?? Astro.props;
 
-const processedLyrics = lyrics.map((line: LyricLine) => {
+const {
+  youtubeId = '',
+  title = '',
+  artist = '',
+  subtitle = '',
+  themes = [],
+  contentWarning = '',
+  lyrics = [],
+} = data;
+
+const processedLyrics = (lyrics ?? []).map((line: LyricLine) => {
   const words: LyricWord[] =
     line.words && line.words.length > 0
       ? line.words
@@ -46,518 +60,565 @@ const embedBase = ['https://www.youtube-nocookie.com', 'embed', youtubeId].join(
 const embedUrl = `${embedBase}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&rel=0&playsinline=1`;
 ---
 
-<div
-  class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch w-full"
-  data-synced-player
-  data-youtube-id={youtubeId}
-  data-has-timestamps={String(hasTimestamps)}
->
-  {/* Left Column: Full-height grid track for sticky video wrapper */}
-  <div class="lg:col-span-7">
-    <div
-      data-sticky-wrapper
-      class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
-      style="top: 16px;"
-    >
-      {/* YouTube Iframe Container - Clean, no internal overlays or annotations */}
-      <div
-        id={`video-container-${youtubeId}`}
-        data-video-container
-        class="relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
-      >
-        <iframe
-          id={`yt-player-${youtubeId}`}
-          src={embedUrl}
-          title={`${title} — ${artist}`}
-          class="h-full w-full border-0 pointer-events-none"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-
-      {/* Custom Transport Bar (Play/Pause, Time, Scrubber) */}
-      <div class="flex items-center gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/80 px-3.5 py-2.5 text-xs text-zinc-300">
-        <button
-          type="button"
-          data-play-toggle
-          aria-label="Play or pause video"
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-100 transition hover:bg-zinc-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-        >
-          <svg data-icon-play class="h-4 w-4 fill-current" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-          <svg data-icon-pause class="hidden h-4 w-4 fill-current" viewBox="0 0 24 24">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-          </svg>
-        </button>
-
-        <span data-time-current class="w-10 shrink-0 font-mono text-zinc-400 tabular-nums">
-          0:00
-        </span>
-
-        <input
-          type="range"
-          data-seek-bar
-          min="0"
-          max="100"
-          step="0.05"
-          value="0"
-          aria-label="Seek video timeline"
-          class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-zinc-700 accent-amber-300"
-        />
-
-        <span data-time-duration class="w-10 shrink-0 text-right font-mono text-zinc-400 tabular-nums">
-          0:00
-        </span>
-      </div>
-
-      {/* Controls & Sync Status Bar */}
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-        <span>
-          {hasTimestamps
-            ? 'Click any line or word to jump.'
-            : 'Scroll with the video.'}
-        </span>
-        {hasTimestamps && (
-          <button
-            type="button"
-            data-sync-toggle
-            aria-pressed="true"
-            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
-          >
-            <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
-            <span data-sync-label>Auto-scroll: On</span>
-          </button>
-        )}
-      </div>
-
-      {/* Ctrl+M Precision Timestamp Readout (Hidden until toggled) */}
-      <div
-        data-timecode-hud
-        class="hidden items-center justify-between gap-3 rounded-lg border border-amber-400/30 bg-zinc-900/95 px-3 py-2 font-mono text-xs text-amber-200"
-      >
-        <div class="flex items-center gap-2">
-          <span class="text-zinc-400">Exact Time:</span>
-          <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">
-            0.00s
-          </span>
-          <span class="text-zinc-500">(Ctrl+M to hide)</span>
-        </div>
-        <button
-          type="button"
-          data-copy-time
-          class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700"
-        >
-          Copy
-        </button>
-      </div>
-    </div>
-  </div>
-
-  {/* Right Column: Dynamically Padded Chunk + Word Lyrics */}
-  <div
-    class="lg:col-span-5"
-    role="region"
-    aria-label={`Lyrics for ${title} by ${artist}`}
-  >
-    <div
-      data-lyrics-container
-      class="w-full space-y-3"
-    >
-      {processedLyrics.map((line: ProcessedLyricLine, lineIdx: number) => (
-        <div>
-          {line.section && (
-            <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
-              {line.section}
-            </p>
+<!doctype html>
+<html lang="en" class="bg-zinc-950 text-zinc-100">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}{artist ? ` — ${artist}` : ''}</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      {/* Header Metadata */}
+      <header class="mb-8 max-w-3xl space-y-3">
+        <h1 class="font-serif text-3xl font-bold tracking-tight text-zinc-100 sm:text-5xl">
+          {title}
+          {artist && (
+            <span class="block text-xl font-normal text-zinc-400 sm:mt-1 sm:text-2xl">
+              {artist}
+            </span>
           )}
+        </h1>
+
+        {subtitle && (
+          <p class="text-base leading-relaxed text-zinc-300 sm:text-lg">
+            {subtitle}
+          </p>
+        )}
+
+        {themes.length > 0 && (
+          <div class="flex flex-wrap gap-2 pt-1">
+            {themes.map((theme: string) => (
+              <span class="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-300">
+                {theme}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {contentWarning && (
           <div
-            data-lyric-line
-            data-line-index={lineIdx}
-            data-time={line.time}
-            role="button"
-            tabindex="0"
-            class="w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+            role="note"
+            class="rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90"
           >
-            {line.words.map((word, wordIdx: number) => (
-              <>
-                <span
-                  data-lyric-word
-                  data-line-index={lineIdx}
-                  data-word-index={wordIdx}
-                  data-time={word.time}
-                  class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
+            <strong class="font-semibold text-amber-300">Content Warning:</strong> {contentWarning}
+          </div>
+        )}
+      </header>
+
+      {/* Synced Video & Lyrics Player */}
+      <div
+        class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch w-full"
+        data-synced-player
+        data-youtube-id={youtubeId}
+        data-has-timestamps={String(hasTimestamps)}
+      >
+        {/* Left Column: Full-height grid track for sticky video wrapper */}
+        <div class="lg:col-span-7">
+          <div
+            data-sticky-wrapper
+            class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
+            style="top: 16px;"
+          >
+            {/* YouTube Iframe Container - Clean, no internal overlays or annotations */}
+            <div
+              id={`video-container-${youtubeId}`}
+              data-video-container
+              class="relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
+            >
+              <iframe
+                id={`yt-player-${youtubeId}`}
+                src={embedUrl}
+                title={`${title} — ${artist}`}
+                class="h-full w-full border-0 pointer-events-none"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              ></iframe>
+            </div>
+
+            {/* Custom Transport Bar (Play/Pause, Time, Scrubber) */}
+            <div class="flex items-center gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/80 px-3.5 py-2.5 text-xs text-zinc-300">
+              <button
+                type="button"
+                data-play-toggle
+                aria-label="Play or pause video"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-zinc-100 transition hover:bg-zinc-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                <svg data-icon-play class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <svg data-icon-pause class="hidden h-4 w-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </button>
+
+              <span data-time-current class="w-10 shrink-0 font-mono text-zinc-400 tabular-nums">
+                0:00
+              </span>
+
+              <input
+                type="range"
+                data-seek-bar
+                min="0"
+                max="100"
+                step="0.05"
+                value="0"
+                aria-label="Seek video timeline"
+                class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-zinc-700 accent-amber-300"
+              />
+
+              <span data-time-duration class="w-10 shrink-0 text-right font-mono text-zinc-400 tabular-nums">
+                0:00
+              </span>
+            </div>
+
+            {/* Controls & Sync Status Bar */}
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span>
+                {hasTimestamps
+                  ? 'Click any line or word to jump.'
+                  : 'Scroll with the video.'}
+              </span>
+              {hasTimestamps && (
+                <button
+                  type="button"
+                  data-sync-toggle
+                  aria-pressed="true"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
                 >
-                  {word.text}
+                  <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
+                  <span data-sync-label>Auto-scroll: On</span>
+                </button>
+              )}
+            </div>
+
+            {/* Ctrl+M Precision Timestamp Readout (Hidden until toggled) */}
+            <div
+              data-timecode-hud
+              class="hidden items-center justify-between gap-3 rounded-lg border border-amber-400/30 bg-zinc-900/95 px-3 py-2 font-mono text-xs text-amber-200"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-zinc-400">Exact Time:</span>
+                <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">
+                  0.00s
                 </span>
-                {wordIdx < line.words.length - 1 ? ' ' : ''}
-              </>
+                <span class="text-zinc-500">(Ctrl+M to hide)</span>
+              </div>
+              <button
+                type="button"
+                data-copy-time
+                class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Dynamically Padded Chunk + Word Lyrics */}
+        <div
+          class="lg:col-span-5"
+          role="region"
+          aria-label={`Lyrics for ${title} by ${artist}`}
+        >
+          <div
+            data-lyrics-container
+            class="w-full space-y-3"
+          >
+            {processedLyrics.map((line: ProcessedLyricLine, lineIdx: number) => (
+              <div>
+                {line.section && (
+                  <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
+                    {line.section}
+                  </p>
+                )}
+                <div
+                  data-lyric-line
+                  data-line-index={lineIdx}
+                  data-time={line.time}
+                  role="button"
+                  tabindex="0"
+                  class="w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                >
+                  {line.words.map((word, wordIdx: number) => (
+                    <>
+                      <span
+                        data-lyric-word
+                        data-line-index={lineIdx}
+                        data-word-index={wordIdx}
+                        data-time={word.time}
+                        class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
+                      >
+                        {word.text}
+                      </span>
+                      {wordIdx < line.words.length - 1 ? ' ' : ''}
+                    </>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
-      ))}
-    </div>
-  </div>
-</div>
+      </div>
 
-<script>
-  declare global {
-    interface Window {
-      onYouTubeIframeAPIReady?: () => void;
-      YT?: any;
-    }
-  }
+      <slot />
+    </main>
 
-  const formatTime = (sec: number): string => {
-    if (!Number.isFinite(sec) || sec < 0) return '0:00';
-    const mins = Math.floor(sec / 60);
-    const secs = Math.floor(sec % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const initPlayers = () => {
-    document.querySelectorAll<HTMLElement>('[data-synced-player]').forEach((root) => {
-      if (root.dataset.initialized === 'true') return;
-      root.dataset.initialized = 'true';
-
-      const videoId = root.dataset.youtubeId!;
-      const hasTimestamps = root.dataset.hasTimestamps === 'true';
-      const stickyWrapper = root.querySelector<HTMLElement>('[data-sticky-wrapper]');
-      const videoContainer = root.querySelector<HTMLElement>('[data-video-container]');
-      const lyricsContainer = root.querySelector<HTMLElement>('[data-lyrics-container]');
-      const lineBlocks = Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-line]'));
-      const wordSpans = Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-word]'));
-      const syncToggle = root.querySelector<HTMLButtonElement>('[data-sync-toggle]');
-      const syncLabel = root.querySelector<HTMLElement>('[data-sync-label]');
-      const syncDot = root.querySelector<HTMLElement>('[data-sync-dot]');
-
-      const playToggle = root.querySelector<HTMLButtonElement>('[data-play-toggle]');
-      const iconPlay = root.querySelector<SVGElement>('[data-icon-play]');
-      const iconPause = root.querySelector<SVGElement>('[data-icon-pause]');
-      const timeCurrentEl = root.querySelector<HTMLElement>('[data-time-current]');
-      const timeDurationEl = root.querySelector<HTMLElement>('[data-time-duration]');
-      const seekBar = root.querySelector<HTMLInputElement>('[data-seek-bar]');
-
-      const timecodeHud = root.querySelector<HTMLElement>('[data-timecode-hud]');
-      const exactTimeEl = root.querySelector<HTMLElement>('[data-exact-time]');
-      const copyTimeBtn = root.querySelector<HTMLButtonElement>('[data-copy-time]');
-
-      let autoScroll = true;
-      let activeLineIndex = -1;
-      let activeWordIndex = -1;
-      let timer: number | undefined;
-      let isProgrammaticScroll = false;
-      let isSeeking = false;
-      let hudVisible = false;
-      let lastExactTimeStr = '0.00';
-
-      const setPlayingUi = (playing: boolean) => {
-        if (!iconPlay || !iconPause) return;
-        if (playing) {
-          iconPlay.classList.add('hidden');
-          iconPause.classList.remove('hidden');
-        } else {
-          iconPlay.classList.remove('hidden');
-          iconPause.classList.add('hidden');
+    <script>
+      declare global {
+        interface Window {
+          onYouTubeIframeAPIReady?: () => void;
+          YT?: any;
         }
+      }
+
+      const formatTime = (sec: number): string => {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
       };
 
-      const setAutoScroll = (enabled: boolean) => {
-        autoScroll = enabled;
-        if (!syncToggle || !syncLabel || !syncDot) return;
-        syncToggle.setAttribute('aria-pressed', String(enabled));
-        syncLabel.textContent = enabled ? 'Auto-scroll: On' : 'Resume Sync';
-        syncDot.className = enabled
-          ? 'h-2 w-2 rounded-full bg-emerald-400'
-          : 'h-2 w-2 rounded-full bg-amber-400';
-      };
+      const initPlayers = () => {
+        document.querySelectorAll<HTMLElement>('[data-synced-player]').forEach((root) => {
+          if (root.dataset.initialized === 'true') return;
+          root.dataset.initialized = 'true';
 
-      const recalculateGeometry = () => {
-        if (!stickyWrapper || !videoContainer || !lyricsContainer || lineBlocks.length === 0) return;
+          const videoId = root.dataset.youtubeId!;
+          const hasTimestamps = root.dataset.hasTimestamps === 'true';
+          const stickyWrapper = root.querySelector<HTMLElement>('[data-sticky-wrapper]');
+          const videoContainer = root.querySelector<HTMLElement>('[data-video-container]');
+          const lyricsContainer = root.querySelector<HTMLElement>('[data-lyrics-container]');
+          const lineBlocks = Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-line]'));
+          const wordSpans = Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-word]'));
+          const syncToggle = root.querySelector<HTMLButtonElement>('[data-sync-toggle]');
+          const syncLabel = root.querySelector<HTMLElement>('[data-sync-label]');
+          const syncDot = root.querySelector<HTMLElement>('[data-sync-dot]');
 
-        const isDesktop = window.innerWidth >= 1024;
+          const playToggle = root.querySelector<HTMLButtonElement>('[data-play-toggle]');
+          const iconPlay = root.querySelector<SVGElement>('[data-icon-play]');
+          const iconPause = root.querySelector<SVGElement>('[data-icon-pause]');
+          const timeCurrentEl = root.querySelector<HTMLElement>('[data-time-current]');
+          const timeDurationEl = root.querySelector<HTMLElement>('[data-time-duration]');
+          const seekBar = root.querySelector<HTMLInputElement>('[data-seek-bar]');
 
-        if (!isDesktop) {
-          stickyWrapper.style.top = '0px';
-          lyricsContainer.style.paddingTop = '16px';
-          lyricsContainer.style.paddingBottom = '32px';
-          return;
-        }
+          const timecodeHud = root.querySelector<HTMLElement>('[data-timecode-hud]');
+          const exactTimeEl = root.querySelector<HTMLElement>('[data-exact-time]');
+          const copyTimeBtn = root.querySelector<HTMLButtonElement>('[data-copy-time]');
 
-        const iframeRect = videoContainer.getBoundingClientRect();
-        const stickyTop = Math.max(16, (window.innerHeight - iframeRect.height) / 2);
-        stickyWrapper.style.top = `${stickyTop}px`;
+          let autoScroll = true;
+          let activeLineIndex = -1;
+          let activeWordIndex = -1;
+          let timer: number | undefined;
+          let isProgrammaticScroll = false;
+          let isSeeking = false;
+          let hudVisible = false;
+          let lastExactTimeStr = '0.00';
 
-        lyricsContainer.style.paddingTop = '0px';
-        lyricsContainer.style.paddingBottom = '0px';
-
-        // Force synchronous reflow so measurements use natural unpadded coordinates
-        void lyricsContainer.offsetHeight;
-
-        const freshIframeRect = videoContainer.getBoundingClientRect();
-        const wrapperRect = stickyWrapper.getBoundingClientRect();
-        const firstLineRect = lineBlocks[0].getBoundingClientRect();
-        const lastLineRect = lineBlocks[lineBlocks.length - 1].getBoundingClientRect();
-        const lyricsRect = lyricsContainer.getBoundingClientRect();
-
-        // Align vertical center of first lyric block (below section header) with vertical center of iframe
-        const iframeCenterDocY = window.scrollY + freshIframeRect.top + freshIframeRect.height / 2;
-        const firstLineCenterDocY = window.scrollY + firstLineRect.top + firstLineRect.height / 2;
-        const topPadding = Math.max(0, iframeCenterDocY - firstLineCenterDocY);
-
-        // Align vertical center of last lyric block with vertical center of iframe at bottom boundary
-        const iframeCenterFromWrapperTop = (freshIframeRect.top - wrapperRect.top) + freshIframeRect.height / 2;
-        const spaceBelowIframeCenterInWrapper = wrapperRect.height - iframeCenterFromWrapperTop;
-        const lastLineCenterToLyricsBottom = lyricsRect.bottom - (lastLineRect.top + lastLineRect.height / 2);
-        const bottomPadding = Math.max(0, spaceBelowIframeCenterInWrapper - lastLineCenterToLyricsBottom);
-
-        lyricsContainer.style.paddingTop = `${topPadding}px`;
-        lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
-      };
-
-      const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
-        if (!targetLineElement || !videoContainer) return;
-
-        const isDesktop = window.innerWidth >= 1024;
-        const lineRect = targetLineElement.getBoundingClientRect();
-        const lineCenterDocY = window.scrollY + lineRect.top + lineRect.height / 2;
-
-        const targetViewportY = isDesktop
-          ? window.innerHeight / 2
-          : videoContainer.getBoundingClientRect().bottom +
-            (window.innerHeight - videoContainer.getBoundingClientRect().bottom) / 2;
-
-        const targetScrollY = Math.max(0, lineCenterDocY - targetViewportY);
-
-        isProgrammaticScroll = true;
-        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        window.setTimeout(() => {
-          isProgrammaticScroll = false;
-        }, 650);
-      };
-
-      // Run geometry calculation immediately, after fonts load, and on resize
-      recalculateGeometry();
-      document.fonts?.ready?.then(() => recalculateGeometry());
-      window.addEventListener('load', recalculateGeometry, { passive: true });
-      window.addEventListener('resize', recalculateGeometry, { passive: true });
-
-      const resizeObserver = new ResizeObserver(() => recalculateGeometry());
-      if (videoContainer) resizeObserver.observe(videoContainer);
-
-      const handleManualScroll = () => {
-        if (!isProgrammaticScroll && autoScroll) {
-          setAutoScroll(false);
-        }
-      };
-      window.addEventListener('wheel', handleManualScroll, { passive: true });
-      window.addEventListener('touchmove', handleManualScroll, { passive: true });
-
-      syncToggle?.addEventListener('click', () => {
-        setAutoScroll(!autoScroll);
-        if (autoScroll && activeLineIndex >= 0) {
-          scrollPageToAlignLyric(lineBlocks[activeLineIndex]);
-        }
-      });
-
-      const player = new window.YT.Player(`yt-player-${videoId}`, {
-        events: {
-          onReady: () => {
-            const dur = player.getDuration?.() || 0;
-            if (dur > 0 && seekBar && timeDurationEl) {
-              seekBar.max = String(dur);
-              timeDurationEl.textContent = formatTime(dur);
-            }
-            recalculateGeometry();
-          },
-          onStateChange: (event: any) => {
-            const isPlaying = event.data === window.YT.PlayerState.PLAYING;
-            setPlayingUi(isPlaying);
-
-            const dur = player.getDuration?.() || 0;
-            if (dur > 0 && seekBar && timeDurationEl) {
-              seekBar.max = String(dur);
-              timeDurationEl.textContent = formatTime(dur);
-            }
-
-            if (isPlaying) {
-              if (timer) clearInterval(timer);
-              timer = window.setInterval(() => {
-                const currentTime = player.getCurrentTime();
-                lastExactTimeStr = currentTime.toFixed(2);
-
-                if (hudVisible && exactTimeEl) {
-                  exactTimeEl.textContent = `${lastExactTimeStr}s`;
-                }
-
-                if (!isSeeking && seekBar && timeCurrentEl) {
-                  seekBar.value = String(currentTime);
-                  timeCurrentEl.textContent = formatTime(currentTime);
-                }
-
-                if (!hasTimestamps) return;
-
-                let nextWordIdx = -1;
-                for (let i = 0; i < wordSpans.length; i++) {
-                  const t = Number(wordSpans[i].dataset.time || 0);
-                  if (currentTime >= t) nextWordIdx = i;
-                }
-
-                let nextLineIdx = -1;
-                if (nextWordIdx >= 0) {
-                  nextLineIdx = Number(wordSpans[nextWordIdx].dataset.lineIndex || -1);
-                } else {
-                  for (let i = 0; i < lineBlocks.length; i++) {
-                    const t = Number(lineBlocks[i].dataset.time || 0);
-                    if (currentTime >= t) nextLineIdx = i;
-                  }
-                }
-
-                if (nextLineIdx !== activeLineIndex) {
-                  if (activeLineIndex >= 0) {
-                    const prevLine = lineBlocks[activeLineIndex];
-                    prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
-                    prevLine.classList.add('text-zinc-400');
-                    prevLine.removeAttribute('aria-current');
-                  }
-                  activeLineIndex = nextLineIdx;
-                  if (activeLineIndex >= 0) {
-                    const activeLine = lineBlocks[activeLineIndex];
-                    activeLine.classList.remove('text-zinc-400');
-                    activeLine.classList.add('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
-                    activeLine.setAttribute('aria-current', 'true');
-                    if (autoScroll) {
-                      scrollPageToAlignLyric(activeLine);
-                    }
-                  }
-                }
-
-                if (nextWordIdx !== activeWordIndex) {
-                  if (activeWordIndex >= 0) {
-                    wordSpans[activeWordIndex].classList.remove('text-amber-200', 'bg-amber-300/15');
-                  }
-                  activeWordIndex = nextWordIdx;
-                  if (activeWordIndex >= 0) {
-                    wordSpans[activeWordIndex].classList.add('text-amber-200', 'bg-amber-300/15');
-                  }
-                }
-              }, 40);
-            } else if (timer) {
-              clearInterval(timer);
-            }
-          },
-        },
-      });
-
-      const togglePlayPause = () => {
-        if (!player?.getPlayerState) return;
-        const state = player.getPlayerState();
-        if (state === window.YT.PlayerState.PLAYING) {
-          player.pauseVideo();
-        } else {
-          player.playVideo();
-        }
-      };
-
-      playToggle?.addEventListener('click', togglePlayPause);
-
-      // Ctrl+M hotkey to toggle exact 1/100th second timecode HUD
-      window.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') {
-          e.preventDefault();
-          hudVisible = !hudVisible;
-          if (timecodeHud) {
-            if (hudVisible) {
-              timecodeHud.classList.remove('hidden');
-              timecodeHud.classList.add('flex');
-              const now = player?.getCurrentTime ? player.getCurrentTime() : 0;
-              lastExactTimeStr = now.toFixed(2);
-              if (exactTimeEl) exactTimeEl.textContent = `${lastExactTimeStr}s`;
-              recalculateGeometry();
+          const setPlayingUi = (playing: boolean) => {
+            if (!iconPlay || !iconPause) return;
+            if (playing) {
+              iconPlay.classList.add('hidden');
+              iconPause.classList.remove('hidden');
             } else {
-              timecodeHud.classList.add('hidden');
-              timecodeHud.classList.remove('flex');
-              recalculateGeometry();
+              iconPlay.classList.remove('hidden');
+              iconPause.classList.add('hidden');
             }
-          }
-        }
-      });
+          };
 
-      copyTimeBtn?.addEventListener('click', async () => {
-        const now = player?.getCurrentTime ? player.getCurrentTime().toFixed(2) : lastExactTimeStr;
-        await navigator.clipboard?.writeText(now);
-        copyTimeBtn.textContent = 'Copied!';
-        window.setTimeout(() => {
-          copyTimeBtn.textContent = 'Copy';
-        }, 1200);
-      });
+          const setAutoScroll = (enabled: boolean) => {
+            autoScroll = enabled;
+            if (!syncToggle || !syncLabel || !syncDot) return;
+            syncToggle.setAttribute('aria-pressed', String(enabled));
+            syncLabel.textContent = enabled ? 'Auto-scroll: On' : 'Resume Sync';
+            syncDot.className = enabled
+              ? 'h-2 w-2 rounded-full bg-emerald-400'
+              : 'h-2 w-2 rounded-full bg-amber-400';
+          };
 
-      seekBar?.addEventListener('input', () => {
-        isSeeking = true;
-        const val = Number(seekBar.value);
-        if (timeCurrentEl) timeCurrentEl.textContent = formatTime(val);
-        if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${val.toFixed(2)}s`;
-      });
+          const recalculateGeometry = () => {
+            if (!stickyWrapper || !videoContainer || !lyricsContainer || lineBlocks.length === 0) return;
 
-      seekBar?.addEventListener('change', () => {
-        const val = Number(seekBar.value);
-        isSeeking = false;
-        if (player?.seekTo) {
-          player.seekTo(val, true);
-        }
-      });
+            const isDesktop = window.innerWidth >= 1024;
 
-      wordSpans.forEach((span) => {
-        span.addEventListener('click', (e) => {
-          if (!hasTimestamps) return;
-          e.stopPropagation();
-          const time = Number(span.dataset.time || 0);
-          const lineIdx = Number(span.dataset.lineIndex || 0);
-          if (player?.seekTo) {
-            player.seekTo(time, true);
-            player.playVideo();
-            setAutoScroll(true);
-            if (lineBlocks[lineIdx]) scrollPageToAlignLyric(lineBlocks[lineIdx]);
-          }
+            if (!isDesktop) {
+              stickyWrapper.style.top = '0px';
+              lyricsContainer.style.paddingTop = '16px';
+              lyricsContainer.style.paddingBottom = '32px';
+              return;
+            }
+
+            const iframeRect = videoContainer.getBoundingClientRect();
+            const stickyTop = Math.max(16, (window.innerHeight - iframeRect.height) / 2);
+            stickyWrapper.style.top = `${stickyTop}px`;
+
+            lyricsContainer.style.paddingTop = '0px';
+            lyricsContainer.style.paddingBottom = '0px';
+
+            void lyricsContainer.offsetHeight;
+
+            const freshIframeRect = videoContainer.getBoundingClientRect();
+            const wrapperRect = stickyWrapper.getBoundingClientRect();
+            const firstLineRect = lineBlocks[0].getBoundingClientRect();
+            const lastLineRect = lineBlocks[lineBlocks.length - 1].getBoundingClientRect();
+            const lyricsRect = lyricsContainer.getBoundingClientRect();
+
+            const iframeCenterDocY = window.scrollY + freshIframeRect.top + freshIframeRect.height / 2;
+            const firstLineCenterDocY = window.scrollY + firstLineRect.top + firstLineRect.height / 2;
+            const topPadding = Math.max(0, iframeCenterDocY - firstLineCenterDocY);
+
+            const iframeCenterFromWrapperTop = (freshIframeRect.top - wrapperRect.top) + freshIframeRect.height / 2;
+            const spaceBelowIframeCenterInWrapper = wrapperRect.height - iframeCenterFromWrapperTop;
+            const lastLineCenterToLyricsBottom = lyricsRect.bottom - (lastLineRect.top + lastLineRect.height / 2);
+            const bottomPadding = Math.max(0, spaceBelowIframeCenterInWrapper - lastLineCenterToLyricsBottom);
+
+            lyricsContainer.style.paddingTop = `${topPadding}px`;
+            lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
+          };
+
+          const scrollPageToAlignLyric = (targetLineElement?: HTMLElement) => {
+            if (!targetLineElement || !videoContainer) return;
+
+            const isDesktop = window.innerWidth >= 1024;
+            const lineRect = targetLineElement.getBoundingClientRect();
+            const lineCenterDocY = window.scrollY + lineRect.top + lineRect.height / 2;
+
+            const targetViewportY = isDesktop
+              ? window.innerHeight / 2
+              : videoContainer.getBoundingClientRect().bottom +
+                (window.innerHeight - videoContainer.getBoundingClientRect().bottom) / 2;
+
+            const targetScrollY = Math.max(0, lineCenterDocY - targetViewportY);
+
+            isProgrammaticScroll = true;
+            window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+            window.setTimeout(() => {
+              isProgrammaticScroll = false;
+            }, 650);
+          };
+
+          recalculateGeometry();
+          document.fonts?.ready?.then(() => recalculateGeometry());
+          window.addEventListener('load', recalculateGeometry, { passive: true });
+          window.addEventListener('resize', recalculateGeometry, { passive: true });
+
+          const resizeObserver = new ResizeObserver(() => recalculateGeometry());
+          if (videoContainer) resizeObserver.observe(videoContainer);
+
+          const handleManualScroll = () => {
+            if (!isProgrammaticScroll && autoScroll) {
+              setAutoScroll(false);
+            }
+          };
+          window.addEventListener('wheel', handleManualScroll, { passive: true });
+          window.addEventListener('touchmove', handleManualScroll, { passive: true });
+
+          syncToggle?.addEventListener('click', () => {
+            setAutoScroll(!autoScroll);
+            if (autoScroll && activeLineIndex >= 0) {
+              scrollPageToAlignLyric(lineBlocks[activeLineIndex]);
+            }
+          });
+
+          const player = new window.YT.Player(`yt-player-${videoId}`, {
+            events: {
+              onReady: () => {
+                const dur = player.getDuration?.() || 0;
+                if (dur > 0 && seekBar && timeDurationEl) {
+                  seekBar.max = String(dur);
+                  timeDurationEl.textContent = formatTime(dur);
+                }
+                recalculateGeometry();
+              },
+              onStateChange: (event: any) => {
+                const isPlaying = event.data === window.YT.PlayerState.PLAYING;
+                setPlayingUi(isPlaying);
+
+                const dur = player.getDuration?.() || 0;
+                if (dur > 0 && seekBar && timeDurationEl) {
+                  seekBar.max = String(dur);
+                  timeDurationEl.textContent = formatTime(dur);
+                }
+
+                if (isPlaying) {
+                  if (timer) clearInterval(timer);
+                  timer = window.setInterval(() => {
+                    const currentTime = player.getCurrentTime();
+                    lastExactTimeStr = currentTime.toFixed(2);
+
+                    if (hudVisible && exactTimeEl) {
+                      exactTimeEl.textContent = `${lastExactTimeStr}s`;
+                    }
+
+                    if (!isSeeking && seekBar && timeCurrentEl) {
+                      seekBar.value = String(currentTime);
+                      timeCurrentEl.textContent = formatTime(currentTime);
+                    }
+
+                    if (!hasTimestamps) return;
+
+                    let nextWordIdx = -1;
+                    for (let i = 0; i < wordSpans.length; i++) {
+                      const t = Number(wordSpans[i].dataset.time || 0);
+                      if (currentTime >= t) nextWordIdx = i;
+                    }
+
+                    let nextLineIdx = -1;
+                    if (nextWordIdx >= 0) {
+                      nextLineIdx = Number(wordSpans[nextWordIdx].dataset.lineIndex || -1);
+                    } else {
+                      for (let i = 0; i < lineBlocks.length; i++) {
+                        const t = Number(lineBlocks[i].dataset.time || 0);
+                        if (currentTime >= t) nextLineIdx = i;
+                      }
+                    }
+
+                    if (nextLineIdx !== activeLineIndex) {
+                      if (activeLineIndex >= 0) {
+                        const prevLine = lineBlocks[activeLineIndex];
+                        prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+                        prevLine.classList.add('text-zinc-400');
+                        prevLine.removeAttribute('aria-current');
+                      }
+                      activeLineIndex = nextLineIdx;
+                      if (activeLineIndex >= 0) {
+                        const activeLine = lineBlocks[activeLineIndex];
+                        activeLine.classList.remove('text-zinc-400');
+                        activeLine.classList.add('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+                        activeLine.setAttribute('aria-current', 'true');
+                        if (autoScroll) {
+                          scrollPageToAlignLyric(activeLine);
+                        }
+                      }
+                    }
+
+                    if (nextWordIdx !== activeWordIndex) {
+                      if (activeWordIndex >= 0) {
+                        wordSpans[activeWordIndex].classList.remove('text-amber-200', 'bg-amber-300/15');
+                      }
+                      activeWordIndex = nextWordIdx;
+                      if (activeWordIndex >= 0) {
+                        wordSpans[activeWordIndex].classList.add('text-amber-200', 'bg-amber-300/15');
+                      }
+                    }
+                  }, 40);
+                } else if (timer) {
+                  clearInterval(timer);
+                }
+              },
+            },
+          });
+
+          const togglePlayPause = () => {
+            if (!player?.getPlayerState) return;
+            const state = player.getPlayerState();
+            if (state === window.YT.PlayerState.PLAYING) {
+              player.pauseVideo();
+            } else {
+              player.playVideo();
+            }
+          };
+
+          playToggle?.addEventListener('click', togglePlayPause);
+
+          window.addEventListener('keydown', (e: KeyboardEvent) => {
+            if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') {
+              e.preventDefault();
+              hudVisible = !hudVisible;
+              if (timecodeHud) {
+                if (hudVisible) {
+                  timecodeHud.classList.remove('hidden');
+                  timecodeHud.classList.add('flex');
+                  const now = player?.getCurrentTime ? player.getCurrentTime() : 0;
+                  lastExactTimeStr = now.toFixed(2);
+                  if (exactTimeEl) exactTimeEl.textContent = `${lastExactTimeStr}s`;
+                  recalculateGeometry();
+                } else {
+                  timecodeHud.classList.add('hidden');
+                  timecodeHud.classList.remove('flex');
+                  recalculateGeometry();
+                }
+              }
+            }
+          });
+
+          copyTimeBtn?.addEventListener('click', async () => {
+            const now = player?.getCurrentTime ? player.getCurrentTime().toFixed(2) : lastExactTimeStr;
+            await navigator.clipboard?.writeText(now);
+            copyTimeBtn.textContent = 'Copied!';
+            window.setTimeout(() => {
+              copyTimeBtn.textContent = 'Copy';
+            }, 1200);
+          });
+
+          seekBar?.addEventListener('input', () => {
+            isSeeking = true;
+            const val = Number(seekBar.value);
+            if (timeCurrentEl) timeCurrentEl.textContent = formatTime(val);
+            if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${val.toFixed(2)}s`;
+          });
+
+          seekBar?.addEventListener('change', () => {
+            const val = Number(seekBar.value);
+            isSeeking = false;
+            if (player?.seekTo) {
+              player.seekTo(val, true);
+            }
+          });
+
+          wordSpans.forEach((span) => {
+            span.addEventListener('click', (e) => {
+              if (!hasTimestamps) return;
+              e.stopPropagation();
+              const time = Number(span.dataset.time || 0);
+              const lineIdx = Number(span.dataset.lineIndex || 0);
+              if (player?.seekTo) {
+                player.seekTo(time, true);
+                player.playVideo();
+                setAutoScroll(true);
+                if (lineBlocks[lineIdx]) scrollPageToAlignLyric(lineBlocks[lineIdx]);
+              }
+            });
+          });
+
+          lineBlocks.forEach((lineEl) => {
+            const jumpToLine = () => {
+              if (!hasTimestamps) return;
+              const time = Number(lineEl.dataset.time || 0);
+              if (player?.seekTo) {
+                player.seekTo(time, true);
+                player.playVideo();
+                setAutoScroll(true);
+                scrollPageToAlignLyric(lineEl);
+              }
+            };
+
+            lineEl.addEventListener('click', jumpToLine);
+            lineEl.addEventListener('keydown', (e: KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                jumpToLine();
+              }
+            });
+          });
         });
-      });
+      };
 
-      lineBlocks.forEach((lineEl) => {
-        const jumpToLine = () => {
-          if (!hasTimestamps) return;
-          const time = Number(lineEl.dataset.time || 0);
-          if (player?.seekTo) {
-            player.seekTo(time, true);
-            player.playVideo();
-            setAutoScroll(true);
-            scrollPageToAlignLyric(lineEl);
-          }
+      if (window.YT && window.YT.Player) {
+        initPlayers();
+      } else {
+        const apiUrl = ['https://www.youtube.com', 'iframe_api'].join('/');
+        const existingScript = document.querySelector(`script[src="${apiUrl}"]`);
+        if (!existingScript) {
+          const tag = document.createElement('script');
+          tag.src = apiUrl;
+          document.head.appendChild(tag);
+        }
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          prevReady?.();
+          initPlayers();
         };
-
-        lineEl.addEventListener('click', jumpToLine);
-        lineEl.addEventListener('keydown', (e: KeyboardEvent) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            jumpToLine();
-          }
-        });
-      });
-    });
-  };
-
-  if (window.YT && window.YT.Player) {
-    initPlayers();
-  } else {
-    const apiUrl = ['https://www.youtube.com', 'iframe_api'].join('/');
-    const existingScript = document.querySelector(`script[src="${apiUrl}"]`);
-    if (!existingScript) {
-      const tag = document.createElement('script');
-      tag.src = apiUrl;
-      document.head.appendChild(tag);
-    }
-    const prevReady = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prevReady?.();
-      initPlayers();
-    };
-  }
-</script>
+      }
+    </script>
+  </body>
+</html>
