@@ -530,7 +530,10 @@ const embedUrl = `${embedBase}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load
           playToggle?.addEventListener('click', togglePlayPause);
 
           window.addEventListener('keydown', (e: KeyboardEvent) => {
-            if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') {
+            if (e.code === 'Space') {
+              e.preventDefault();
+              togglePlayPause();
+            } else if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') {
               e.preventDefault();
               hudVisible = !hudVisible;
               if (hudVisible && player?.setPlaybackRate) {
