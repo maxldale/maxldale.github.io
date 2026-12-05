@@ -1,9 +1,9 @@
 ---
-layout: ../../layouts/VideoEssayLayout.astro
+layout: ../../layouts/VideoPresentationLayout.astro
 title: "The Drive"
 artist: "Everyone You Know"
 year: "2019"
-category: "Visual & Lyrical Essays"
+category: "Visual & Lyrical Presentation"
 month: December 2026
 date: "2026-12"
 youtubeId: "nzsMGm9m-kE"

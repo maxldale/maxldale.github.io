@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/VideoEssayLayout.astro
+layout: ../../layouts/VideoPresentationLayout.astro
 title: "STORY"
 artist: "NF"
 year: "2021"
