@@ -23,38 +23,38 @@ lyrics:
     time: 16
     text: "Woke up in a bad place, should probably get up so I'm not late, stared at my phone for the past 8 minutes at nothing, my head aches."
     words:
-      - { time: 16.0, text: "Woke" }
-      - { time: 16.29, text: "up" }
-      - { time: 16.57, text: "in" }
-      - { time: 16.86, text: "a" }
-      - { time: 17.14, text: "bad" }
-      - { time: 17.43, text: "place," }
-      - { time: 17.71, text: "should" }
-      - { time: 18.0, text: "probably" }
-      - { time: 18.29, text: "get" }
-      - { time: 18.57, text: "up" }
-      - { time: 18.86, text: "so" }
-      - { time: 19.14, text: "I'm" }
-      - { time: 19.43, text: "not" }
-      - { time: 19.71, text: "late," }
-      - { time: 20.0, text: "stared" }
-      - { time: 20.29, text: "at" }
-      - { time: 20.57, text: "my" }
-      - { time: 20.86, text: "phone" }
+      - { time: 17.00, text: "Woke" }
+      - { time: 17.17, text: "up" }
+      - { time: 19.29, text: "in" }
+      - { time: 17.41, text: "a" }
+      - { time: 17.60, text: "bad" }
+      - { time: 18.00, text: "place," }
+      - { time: 18.40, text: "should" }
+      - { time: 18.68, text: "probably" }
+      - { time: 19.00, text: "get" }
+      - { time: 19.15, text: "up" }
+      - { time: 19.40, text: "so" }
+      - { time: 19.53, text: "I'm" }
+      - { time: 19.75, text: "not" }
+      - { time: 20.01, text: "late," }
+      - { time: 20.20, text: "stared" }
+      - { time: 20.75, text: "at" }
+      - { time: 20.87, text: "my" }
+      - { time: 21.00, text: "phone" }
       - { time: 21.14, text: "for" }
-      - { time: 21.43, text: "the" }
+      - { time: 21.35, text: "the" }
       - { time: 21.71, text: "past" }
       - { time: 22.0, text: "8" }
-      - { time: 22.29, text: "minutes" }
-      - { time: 22.57, text: "at" }
-      - { time: 22.86, text: "nothing," }
-      - { time: 23.14, text: "my" }
-      - { time: 23.43, text: "head" }
-      - { time: 23.71, text: "aches." }
+      - { time: 22.65, text: "minutes" }
+      - { time: 22.90, text: "at" }
+      - { time: 23.10, text: "nothing," }
+      - { time: 23.45, text: "my" }
+      - { time: 23.73, text: "head" }
+      - { time: 24.00, text: "aches." }
   - time: 24
     text: "Bottle's empty by the lampshade, I'm out of Excedrin again, great. Too early to tell, but at this rate, I'm thinking this might be a bad day."
     words:
-      - { time: 24.0, text: "Bottle's" }
+      - { time: 24.67, text: "Bottle's" }
       - { time: 24.3, text: "empty" }
       - { time: 24.59, text: "by" }
       - { time: 24.89, text: "the" }
