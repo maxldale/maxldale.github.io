@@ -1,5 +1,7 @@
 ---
 import SyncedLyricsPlayer from '../components/SyncedLyricsPlayer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 // ... rest of your layout
 
 
@@ -49,8 +51,9 @@ const {
       @import '../styles/global.css';
     </style>
   </head>
-  <body class="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-zinc-700 selection:text-white">
-    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased flex flex-col">
+    <SiteHeader showSectionLink={true} />
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14 flex-1">
       {/* Breadcrumb / Meta Header */}
       <header class="mb-8 max-w-3xl">
         <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium tracking-wider text-zinc-400 uppercase">
@@ -113,5 +116,6 @@ const {
         <slot />
       </article>
     </main>
+    <SiteFooter />
   </body>
 </html>

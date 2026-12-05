@@ -68,6 +68,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
     <div
       data-lyrics-container
       class="space-y-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5 sm:p-6"
+      style="max-height: 60vh; overflow-y: auto; padding-bottom: 60vh;"
     >
       {lyrics.map((line: LyricLine, idx: number) => (
         <div>
@@ -115,6 +116,16 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       let activeIndex = -1;
       let timer: number | undefined;
 
+      const scrollLyricsIntoView = (activeEl: HTMLElement) => {
+        const container = root.querySelector('[data-lyrics-container]') as HTMLElement;
+        if (!container || !activeEl) return;
+        const containerHeight = container.clientHeight;
+        const elementTop = activeEl.offsetTop;
+        const elementHeight = activeEl.clientHeight;
+        const scrollPosition = elementTop - (containerHeight / 2) + (elementHeight / 2);
+        container.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+      };
+
       const setAutoScroll = (enabled: boolean) => {
         autoScroll = enabled;
         if (!syncToggle || !syncLabel || !syncDot) return;
@@ -134,7 +145,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
       syncToggle?.addEventListener('click', () => {
         setAutoScroll(!autoScroll);
         if (autoScroll && activeIndex >= 0) {
-          lineButtons[activeIndex]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          scrollLyricsIntoView(lineButtons[activeIndex]);
         }
       });
 
@@ -165,7 +176,7 @@ const embedUrl = `${embedBase}?enablejsapi=1&rel=0&modestbranding=1&cc_load_poli
                     activeEl.classList.add('bg-zinc-800/80', 'text-zinc-100', 'font-medium');
                     activeEl.setAttribute('aria-current', 'true');
                     if (autoScroll) {
-                      activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      scrollLyricsIntoView(activeEl);
                     }
                   }
                 }
