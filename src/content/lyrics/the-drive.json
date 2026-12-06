@@ -1,10 +1,24 @@
 {
   "lines": [
     {
+      "section": "Intro",
+      "time": 0.0,
+      "endTime": 0.0,
+      "text": "[Instrumental]",
+      "words": [
+        {
+          "text": "[Instrumental]",
+          "type": "non-verbal",
+          "time": 0.0,
+          "endTime": 0.0
+        }
+      ]
+    },
+    {
       "section": "Verse 1",
       "time": 27.07,
-      "endTime": 30.0,
-      "text": "We're all jack the lads with bad habits",
+      "endTime": 32.66,
+      "text": "We're all jack, the lads with bad habits. Backing jack, stacking fag packets in our jackets.",
       "words": [
         {
           "text": "We're",
@@ -20,6 +34,11 @@
           "text": "jack",
           "time": 28.08,
           "endTime": 28.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
         },
         {
           "text": "the",
@@ -45,14 +64,12 @@
           "text": "habits",
           "time": 29.4,
           "endTime": 30.0
-        }
-      ]
-    },
-    {
-      "time": 30.0,
-      "endTime": 32.66,
-      "text": "Backing jack, stacking fag packets in our jackets",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Backing",
           "time": 30.0,
@@ -97,17 +114,22 @@
           "text": "jackets",
           "time": 32.18,
           "endTime": 32.66
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 32.66,
-      "endTime": 35.36,
-      "text": "Drinks come in pints and the drugs come in packets",
+      "time": 32.75,
+      "endTime": 38.24,
+      "text": "Drinks come in pints and the drugs come in packets. Spilling cheap liquor on our Reebok Classics.",
       "words": [
         {
           "text": "Drinks",
-          "time": 32.66,
+          "time": 32.75,
           "endTime": 33.16
         },
         {
@@ -154,17 +176,15 @@
           "text": "packets",
           "time": 34.88,
           "endTime": 35.36
-        }
-      ]
-    },
-    {
-      "time": 35.36,
-      "endTime": 38.24,
-      "text": "Spilling cheap liquor on our Reebok Classics",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Spilling",
-          "time": 35.36,
+          "time": 35.41,
           "endTime": 35.98
         },
         {
@@ -196,17 +216,22 @@
           "text": "Classics",
           "time": 37.56,
           "endTime": 38.24
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 38.33,
-      "endTime": 40.64,
-      "text": "Giving boys that we don't like lip",
+      "time": 38.53,
+      "endTime": 43.48,
+      "text": "Giving boys that we don't like lip. In a 4 seater car but we've squeezed in 6.",
       "words": [
         {
           "text": "Giving",
-          "time": 38.33,
+          "time": 38.53,
           "endTime": 39.0
         },
         {
@@ -238,14 +263,12 @@
           "text": "lip",
           "time": 40.38,
           "endTime": 40.64
-        }
-      ]
-    },
-    {
-      "time": 40.64,
-      "endTime": 43.48,
-      "text": "In a 4 seater car but we've squeezed in 6",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "In",
           "time": 40.64,
@@ -295,17 +318,22 @@
           "text": "6",
           "time": 43.44,
           "endTime": 43.48
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 43.49,
-      "endTime": 46.12,
-      "text": "Eric's in the backseat rolling a spliff",
+      "time": 43.69,
+      "endTime": 49.22,
+      "text": "Eric's in the backseat rolling a spliff. If we get pulled over then we're all getting nicked, but—",
       "words": [
         {
           "text": "Eric's",
-          "time": 43.49,
+          "time": 43.69,
           "endTime": 44.12
         },
         {
@@ -337,14 +365,12 @@
           "text": "spliff",
           "time": 45.8,
           "endTime": 46.12
-        }
-      ]
-    },
-    {
-      "time": 46.12,
-      "endTime": 49.22,
-      "text": "If we get pulled over then we're all getting nicked, but",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "If",
           "time": 46.12,
@@ -404,6 +430,11 @@
           "text": "but",
           "time": 48.8,
           "endTime": 49.22
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
@@ -411,7 +442,7 @@
       "section": "Chorus",
       "time": 49.22,
       "endTime": 54.52,
-      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster",
+      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
       "words": [
         {
           "text": "The",
@@ -502,17 +533,22 @@
           "text": "faster",
           "time": 53.94,
           "endTime": 54.52
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 54.52,
-      "endTime": 57.34,
-      "text": "Crying inside but we'll gonna laugh 'cos",
+      "time": 54.55,
+      "endTime": 59.01,
+      "text": "Crying inside but we're all gonna laugh 'cos none of us will ever learn.",
       "words": [
         {
           "text": "Crying",
-          "time": 54.52,
+          "time": 54.55,
           "endTime": 55.06
         },
         {
@@ -526,34 +562,32 @@
           "endTime": 55.84
         },
         {
-          "text": "we'll",
+          "text": "we're",
           "time": 55.84,
           "endTime": 56.06
         },
         {
-          "text": "gonna",
+          "text": "all",
           "time": 56.06,
-          "endTime": 56.52
+          "endTime": 56.34
         },
         {
-          "text": "laugh",
-          "time": 56.52,
+          "text": "gonna",
+          "time": 56.34,
           "endTime": 56.7
         },
         {
-          "text": "'cos",
+          "text": "laugh",
           "time": 56.7,
-          "endTime": 57.34
-        }
-      ]
-    },
-    {
-      "time": 57.34,
-      "endTime": 59.01,
-      "text": "None of us will ever learn",
-      "words": [
+          "endTime": 57.01
+        },
         {
-          "text": "None",
+          "text": "'cos",
+          "time": 57.01,
+          "endTime": 57.34
+        },
+        {
+          "text": "none",
           "time": 57.34,
           "endTime": 57.59
         },
@@ -581,17 +615,22 @@
           "text": "learn",
           "time": 58.45,
           "endTime": 59.01
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 60.2,
-      "endTime": 62.69,
-      "text": "Everybody is a back seat preacher",
+      "time": 60.4,
+      "endTime": 65.53,
+      "text": "Everybody is a back seat preacher. P's and Q's plays through a blown out speaker.",
       "words": [
         {
           "text": "Everybody",
-          "time": 60.2,
+          "time": 60.4,
           "endTime": 60.98
         },
         {
@@ -618,14 +657,12 @@
           "text": "preacher",
           "time": 62.1,
           "endTime": 62.69
-        }
-      ]
-    },
-    {
-      "time": 62.69,
-      "endTime": 65.53,
-      "text": "P's and Q's plays through a blown out speaker",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "P's",
           "time": 62.69,
@@ -670,6 +707,11 @@
           "text": "speaker",
           "time": 64.84,
           "endTime": 65.53
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
@@ -763,8 +805,8 @@
     {
       "section": "Verse 2",
       "time": 71.1,
-      "endTime": 73.69,
-      "text": "We're all jack the lads we're all wreckless",
+      "endTime": 76.43,
+      "text": "We're all jack, the lads we're all wreckless. Couldn't care less if the olders respect us.",
       "words": [
         {
           "text": "We're",
@@ -780,6 +822,11 @@
           "text": "jack",
           "time": 71.67,
           "endTime": 72.05
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
         },
         {
           "text": "the",
@@ -805,14 +852,12 @@
           "text": "wreckless",
           "time": 73.07,
           "endTime": 73.69
-        }
-      ]
-    },
-    {
-      "time": 73.69,
-      "endTime": 76.43,
-      "text": "Couldn't care less if the olders respect us",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Couldn't",
           "time": 73.69,
@@ -852,13 +897,18 @@
           "text": "us",
           "time": 76.13,
           "endTime": 76.43
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 76.43,
-      "endTime": 79.15,
-      "text": "Didn't have a motive 'til these girls just text us",
+      "endTime": 81.89,
+      "text": "Didn't have a motive 'til these girls just text us. Now we're backing shots and sparking cigarettes up.",
       "words": [
         {
           "text": "Didn't",
@@ -909,14 +959,12 @@
           "text": "us",
           "time": 78.83,
           "endTime": 79.15
-        }
-      ]
-    },
-    {
-      "time": 79.15,
-      "endTime": 81.89,
-      "text": "Now we're backing shots and sparking cigarettes up",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Now",
           "time": 79.15,
@@ -956,17 +1004,22 @@
           "text": "up",
           "time": 81.57,
           "endTime": 81.89
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 81.96,
-      "endTime": 84.31,
-      "text": "Giving boys that we don't like grief",
+      "time": 82.16,
+      "endTime": 87.07,
+      "text": "Giving boys that we don't like grief. 6 people in a car that has got 4 seats.",
       "words": [
         {
           "text": "Giving",
-          "time": 81.96,
+          "time": 82.16,
           "endTime": 82.65
         },
         {
@@ -998,17 +1051,15 @@
           "text": "grief",
           "time": 83.99,
           "endTime": 84.31
-        }
-      ]
-    },
-    {
-      "time": 84.31,
-      "endTime": 87.07,
-      "text": "6 people in a car that has got 4 seats",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "6",
-          "time": 84.31,
+          "time": 84.32,
           "endTime": 84.61
         },
         {
@@ -1055,17 +1106,22 @@
           "text": "seats",
           "time": 86.73,
           "endTime": 87.07
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 87.07,
+      "time": 87.16,
       "endTime": 92.77,
-      "text": "Whoever's got the aux better pass it to me, in a car full of smoke and we just seen the police, but",
+      "text": "Whoever's got the aux better pass it to me, in a car full of smoke and we just seen the police, but—",
       "words": [
         {
           "text": "Whoever's",
-          "time": 87.07,
+          "time": 87.16,
           "endTime": 87.77
         },
         {
@@ -1182,6 +1238,11 @@
           "text": "but",
           "time": 92.43,
           "endTime": 92.77
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
@@ -1189,7 +1250,7 @@
       "section": "Chorus",
       "time": 92.77,
       "endTime": 98.17,
-      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster",
+      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
       "words": [
         {
           "text": "The",
@@ -1280,17 +1341,22 @@
           "text": "faster",
           "time": 97.59,
           "endTime": 98.17
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 98.17,
-      "endTime": 100.97,
-      "text": "Crying inside but we'll gonna laugh 'cos",
+      "time": 98.2,
+      "endTime": 102.69,
+      "text": "Crying inside but we'll gonna laugh 'cos none of us will ever learn.",
       "words": [
         {
           "text": "Crying",
-          "time": 98.17,
+          "time": 98.2,
           "endTime": 98.71
         },
         {
@@ -1322,16 +1388,9 @@
           "text": "'cos",
           "time": 100.67,
           "endTime": 100.97
-        }
-      ]
-    },
-    {
-      "time": 100.97,
-      "endTime": 102.69,
-      "text": "None of us will ever learn",
-      "words": [
+        },
         {
-          "text": "None",
+          "text": "none",
           "time": 100.97,
           "endTime": 101.21
         },
@@ -1359,17 +1418,22 @@
           "text": "learn",
           "time": 102.07,
           "endTime": 102.69
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 103.82,
-      "endTime": 106.33,
-      "text": "Everybody is a back seat preacher",
+      "time": 104.02,
+      "endTime": 109.15,
+      "text": "Everybody is a back seat preacher. P's and Q's plays through a blown out speaker.",
       "words": [
         {
           "text": "Everybody",
-          "time": 103.82,
+          "time": 104.02,
           "endTime": 104.75
         },
         {
@@ -1396,14 +1460,12 @@
           "text": "preacher",
           "time": 105.73,
           "endTime": 106.33
-        }
-      ]
-    },
-    {
-      "time": 106.33,
-      "endTime": 109.15,
-      "text": "P's and Q's plays through a blown out speaker",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "P's",
           "time": 106.33,
@@ -1448,13 +1510,18 @@
           "text": "speaker",
           "time": 108.45,
           "endTime": 109.15
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 109.15,
       "endTime": 114.07,
-      "text": "Sipping on a bottle of the cheapest tequila, oh shit the police have returned",
+      "text": "Sipping on a bottle of the cheapest tequila, oh shit the police have returned.",
       "words": [
         {
           "text": "Sipping",
@@ -1530,18 +1597,23 @@
           "text": "returned",
           "time": 113.19,
           "endTime": 114.07
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "section": "Refrain",
-      "time": 115.56,
-      "endTime": 118.41,
-      "text": "Oh well, oh well",
+      "time": 115.76,
+      "endTime": 125.67,
+      "text": "Oh well, oh well. Just another story to tell. Just another story to tell when the morning comes.",
       "words": [
         {
           "text": "Oh",
-          "time": 115.56,
+          "time": 115.76,
           "endTime": 116.07
         },
         {
@@ -1563,17 +1635,15 @@
           "text": "well",
           "time": 117.74,
           "endTime": 118.41
-        }
-      ]
-    },
-    {
-      "time": 119.1,
-      "endTime": 121.35,
-      "text": "Just another story to tell",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 119.1,
+          "time": 119.3,
           "endTime": 119.63
         },
         {
@@ -1595,17 +1665,15 @@
           "text": "tell",
           "time": 120.67,
           "endTime": 121.35
-        }
-      ]
-    },
-    {
-      "time": 121.8,
-      "endTime": 125.67,
-      "text": "Just another story to tell when the morning comes",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 121.8,
+          "time": 122.0,
           "endTime": 122.37
         },
         {
@@ -1647,17 +1715,22 @@
           "text": "comes",
           "time": 124.99,
           "endTime": 125.67
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 126.48,
-      "endTime": 129.45,
-      "text": "Oh well, oh well",
+      "time": 126.68,
+      "endTime": 136.27,
+      "text": "Oh well, oh well. Just another story to tell. Just another story to tell in the morning.",
       "words": [
         {
           "text": "Oh",
-          "time": 126.48,
+          "time": 126.68,
           "endTime": 126.95
         },
         {
@@ -1679,17 +1752,15 @@
           "text": "well",
           "time": 128.95,
           "endTime": 129.45
-        }
-      ]
-    },
-    {
-      "time": 129.98,
-      "endTime": 132.25,
-      "text": "Just another story to tell",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 129.98,
+          "time": 130.18,
           "endTime": 130.55
         },
         {
@@ -1711,17 +1782,15 @@
           "text": "tell",
           "time": 131.59,
           "endTime": 132.25
-        }
-      ]
-    },
-    {
-      "time": 132.7,
-      "endTime": 136.27,
-      "text": "Just another story to tell in the morning",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 132.7,
+          "time": 132.9,
           "endTime": 133.29
         },
         {
@@ -1758,14 +1827,19 @@
           "text": "morning",
           "time": 135.89,
           "endTime": 136.27
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "section": "Verse 3",
       "time": 136.27,
-      "endTime": 138.35,
-      "text": "Now my mate that's driving starts moving shifty",
+      "endTime": 141.73,
+      "text": "Now my mate that's driving starts moving shifty. I said slow the fuck down bruv, you're doing 90 in a 50.",
       "words": [
         {
           "text": "Now",
@@ -1806,17 +1880,15 @@
           "text": "shifty",
           "time": 137.91,
           "endTime": 138.35
-        }
-      ]
-    },
-    {
-      "time": 138.35,
-      "endTime": 141.73,
-      "text": "I said slow the fuck down bruv, you're doing 90 in a 50",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "I",
-          "time": 138.35,
+          "time": 138.44,
           "endTime": 138.69
         },
         {
@@ -1883,17 +1955,22 @@
           "text": "50",
           "time": 141.27,
           "endTime": 141.73
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 141.73,
-      "endTime": 143.57,
-      "text": "So what if they wanna pull us over?",
+      "time": 141.78,
+      "endTime": 146.41,
+      "text": "So what if they wanna pull us over? You haven't had a smoke and you're stone cold sober.",
       "words": [
         {
           "text": "So",
-          "time": 141.73,
+          "time": 141.78,
           "endTime": 142.13
         },
         {
@@ -1935,14 +2012,7 @@
           "text": "?",
           "type": "punctuation",
           "spaceBefore": false
-        }
-      ]
-    },
-    {
-      "time": 143.57,
-      "endTime": 146.41,
-      "text": "You haven't had a smoke and you're stone cold sober",
-      "words": [
+        },
         {
           "text": "You",
           "time": 143.57,
@@ -1992,13 +2062,18 @@
           "text": "sober",
           "time": 145.99,
           "endTime": 146.41
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 146.41,
-      "endTime": 148.51,
-      "text": "He said mate shut the fuck up",
+      "endTime": 152.17,
+      "text": "He said \"Mate, shut the fuck up!\" \"Are you dumb boss, look inside my glove box, this is where the fun stops.\"",
       "words": [
         {
           "text": "He",
@@ -2011,9 +2086,19 @@
           "endTime": 146.83
         },
         {
-          "text": "mate",
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Mate",
+          "spaceBefore": false,
           "time": 146.83,
           "endTime": 146.99
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
         },
         {
           "text": "shut",
@@ -2034,16 +2119,19 @@
           "text": "up",
           "time": 148.43,
           "endTime": 148.51
-        }
-      ]
-    },
-    {
-      "time": 148.51,
-      "endTime": 152.17,
-      "text": "Are you dumb boss, look inside my glove box, this is where the fun stops",
-      "words": [
+        },
+        {
+          "text": "!\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
         {
           "text": "Are",
+          "spaceBefore": false,
           "time": 148.51,
           "endTime": 148.61
         },
@@ -2126,17 +2214,22 @@
           "text": "stops",
           "time": 151.85,
           "endTime": 152.17
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 152.17,
-      "endTime": 154.79,
-      "text": "I look inside I can't believe it really I'm shocked",
+      "time": 152.36,
+      "endTime": 157.51,
+      "text": "I look inside I can't believe it really I'm shocked. \"Tell me why the fuck you got this, fella I'm lost.\"",
       "words": [
         {
           "text": "I",
-          "time": 152.17,
+          "time": 152.36,
           "endTime": 152.57
         },
         {
@@ -2183,17 +2276,20 @@
           "text": "shocked",
           "time": 154.49,
           "endTime": 154.79
-        }
-      ]
-    },
-    {
-      "time": 154.79,
-      "endTime": 157.51,
-      "text": "Tell me why the fuck you got this fella I'm lost",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
         {
           "text": "Tell",
-          "time": 154.79,
+          "spaceBefore": false,
+          "time": 154.9,
           "endTime": 155.19
         },
         {
@@ -2232,6 +2328,11 @@
           "endTime": 156.61
         },
         {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
           "text": "fella",
           "time": 156.61,
           "endTime": 156.99
@@ -2245,17 +2346,22 @@
           "text": "lost",
           "time": 157.21,
           "endTime": 157.51
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 157.51,
-      "endTime": 160.09,
-      "text": "He said will you just stop talking for a second",
+      "time": 157.56,
+      "endTime": 162.89,
+      "text": "He said \"Will you just stop talking for a second.\" I'm staring at a lot of narcotics and a weapon.",
       "words": [
         {
           "text": "He",
-          "time": 157.51,
+          "time": 157.56,
           "endTime": 157.87
         },
         {
@@ -2264,7 +2370,12 @@
           "endTime": 158.09
         },
         {
-          "text": "will",
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Will",
+          "spaceBefore": false,
           "time": 158.09,
           "endTime": 158.19
         },
@@ -2302,17 +2413,15 @@
           "text": "second",
           "time": 159.73,
           "endTime": 160.09
-        }
-      ]
-    },
-    {
-      "time": 160.09,
-      "endTime": 162.89,
-      "text": "I'm staring at a lot of narcotics and a weapon",
-      "words": [
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "I'm",
-          "time": 160.09,
+          "time": 160.14,
           "endTime": 160.47
         },
         {
@@ -2359,17 +2468,27 @@
           "text": "weapon",
           "time": 162.47,
           "endTime": 162.89
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 162.89,
-      "endTime": 165.53,
-      "text": "Left or right boys please tell me what you reckon",
+      "time": 162.96,
+      "endTime": 168.37,
+      "text": "\"Left or right boys please tell me what you reckon. The jakes are getting closer and I don't know where I'm heading.\"",
       "words": [
         {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
           "text": "Left",
-          "time": 162.89,
+          "spaceBefore": false,
+          "time": 162.96,
           "endTime": 163.35
         },
         {
@@ -2416,17 +2535,15 @@
           "text": "reckon",
           "time": 165.13,
           "endTime": 165.53
-        }
-      ]
-    },
-    {
-      "time": 165.53,
-      "endTime": 168.37,
-      "text": "The jakes are getting closer and I don't know where I'm heading",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "The",
-          "time": 165.53,
+          "time": 165.6,
           "endTime": 165.85
         },
         {
@@ -2483,13 +2600,18 @@
           "text": "heading",
           "time": 167.95,
           "endTime": 168.37
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 168.37,
       "endTime": 169.49,
-      "text": "I said bruv please talk",
+      "text": "I said \"Bruv please talk.\"",
       "words": [
         {
           "text": "I",
@@ -2502,7 +2624,12 @@
           "endTime": 168.65
         },
         {
-          "text": "bruv",
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Bruv",
+          "spaceBefore": false,
           "time": 168.65,
           "endTime": 168.91
         },
@@ -2515,17 +2642,27 @@
           "text": "talk",
           "time": 169.25,
           "endTime": 169.49
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 169.56,
-      "endTime": 171.21,
-      "text": "I don't know where to start fam",
+      "time": 169.76,
+      "endTime": 174.25,
+      "text": "\"I don't know where to start fam. How d'you think I went and bought a car and—\"",
       "words": [
         {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
           "text": "I",
-          "time": 169.56,
+          "spaceBefore": false,
+          "time": 169.76,
           "endTime": 169.97
         },
         {
@@ -2557,14 +2694,12 @@
           "text": "fam",
           "time": 170.97,
           "endTime": 171.21
-        }
-      ]
-    },
-    {
-      "time": 171.21,
-      "endTime": 174.25,
-      "text": "How d'you think I went and bought a car and",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "How",
           "time": 171.21,
@@ -2614,16 +2749,31 @@
           "text": "and",
           "time": 173.91,
           "endTime": 174.25
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 174.42,
       "endTime": 180.31,
-      "text": "How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man",
+      "text": "\"How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man.\"",
       "words": [
         {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
           "text": "How",
+          "spaceBefore": false,
           "time": 174.42,
           "endTime": 174.87
         },
@@ -2741,13 +2891,18 @@
           "text": "man",
           "time": 180.12,
           "endTime": 180.31
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 180.31,
-      "endTime": 182.01,
-      "text": "I said none of us have ever been about that",
+      "endTime": 184.57,
+      "text": "I said \"None of us have ever been about that.\" So why d'you think doing this would get you extra clout?",
       "words": [
         {
           "text": "I",
@@ -2760,7 +2915,12 @@
           "endTime": 180.51
         },
         {
-          "text": "none",
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "None",
+          "spaceBefore": false,
           "time": 180.51,
           "endTime": 180.66
         },
@@ -2798,14 +2958,12 @@
           "text": "that",
           "time": 181.81,
           "endTime": 182.01
-        }
-      ]
-    },
-    {
-      "time": 182.01,
-      "endTime": 184.57,
-      "text": "So why d'you think doing this would get you extra clout?",
-      "words": [
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "So",
           "time": 182.01,
@@ -2870,8 +3028,8 @@
     },
     {
       "time": 184.57,
-      "endTime": 187.18,
-      "text": "He said shut the fuck up in the back you're too loud",
+      "endTime": 190.94,
+      "text": "He said \"Shut the fuck up in the back you're too loud. And I don't need a lecture from you lot right now.\"",
       "words": [
         {
           "text": "He",
@@ -2884,7 +3042,12 @@
           "endTime": 184.97
         },
         {
-          "text": "shut",
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Shut",
+          "spaceBefore": false,
           "time": 184.97,
           "endTime": 185.18
         },
@@ -2932,17 +3095,15 @@
           "text": "loud",
           "time": 187.0,
           "endTime": 187.18
-        }
-      ]
-    },
-    {
-      "time": 187.18,
-      "endTime": 190.94,
-      "text": "And I don't need a lecture from you lot right now",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "And",
-          "time": 187.18,
+          "time": 187.32,
           "endTime": 187.56
         },
         {
@@ -2994,13 +3155,18 @@
           "text": "now",
           "time": 190.8,
           "endTime": 190.94
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 190.94,
-      "endTime": 193.94,
-      "text": "Now my boy's driving manic swinging left and right",
+      "endTime": 196.04,
+      "text": "Now my boy's driving manic swinging left and right. Doing 85 but the police are out of sight.",
       "words": [
         {
           "text": "Now",
@@ -3046,14 +3212,12 @@
           "text": "right",
           "time": 193.66,
           "endTime": 193.94
-        }
-      ]
-    },
-    {
-      "time": 193.94,
-      "endTime": 196.04,
-      "text": "Doing 85 but the police are out of sight",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Doing",
           "time": 193.94,
@@ -3098,12 +3262,17 @@
           "text": "sight",
           "time": 195.68,
           "endTime": 196.04
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
       "time": 196.04,
-      "endTime": 199.6,
+      "endTime": 199.18,
       "text": "He pulls over, our hearts are heavier, now he turns round, says:",
       "words": [
         {
@@ -3144,7 +3313,7 @@
         {
           "text": "heavier",
           "time": 197.74,
-          "endTime": 198.4
+          "endTime": 198.08
         },
         {
           "text": ",",
@@ -3153,23 +3322,23 @@
         },
         {
           "text": "now",
-          "time": 198.4,
-          "endTime": 198.58
+          "time": 198.08,
+          "endTime": 198.2
         },
         {
           "text": "he",
-          "time": 198.58,
-          "endTime": 198.86
+          "time": 198.2,
+          "endTime": 198.4
         },
         {
           "text": "turns",
-          "time": 198.86,
-          "endTime": 199.18
+          "time": 198.4,
+          "endTime": 198.72
         },
         {
           "text": "round",
-          "time": 199.18,
-          "endTime": 199.42
+          "time": 198.72,
+          "endTime": 198.86
         },
         {
           "text": ",",
@@ -3178,8 +3347,8 @@
         },
         {
           "text": "says",
-          "time": 199.42,
-          "endTime": 199.6
+          "time": 198.86,
+          "endTime": 199.18
         },
         {
           "text": ":",
@@ -3189,28 +3358,38 @@
       ]
     },
     {
-      "time": 199.6,
+      "time": 199.18,
       "endTime": 201.52,
-      "text": "\"What were you worried about?\"",
+      "text": "\"Heh, what were you worried about?\"",
       "words": [
         {
           "text": "\"",
           "type": "punctuation"
         },
         {
-          "text": "What",
+          "text": "Heh",
           "spaceBefore": false,
+          "time": 199.18,
+          "endTime": 199.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "what",
+          "time": 199.42,
+          "endTime": 199.6
+        },
+        {
+          "text": "were",
           "time": 199.6,
           "endTime": 199.94
         },
         {
-          "text": "were",
-          "time": 200.11,
-          "endTime": 200.68
-        },
-        {
           "text": "you",
-          "time": 200.68,
+          "time": 200.35,
           "endTime": 200.8
         },
         {
@@ -3233,8 +3412,8 @@
     {
       "section": "Outro",
       "time": 203.07,
-      "endTime": 205.62,
-      "text": "Oh well, oh well",
+      "endTime": 212.96,
+      "text": "Oh well, oh well. Just another story to tell. Just another story to tell when the morning comes.",
       "words": [
         {
           "text": "Oh",
@@ -3260,17 +3439,15 @@
           "text": "well",
           "time": 204.99,
           "endTime": 205.62
-        }
-      ]
-    },
-    {
-      "time": 206.35,
-      "endTime": 208.6,
-      "text": "Just another story to tell",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 206.35,
+          "time": 206.55,
           "endTime": 206.92
         },
         {
@@ -3292,17 +3469,15 @@
           "text": "tell",
           "time": 207.9,
           "endTime": 208.6
-        }
-      ]
-    },
-    {
-      "time": 209.07,
-      "endTime": 212.96,
-      "text": "Just another story to tell when the morning comes",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 209.07,
+          "time": 209.27,
           "endTime": 209.66
         },
         {
@@ -3344,17 +3519,22 @@
           "text": "comes",
           "time": 212.24,
           "endTime": 212.96
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     },
     {
-      "time": 213.81,
-      "endTime": 216.6,
-      "text": "Oh well, oh well",
+      "time": 214.01,
+      "endTime": 223.02,
+      "text": "Oh well, oh well. Just another story to tell. Just another story to tell in the morning.",
       "words": [
         {
           "text": "Oh",
-          "time": 213.81,
+          "time": 214.01,
           "endTime": 214.24
         },
         {
@@ -3376,17 +3556,15 @@
           "text": "well",
           "time": 215.98,
           "endTime": 216.6
-        }
-      ]
-    },
-    {
-      "time": 217.25,
-      "endTime": 219.46,
-      "text": "Just another story to tell",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 217.25,
+          "time": 217.45,
           "endTime": 217.82
         },
         {
@@ -3408,17 +3586,15 @@
           "text": "tell",
           "time": 218.8,
           "endTime": 219.46
-        }
-      ]
-    },
-    {
-      "time": 219.99,
-      "endTime": 223.02,
-      "text": "Just another story to tell in the morning",
-      "words": [
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
         {
           "text": "Just",
-          "time": 219.99,
+          "time": 220.19,
           "endTime": 220.56
         },
         {
@@ -3455,6 +3631,11 @@
           "text": "morning",
           "time": 222.4,
           "endTime": 223.02
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
         }
       ]
     }

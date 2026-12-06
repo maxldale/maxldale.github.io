@@ -254,9 +254,12 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       const activeWordIndices = new Set<number>();
       let timer: number | undefined;
       let isProgrammaticScroll = false;
+      let programmaticScrollTimer: number | undefined;
       let isScrubbing = false;
       let hudVisible = false;
       let lastExactTimeStr = '0.00';
+      let currentStickyTop = 80;
+      let lastGeomKey = '';
 
       const setPlayStateUI = (isPlaying: boolean) => {
         if (!playBtn || !iconPlay || !iconPause) return;
@@ -275,44 +278,44 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
           : 'h-2 w-2 rounded-full bg-amber-400';
       };
 
-      const recalculateGeometry = () => {
+      const recalculateGeometry = (force = false) => {
         if (!stickyWrapper || !videoContainer || !lyricsContainer || lineEls.length === 0) return;
 
         const isDesktop = window.innerWidth >= 1024;
-
         if (!isDesktop) {
           stickyWrapper.style.top = '0px';
           lyricsContainer.style.paddingTop = '16px';
           lyricsContainer.style.paddingBottom = '32px';
+          lastGeomKey = 'mobile';
           return;
         }
 
-        // Center the YouTube iframe vertically in the viewport (accounting for custom controls bar below it)
         const iframeRect = videoContainer.getBoundingClientRect();
-        const stickyTop = Math.max(16, (window.innerHeight - iframeRect.height) / 2);
-        stickyWrapper.style.top = `${stickyTop}px`;
-
-        // Reset padding to measure true natural document offsets
-        lyricsContainer.style.paddingTop = '0px';
-        lyricsContainer.style.paddingBottom = '0px';
-        void lyricsContainer.offsetHeight;
-
-        const freshIframeRect = videoContainer.getBoundingClientRect();
         const wrapperRect = stickyWrapper.getBoundingClientRect();
+        const geomKey = `${window.innerWidth}x${window.innerHeight}:${Math.round(iframeRect.height)}:${Math.round(wrapperRect.height)}`;
+        if (!force && geomKey === lastGeomKey) return;
+        lastGeomKey = geomKey;
+
+        // Center the iframe vertically without sliding under the sticky site header
+        currentStickyTop = Math.max(80, Math.round((window.innerHeight - iframeRect.height) / 2));
+        stickyWrapper.style.top = `${currentStickyTop}px`;
+
+        // Compute scroll-invariant natural offsets without zeroing padding (prevents scroll jump)
+        const computed = getComputedStyle(lyricsContainer);
+        const curPadTop = parseFloat(computed.paddingTop) || 0;
+        const curPadBottom = parseFloat(computed.paddingBottom) || 0;
+        const lyricsRect = lyricsContainer.getBoundingClientRect();
         const firstLyricRect = lineEls[0].getBoundingClientRect();
         const lastLyricRect = lineEls[lineEls.length - 1].getBoundingClientRect();
-        const lyricsRect = lyricsContainer.getBoundingClientRect();
 
-        // Top padding: align vertical center of first lyric chunk (excluding section header) with iframe center
-        const iframeCenterDocY = window.scrollY + freshIframeRect.top + freshIframeRect.height / 2;
-        const firstLyricCenterDocY = window.scrollY + firstLyricRect.top + firstLyricRect.height / 2;
-        const topPadding = Math.max(0, iframeCenterDocY - firstLyricCenterDocY);
+        const iframeCenterFromWrapperTop = (iframeRect.top - wrapperRect.top) + iframeRect.height / 2;
+        const firstLyricCenterUnpadded = (firstLyricRect.top - lyricsRect.top) - curPadTop + firstLyricRect.height / 2;
+        const topPadding = Math.max(0, Math.round(iframeCenterFromWrapperTop - firstLyricCenterUnpadded));
 
-        // Bottom padding: align vertical center of last lyric chunk with iframe center before footer
-        const iframeCenterFromWrapperTop = (freshIframeRect.top - wrapperRect.top) + freshIframeRect.height / 2;
-        const spaceBelowIframeCenterInWrapper = wrapperRect.height - iframeCenterFromWrapperTop;
-        const lastLyricCenterToLyricsBottom = lyricsRect.bottom - (lastLyricRect.top + lastLyricRect.height / 2);
-        const bottomPadding = Math.max(0, spaceBelowIframeCenterInWrapper - lastLyricCenterToLyricsBottom);
+        const spaceBelowIframeCenter = wrapperRect.height - iframeCenterFromWrapperTop;
+        const lastLyricCenterToBottomUnpadded =
+          (lyricsRect.bottom - curPadBottom) - (lastLyricRect.top + lastLyricRect.height / 2);
+        const bottomPadding = Math.max(0, Math.round(spaceBelowIframeCenter - lastLyricCenterToBottomUnpadded));
 
         lyricsContainer.style.paddingTop = `${topPadding}px`;
         lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
@@ -325,28 +328,29 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
         const lineRect = targetLineElement.getBoundingClientRect();
         const lineCenterDocY = window.scrollY + lineRect.top + lineRect.height / 2;
 
+        const iframeRect = videoContainer.getBoundingClientRect();
         const targetViewportY = isDesktop
-          ? window.innerHeight / 2
-          : videoContainer.getBoundingClientRect().bottom +
-            (window.innerHeight - videoContainer.getBoundingClientRect().bottom) / 2;
+          ? currentStickyTop + iframeRect.height / 2
+          : iframeRect.bottom + (window.innerHeight - iframeRect.bottom) / 2;
 
         const targetScrollY = Math.max(0, lineCenterDocY - targetViewportY);
+        if (Math.abs(targetScrollY - window.scrollY) < 4) return;
 
         isProgrammaticScroll = true;
+        if (programmaticScrollTimer) window.clearTimeout(programmaticScrollTimer);
         window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        window.setTimeout(() => {
+        programmaticScrollTimer = window.setTimeout(() => {
           isProgrammaticScroll = false;
         }, 650);
       };
 
-      recalculateGeometry();
-      document.fonts?.ready?.then(() => recalculateGeometry());
-      window.addEventListener('load', recalculateGeometry, { passive: true });
+      recalculateGeometry(true);
+      document.fonts?.ready?.then(() => recalculateGeometry(true));
+      window.addEventListener('load', () => recalculateGeometry(true), { passive: true });
       const resizeObserver = new ResizeObserver(() => recalculateGeometry());
       if (stickyWrapper) resizeObserver.observe(stickyWrapper);
       if (videoContainer) resizeObserver.observe(videoContainer);
-      if (lyricsContainer) resizeObserver.observe(lyricsContainer);
-      window.addEventListener('resize', recalculateGeometry, { passive: true });
+      window.addEventListener('resize', () => recalculateGeometry(), { passive: true });
 
       const handleManualScroll = () => {
         if (!isProgrammaticScroll && autoScroll) {
@@ -358,12 +362,12 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
 
       syncToggle?.addEventListener('click', () => {
         setAutoScroll(!autoScroll);
-        if (autoScroll && activeLineIndex >= 0) {
-          scrollPageToAlignLyric(lineEls[activeLineIndex]);
+        if (autoScroll && lineEls.length > 0) {
+          scrollPageToAlignLyric(lineEls[activeLineIndex >= 0 ? activeLineIndex : 0]);
         }
       });
 
-      const updateHighlight = (currentTime: number) => {
+      const updateHighlight = (currentTime: number, allowScroll = true) => {
         if (!hasTimestamps) return;
 
         // 1. Determine active lines (supports simultaneous overlapping speakers via data-end-time)
@@ -386,7 +390,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
         for (const prevIdx of activeLineIndices) {
           if (!nextLines.has(prevIdx)) {
             const prevLine = lineEls[prevIdx];
-            prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+            prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100');
             prevLine.classList.add('text-zinc-400');
             prevLine.removeAttribute('aria-current');
             activeLineIndices.delete(prevIdx);
@@ -396,7 +400,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
           if (!activeLineIndices.has(nextIdx)) {
             const currLine = lineEls[nextIdx];
             currLine.classList.remove('text-zinc-400');
-            currLine.classList.add('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+            currLine.classList.add('bg-zinc-800/70', 'text-zinc-100');
             currLine.setAttribute('aria-current', 'true');
             activeLineIndices.add(nextIdx);
           }
@@ -405,8 +409,8 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
         const primaryLineIdx = nextLines.size > 0 ? Math.max(...nextLines) : -1;
         if (primaryLineIdx !== activeLineIndex) {
           activeLineIndex = primaryLineIdx;
-          if (activeLineIndex >= 0 && autoScroll) {
-            scrollPageToAlignLyric(lineEls[activeLineIndex]);
+          if (allowScroll && autoScroll && lineEls.length > 0) {
+            scrollPageToAlignLyric(lineEls[activeLineIndex >= 0 ? activeLineIndex : 0]);
           }
         }
 
@@ -453,6 +457,11 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
             if (seekSlider && dur > 0) seekSlider.max = String(dur);
 
             if (isPlaying) {
+              const startNow = player.getCurrentTime?.() || 0;
+              updateHighlight(startNow, true);
+              if (autoScroll && lineEls.length > 0) {
+                scrollPageToAlignLyric(lineEls[activeLineIndex >= 0 ? activeLineIndex : 0]);
+              }
               if (timer) clearInterval(timer);
               timer = window.setInterval(() => {
                 const currentTime = player.getCurrentTime?.() || 0;
@@ -526,7 +535,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
         const target = Number(seekSlider.value);
         if (currentTimeEl) currentTimeEl.textContent = formatTime(target);
         if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${target.toFixed(2)}s`;
-        updateHighlight(target);
+        updateHighlight(target, false);
       });
 
       seekSlider?.addEventListener('change', () => {
@@ -535,6 +544,10 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
           player.seekTo(target, true);
         }
         isScrubbing = false;
+        updateHighlight(target, false);
+        if (autoScroll && lineEls.length > 0) {
+          scrollPageToAlignLyric(lineEls[activeLineIndex >= 0 ? activeLineIndex : 0]);
+        }
       });
 
       const seekToElement = (el: HTMLElement, lineEl: HTMLElement) => {
