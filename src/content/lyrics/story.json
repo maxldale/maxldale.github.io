@@ -2183,8 +2183,8 @@
     },
     {
       "time": 90.9,
-      "endTime": 97.06,
-      "text": "I shut the door then turn around, and as I'm heading towards the counter with my drink I hear, \"Hey, open up the drawer!\"",
+      "endTime": 94.94,
+      "text": "I shut the door then turn around, and as I'm heading towards the counter with my drink I hear,",
       "words": [
         {
           "text": "I",
@@ -2309,7 +2309,15 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Robber",
+      "time": 94.94,
+      "endTime": 97.06,
+      "text": "\"Hey, open up the drawer!\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -2902,6 +2910,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 113.77,
       "endTime": 116.03,
       "text": "\"I want every penny, I want every dime.\" Yeah!",
@@ -3000,6 +3009,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 116.12,
       "endTime": 119.96,
       "text": "\"Once you finish with the cash, open up the back, throw some cigarettes inside.\" Yeah!",
@@ -3123,6 +3133,7 @@
       ]
     },
     {
+      "speaker": "Cashier",
       "time": 119.96,
       "endTime": 122.01,
       "text": "\"Which ones do you want? Which ones do you want?\"",
@@ -3205,6 +3216,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 122.03,
       "endTime": 124.93,
       "text": "\"I'm not picky, give me any kind—give me all of 'em!\" Yeah!",
@@ -3327,6 +3339,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 124.93,
       "endTime": 130.03,
       "text": "\"Just toss 'em in. Keep it moving though, I'm running low on time, and I'd advise ya to move a little quicker.\"",
@@ -3495,6 +3508,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 130.03,
       "endTime": 134.12,
       "text": "\"Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture.\"",
@@ -3641,6 +3655,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 134.12,
       "endTime": 137.64,
       "text": "\"What, you don't believe me? I'm just playin' with ya—well, no I'm not (no I'm not).\"",
@@ -3797,6 +3812,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 137.69,
       "endTime": 142.06,
       "text": "\"Just do what I say, 'cause if you even think of tryin' to pull a fast one on me, promise you'll be sorry.\"",
@@ -3962,9 +3978,10 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 142.06,
-      "endTime": 145.1,
-      "text": "\"Oh, my driver's calling, I can't miss my pickup.\" That's when I did—",
+      "endTime": 144.1,
+      "text": "\"Oh, my driver's calling, I can't miss my pickup.\"",
       "words": [
         {
           "text": "\"",
@@ -4039,7 +4056,14 @@
           "text": ".\"",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 144.1,
+      "endTime": 145.1,
+      "text": "That's when I did—",
+      "words": [
         {
           "text": "That's",
           "time": 144.1,
@@ -5522,8 +5546,8 @@
     },
     {
       "time": 187.04,
-      "endTime": 192.74,
-      "text": "Cashier still alive? I can't tell, I'm tryin' to crawl away. Here comes another guy, he runs inside—",
+      "endTime": 192.97,
+      "text": "Cashier still alive? I can't tell, I'm tryin' to crawl away. Here comes another guy, he runs inside—like,",
       "words": [
         {
           "text": "Cashier",
@@ -5658,16 +5682,10 @@
           "text": "—",
           "type": "punctuation",
           "spaceBefore": false
-        }
-      ]
-    },
-    {
-      "time": 192.74,
-      "endTime": 196.2,
-      "text": "Like, \"Where's the money? Did you get the money? Where's the bag you brought?\" Hey!",
-      "words": [
+        },
         {
-          "text": "Like",
+          "text": "like",
+          "spaceBefore": false,
           "time": 192.74,
           "endTime": 192.97,
           "energy": 0.69
@@ -5676,7 +5694,15 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Accomplice",
+      "time": 192.97,
+      "endTime": 196.2,
+      "text": "\"Where's the money? Did you get the money? Where's the bag you brought?\" Hey!",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -5816,6 +5842,7 @@
       ]
     },
     {
+      "speaker": "Robber",
       "time": 196.2,
       "endTime": 200.05,
       "text": "\"I don't know, I think it's still behind the counter, prolly by the cashier I just shot.\" Hey!",
@@ -5957,9 +5984,10 @@
       ]
     },
     {
+      "speaker": "Accomplice",
       "time": 200.05,
-      "endTime": 203.81,
-      "text": "\"Who's this on the floor? Who's this on the floor?\" \"I don't know.\" \"Well, did they call the cops?\"",
+      "endTime": 202.03,
+      "text": "\"Who's this on the floor? Who's this on the floor?\"",
       "words": [
         {
           "text": "\"",
@@ -6055,7 +6083,15 @@
           "text": "?\"",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Robber",
+      "time": 202.12,
+      "endTime": 202.59,
+      "text": "\"I don't know.\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -6083,7 +6119,15 @@
           "text": ".\"",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Accomplice",
+      "time": 202.59,
+      "endTime": 203.81,
+      "text": "\"Well, did they call the cops?\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -6580,8 +6624,8 @@
     },
     {
       "time": 215.91,
-      "endTime": 218.93,
-      "text": "Stands above me and says, \"Sorry, Erin, but I don't have a choice.\"",
+      "endTime": 217.09,
+      "text": "Stands above me and says,",
       "words": [
         {
           "text": "Stands",
@@ -6617,7 +6661,15 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Accomplice",
+      "time": 217.09,
+      "endTime": 218.93,
+      "text": "\"Sorry, Erin, but I don't have a choice.\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -6698,8 +6750,8 @@
     },
     {
       "time": 218.93,
-      "endTime": 221.93,
-      "text": "He holds the barrel up to my head, I scream, \"You can't be serious!\"",
+      "endTime": 220.89,
+      "text": "He holds the barrel up to my head, I scream,",
       "words": [
         {
           "text": "He",
@@ -6770,7 +6822,15 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Erin",
+      "time": 220.89,
+      "endTime": 221.93,
+      "text": "\"You can't be serious!\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -6817,8 +6877,8 @@
     },
     {
       "time": 221.93,
-      "endTime": 223.95,
-      "text": "He shakes his head and says, \"I'm sorry,\" then the gun—",
+      "endTime": 222.89,
+      "text": "He shakes his head and says,",
       "words": [
         {
           "text": "He",
@@ -6860,7 +6920,15 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "speaker": "Accomplice",
+      "time": 222.93,
+      "endTime": 223.37,
+      "text": "\"I'm sorry,\"",
+      "words": [
         {
           "text": "\"",
           "type": "punctuation"
@@ -6886,7 +6954,14 @@
           "text": ",\"",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 223.39,
+      "endTime": 223.95,
+      "text": "then the gun—",
+      "words": [
         {
           "text": "then",
           "time": 223.39,
@@ -6954,7 +7029,6 @@
     },
     {
       "section": "Outro: The 911 Call",
-      "speaker": "Erin",
       "time": 254.42,
       "endTime": 261.03,
       "text": "Cashier yells to ask if I'm okay, he's dialing nine one one. I run over to him, grab his phone and try to help him up.",
