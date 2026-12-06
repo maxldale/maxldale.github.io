@@ -9,6 +9,11 @@ export interface YTPlayer {
   pauseVideo: () => void;
   seekTo?: (seconds: number, allowSeekAhead: boolean) => void;
   setPlaybackRate?: (rate: number) => void;
+  isMuted?: () => boolean;
+  mute?: () => void;
+  unMute?: () => void;
+  getVolume?: () => number;
+  setVolume?: (volume: number) => void;
 }
 
 export interface YTStateChangeEvent {
@@ -51,9 +56,14 @@ export interface PlayerElements {
   currentTimeEl: HTMLElement | null;
   durationEl: HTMLElement | null;
   seekSlider: HTMLInputElement | null;
+  muteBtn: HTMLButtonElement | null;
+  iconVolOn: SVGElement | null;
+  iconVolMuted: SVGElement | null;
+  volumeSlider: HTMLInputElement | null;
   timecodeHud: HTMLElement | null;
   exactTimeEl: HTMLElement | null;
   copyTimeBtn: HTMLButtonElement | null;
+  rateBtns: HTMLButtonElement[];
 }
 
 function parseAudioProfile(root: HTMLElement): LyricsAudioProfile | undefined {
@@ -88,8 +98,13 @@ export function queryPlayerElements(root: HTMLElement): PlayerElements {
     currentTimeEl: root.querySelector<HTMLElement>('[data-current-time]'),
     durationEl: root.querySelector<HTMLElement>('[data-duration]'),
     seekSlider: root.querySelector<HTMLInputElement>('[data-seek-slider]'),
+    muteBtn: root.querySelector<HTMLButtonElement>('[data-mute-btn]'),
+    iconVolOn: root.querySelector<SVGElement>('[data-icon-vol-on]'),
+    iconVolMuted: root.querySelector<SVGElement>('[data-icon-vol-muted]'),
+    volumeSlider: root.querySelector<HTMLInputElement>('[data-volume-slider]'),
     timecodeHud: root.querySelector<HTMLElement>('[data-timecode-hud]'),
     exactTimeEl: root.querySelector<HTMLElement>('[data-exact-time]'),
     copyTimeBtn: root.querySelector<HTMLButtonElement>('[data-copy-time]'),
+    rateBtns: Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rate-btn]')),
   };
 }

@@ -134,6 +134,7 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     events: {
       onReady: () => {
         transport.setDuration(player?.getDuration?.() ?? 0);
+        transport.syncVolume();
         geometry.recalculate();
       },
       onStateChange: (event) => {
