@@ -1,14 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import type { PieceFormat } from '../../types';
-import { formatPieceDate } from '../../utils';
-
-const FORMAT_LABELS: Record<PieceFormat, string> = {
-  essay: 'Opinion',
-  'side-by-side': 'Transformations',
-  video: 'Video Presentation',
-};
+import { formatIsoDate, formatPieceDate, PIECE_FORMAT_LABELS } from '../../utils';
 
 const pieces = (await getCollection('pieces', ({ data }) => !data.unpublished)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -19,12 +12,12 @@ const pieces = (await getCollection('pieces', ({ data }) => !data.unpublished)).
   <h1 class="font-serif text-4xl font-bold tracking-tight sm:text-6xl">Pieces</h1>
   <ul class="mt-8 divide-y divide-zinc-800 border-y border-zinc-700">
     {pieces.map((entry) => {
-      const isoDate = entry.data.date.toISOString().slice(0, 10);
+      const isoDate = formatIsoDate(entry.data.date);
       const displayDate = formatPieceDate(entry.data.date, entry.data.month);
       return (
         <li class="py-6">
           <div class="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
-            <span>{FORMAT_LABELS[entry.data.format]}</span>
+            <span>{PIECE_FORMAT_LABELS[entry.data.format]}</span>
             {entry.data.category && (
               <>
                 <span>·</span>

@@ -1,11 +1,13 @@
 ---
+import type { ContactProps } from '../types';
+
 const {
   location,
   publicEmail,
   linkedInLink,
   gitHubLink,
-  instagramLink
-} = Astro.props;
+  instagramLink,
+} = Astro.props as ContactProps;
 ---
 
 <section id="contact" class="py-20 px-6 pt-[15vh] bg-zinc-800 text-white min-h-[50vh]">

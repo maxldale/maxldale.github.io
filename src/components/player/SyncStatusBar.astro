@@ -1,0 +1,46 @@
+---
+interface Props {
+  hasTimestamps: boolean;
+}
+
+const { hasTimestamps } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+  <span>
+    {hasTimestamps
+      ? 'Click any line or word to jump.'
+      : 'Scroll freely alongside the video.'}
+  </span>
+  {hasTimestamps && (
+    <button
+      type="button"
+      data-sync-toggle
+      aria-pressed="true"
+      class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 font-medium text-zinc-200 transition hover:border-zinc-500"
+    >
+      <span class="h-2 w-2 rounded-full bg-emerald-400" data-sync-dot></span>
+      <span data-sync-label>Auto-scroll: On</span>
+    </button>
+  )}
+</div>
+
+<div
+  data-timecode-hud
+  class="hidden items-center justify-between gap-3 rounded-lg border border-amber-400/30 bg-zinc-900/95 px-3 py-2 font-mono text-xs text-amber-200"
+>
+  <div class="flex items-center gap-2">
+    <span class="text-zinc-400">Exact Time:</span>
+    <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">
+      0.00s
+    </span>
+    <span class="text-zinc-500">(Ctrl+M to hide)</span>
+  </div>
+  <button
+    type="button"
+    data-copy-time
+    class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700"
+  >
+    Copy
+  </button>
+</div>

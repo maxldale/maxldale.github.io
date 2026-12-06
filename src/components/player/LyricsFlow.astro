@@ -1,0 +1,71 @@
+---
+import type { LyricLine } from '../../types';
+import { resolveLineWords } from '../../utils';
+
+interface Props {
+  title: string;
+  artist: string;
+  lyrics: LyricLine[];
+}
+
+const { title, artist, lyrics } = Astro.props;
+---
+
+<div
+  class="lg:col-span-5"
+  role="region"
+  aria-label={`Lyrics for ${title} by ${artist}`}
+>
+  <div data-lyrics-container class="w-full space-y-3">
+    {lyrics.map((line, idx) => {
+      const lineWords = resolveLineWords(line);
+
+      return (
+        <div>
+          {line.section && (
+            <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
+              {line.section}
+            </p>
+          )}
+          <div
+            role="button"
+            tabindex="0"
+            data-lyric-line
+            data-index={idx}
+            data-time={line.time}
+            data-end-time={line.endTime}
+            class:list={[
+              'w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+              line.overlap && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-sky-400/50 pl-3',
+            ]}
+          >
+            {line.speaker && (
+              <span class="mr-2 inline-block align-baseline font-sans text-[11px] font-semibold uppercase tracking-wider text-sky-300/80">
+                {line.speaker}
+              </span>
+            )}
+            {lineWords.map((word, wordIdx) => (
+              <>
+                {wordIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
+                {word.type === 'punctuation' ? (
+                  <span class="select-text">{word.text}</span>
+                ) : (
+                  <span
+                    data-lyric-word
+                    data-line-index={idx}
+                    data-word-index={wordIdx}
+                    data-time={word.time ?? line.time}
+                    data-end-time={word.endTime}
+                    class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
+                  >
+                    {word.text}
+                  </span>
+                )}
+              </>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>

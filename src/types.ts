@@ -1,70 +1,82 @@
-
 export interface IconProps {
-    icon: string,
-    iconCustomClasses: string,
-};
-
-export interface BadgeProps {
-    label: string,
-    iconProps: IconProps | undefined,
-    customClasses: string,
-};
-
-
-export interface ProjectInfo {
-    id: number,
-    title: string,
-    synopsis: string,
-    badgeProps: Array<BadgeProps>,
-    description: string,
-    actionText: string|undefined,
-    actionUrl: string|undefined,
+  icon: string;
+  iconCustomClasses: string;
 }
 
+export interface BadgeProps {
+  label: string;
+  iconProps: IconProps | undefined;
+  customClasses: string;
+}
 
-//export type ProjectTileProps = Omit<ProjectInfo, 'description' | 'actionText' | 'actionUrl' >;
+export interface ProjectInfo {
+  id: number;
+  title: string;
+  synopsis: string;
+  badgeProps: BadgeProps[];
+  description: string;
+  actionText: string | undefined;
+  actionUrl: string | undefined;
+}
 
-//export type RawProjectInfo = Omit<ProjectInfo, 'id'>;
+export type RawProjectInfo = Omit<ProjectInfo, 'id'>;
 
 export interface ProjectProps {
-    projects: Array<ProjectInfo>,
+  projects: ProjectInfo[];
 }
 
 export interface HeroProps {
-    imageSource: string,
-    imageAltText: string,
-    primaryIntroduction: string,
-    secondaryIntroduction: string,
-    hook: string,
+  imageSource: string;
+  imageAltText: string;
+  primaryIntroduction: string;
+  secondaryIntroduction: string;
+  hook: string;
 }
 
 export interface AboutProps {
-    paragraphs: Array<String>,
+  paragraphs: string[];
+}
+
+export interface ContactProps {
+  location: string;
+  publicEmail: string;
+  linkedInLink: string;
+  gitHubLink: string;
+  instagramLink: string;
 }
 
 export type PieceFormat = 'essay' | 'side-by-side' | 'video';
 
+export interface PieceMeta {
+  title: string;
+  date: Date;
+  description: string;
+  tags?: string[];
+  category?: string;
+  month?: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
 export interface StanzaPair {
-    original: string[];
-    variant: string[];
+  original: string[];
+  variant: string[];
 }
 
 export interface LyricWord {
-    time?: number;
-    endTime?: number;
-    text: string;
-    type?: 'word' | 'punctuation' | 'non-verbal';
-    spaceBefore?: boolean;
+  time?: number;
+  endTime?: number;
+  text: string;
+  type?: 'word' | 'punctuation' | 'non-verbal';
+  spaceBefore?: boolean;
 }
 
 export interface LyricLine {
-    section?: string;
-    speaker?: string;
-    overlap?: boolean;
-    time: number;
-    endTime?: number;
-    text?: string;
-    words?: LyricWord[];
+  section?: string;
+  speaker?: string;
+  overlap?: boolean;
+  time: number;
+  endTime?: number;
+  text?: string;
+  words?: LyricWord[];
 }
-
-//export type ProjectModalProps = Omit<ProjectInfo, 'synopsis' | 'badgeProps'>;

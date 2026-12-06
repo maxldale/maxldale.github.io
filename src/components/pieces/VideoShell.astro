@@ -1,46 +1,31 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SyncedLyricsPlayer from '../SyncedLyricsPlayer.astro';
-import type { LyricLine } from '../../types';
-import { extractYouTubeId, formatPieceDate } from '../../utils';
+import PieceHeader from './PieceHeader.astro';
+import type { LyricLine, PieceMeta } from '../../types';
+import { extractYouTubeId } from '../../utils';
 
-interface Props {
-  title: string;
-  date: Date;
-  description: string;
-  tags?: string[];
-  category?: string;
-  month?: string;
+interface Props extends PieceMeta {
   videoUrl?: string;
   youtubeId?: string;
   artist?: string;
   contentWarning?: string;
   lyrics?: LyricLine[];
-  backHref?: string;
-  backLabel?: string;
+  hasBody?: boolean;
 }
 
 const {
-  title,
-  date,
-  description,
-  tags = [],
-  category,
-  month,
   videoUrl,
   youtubeId,
   artist,
   contentWarning,
   lyrics = [],
-  backHref = '/pieces/',
-  backLabel = 'Pieces',
+  hasBody = Astro.slots.has('default'),
+  ...meta
 } = Astro.props;
 
 const resolvedYoutubeId = youtubeId ?? extractYouTubeId(videoUrl);
-const pageTitle = artist ? `${title} — ${artist}` : title;
-const isoDate = date.toISOString().slice(0, 10);
-const displayDate = formatPieceDate(date, month);
-const hasBody = Astro.slots.has('default');
+const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
 ---
 
 <BaseLayout
@@ -49,35 +34,35 @@ const hasBody = Astro.slots.has('default');
   mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-10 pb-16 sm:px-10 sm:pt-16"
 >
   <article>
-    <header class="max-w-3xl border-b border-zinc-700 pb-8">
-      <a href={backHref} class="text-sm text-zinc-300 underline underline-offset-4">{backLabel}</a>
-      <p class="mt-8 text-sm text-zinc-400">
-        Video Presentation{category && ` · ${category}`} · <time datetime={isoDate}>{displayDate}</time>
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl">
-        {title}
-        {artist && <span class="mt-1 block text-xl font-normal text-zinc-400 sm:text-2xl">{artist}</span>}
-      </h1>
-      <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{description}</p>
-      {tags.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
-          {tags.map((tag) => (
-            <li class="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-300">
-              {tag}
-            </li>
-          ))}
-        </ul>
+    <PieceHeader
+      format="video"
+      headerClass="max-w-3xl border-b border-zinc-700 pb-8"
+      titleClass="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl"
+      {...meta}
+    >
+      {artist && (
+        <span slot="title-extra" class="mt-1 block text-xl font-normal text-zinc-400 sm:text-2xl">
+          {artist}
+        </span>
       )}
       {contentWarning && (
-        <div role="note" class="mt-5 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90">
+        <div
+          role="note"
+          class="mt-5 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90"
+        >
           <strong class="font-semibold text-amber-300">Content Warning:</strong> {contentWarning}
         </div>
       )}
-    </header>
+    </PieceHeader>
 
     {resolvedYoutubeId ? (
       <div class="mt-10">
-        <SyncedLyricsPlayer youtubeId={resolvedYoutubeId} title={title} artist={artist ?? ''} lyrics={lyrics} />
+        <SyncedLyricsPlayer
+          youtubeId={resolvedYoutubeId}
+          title={meta.title}
+          artist={artist ?? ''}
+          lyrics={lyrics}
+        />
       </div>
     ) : videoUrl ? (
       <div class="mt-10 max-w-4xl overflow-hidden rounded-xl border border-zinc-800 bg-black">

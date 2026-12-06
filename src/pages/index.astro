@@ -1,44 +1,18 @@
 ---
-// @ts-ignore: side-effect CSS import is resolved by Astro/Vite
-import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Projects from '../components/Projects.astro';
-import ProjectModal from '../components/ProjectModal.astro';
 import Contact from '../components/Contact.astro';
-import { heroConfig } from '../content/hero';
-import { aboutConfig } from '../content/about';
-import { projectProps } from '../content/projects';
-import { contactData } from '../content/contact';
+import { heroConfig } from '../data/hero';
+import { aboutConfig } from '../data/about';
+import { projectProps } from '../data/projects';
+import { contactData } from '../data/contact';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home | Maxl Dale</title>
-    <script src="/js/modal.js" defer></script>
-    <script src="/js/currentYear.js" is:inline></script>
-    <script src="/js/headerNavHighlighting.js" is:inline></script>
-  </head>
-  <body class="min-h-screen bg-zinc-900 text-white flex flex-col">
-    <SiteHeader showSectionLink={true} />
-    <main class="flex-1">
-      <Hero {...heroConfig}/>
-
-      <About {...aboutConfig} />
-
-      <>
-        {projectProps.projects.map((project) => <ProjectModal {...project} />)}
-      </>
-
-      <Projects {...projectProps} />
-
-      <Contact {...contactData} />
-    </main>
-    <SiteFooter />
-  </body>
-</html>
+<BaseLayout title="Home" showSectionLink={true} noindex={false} mainClass="flex-1">
+  <Hero {...heroConfig} />
+  <About {...aboutConfig} />
+  <Projects {...projectProps} />
+  <Contact {...contactData} />
+</BaseLayout>

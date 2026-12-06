@@ -1,5 +1,6 @@
 ---
 import type { StanzaPair } from '../types';
+import { formatInlineMarkdown, normalizePoemLine } from '../utils';
 
 interface Props {
   originalTitle: string;
@@ -8,23 +9,7 @@ interface Props {
   stanzas: StanzaPair[];
 }
 
-const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props as Props;
-
-// Normalize punctuation, quotes, and inline italics markers when checking for identical lines
-const normalize = (str: string) =>
-  str
-    .trim()
-    .replace(/[*_]/g, '')
-    .replace(/[’‘]/g, "'")
-    .replace(/[“”]/g, '"');
-
-// Safely convert *italics* in frontmatter strings to <em> tags
-const formatLine = (str: string) =>
-  str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
 ---
 
 <section aria-label="Side-by-side poem comparison" class="font-serif">
@@ -54,7 +39,7 @@ const formatLine = (str: string) =>
           )}
           <div class="space-y-1.5 text-base leading-relaxed text-zinc-400 sm:text-lg">
             {stanza.original.map((line: string) => (
-              <p set:html={formatLine(line)} />
+              <p set:html={formatInlineMarkdown(line)} />
             ))}
           </div>
         </div>
@@ -70,7 +55,7 @@ const formatLine = (str: string) =>
           <div class="space-y-1.5 text-base leading-relaxed sm:text-lg">
             {stanza.variant.map((line: string, lineIdx: number) => {
               const origLine = stanza.original[lineIdx] ?? '';
-              const isIdentical = normalize(line) === normalize(origLine);
+              const isIdentical = normalizePoemLine(line) === normalizePoemLine(origLine);
               return (
                 <p
                   class={
@@ -78,7 +63,7 @@ const formatLine = (str: string) =>
                       ? 'text-zinc-500 transition-colors duration-150 hover:text-zinc-300'
                       : 'text-zinc-100'
                   }
-                  set:html={formatLine(line)}
+                  set:html={formatInlineMarkdown(line)}
                 />
               );
             })}

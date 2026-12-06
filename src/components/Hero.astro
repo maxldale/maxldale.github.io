@@ -1,5 +1,13 @@
 ---
-const { imageSource, imageAltText, primaryIntroduction, secondaryIntroduction, hook } = Astro.props;
+import type { HeroProps } from '../types';
+
+const {
+  imageSource,
+  imageAltText,
+  primaryIntroduction,
+  secondaryIntroduction,
+  hook,
+} = Astro.props as HeroProps;
 ---
 
 <section class="hero text-white py-20 px-6 min-h-[40vh]">
@@ -8,7 +16,7 @@ const { imageSource, imageAltText, primaryIntroduction, secondaryIntroduction, h
     <div class="text-center md:text-left">
       <h1 class="text-4xl md:text-5xl font-bold mb-4">{primaryIntroduction}</h1>
       <p class="text-lg md:text-xl mb-2">{secondaryIntroduction}</p>
-      <p class="text-md italic text-slate-400">{hook}</p>
+      <p class="text-md italic text-zinc-400">{hook}</p>
     </div>
   </div>
 </section>

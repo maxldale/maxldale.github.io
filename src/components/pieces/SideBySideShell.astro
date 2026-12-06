@@ -1,16 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PoemComparison from '../PoemComparison.astro';
-import type { StanzaPair } from '../../types';
-import { formatPieceDate } from '../../utils';
+import PieceHeader from './PieceHeader.astro';
+import type { PieceMeta, StanzaPair } from '../../types';
 
-interface Props {
-  title: string;
-  date: Date;
-  description: string;
-  tags?: string[];
-  category?: string;
-  month?: string;
+interface Props extends PieceMeta {
   leftColumnTitle?: string;
   rightColumnTitle?: string;
   originalTitle?: string;
@@ -19,47 +13,39 @@ interface Props {
   originalSource?: string;
   variantTitle?: string;
   stanzas?: StanzaPair[];
-  backHref?: string;
-  backLabel?: string;
+  hasBody?: boolean;
 }
 
 const {
-  title, date, description, tags = [], category, month,
-  leftColumnTitle, rightColumnTitle, originalTitle, originalAuthor = '',
-  originalYear, originalSource, variantTitle, stanzas = [],
-  backHref = '/pieces/', backLabel = 'Pieces',
+  leftColumnTitle,
+  rightColumnTitle,
+  originalTitle,
+  originalAuthor = '',
+  originalYear,
+  originalSource,
+  variantTitle,
+  stanzas = [],
+  hasBody = Astro.slots.has('default'),
+  ...meta
 } = Astro.props;
 
 const resolvedLeftTitle = leftColumnTitle ?? originalTitle ?? 'Original';
-const resolvedRightTitle = rightColumnTitle ?? variantTitle ?? title;
-const isoDate = date.toISOString().slice(0, 10);
-const displayDate = formatPieceDate(date, month);
-const hasIntro = Astro.slots.has('default');
+const resolvedRightTitle = rightColumnTitle ?? variantTitle ?? meta.title;
 ---
 
 <BaseLayout
-  title={title}
+  title={meta.title}
   showSectionLink={true}
   mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-10 pb-16 sm:px-10 sm:pt-16"
 >
   <article>
-    <header class="mx-auto max-w-3xl border-b border-zinc-700 pb-8">
-      <a href={backHref} class="text-sm text-zinc-300 underline underline-offset-4">{backLabel}</a>
-      <p class="mt-8 text-sm text-zinc-400">
-        Transformations{category && ` · ${category}`} · <time datetime={isoDate}>{displayDate}</time>
-      </p>
-      <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
-      <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{description}</p>
-      {tags.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
-          {tags.map((tag) => (
-            <li class="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-300">{tag}</li>
-          ))}
-        </ul>
-      )}
-    </header>
+    <PieceHeader
+      format="side-by-side"
+      headerClass="mx-auto max-w-3xl border-b border-zinc-700 pb-8"
+      {...meta}
+    />
 
-    {hasIntro && (
+    {hasBody && (
       <div class="essay-body mx-auto mt-8 max-w-3xl font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
         <slot />
       </div>

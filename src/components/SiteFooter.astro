@@ -1,4 +1,4 @@
-<footer class="space-y-1 bg-zinc-900 px-6 py-6 text-center text-sm text-slate-400">
+<footer class="space-y-1 bg-zinc-900 px-6 py-6 text-center text-sm text-zinc-400">
   <p>© <span id="current-year">{new Date().getFullYear()}</span> Maxl Dale</p>
   <p>
     Built with <a href="https://astro.build/" class="underline hover:text-white">Astro</a>,
@@ -16,4 +16,7 @@
   </p>
 </footer>
 
-<script src="/js/currentYear.js" is:inline></script>
+<script>
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>

@@ -1,24 +1,11 @@
 ---
-import type { ProjectProps } from "../types";
+import type { ProjectProps } from '../types';
+import { resolveProjectGridClasses } from '../utils';
+import ProjectModal from './ProjectModal.astro';
 import ProjectTile from './ProjectTile.astro';
 
 const { projects } = Astro.props as ProjectProps;
-
-const projectCount = projects.length;
-
-function bestColCount(maxCol: number) {
-  for (let cols = maxCol; cols >= 1; cols--) {
-    if (projectCount % cols === 0) return cols;
-  }
-  return 1;
-}
-
-const smCols = bestColCount(1);
-const mdCols = bestColCount(2);
-const lgCols = bestColCount(3);
-const xlCols = bestColCount(4);
-
-const gridClass = `grid gap-6 sm:grid-cols-${smCols} md:grid-cols-${mdCols} lg:grid-cols-${lgCols} xl:grid-cols-${xlCols}`;
+const gridClass = resolveProjectGridClasses(projects.length);
 ---
 
 <section id="projects" class="py-[10vh] px-6 bg-zinc-900 text-white min-h-[50vh]">
@@ -30,3 +17,11 @@ const gridClass = `grid gap-6 sm:grid-cols-${smCols} md:grid-cols-${mdCols} lg:g
     </div>
   </div>
 </section>
+
+{projects.map((project) => <ProjectModal {...project} />)}
+
+<script>
+  import { initProjectModals } from '../scripts/home/modal';
+
+  initProjectModals();
+</script>

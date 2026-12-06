@@ -104,4 +104,8 @@ const siteKey = "0x4AAAAAAGZh1HktSNegevw4";
   src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
   defer
 ></script>
-<script type="module" src="/js/essayHighlights.js"></script>
+<script>
+  import { initEssayHighlights } from '../scripts/highlights';
+
+  void initEssayHighlights();
+</script>

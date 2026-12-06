@@ -22,6 +22,15 @@ const { data } = entry;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
 
+const sharedMeta = {
+  title: data.title,
+  date: data.date,
+  description: data.description,
+  tags: data.tags,
+  category: data.category,
+  month: data.month,
+};
+
 const lyricsEntry =
   data.format === 'video' && data.lyricsRef
     ? await getEntry(data.lyricsRef)
@@ -30,89 +39,38 @@ const resolvedLyrics = lyricsEntry?.data.lines ?? data.lyrics ?? [];
 ---
 
 {data.format === 'essay' && (
-  <EssayShell
-    title={data.title}
-    date={data.date}
-    description={data.description}
-    tags={data.tags}
-    category={data.category}
-    month={data.month}
-    enableHighlights={data.enableHighlights}
-  >
+  <EssayShell {...sharedMeta} enableHighlights={data.enableHighlights}>
     {Content && <Content />}
   </EssayShell>
 )}
 
 {data.format === 'side-by-side' && (
-  Content ? (
-    <SideBySideShell
-      title={data.title}
-      date={data.date}
-      description={data.description}
-      tags={data.tags}
-      category={data.category}
-      month={data.month}
-      leftColumnTitle={data.leftColumnTitle}
-      rightColumnTitle={data.rightColumnTitle}
-      originalTitle={data.originalTitle}
-      originalAuthor={data.originalAuthor}
-      originalYear={data.originalYear}
-      originalSource={data.originalSource}
-      variantTitle={data.variantTitle}
-      stanzas={data.stanzas}
-    >
-      <Content />
-    </SideBySideShell>
-  ) : (
-    <SideBySideShell
-      title={data.title}
-      date={data.date}
-      description={data.description}
-      tags={data.tags}
-      category={data.category}
-      month={data.month}
-      leftColumnTitle={data.leftColumnTitle}
-      rightColumnTitle={data.rightColumnTitle}
-      originalTitle={data.originalTitle}
-      originalAuthor={data.originalAuthor}
-      originalYear={data.originalYear}
-      originalSource={data.originalSource}
-      variantTitle={data.variantTitle}
-      stanzas={data.stanzas}
-    />
-  )
+  <SideBySideShell
+    {...sharedMeta}
+    hasBody={hasBody}
+    leftColumnTitle={data.leftColumnTitle}
+    rightColumnTitle={data.rightColumnTitle}
+    originalTitle={data.originalTitle}
+    originalAuthor={data.originalAuthor}
+    originalYear={data.originalYear}
+    originalSource={data.originalSource}
+    variantTitle={data.variantTitle}
+    stanzas={data.stanzas}
+  >
+    {Content && <Content />}
+  </SideBySideShell>
 )}
 
 {data.format === 'video' && (
-  Content ? (
-    <VideoShell
-      title={data.title}
-      date={data.date}
-      description={data.description}
-      tags={data.tags}
-      category={data.category}
-      month={data.month}
-      videoUrl={data.videoUrl}
-      youtubeId={data.youtubeId}
-      artist={data.artist}
-      contentWarning={data.contentWarning}
-      lyrics={resolvedLyrics}
-    >
-      <Content />
-    </VideoShell>
-  ) : (
-    <VideoShell
-      title={data.title}
-      date={data.date}
-      description={data.description}
-      tags={data.tags}
-      category={data.category}
-      month={data.month}
-      videoUrl={data.videoUrl}
-      youtubeId={data.youtubeId}
-      artist={data.artist}
-      contentWarning={data.contentWarning}
-      lyrics={resolvedLyrics}
-    />
-  )
+  <VideoShell
+    {...sharedMeta}
+    hasBody={hasBody}
+    videoUrl={data.videoUrl}
+    youtubeId={data.youtubeId}
+    artist={data.artist}
+    contentWarning={data.contentWarning}
+    lyrics={resolvedLyrics}
+  >
+    {Content && <Content />}
+  </VideoShell>
 )}
