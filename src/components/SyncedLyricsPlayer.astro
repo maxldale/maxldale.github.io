@@ -378,7 +378,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
           const endRaw = lineEls[i].dataset.endTime;
           if (currentTime >= start) {
             latestStartedIdx = i;
-            if (endRaw !== undefined && currentTime <= Number(endRaw)) {
+            if (endRaw !== undefined && currentTime < Number(endRaw)) {
               nextLines.add(i);
             }
           }

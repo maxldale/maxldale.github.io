@@ -3,16 +3,16 @@
     {
       "section": "Intro",
       "time": 0.0,
-      "endTime": 0.0,
       "text": "[Instrumental]",
       "words": [
         {
           "text": "[Instrumental]",
           "type": "non-verbal",
           "time": 0.0,
-          "endTime": 0.0
+          "endTime": 16.59
         }
-      ]
+      ],
+      "endTime": 16.59
     },
     {
       "section": "Part 1: The Morning Routine",
@@ -4454,16 +4454,16 @@
     },
     {
       "time": 184.79,
-      "endTime": 184.79,
       "text": "[Shot, shot]",
       "words": [
         {
           "text": "[Shot, shot]",
           "type": "non-verbal",
           "time": 184.79,
-          "endTime": 184.79
+          "endTime": 184.98
         }
-      ]
+      ],
+      "endTime": 184.98
     },
     {
       "section": "Part 5: The Reveal",
@@ -4504,8 +4504,7 @@
         {
           "text": "[Shot]",
           "type": "non-verbal",
-          "time": 187.01,
-          "endTime": 187.01
+          "time": 187.01
         },
         {
           "text": "Cashier",
@@ -5619,7 +5618,6 @@
     },
     {
       "time": 224.01,
-      "endTime": 236.75,
       "text": "[Gunshot]",
       "words": [
         {
@@ -5628,11 +5626,11 @@
           "time": 224.01,
           "endTime": 236.75
         }
-      ]
+      ],
+      "endTime": 236.75
     },
     {
       "time": 236.75,
-      "endTime": 245.01,
       "text": "[Muffled shots]",
       "words": [
         {
@@ -5641,11 +5639,11 @@
           "time": 236.75,
           "endTime": 245.01
         }
-      ]
+      ],
+      "endTime": 245.01
     },
     {
       "time": 245.01,
-      "endTime": 254.16,
       "text": "[Instrumental]",
       "words": [
         {
@@ -5654,7 +5652,8 @@
           "time": 245.01,
           "endTime": 254.16
         }
-      ]
+      ],
+      "endTime": 254.16
     },
     {
       "section": "Outro: The 911 Call",
@@ -6487,14 +6486,12 @@
     },
     {
       "time": 285.06,
-      "endTime": 285.06,
       "text": "[Sirens approach]",
       "words": [
         {
           "text": "[Sirens approach]",
           "type": "non-verbal",
-          "time": 285.06,
-          "endTime": 285.06
+          "time": 285.06
         }
       ]
     }
