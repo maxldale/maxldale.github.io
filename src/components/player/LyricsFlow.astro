@@ -152,7 +152,7 @@ const lineSectionIndices = lyrics.map((line) => {
             data-end-time={line.endTime}
             data-accent={isBeatAccent ? 'true' : undefined}
             class:list={[
-              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-300 hover:bg-zinc-800/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed transition-colors duration-300 hover:bg-zinc-800/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
               line.overlap && !isBeatAccent && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',
               isBeatAccent && 'ml-4 w-[calc(100%-1rem)]',
             ]}

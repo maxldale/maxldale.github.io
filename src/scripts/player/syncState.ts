@@ -68,6 +68,18 @@ function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
 }
 
+function computeLingerGlow(elapsedTail: number, tailSec: number, defaultPower: number): number {
+  const u = clamp01(elapsedTail / Math.max(0.05, tailSec));
+  if (tailSec >= HEAVY_LINGER_SEC) {
+    // Hold weighty lingers near full glow for the first 25%, then cool slowly like an ember
+    const plateau = 0.25;
+    if (u <= plateau) return 1 - (u / plateau) * 0.1;
+    const coolU = (u - plateau) / (1 - plateau);
+    return 0.9 * Math.pow(1 - coolU, 1.25);
+  }
+  return Math.pow(1 - u, defaultPower);
+}
+
 function clearGroupVisuals(group: IndexedGroupEl): void {
   if (group.lastState !== '') {
     group.el.removeAttribute('data-group-state');
@@ -235,15 +247,19 @@ export function createSyncHighlighter(
 
       const emphasis = wordEl.dataset.emphasis;
       const groupId = wordEl.dataset.group || undefined;
+      const rawLinger = wordEl.dataset.linger !== undefined ? Number(wordEl.dataset.linger) : 0;
+      const linger = Number.isFinite(rawLinger) && rawLinger > 0 ? rawLinger : 0;
 
-      // Mundane low/normal-energy words stay calm ivory; warmth rises for strong, grouped, or intense peaks
+      // Mundane low/normal-energy words stay calm ivory; warmth rises for strong, heavy linger, grouped, or intense peaks
       let warmth = 0;
-      if (emphasis === 'strong' || isAccent) {
+      if (emphasis === 'strong' || isAccent || linger >= HEAVY_LINGER_SEC) {
         warmth = 1;
       } else if (emphasis === 'muted') {
         warmth = 0;
       } else if (groupId) {
-        warmth = Math.max(0.55, clamp01((energy - 0.45) / 0.5));
+        warmth = Math.max(0.72, clamp01((energy - 0.35) / 0.5));
+      } else if (linger >= 0.5) {
+        warmth = 0.7;
       } else if (energy >= WARMTH_ENERGY_THRESHOLD) {
         warmth = clamp01((energy - WARMTH_ENERGY_THRESHOLD) / (1 - WARMTH_ENERGY_THRESHOLD)) * 0.72;
       }
@@ -264,9 +280,6 @@ export function createSyncHighlighter(
 
       const decayPower =
         motion === 'staccato' ? 2.1 : emphasis === 'muted' ? 1.3 : 1.6;
-
-      const rawLinger = wordEl.dataset.linger !== undefined ? Number(wordEl.dataset.linger) : 0;
-      const linger = Number.isFinite(rawLinger) && rawLinger > 0 ? rawLinger : 0;
 
       if (groupId) {
         const existing = globalGroups.get(groupId);
@@ -474,9 +487,7 @@ export function createSyncHighlighter(
           const progress = clamp01((currentTime - groupWin.start) / groupDur);
           applyGroupVisuals(grp, 'active', 0.45 + 0.55 * attack, progress);
         } else if (currentTime < groupWin.end + groupTail) {
-          const fadeU = (currentTime - groupWin.end) / groupTail;
-          const gPower = groupTail >= HEAVY_LINGER_SEC ? 1.15 : 1.45;
-          const glow = Math.pow(1 - clamp01(fadeU), gPower);
+          const glow = computeLingerGlow(currentTime - groupWin.end, groupTail, 1.4);
           applyGroupVisuals(grp, 'lingering', glow, 1);
         } else {
           clearGroupVisuals(grp);
@@ -502,11 +513,9 @@ export function createSyncHighlighter(
             applyWordVisuals(word, 'active', 0.4 + 0.6 * attack, wordProg, punch);
           } else if (currentTime < groupWin.end + groupTail) {
             if (currentTime <= groupWin.end) {
-              applyWordVisuals(word, 'lingering', 0.82, 1, punch);
+              applyWordVisuals(word, 'lingering', 0.9, 1, punch);
             } else {
-              const fadeU = (currentTime - groupWin.end) / groupTail;
-              const power = groupTail >= HEAVY_LINGER_SEC ? 1.15 : word.decayPower;
-              const glow = Math.pow(1 - clamp01(fadeU), power);
+              const glow = computeLingerGlow(currentTime - groupWin.end, groupTail, word.decayPower);
               applyWordVisuals(word, 'lingering', glow, 1, 0);
             }
           } else {
@@ -530,9 +539,7 @@ export function createSyncHighlighter(
           const glow = isStaccato ? 0.55 + 0.45 * attack : 0.35 + 0.65 * attack;
           applyWordVisuals(word, 'active', glow, progress, punch);
         } else if (currentTime < word.end + tailSec) {
-          const fadeU = (currentTime - word.end) / tailSec;
-          const power = tailSec >= HEAVY_LINGER_SEC ? 1.15 : word.decayPower;
-          const glow = Math.pow(1 - clamp01(fadeU), power);
+          const glow = computeLingerGlow(currentTime - word.end, tailSec, word.decayPower);
           applyWordVisuals(word, 'lingering', glow, 1, punch);
         } else {
           applyWordVisuals(word, 'spoken', 0, 1, 0);
