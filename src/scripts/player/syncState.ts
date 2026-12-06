@@ -1,16 +1,20 @@
+import { clearLineCueFx, updateCueFxWord } from './syncCueFx';
 import { deactivateLine, syncLineBeatPulse } from './syncDom';
 import { updateGroupVisuals, updateWordVisuals } from './syncEnvelope';
 import { indexLyrics } from './syncIndex';
 import { getGroupTailSec } from './syncTiming';
 import type { SyncHighlighter } from './syncTypes';
+import { createViewportFxController } from './syncViewportFx';
 
 export type { SyncHighlighter } from './syncTypes';
 
 export function createSyncHighlighter(
   lineEls: HTMLElement[],
   wordEls: HTMLElement[],
+  viewportFxOverlay: HTMLElement | null = null,
 ): SyncHighlighter {
   const { lines, globalGroups } = indexLyrics(lineEls, wordEls);
+  const viewportFx = createViewportFxController(viewportFxOverlay);
   let primaryLineIdx = -1;
   const activeLines = new Set<number>();
 
@@ -39,6 +43,7 @@ export function createSyncHighlighter(
 
     for (const prevIdx of activeLines) {
       if (!nextLines.has(prevIdx)) {
+        clearLineCueFx(lines[prevIdx]);
         deactivateLine(lines[prevIdx]);
         activeLines.delete(prevIdx);
       }
@@ -59,11 +64,7 @@ export function createSyncHighlighter(
     }
 
     const nextPrimaryIdx =
-      latestNonAccentStartedIdx >= 0
-        ? latestNonAccentStartedIdx
-        : nextLines.size > 0
-          ? Math.max(...nextLines)
-          : -1;
+      latestNonAccentStartedIdx >= 0 ? latestNonAccentStartedIdx : nextLines.size > 0 ? Math.max(...nextLines) : -1;
     const lineChanged = nextPrimaryIdx !== primaryLineIdx;
     primaryLineIdx = nextPrimaryIdx;
 
@@ -84,11 +85,13 @@ export function createSyncHighlighter(
         updateGroupVisuals(grp, globalGroups.get(grp.groupId), currentTime);
       }
       for (const word of line.words) {
+        if (updateCueFxWord(line, word, currentTime)) continue;
         const gw = word.groupId ? globalGroups.get(word.groupId) : undefined;
         updateWordVisuals(word, line.isAccent, gw, currentTime);
       }
     }
 
+    viewportFx.update(lines, nextLines, currentTime);
     return { primaryLineIdx, lineChanged };
   };
 

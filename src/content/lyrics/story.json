@@ -5599,15 +5599,20 @@
       ]
     },
     {
-      "time": 184.05,
+      "time": 184.1,
       "endTime": 185.0,
       "text": "[Shot, shot]",
       "words": [
         {
           "text": "[Shot, shot]",
           "type": "non-verbal",
-          "time": 184.05,
-          "endTime": 185.0
+          "time": 184.1,
+          "endTime": 185.0,
+          "fx": "recoil",
+          "hits": [
+            184.1,
+            184.4
+          ]
         }
       ]
     },
@@ -5671,7 +5676,12 @@
           "text": "[Shot]",
           "type": "non-verbal",
           "time": 186.1,
-          "endTime": 187.0
+          "endTime": 187.0,
+          "fx": "recoil",
+          "hits": [
+            186.1,
+            186.4
+          ]
         }
       ]
     },
@@ -7168,28 +7178,37 @@
       ]
     },
     {
-      "time": 224.05,
+      "time": 224.1,
       "endTime": 236.9,
       "text": "[Gunshot]",
       "words": [
         {
           "text": "[Gunshot]",
           "type": "non-verbal",
-          "time": 224.05,
-          "endTime": 236.9
+          "time": 224.1,
+          "endTime": 236.9,
+          "fx": "recoil"
         }
       ]
     },
     {
-      "time": 236.95,
+      "time": 237.0,
       "endTime": 244.5,
       "text": "[Muffled shots]",
       "words": [
         {
           "text": "[Muffled shots]",
           "type": "non-verbal",
-          "time": 236.95,
-          "endTime": 244.5
+          "time": 237.0,
+          "endTime": 244.5,
+          "fx": "recoil",
+          "hits": [
+            237.0,
+            237.6,
+            238.6,
+            239.9,
+            241.6
+          ]
         }
       ]
     },
@@ -8085,8 +8104,7 @@
           "endTime": 280.83,
           "energy": 0.2,
           "emphasis": "muted",
-          "group": "g29",
-          "linger": 0.9
+          "group": "g29"
         },
         {
           "text": ",",
@@ -8099,8 +8117,7 @@
           "endTime": 280.99,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g29",
-          "linger": 0.9
+          "group": "g29"
         },
         {
           "text": "think",
@@ -8108,8 +8125,7 @@
           "endTime": 281.13,
           "energy": 0.09,
           "emphasis": "muted",
-          "group": "g29",
-          "linger": 0.9
+          "group": "g29"
         },
         {
           "text": "they're",
@@ -8117,8 +8133,7 @@
           "endTime": 281.35,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g29",
-          "linger": 0.9
+          "group": "g29"
         },
         {
           "text": "dead",
@@ -8195,44 +8210,38 @@
         },
         {
           "text": "Everything's",
-          "time": 285.07,
-          "endTime": 285.93,
+          "time": 285.42,
+          "endTime": 285.85,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g30",
-          "linger": 0.38
+          "emphasis": "muted"
         },
         {
           "text": "going",
-          "time": 285.93,
-          "endTime": 286.1,
+          "time": 285.82,
+          "endTime": 286.05,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g30"
+          "emphasis": "muted"
         },
         {
           "text": "to",
-          "time": 286.1,
-          "endTime": 286.34,
+          "time": 286.02,
+          "endTime": 286.2,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g30"
+          "emphasis": "muted"
         },
         {
           "text": "be",
-          "time": 286.34,
-          "endTime": 286.47,
+          "time": 286.17,
+          "endTime": 286.38,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g30"
+          "emphasis": "muted"
         },
         {
           "text": "okay",
-          "time": 286.47,
-          "endTime": 287.02,
+          "time": 286.35,
+          "endTime": 286.68,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g30"
+          "emphasis": "muted"
         },
         {
           "text": ".",
@@ -8241,48 +8250,44 @@
         },
         {
           "text": "You're",
-          "time": 287.02,
-          "endTime": 287.2,
+          "time": 286.82,
+          "endTime": 287.05,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g30",
-          "linger": 0.8
+          "group": "g30"
         },
         {
           "text": "going",
-          "time": 287.2,
-          "endTime": 287.43,
+          "time": 287.02,
+          "endTime": 287.28,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g30",
-          "linger": 0.8
+          "group": "g30"
         },
         {
           "text": "to",
-          "time": 287.43,
-          "endTime": 287.64,
+          "time": 287.25,
+          "endTime": 287.48,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g30",
-          "linger": 0.8
+          "group": "g30"
         },
         {
           "text": "be",
-          "time": 287.64,
-          "endTime": 287.88,
+          "time": 287.45,
+          "endTime": 287.75,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g30",
-          "linger": 0.8
+          "group": "g30"
         },
         {
           "text": "alright",
-          "time": 287.88,
+          "time": 287.77,
           "endTime": 288.63,
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g30",
-          "linger": 3.0
+          "linger": 1.8
         },
         {
           "text": ".\"",
@@ -8292,15 +8297,18 @@
       ]
     },
     {
-      "time": 288.65,
+      "viewportFx": "itsThePolice",
+      "overlap": true,
+      "time": 284.0,
       "endTime": 295.0,
       "text": "[Sirens approach]",
       "words": [
         {
           "text": "[Sirens approach]",
           "type": "non-verbal",
-          "time": 288.65,
-          "endTime": 295.0
+          "time": 284.0,
+          "endTime": 295.0,
+          "fx": "swell"
         }
       ]
     },

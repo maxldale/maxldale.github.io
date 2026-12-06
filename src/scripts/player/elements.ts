@@ -18,6 +18,7 @@ export function queryPlayerElements(root: HTMLElement): PlayerElements {
     hasTimestamps: root.dataset.hasTimestamps === 'true',
     stickyWrapper: root.querySelector<HTMLElement>('[data-sticky-wrapper]'),
     ambientGlow: root.querySelector<HTMLElement>('[data-ambient-glow]'),
+    viewportFxOverlay: root.querySelector<HTMLElement>('[data-viewport-fx-overlay]'),
     videoContainer: root.querySelector<HTMLElement>('[data-video-container]'),
     lyricsContainer: root.querySelector<HTMLElement>('[data-lyrics-container]'),
     audioProfile: parseAudioProfile(root),

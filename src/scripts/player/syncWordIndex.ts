@@ -78,8 +78,16 @@ export function indexWord(
     }
   }
 
+  const rawFx = wordEl.dataset.fx;
+  const fx = rawFx === 'recoil' || rawFx === 'swell' ? rawFx : undefined;
+  const parsedHits = (wordEl.dataset.hits ?? '')
+    .split(',')
+    .map(Number)
+    .filter((n) => Number.isFinite(n) && n >= 0);
+  const hits = parsedHits.length > 0 ? parsedHits : [start];
+
   return {
-    el: wordEl, start, end, energy, warmth, linger, attackSec, decayPower, motion, groupId,
-    lastState: '', lastMotion: '', lastGlow: '', lastProgress: '', lastPunch: '',
+    el: wordEl, start, end, energy, warmth, linger, attackSec, decayPower, motion, groupId, fx, hits,
+    lastState: '', lastMotion: '', lastGlow: '', lastProgress: '', lastPunch: '', lastFxVal: '',
   };
 }

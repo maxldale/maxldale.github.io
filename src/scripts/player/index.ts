@@ -15,7 +15,7 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
 
   const els = queryPlayerElements(root);
   const geometry = createGeometryController(els);
-  const highlighter = createSyncHighlighter(els.lineEls, els.wordEls);
+  const highlighter = createSyncHighlighter(els.lineEls, els.wordEls, els.viewportFxOverlay);
   const clock = createSmoothClock();
   const ambient = createAmbientGlowController(els.ambientGlow, els.videoContainer, els.syncDot, els.audioProfile);
   let player: YTPlayer | undefined;

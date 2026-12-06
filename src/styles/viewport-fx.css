@@ -1,0 +1,40 @@
+@layer components {
+  /* Whole-viewport "itsThePolice" peripheral glow: atmospheric red/blue edge sweep */
+  .viewport-fx-overlay {
+    --its-the-police-level: 0;
+    --its-the-police-red: 0;
+    --its-the-police-blue: 0;
+    opacity: 0;
+    transition: opacity 420ms ease-out;
+    will-change: opacity;
+  }
+
+  .viewport-fx-overlay[data-viewport-fx='itsThePolice'] {
+    opacity: var(--its-the-police-level);
+    background:
+      radial-gradient(
+        ellipse 42% 88% at 0% 48%,
+        rgba(220, 38, 38, calc(0.22 * var(--its-the-police-red))) 0%,
+        rgba(153, 27, 27, calc(0.08 * var(--its-the-police-red))) 46%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 42% 88% at 100% 52%,
+        rgba(37, 99, 235, calc(0.24 * var(--its-the-police-blue))) 0%,
+        rgba(29, 78, 216, calc(0.09 * var(--its-the-police-blue))) 46%,
+        transparent 100%
+      );
+    box-shadow:
+      inset 18px 0 64px -22px rgba(220, 38, 38, calc(0.32 * var(--its-the-police-red))),
+      inset -18px 0 64px -22px rgba(59, 130, 246, calc(0.34 * var(--its-the-police-blue)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewport-fx-overlay[data-viewport-fx='itsThePolice'] {
+      background:
+        radial-gradient(ellipse 36% 80% at 0% 50%, rgba(220, 38, 38, 0.14) 0%, transparent 100%),
+        radial-gradient(ellipse 36% 80% at 100% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 100%);
+      box-shadow: none;
+    }
+  }
+}

@@ -23,7 +23,11 @@ const lineSectionIndices = computeLineSectionIndices(lyrics);
       const lineWords = resolveLineWords(line);
       const segments = segmentLineWords(lineWords);
       const spokenWordCount = lineWords.filter((w) => w.type !== 'punctuation').length;
-      const isBeatAccent = Boolean(line.overlap) && spokenWordCount <= 2;
+      const isBeatAccent =
+        Boolean(line.overlap) &&
+        spokenWordCount <= 2 &&
+        lineWords.every((w) => w.type !== 'non-verbal');
+      const lineFx = lineWords.find((w) => w.fx)?.fx;
 
       return (
         <div>
@@ -41,6 +45,8 @@ const lineSectionIndices = computeLineSectionIndices(lyrics);
             data-time={line.time}
             data-end-time={line.endTime}
             data-accent={isBeatAccent ? 'true' : undefined}
+            data-line-fx={lineFx}
+            data-viewport-fx={line.viewportFx}
             class:list={[
               'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed transition-colors duration-300 hover:bg-zinc-800/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
               line.overlap && !isBeatAccent && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',

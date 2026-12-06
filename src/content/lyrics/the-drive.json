@@ -516,6 +516,7 @@
     },
     {
       "section": "Chorus",
+      "viewportFx": "itsThePolice",
       "time": 49.42,
       "endTime": 54.48,
       "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
@@ -1506,6 +1507,7 @@
     },
     {
       "section": "Chorus",
+      "viewportFx": "itsThePolice",
       "time": 93.06,
       "endTime": 98.12,
       "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
@@ -1862,6 +1864,7 @@
       ]
     },
     {
+      "viewportFx": "itsThePolice",
       "time": 109.16,
       "endTime": 114.12,
       "text": "Sipping on a bottle of the cheapest tequila, oh shit the police have returned.",
@@ -3250,6 +3253,7 @@
     },
     {
       "speaker": "Driver",
+      "viewportFx": "itsThePolice",
       "time": 165.67,
       "endTime": 168.38,
       "text": "\"The jakes are getting closer and I don't know where I'm heading.\"",

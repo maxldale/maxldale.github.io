@@ -39,9 +39,10 @@ export function indexLyrics(
       lastState: '', lastGlow: '', lastProgress: '',
     }));
 
+    const viewportFx = el.dataset.viewportFx === 'itsThePolice' ? 'itsThePolice' : undefined;
     return {
       el, sectionIdx: Number(el.dataset.sectionIndex ?? 0), start: lineStart, end: lineEnd,
-      releaseEnd: lineEnd, isAccent, words, groupEls, lastBeatPulse: '', lastPhase: '',
+      releaseEnd: lineEnd, isAccent, viewportFx, words, groupEls, lastBeatPulse: '', lastPhase: '',
     };
   });
 

@@ -27,6 +27,8 @@ const { cluster, lineIndex, lineTime } = Astro.props;
           data-group={word.group}
           data-linger={word.linger}
           data-word-type={word.type}
+          data-fx={word.fx}
+          data-hits={word.hits?.join(',')}
           class="lyric-word hover:text-amber-200"
         >
           {word.text}
@@ -51,6 +53,8 @@ const { cluster, lineIndex, lineTime } = Astro.props;
         data-group={word.group}
         data-linger={word.linger}
         data-word-type={word.type}
+        data-fx={word.fx}
+        data-hits={word.hits?.join(',')}
         class="lyric-word hover:text-amber-200"
       >
         {word.text}

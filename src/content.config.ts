@@ -17,6 +17,8 @@ const lyricWordSchema = z.object({
   emphasis: z.enum(['strong', 'muted']).optional(),
   group: z.string().optional(),
   linger: z.number().min(0).optional(),
+  fx: z.enum(['recoil', 'swell']).optional(),
+  hits: z.array(z.number().min(0)).optional(),
 });
 
 const lyricLineSchema = z.object({
@@ -24,6 +26,7 @@ const lyricLineSchema = z.object({
   speaker: z.string().optional(),
   overlap: z.boolean().optional(),
   note: z.string().optional(),
+  viewportFx: z.enum(['itsThePolice']).optional(),
   time: z.number(),
   endTime: z.number().optional(),
   text: z.string().optional(),

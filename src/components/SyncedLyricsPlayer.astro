@@ -46,6 +46,11 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   </div>
 
   <LyricsFlow title={title} artist={artist} lyrics={lyrics} />
+  <div
+    data-viewport-fx-overlay
+    class="viewport-fx-overlay pointer-events-none fixed inset-0 z-40"
+    aria-hidden="true"
+  ></div>
 </div>
 
 <script>

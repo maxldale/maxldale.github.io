@@ -5,6 +5,7 @@ export interface SyncHighlighter {
 
 export type WordVisualState = 'upcoming' | 'active' | 'lingering' | 'spoken';
 export type WordMotion = 'legato' | 'staccato';
+export type CueFx = 'recoil' | 'swell';
 
 export interface GroupWindow {
   start: number;
@@ -23,11 +24,14 @@ export interface IndexedWord {
   decayPower: number;
   motion: WordMotion;
   groupId: string | undefined;
+  fx: CueFx | undefined;
+  hits: number[];
   lastState: WordVisualState | '';
   lastMotion: WordMotion | '';
   lastGlow: string;
   lastProgress: string;
   lastPunch: string;
+  lastFxVal: string;
 }
 
 export interface IndexedGroupEl {
@@ -45,6 +49,7 @@ export interface IndexedLine {
   end: number | undefined;
   releaseEnd: number | undefined;
   isAccent: boolean;
+  viewportFx: 'itsThePolice' | undefined;
   words: IndexedWord[];
   groupEls: IndexedGroupEl[];
   lastBeatPulse: string;

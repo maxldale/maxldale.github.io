@@ -9,8 +9,7 @@ export interface BadgeProps {
   customClasses: string;
 }
 
-export interface ProjectInfo {
-  id: number;
+export interface RawProjectInfoBase {
   title: string;
   synopsis: string;
   badgeProps: BadgeProps[];
@@ -18,12 +17,9 @@ export interface ProjectInfo {
   actionText: string | undefined;
   actionUrl: string | undefined;
 }
-
-export type RawProjectInfo = Omit<ProjectInfo, 'id'>;
-
-export interface ProjectProps {
-  projects: ProjectInfo[];
-}
+export type RawProjectInfo = RawProjectInfoBase;
+export interface ProjectInfo extends RawProjectInfoBase { id: number; }
+export interface ProjectProps { projects: ProjectInfo[]; }
 
 export interface HeroProps {
   imageSource: string;
@@ -64,6 +60,8 @@ export interface StanzaPair {
 }
 
 export type LyricEmphasis = 'strong' | 'muted';
+export type LyricCueFx = 'recoil' | 'swell';
+export type ViewportFx = 'itsThePolice';
 
 export interface LyricWord {
   time?: number;
@@ -75,6 +73,8 @@ export interface LyricWord {
   emphasis?: LyricEmphasis;
   group?: string;
   linger?: number;
+  fx?: LyricCueFx;
+  hits?: number[];
 }
 
 export interface LyricLine {
@@ -82,6 +82,7 @@ export interface LyricLine {
   speaker?: string;
   overlap?: boolean;
   note?: string;
+  viewportFx?: ViewportFx;
   time: number;
   endTime?: number;
   text?: string;

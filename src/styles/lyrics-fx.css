@@ -1,0 +1,74 @@
+@layer components {
+  /* Impact recoil cues (e.g. gunshots): crisp physical kickback + restrained deep-crimson flash */
+  .lyric-line[data-line-fx='recoil'] {
+    --line-recoil: 0;
+    --line-crimson: 0;
+    will-change: transform;
+  }
+
+  .lyric-line[data-line-fx='recoil'][data-active='true'] {
+    background-color: rgba(127, 29, 29, calc(0.06 + var(--line-crimson, 0) * 0.24));
+    border-left-color: rgba(220, 38, 38, calc(0.24 + var(--line-crimson, 0) * 0.72));
+    transform: translateX(calc(var(--line-recoil, 0) * -6px))
+      scale(calc(1 + var(--line-recoil, 0) * 0.014));
+  }
+
+  .lyric-word[data-fx='recoil'][data-state='active'],
+  .lyric-word[data-fx='recoil'][data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      #dc2626 calc(var(--word-glow, 0) * 82%),
+      var(--color-zinc-200)
+    );
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    transform: translate3d(
+        calc(var(--word-recoil, 0) * -4px),
+        calc(var(--word-recoil, 0) * -1.5px),
+        0
+      )
+      scale(calc(1 + var(--word-recoil, 0) * 0.065));
+    text-shadow: 0 0 calc(8px + var(--word-recoil, 0) * 16px)
+      rgba(153, 27, 27, calc(var(--word-glow, 0) * 0.85));
+    transition: none;
+  }
+
+  /* Slow-swell overlapping cues (e.g. approaching sirens): faint onset ramping smoothly into focus */
+  .lyric-line[data-line-fx='swell'] {
+    --line-swell: 0;
+    border-left-color: rgba(113, 113, 122, 0.25);
+  }
+
+  .lyric-line[data-line-fx='swell'][data-active='true'] {
+    background-color: rgba(39, 39, 42, calc(var(--line-swell, 0) * 0.22));
+    border-left-color: color-mix(
+      in srgb,
+      rgba(125, 211, 252, 0.68) calc(var(--line-swell, 0) * 100%),
+      transparent
+    );
+    opacity: calc(0.28 + var(--line-swell, 0) * 0.72);
+  }
+
+  .lyric-word[data-fx='swell'][data-state='active'],
+  .lyric-word[data-fx='swell'][data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      var(--color-sky-300) calc(var(--word-swell, 0) * 70%),
+      var(--color-zinc-400)
+    );
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    text-shadow: 0 0 calc(14px * var(--word-swell, 0))
+      rgba(125, 211, 252, calc(var(--word-swell, 0) * 0.45));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyric-line[data-line-fx='recoil'][data-active='true'],
+    .lyric-word[data-fx='recoil'][data-state='active'],
+    .lyric-word[data-fx='recoil'][data-state='lingering'] {
+      transform: none !important;
+    }
+  }
+}

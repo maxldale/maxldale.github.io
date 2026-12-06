@@ -5,6 +5,8 @@
 @import "./lyrics-line.css";
 @import "./lyrics-word.css";
 @import "./lyrics-group.css";
+@import "./lyrics-fx.css";
+@import "./viewport-fx.css";
 
 html {
   scrollbar-gutter: stable;

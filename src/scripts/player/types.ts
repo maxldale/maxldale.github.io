@@ -41,6 +41,7 @@ export interface PlayerElements {
   hasTimestamps: boolean;
   stickyWrapper: HTMLElement | null;
   ambientGlow: HTMLElement | null;
+  viewportFxOverlay: HTMLElement | null;
   videoContainer: HTMLElement | null;
   lyricsContainer: HTMLElement | null;
   audioProfile: LyricsAudioProfile | undefined;
