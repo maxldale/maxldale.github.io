@@ -38,63 +38,6 @@ const siteKey = "0x4AAAAAAGZh1HktSNegevw4";
   </aside>
 </section>
 
-<style is:global>
-  #highlight-action {
-    position: fixed;
-    z-index: 10;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: calc(100% - 1rem);
-    background: #27272a;
-    border: 1px solid #a1a1aa;
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.8rem;
-    text-align: center;
-  }
-  @media (pointer: coarse) {
-    #highlight-action {
-      top: max(1rem, env(safe-area-inset-top));
-      bottom: auto;
-    }
-  }
-  #essay-highlights button {
-    text-decoration: underline;
-  }
-  #essay-highlights li {
-    margin-top: 0.4rem;
-  }
-  ::highlight(resonated-mine) {
-    background: #a16207;
-    color: #fff;
-  }
-  ::highlight(resonated-1) {
-    background: #302650;
-    color: #fff;
-  }
-  ::highlight(resonated-2) {
-    background: #483575;
-    color: #fff;
-  }
-  ::highlight(resonated-3) {
-    background: #60449a;
-    color: #fff;
-  }
-  ::highlight(resonated-4) {
-    background: #7652b3;
-    color: #fff;
-  }
-  ::highlight(resonated-passage) {
-    background: #5b21b6;
-    color: #fff;
-  }
-  ::highlight(resonated-my-passage) {
-    background: #fbbf24;
-    color: #211504;
-  }
-</style>
-
 <script
   is:inline
   src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"

@@ -1,0 +1,81 @@
+@layer components {
+  /* Ambient TV Backlight (Spectrum-Reactive, Smoothed) */
+  .ambient-backlight {
+    --spec-bass: 0.14;
+    --spec-mid: 0.1;
+    --spec-high: 0.08;
+    --beat-pulse: 0;
+    --ambient-active: 0.32;
+    overflow: visible;
+    opacity: calc(0.28 + var(--ambient-active) * 0.72);
+    transition: opacity 500ms ease;
+    will-change: opacity;
+  }
+
+  .ambient-lobe {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(44px);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  .ambient-lobe--bass {
+    inset: 14% 12% -10% 12%;
+    background: radial-gradient(
+      ellipse at 50% 62%,
+      rgba(245, 158, 11, 0.52) 0%,
+      rgba(217, 119, 6, 0.24) 48%,
+      transparent 76%
+    );
+    opacity: calc(0.18 + var(--spec-bass) * 0.62 + var(--beat-pulse) * 0.14);
+    transform: scale(calc(0.95 + var(--spec-bass) * 0.12 + var(--beat-pulse) * 0.03));
+  }
+
+  .ambient-lobe--mid {
+    inset: -6% 24% 10% -6%;
+    background: radial-gradient(
+      ellipse at 32% 44%,
+      rgba(251, 191, 36, 0.34) 0%,
+      rgba(244, 114, 182, 0.14) 52%,
+      transparent 78%
+    );
+    opacity: calc(0.12 + var(--spec-mid) * 0.56);
+    transform: scale(calc(0.94 + var(--spec-mid) * 0.11));
+  }
+
+  .ambient-lobe--high {
+    inset: -8% -6% 18% 28%;
+    background: radial-gradient(
+      ellipse at 70% 34%,
+      rgba(125, 211, 252, 0.3) 0%,
+      rgba(99, 102, 241, 0.14) 52%,
+      transparent 78%
+    );
+    opacity: calc(0.1 + var(--spec-high) * 0.48);
+    transform: scale(calc(0.94 + var(--spec-high) * 0.1));
+  }
+
+  .ambient-video-frame {
+    box-shadow:
+      0 20px 50px -15px rgba(0, 0, 0, 0.85),
+      0 0 calc(26px + var(--spec-bass, 0.1) * 28px)
+        rgba(245, 158, 11, calc(0.05 + var(--spec-bass, 0.1) * 0.13 + var(--beat-pulse, 0) * 0.04));
+  }
+
+  .sync-beat-dot {
+    --beat-pulse: 0;
+    transform: scale(calc(1 + var(--beat-pulse, 0) * 0.35));
+    box-shadow: 0 0 calc(var(--beat-pulse, 0) * 8px)
+      rgba(52, 211, 153, calc(var(--beat-pulse, 0) * 0.65));
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-lobe,
+    .sync-beat-dot {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}

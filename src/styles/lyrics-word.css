@@ -1,0 +1,93 @@
+@layer components {
+  .lyric-word {
+    --word-glow: 0;
+    --word-progress: 0%;
+    --word-energy: 0.5;
+    --word-warmth: 0;
+    --word-punch: 0;
+    position: relative;
+    display: inline-block;
+    transition: text-shadow 260ms ease-out, transform 160ms ease-out;
+  }
+
+  .lyric-line[data-active='true'] .lyric-word[data-state='spoken'] {
+    color: var(--color-zinc-200);
+  }
+
+  .lyric-word[data-state='active'][data-motion='legato'] {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-amber-300) calc(var(--word-warmth) * 92%), #ffffff) 0%,
+      color-mix(in srgb, var(--color-amber-200) calc(var(--word-warmth) * 95%), #ffffff)
+        calc(var(--word-progress) - 16%),
+      var(--color-zinc-400) var(--word-progress),
+      var(--color-zinc-400) 100%
+    );
+  }
+
+  .lyric-word[data-state='lingering'][data-motion='legato'] {
+    color: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--color-amber-300) calc(var(--word-warmth) * 95%), #ffffff)
+        calc(var(--word-glow) * 100%),
+      var(--color-zinc-200)
+    );
+    text-shadow: 0 0 calc(16px * var(--word-warmth))
+      rgba(251, 191, 36, calc(var(--word-glow) * var(--word-warmth) * 0.56));
+  }
+
+  .lyric-word[data-state='active'][data-motion='staccato'],
+  .lyric-word[data-state='lingering'][data-motion='staccato'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-300) calc(var(--word-glow) * 100%),
+      var(--color-zinc-200)
+    );
+    transform: translateY(calc(var(--word-punch) * -0.75px));
+    text-shadow: 0 0 calc(12px + var(--word-punch) * 10px)
+      rgba(251, 191, 36, calc(var(--word-glow) * (0.45 + var(--word-punch) * 0.3)));
+  }
+
+  .lyric-word[data-emphasis='strong'] {
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+
+  .lyric-word[data-emphasis='muted'] {
+    font-style: italic;
+  }
+
+  .lyric-word[data-emphasis='muted'][data-state='active'][data-motion='legato'] {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-sky-300) 0%,
+      var(--color-sky-200) calc(var(--word-progress) - 16%),
+      var(--color-zinc-400) var(--word-progress),
+      var(--color-zinc-400) 100%
+    );
+  }
+
+  .lyric-word[data-emphasis='muted'][data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      var(--color-sky-300) calc(var(--word-glow) * 95%),
+      var(--color-zinc-200)
+    );
+    text-shadow: 0 0 16px rgba(125, 211, 252, calc(var(--word-glow) * 0.5));
+  }
+
+  .lyric-line[data-active='true'] .lyric-word[data-emphasis='muted'][data-state='spoken'] {
+    color: var(--color-zinc-200);
+  }
+
+  .lyric-word[data-word-type='non-verbal'] {
+    font-style: italic;
+    font-size: 0.94em;
+  }
+}

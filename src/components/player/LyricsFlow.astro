@@ -1,6 +1,7 @@
 ---
-import type { LyricEmphasis, LyricLine, LyricWord } from '../../types';
-import { resolveLineWords } from '../../utils';
+import type { LyricLine } from '../../types';
+import { computeLineSectionIndices, resolveLineWords, segmentLineWords } from '../../utils';
+import LyricCluster from './LyricCluster.astro';
 
 interface Props {
   title: string;
@@ -8,119 +9,8 @@ interface Props {
   lyrics: LyricLine[];
 }
 
-interface IndexedWordToken {
-  word: LyricWord;
-  wordIdx: number;
-}
-
-interface WordCluster {
-  items: IndexedWordToken[];
-  spaceBefore: boolean;
-}
-
-type LineSegment =
-  | { kind: 'cluster'; cluster: WordCluster }
-  | {
-      kind: 'group';
-      groupId: string;
-      emphasis?: LyricEmphasis;
-      clusters: WordCluster[];
-      spaceBefore: boolean;
-    };
-
-/**
- * Binds each word together with its attached leading/trailing punctuation (`spaceBefore === false`)
- * so the browser can never break a line between a word and its `,`, `.`, `?"`, `!"`, or `"`.
- */
-function buildWordClusters(items: IndexedWordToken[]): WordCluster[] {
-  const clusters: WordCluster[] = [];
-
-  for (const item of items) {
-    const prevCluster = clusters[clusters.length - 1];
-    const prevTok = prevCluster?.items[prevCluster.items.length - 1]?.word;
-    const attachesToPrev = Boolean(prevCluster) && item.word.spaceBefore === false;
-    // Allow optional wrap right AFTER an em-dash joining two words (`estate—I`),
-    // while keeping the dash glued to the preceding word
-    const afterEmDashWordBreak =
-      attachesToPrev && prevTok?.text === '—' && item.word.type === 'word';
-
-    if (attachesToPrev && !afterEmDashWordBreak) {
-      prevCluster.items.push(item);
-    } else {
-      clusters.push({
-        items: [item],
-        spaceBefore: item.wordIdx > 0 && item.word.spaceBefore !== false,
-      });
-    }
-  }
-
-  return clusters;
-}
-
-function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
-  const indexed: IndexedWordToken[] = lineWords.map((word, wordIdx) => ({ word, wordIdx }));
-  const allClusters = buildWordClusters(indexed);
-  const segments: LineSegment[] = [];
-
-  let i = 0;
-  while (i < allClusters.length) {
-    const first = allClusters[i];
-    const groupId = first.items.find((it) => it.word.group)?.word.group;
-    if (!groupId) {
-      segments.push({ kind: 'cluster', cluster: first });
-      i += 1;
-      continue;
-    }
-
-    const clusters: WordCluster[] = [];
-    let groupEmphasis: LyricEmphasis | undefined;
-
-    while (i < allClusters.length) {
-      const c = allClusters[i];
-      const hasSameGroup = c.items.some((it) => it.word.group === groupId);
-      if (hasSameGroup) {
-        clusters.push(c);
-        for (const it of c.items) {
-          if (it.word.emphasis === 'strong') groupEmphasis = 'strong';
-          else if (!groupEmphasis && it.word.emphasis) groupEmphasis = it.word.emphasis;
-        }
-        i += 1;
-        continue;
-      }
-      // Include pure-punctuation cluster bridging two tokens in the same group
-      const isPurePunct = c.items.every((it) => it.word.type === 'punctuation');
-      const nextHasSameGroup =
-        i + 1 < allClusters.length &&
-        allClusters[i + 1].items.some((it) => it.word.group === groupId);
-      if (isPurePunct && nextHasSameGroup) {
-        clusters.push(c);
-        i += 1;
-        continue;
-      }
-      break;
-    }
-
-    segments.push({
-      kind: 'group',
-      groupId,
-      emphasis: groupEmphasis,
-      clusters,
-      spaceBefore: clusters[0].spaceBefore,
-    });
-  }
-
-  return segments;
-}
-
 const { title, artist, lyrics } = Astro.props;
-
-let currentSectionIdx = -1;
-const lineSectionIndices = lyrics.map((line) => {
-  if (line.section || currentSectionIdx < 0) {
-    currentSectionIdx += 1;
-  }
-  return currentSectionIdx;
-});
+const lineSectionIndices = computeLineSectionIndices(lyrics);
 ---
 
 <div
@@ -162,65 +52,13 @@ const lineSectionIndices = lyrics.map((line) => {
                 {line.speaker}
               </span>
             )}
-            {segments.map((seg) => {
-              if (seg.kind === 'cluster') {
-                const { cluster } = seg;
-                return (
-                  <>
-                    {cluster.spaceBefore ? ' ' : ''}
-                    {cluster.items.length > 1 ? (
-                      <span class="whitespace-nowrap">
-                        {cluster.items.map(({ word, wordIdx }) =>
-                          word.type === 'punctuation' ? (
-                            <span class="lyric-punct select-text">{word.text}</span>
-                          ) : (
-                            <span
-                              data-lyric-word
-                              data-line-index={idx}
-                              data-word-index={wordIdx}
-                              data-time={word.time ?? line.time}
-                              data-end-time={word.endTime}
-                              data-energy={word.energy}
-                              data-emphasis={word.emphasis}
-                              data-group={word.group}
-                              data-linger={word.linger}
-                              data-word-type={word.type}
-                              class="lyric-word hover:text-amber-200"
-                            >
-                              {word.text}
-                            </span>
-                          ),
-                        )}
-                      </span>
-                    ) : (
-                      (() => {
-                        const { word, wordIdx } = cluster.items[0];
-                        return word.type === 'punctuation' ? (
-                          <span class="lyric-punct select-text">{word.text}</span>
-                        ) : (
-                          <span
-                            data-lyric-word
-                            data-line-index={idx}
-                            data-word-index={wordIdx}
-                            data-time={word.time ?? line.time}
-                            data-end-time={word.endTime}
-                            data-energy={word.energy}
-                            data-emphasis={word.emphasis}
-                            data-group={word.group}
-                            data-linger={word.linger}
-                            data-word-type={word.type}
-                            class="lyric-word hover:text-amber-200"
-                          >
-                            {word.text}
-                          </span>
-                        );
-                      })()
-                    )}
-                  </>
-                );
-              }
-
-              return (
+            {segments.map((seg) =>
+              seg.kind === 'cluster' ? (
+                <>
+                  {seg.cluster.spaceBefore ? ' ' : ''}
+                  <LyricCluster cluster={seg.cluster} lineIndex={idx} lineTime={line.time} />
+                </>
+              ) : (
                 <>
                   {seg.spaceBefore ? ' ' : ''}
                   <span
@@ -232,60 +70,13 @@ const lineSectionIndices = lyrics.map((line) => {
                     {seg.clusters.map((cluster, cIdx) => (
                       <>
                         {cIdx > 0 && cluster.spaceBefore ? ' ' : ''}
-                        {cluster.items.length > 1 ? (
-                          <span class="whitespace-nowrap">
-                            {cluster.items.map(({ word, wordIdx }) =>
-                              word.type === 'punctuation' ? (
-                                <span class="lyric-punct select-text">{word.text}</span>
-                              ) : (
-                                <span
-                                  data-lyric-word
-                                  data-line-index={idx}
-                                  data-word-index={wordIdx}
-                                  data-time={word.time ?? line.time}
-                                  data-end-time={word.endTime}
-                                  data-energy={word.energy}
-                                  data-emphasis={word.emphasis}
-                                  data-group={word.group}
-                                  data-linger={word.linger}
-                                  data-word-type={word.type}
-                                  class="lyric-word hover:text-amber-200"
-                                >
-                                  {word.text}
-                                </span>
-                              ),
-                            )}
-                          </span>
-                        ) : (
-                          (() => {
-                            const { word, wordIdx } = cluster.items[0];
-                            return word.type === 'punctuation' ? (
-                              <span class="lyric-punct select-text">{word.text}</span>
-                            ) : (
-                              <span
-                                data-lyric-word
-                                data-line-index={idx}
-                                data-word-index={wordIdx}
-                                data-time={word.time ?? line.time}
-                                data-end-time={word.endTime}
-                                data-energy={word.energy}
-                                data-emphasis={word.emphasis}
-                                data-group={word.group}
-                                data-linger={word.linger}
-                                data-word-type={word.type}
-                                class="lyric-word hover:text-amber-200"
-                              >
-                                {word.text}
-                              </span>
-                            );
-                          })()
-                        )}
+                        <LyricCluster cluster={cluster} lineIndex={idx} lineTime={line.time} />
                       </>
                     ))}
                   </span>
                 </>
-              );
-            })}
+              ),
+            )}
           </div>
         </div>
       );

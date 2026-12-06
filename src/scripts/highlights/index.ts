@@ -1,18 +1,13 @@
 import { createHighlightsApi } from './api';
 import { createHighlightsAuth } from './auth';
 import { buildParagraphIndex } from './domRanges';
+import { errorMessage, queryHighlightElements, readConfiguration } from './elements';
 import { createHighlightsRenderer } from './renderer';
-import {
-  errorMessage,
-  queryHighlightElements,
-  readConfiguration,
-  type HighlightsWindow,
-  type SavedHighlight,
-} from './types';
+import { bindSelectionCapture } from './selection';
+import type { HighlightsWindow } from './types';
 
 export async function initEssayHighlights(): Promise<void> {
-  const browserWindow = window as HighlightsWindow;
-  const { supabase } = browserWindow;
+  const { supabase } = window as HighlightsWindow;
   const panel = document.querySelector('#essay-highlights');
   const article = document.querySelector('.essay-body');
 
@@ -34,14 +29,7 @@ export async function initEssayHighlights(): Promise<void> {
   const index = await buildParagraphIndex(article);
   const renderer = createHighlightsRenderer(els, index, window.CSS.highlights);
 
-  let pending: SavedHighlight | undefined;
-  let busy = false;
   let heatRequest = 0;
-
-  const clearPendingSelection = () => {
-    pending = undefined;
-    els.action.hidden = true;
-  };
 
   const loadHeat = async () => {
     const version = ++heatRequest;
@@ -75,81 +63,28 @@ export async function initEssayHighlights(): Promise<void> {
     });
   };
 
-  document.addEventListener('selectionchange', () => {
-    if (busy) return;
-    const selection = window.getSelection();
-    if (!selection?.rangeCount || selection.isCollapsed) return;
-
-    const range = selection.getRangeAt(0);
-    pending = undefined;
-
-    if (article.contains(range.startContainer) && article.contains(range.endContainer)) {
-      const parts = index.selectionParts(range);
-      if (parts.length > 0) {
-        pending = { id: crypto.randomUUID(), parts };
-        els.save.textContent = 'This resonated';
-      }
-    }
-
-    els.action.hidden = !pending;
-  });
-
-  document.addEventListener('pointerdown', (event) => {
-    if (!busy && event.target instanceof Node && !els.action.contains(event.target)) {
-      clearPendingSelection();
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !busy) {
-      clearPendingSelection();
-    }
-  });
-
-  els.save.onpointerdown = (event) => {
-    if (event.pointerType === 'mouse') event.preventDefault();
-  };
-
-  els.save.onclick = async () => {
-    if (!pending || busy) return;
-
-    const selection = pending;
-    busy = els.save.disabled = true;
-    els.save.textContent = 'Saving…';
-    els.status.textContent = '';
-    els.saveError.textContent = '';
-
-    try {
+  bindSelectionCapture({
+    els,
+    article,
+    index,
+    onSaveSelection: async (selection) => {
       const token = await auth.getOrCreateToken();
       await api.saveHighlight(selection, token);
-      clearPendingSelection();
-      window.getSelection()?.removeAllRanges();
       els.status.textContent = 'Highlight saved.';
       await Promise.allSettled([
         loadMine(token),
         ...(els.show.checked ? [loadHeat()] : []),
       ]);
-    } catch (error) {
-      const message = errorMessage(error);
-      els.saveError.textContent = message;
-      console.warn('[Essay highlights] Save failed:', message);
-      els.save.textContent = 'Try again';
-    } finally {
-      auth.cleanupWidget();
-      busy = els.save.disabled = false;
-      if (!pending) els.save.textContent = 'This resonated';
-    }
-  };
+    },
+    onAfterSaveAttempt: () => auth.cleanupWidget(),
+  });
 
   els.show.onchange = () => void loadHeat();
 
   try {
     const token = await auth.getExistingToken();
-    if (token) {
-      await loadMine(token);
-    } else {
-      renderer.placePanel(false);
-    }
+    if (token) await loadMine(token);
+    else renderer.placePanel(false);
   } catch (error) {
     renderer.placePanel(false);
     els.status.textContent = errorMessage(error);

@@ -1,4 +1,5 @@
 import { isRange, type ParagraphIndex } from './domRanges';
+import { heatBinForVotes, jumpToPassage, placeHighlightPanel } from './passageJump';
 import type { HighlightElements, ReaderPassage, SavedHighlight } from './types';
 
 export interface HighlightsRenderer {
@@ -12,58 +13,13 @@ export interface HighlightsRenderer {
   renderHeat: (rows: ReaderPassage[]) => void;
 }
 
-function heatBinForVotes(votes: number): number {
-  if (votes >= 10) return 3;
-  if (votes >= 5) return 2;
-  if (votes >= 2) return 1;
-  return 0;
-}
-
 export function createHighlightsRenderer(
   els: HighlightElements,
   index: ParagraphIndex,
   registry: HighlightRegistry,
 ): HighlightsRenderer {
-  const { panel, article, readingCue, intro, counts, mine, status, mineList, readerList } = els;
-
-  const jumpToPassage = (ranges: Range[], personal = false) => {
-    const rects = ranges.flatMap((range) => Array.from(range.getClientRects()));
-    if (!rects.length) return;
-
-    const passage = new Highlight(...ranges);
-    registry.delete('resonated-passage');
-    registry.delete('resonated-my-passage');
-
-    passage.priority = personal ? 2 : 0;
-    registry.set(personal ? 'resonated-my-passage' : 'resonated-passage', passage);
-
-    const top = Math.min(...rects.map((rect) => rect.top));
-    const bottom = Math.max(...rects.map((rect) => rect.bottom));
-    window.scrollTo({
-      top: window.scrollY + (top + bottom - window.innerHeight) / 2,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
-    });
-  };
-
-  const placePanel = (hasPersonalHighlights: boolean) => {
-    const before = article.getBoundingClientRect();
-    readingCue.hidden = hasPersonalHighlights;
-    intro.hidden = hasPersonalHighlights;
-
-    if (hasPersonalHighlights) {
-      if (article.previousElementSibling !== panel) article.before(panel);
-    } else if (article.nextElementSibling !== panel) {
-      article.after(panel);
-    }
-
-    if (before.top < 0 && before.bottom > 0) {
-      const offset = article.getBoundingClientRect().top - before.top;
-      if (offset) window.scrollBy({ top: offset, behavior: 'instant' });
-    }
-  };
-
+  const { counts, mine, status, mineList, readerList } = els;
+  const placePanel = (hasPersonal: boolean) => placeHighlightPanel(els, hasPersonal);
   const clearPersonalJump = () => {
     registry.delete('resonated-my-passage');
   };
@@ -71,9 +27,7 @@ export function createHighlightsRenderer(
   const clearHeat = () => {
     counts.hidden = true;
     registry.delete('resonated-passage');
-    for (let level = 1; level <= 4; level++) {
-      registry.delete(`resonated-${level}`);
-    }
+    for (let level = 1; level <= 4; level++) registry.delete(`resonated-${level}`);
   };
 
   const renderMine = (
@@ -101,12 +55,11 @@ export function createHighlightsRenderer(
         const jump = document.createElement('button');
         jump.type = 'button';
         jump.textContent = quote;
-        jump.onclick = () => jumpToPassage(validRanges, true);
+        jump.onclick = () => jumpToPassage(registry, validRanges, true);
         item.append(jump, ' ', remove);
       } else {
         item.append(`${quote} `, remove);
       }
-
       mineList.append(item);
     }
 
@@ -136,7 +89,7 @@ export function createHighlightsRenderer(
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = `${votes} ${votes === 1 ? 'reader' : 'readers'} · ${quote}`;
-      button.onclick = () => jumpToPassage(validRanges);
+      button.onclick = () => jumpToPassage(registry, validRanges);
       item.append(button);
       readerList.append(item);
     }

@@ -1,0 +1,66 @@
+@layer components {
+  /* Complete-thought phrase sweep (`{...}`): continuous hairline progress trace */
+  .lyric-group {
+    --group-glow: 0;
+    --group-progress: 0%;
+    padding-bottom: 0.08em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1.5px;
+    transition: color 140ms ease;
+  }
+
+  .lyric-group[data-group-state='active'],
+  .lyric-group[data-group-state='lingering'] {
+    background-image: linear-gradient(
+      90deg,
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.68)) 0%,
+      rgba(252, 211, 77, calc(var(--group-glow) * 0.78)) var(--group-progress),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.14)) calc(var(--group-progress) + 10%),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.14)) 100%
+    );
+  }
+
+  .lyric-group[data-group-state='active'] .lyric-punct,
+  .lyric-group[data-group-state='lingering'] .lyric-punct {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--group-glow) * 72%),
+      var(--color-zinc-200)
+    );
+  }
+
+  .lyric-group[data-group-emphasis='strong'][data-group-state='active'],
+  .lyric-group[data-group-emphasis='strong'][data-group-state='lingering'] {
+    background-size: 100% 2px;
+    background-image: linear-gradient(
+      90deg,
+      rgba(252, 211, 77, calc(var(--group-glow) * 0.92)) 0%,
+      rgba(254, 240, 138, calc(var(--group-glow) * 0.96)) var(--group-progress),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.22)) calc(var(--group-progress) + 8%),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.22)) 100%
+    );
+  }
+
+  .lyric-group[data-group-emphasis='muted'][data-group-state='active'],
+  .lyric-group[data-group-emphasis='muted'][data-group-state='lingering'] {
+    background-image: linear-gradient(
+      90deg,
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.56)) 0%,
+      rgba(186, 230, 253, calc(var(--group-glow) * 0.62)) var(--group-progress),
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.12)) calc(var(--group-progress) + 12%),
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.12)) 100%
+    );
+  }
+
+  .lyric-group[data-group-emphasis='muted'][data-group-state='active'] .lyric-punct,
+  .lyric-group[data-group-emphasis='muted'][data-group-state='lingering'] .lyric-punct {
+    color: color-mix(
+      in srgb,
+      var(--color-sky-200) calc(var(--group-glow) * 72%),
+      var(--color-zinc-300)
+    );
+  }
+}

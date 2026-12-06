@@ -1,0 +1,64 @@
+export interface SyncHighlighter {
+  update: (currentTime: number, beatPulse?: number) => { primaryLineIdx: number; lineChanged: boolean };
+  getPrimaryLineIndex: () => number;
+}
+
+export type WordVisualState = 'upcoming' | 'active' | 'lingering' | 'spoken';
+export type WordMotion = 'legato' | 'staccato';
+
+export interface GroupWindow {
+  start: number;
+  end: number;
+  linger: number;
+}
+
+export interface IndexedWord {
+  el: HTMLElement;
+  start: number;
+  end: number;
+  energy: number;
+  warmth: number;
+  linger: number;
+  attackSec: number;
+  decayPower: number;
+  motion: WordMotion;
+  groupId: string | undefined;
+  lastState: WordVisualState | '';
+  lastMotion: WordMotion | '';
+  lastGlow: string;
+  lastProgress: string;
+  lastPunch: string;
+}
+
+export interface IndexedGroupEl {
+  el: HTMLElement;
+  groupId: string;
+  lastState: string;
+  lastGlow: string;
+  lastProgress: string;
+}
+
+export interface IndexedLine {
+  el: HTMLElement;
+  sectionIdx: number;
+  start: number;
+  end: number | undefined;
+  releaseEnd: number | undefined;
+  isAccent: boolean;
+  words: IndexedWord[];
+  groupEls: IndexedGroupEl[];
+  lastBeatPulse: string;
+  lastPhase: string;
+}
+
+export const DEFAULT_ROLLING_TAIL_SEC = 0.28;
+export const GROUP_EXTRA_TAIL_SEC = 0.18;
+export const ACCENT_MIN_HOLD_SEC = 0.42;
+export const ACCENT_DECAY_TAIL_SEC = 0.28;
+export const HEAVY_LINGER_SEC = 1.4;
+export const STACCATO_PUNCH_SEC = 0.16;
+export const WARMTH_ENERGY_THRESHOLD = 0.72;
+export const LEGATO_ATTACK_SEC = 0.055;
+export const MUTED_ATTACK_SEC = 0.11;
+export const STACCATO_ATTACK_SEC = 0.02;
+export const FALLBACK_WORD_DURATION_SEC = 0.35;

@@ -1,0 +1,60 @@
+---
+import type { WordCluster } from '../../utils';
+
+interface Props {
+  cluster: WordCluster;
+  lineIndex: number;
+  lineTime: number;
+}
+
+const { cluster, lineIndex, lineTime } = Astro.props;
+---
+
+{cluster.items.length > 1 ? (
+  <span class="whitespace-nowrap">
+    {cluster.items.map(({ word, wordIdx }) =>
+      word.type === 'punctuation' ? (
+        <span class="lyric-punct select-text">{word.text}</span>
+      ) : (
+        <span
+          data-lyric-word
+          data-line-index={lineIndex}
+          data-word-index={wordIdx}
+          data-time={word.time ?? lineTime}
+          data-end-time={word.endTime}
+          data-energy={word.energy}
+          data-emphasis={word.emphasis}
+          data-group={word.group}
+          data-linger={word.linger}
+          data-word-type={word.type}
+          class="lyric-word hover:text-amber-200"
+        >
+          {word.text}
+        </span>
+      ),
+    )}
+  </span>
+) : (
+  (() => {
+    const { word, wordIdx } = cluster.items[0];
+    return word.type === 'punctuation' ? (
+      <span class="lyric-punct select-text">{word.text}</span>
+    ) : (
+      <span
+        data-lyric-word
+        data-line-index={lineIndex}
+        data-word-index={wordIdx}
+        data-time={word.time ?? lineTime}
+        data-end-time={word.endTime}
+        data-energy={word.energy}
+        data-emphasis={word.emphasis}
+        data-group={word.group}
+        data-linger={word.linger}
+        data-word-type={word.type}
+        class="lyric-word hover:text-amber-200"
+      >
+        {word.text}
+      </span>
+    );
+  })()
+)}
