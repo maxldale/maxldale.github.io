@@ -2343,7 +2343,7 @@
     {
       "speaker": "Robber",
       "time": 94.94,
-      "endTime": 97.36,
+      "endTime": 96.16,
       "text": "\"Hey, open up the drawer!\"",
       "words": [
         {
@@ -2394,8 +2394,8 @@
         },
         {
           "text": "drawer",
-          "time": 97.01,
-          "endTime": 97.36,
+          "time": 95.7,
+          "endTime": 96.16,
           "energy": 0.54,
           "emphasis": "strong",
           "group": "g2",

@@ -17,19 +17,19 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
   const geometry = createGeometryController(els);
   const highlighter = createSyncHighlighter(els.lineEls, els.wordEls);
   const clock = createSmoothClock();
-  const ambient = createAmbientGlowController(
-    els.ambientGlow,
-    els.videoContainer,
-    els.syncDot,
-    els.audioProfile,
-  );
-
+  const ambient = createAmbientGlowController(els.ambientGlow, els.videoContainer, els.syncDot, els.audioProfile);
   let player: YTPlayer | undefined;
 
   const scrollToActiveLine = () => {
     if (els.lineEls.length === 0) return;
     const idx = highlighter.getPrimaryLineIndex();
     geometry.scrollToLine(els.lineEls[idx >= 0 ? idx : 0]);
+  };
+
+  const updateHighlight = (currentTime: number, allowScroll = true, beatPulse = 0) => {
+    if (!els.hasTimestamps) return;
+    const { lineChanged } = highlighter.update(currentTime, beatPulse);
+    if (lineChanged && allowScroll && interactions.isAutoScroll()) scrollToActiveLine();
   };
 
   const interactions = bindLyricInteractions(els, {
@@ -47,33 +47,22 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     },
   });
 
-  const updateHighlight = (currentTime: number, allowScroll = true, beatPulse = 0) => {
-    if (!els.hasTimestamps) return;
-    const { lineChanged } = highlighter.update(currentTime, beatPulse);
-    if (lineChanged && allowScroll && interactions.isAutoScroll()) scrollToActiveLine();
+  const handleScrub = (seconds: number, commit: boolean) => {
+    clock.seek(seconds, performance.now());
+    updateHighlight(seconds, false, ambient.update(seconds, loop.isPlaying(), 1 / 60));
+    if (commit && interactions.isAutoScroll()) scrollToActiveLine();
   };
 
   const transport = createTransportController(els, {
     getPlayer: () => player,
     yt,
-    onScrubPreview: (seconds) => {
-      clock.seek(seconds, performance.now());
-      updateHighlight(seconds, false, ambient.update(seconds, loop.isPlaying(), 1 / 60));
-    },
-    onScrubCommit: (seconds) => {
-      clock.seek(seconds, performance.now());
-      updateHighlight(seconds, false, ambient.update(seconds, loop.isPlaying(), 1 / 60));
-      if (interactions.isAutoScroll()) scrollToActiveLine();
-    },
+    onScrubPreview: (s) => handleScrub(s, false),
+    onScrubCommit: (s) => handleScrub(s, true),
     onLayoutChanged: () => geometry.recalculate(),
   });
 
   const loop = createPlaybackLoop({
-    getPlayer: () => player,
-    clock,
-    ambient,
-    transport,
-    onHighlight: updateHighlight,
+    getPlayer: () => player, clock, ambient, transport, onHighlight: updateHighlight,
   });
 
   player = new yt.Player(`yt-player-${els.videoId}`, {

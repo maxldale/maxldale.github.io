@@ -12,48 +12,28 @@ export interface WordCluster {
 
 export type LineSegment =
   | { kind: 'cluster'; cluster: WordCluster }
-  | {
-      kind: 'group';
-      groupId: string;
-      emphasis?: LyricEmphasis;
-      clusters: WordCluster[];
-      spaceBefore: boolean;
-    };
+  | { kind: 'group'; groupId: string; emphasis?: LyricEmphasis; clusters: WordCluster[]; spaceBefore: boolean };
 
-/**
- * Binds each word together with its attached leading/trailing punctuation (`spaceBefore === false`)
- * so the browser can never break a line between a word and its `,`, `.`, `?"`, `!"`, or `"`.
- */
+/** Binds words with attached punctuation (`spaceBefore === false`) so line breaks never split them. */
 export function buildWordClusters(items: IndexedWordToken[]): WordCluster[] {
   const clusters: WordCluster[] = [];
-
   for (const item of items) {
     const prevCluster = clusters[clusters.length - 1];
     const prevTok = prevCluster?.items[prevCluster.items.length - 1]?.word;
     const attachesToPrev = Boolean(prevCluster) && item.word.spaceBefore === false;
-    const afterEmDashWordBreak =
-      attachesToPrev && prevTok?.text === '—' && item.word.type === 'word';
+    const afterEmDashWordBreak = attachesToPrev && prevTok?.text === '—' && item.word.type === 'word';
 
-    if (attachesToPrev && !afterEmDashWordBreak) {
-      prevCluster.items.push(item);
-    } else {
-      clusters.push({
-        items: [item],
-        spaceBefore: item.wordIdx > 0 && item.word.spaceBefore !== false,
-      });
-    }
+    if (attachesToPrev && !afterEmDashWordBreak) prevCluster.items.push(item);
+    else clusters.push({ items: [item], spaceBefore: item.wordIdx > 0 && item.word.spaceBefore !== false });
   }
-
   return clusters;
 }
 
 export function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
-  const indexed: IndexedWordToken[] = lineWords.map((word, wordIdx) => ({ word, wordIdx }));
-  const allClusters = buildWordClusters(indexed);
+  const allClusters = buildWordClusters(lineWords.map((word, wordIdx) => ({ word, wordIdx })));
   const segments: LineSegment[] = [];
 
-  let i = 0;
-  while (i < allClusters.length) {
+  for (let i = 0; i < allClusters.length; ) {
     const first = allClusters[i];
     const groupId = first.items.find((it) => it.word.group)?.word.group;
     if (!groupId) {
@@ -63,40 +43,29 @@ export function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
     }
 
     const clusters: WordCluster[] = [];
-    let groupEmphasis: LyricEmphasis | undefined;
-
+    let emphasis: LyricEmphasis | undefined;
     while (i < allClusters.length) {
       const c = allClusters[i];
       if (c.items.some((it) => it.word.group === groupId)) {
         clusters.push(c);
         for (const it of c.items) {
-          if (it.word.emphasis === 'strong') groupEmphasis = 'strong';
-          else if (!groupEmphasis && it.word.emphasis) groupEmphasis = it.word.emphasis;
+          if (it.word.emphasis === 'strong') emphasis = 'strong';
+          else if (!emphasis && it.word.emphasis) emphasis = it.word.emphasis;
         }
         i += 1;
         continue;
       }
       const isPurePunct = c.items.every((it) => it.word.type === 'punctuation');
-      const nextHasSameGroup =
-        i + 1 < allClusters.length &&
-        allClusters[i + 1].items.some((it) => it.word.group === groupId);
-      if (isPurePunct && nextHasSameGroup) {
+      const nextSame = i + 1 < allClusters.length && allClusters[i + 1].items.some((it) => it.word.group === groupId);
+      if (isPurePunct && nextSame) {
         clusters.push(c);
         i += 1;
         continue;
       }
       break;
     }
-
-    segments.push({
-      kind: 'group',
-      groupId,
-      emphasis: groupEmphasis,
-      clusters,
-      spaceBefore: clusters[0].spaceBefore,
-    });
+    segments.push({ kind: 'group', groupId, emphasis, clusters, spaceBefore: clusters[0].spaceBefore });
   }
-
   return segments;
 }
 

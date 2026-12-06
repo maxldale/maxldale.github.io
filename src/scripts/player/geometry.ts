@@ -34,10 +34,7 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
     if (!force && geomKey === lastGeomKey) return;
     lastGeomKey = geomKey;
 
-    currentStickyTop = Math.max(
-      MIN_STICKY_TOP,
-      Math.round((window.innerHeight - iframeRect.height) / 2),
-    );
+    currentStickyTop = Math.max(MIN_STICKY_TOP, Math.round((window.innerHeight - iframeRect.height) / 2));
     stickyWrapper.style.top = `${currentStickyTop}px`;
 
     // Scroll-invariant natural offsets prevent scroll jumps when recalculating padding
@@ -50,18 +47,11 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
 
     const iframeCenterFromWrapperTop = iframeRect.top - wrapperRect.top + iframeRect.height / 2;
     const firstCenterUnpadded = firstRect.top - lyricsRect.top - curPadTop + firstRect.height / 2;
-    const topPadding = Math.max(0, Math.round(iframeCenterFromWrapperTop - firstCenterUnpadded));
-
     const spaceBelowIframeCenter = wrapperRect.height - iframeCenterFromWrapperTop;
-    const lastCenterToBottomUnpadded =
-      lyricsRect.bottom - curPadBottom - (lastRect.top + lastRect.height / 2);
-    const bottomPadding = Math.max(
-      0,
-      Math.round(spaceBelowIframeCenter - lastCenterToBottomUnpadded),
-    );
+    const lastCenterToBottomUnpadded = lyricsRect.bottom - curPadBottom - (lastRect.top + lastRect.height / 2);
 
-    lyricsContainer.style.paddingTop = `${topPadding}px`;
-    lyricsContainer.style.paddingBottom = `${bottomPadding}px`;
+    lyricsContainer.style.paddingTop = `${Math.max(0, Math.round(iframeCenterFromWrapperTop - firstCenterUnpadded))}px`;
+    lyricsContainer.style.paddingBottom = `${Math.max(0, Math.round(spaceBelowIframeCenter - lastCenterToBottomUnpadded))}px`;
   };
 
   const scrollToLine = (targetLine?: HTMLElement) => {

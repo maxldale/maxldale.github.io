@@ -59,50 +59,35 @@ export function createAmbientGlowController(
   };
 
   const update = (currentTime: number, isPlaying: boolean, dtSec: number) => {
-    const clampedDt = Math.max(0.001, Math.min(dtSec, 0.1));
-    let targetBass: number = RESTING.bass;
-    let targetMid: number = RESTING.mid;
-    let targetHigh: number = RESTING.high;
-    let targetBeat = 0;
+    const dt = Math.max(0.001, Math.min(dtSec, 0.1));
+    let [tBass, tMid, tHigh, tBeat] = [RESTING.bass as number, RESTING.mid as number, RESTING.high as number, 0];
 
     if (isPlaying) {
       if (spectrum.length > 0) {
         const [sb, sm, sh] = sampleSpectrum(currentTime, fps, spectrum, RESTING_SPECTRUM);
-        targetBass = 0.12 + Math.pow(sb, 0.9) * 0.88;
-        targetMid = 0.1 + Math.pow(sm, 0.95) * 0.85;
-        targetHigh = 0.08 + Math.pow(sh, 1.0) * 0.82;
+        [tBass, tMid, tHigh] = [0.12 + Math.pow(sb, 0.9) * 0.88, 0.1 + Math.pow(sm, 0.95) * 0.85, 0.08 + sh * 0.82];
       } else {
-        targetBass = 0.34;
-        targetMid = 0.26;
-        targetHigh = 0.18;
+        [tBass, tMid, tHigh] = [0.34, 0.26, 0.18];
       }
 
       if (beats.length > 0) {
         const latestBeat = findLatestBeatTime(beats, currentTime);
         const sinceBeat = latestBeat >= 0 ? currentTime - latestBeat : Infinity;
-        if (sinceBeat >= 0 && sinceBeat < BEAT_WINDOW_SEC) {
-          targetBeat = Math.exp(-sinceBeat / BEAT_DECAY_TAU_SEC);
-        }
+        if (sinceBeat >= 0 && sinceBeat < BEAT_WINDOW_SEC) tBeat = Math.exp(-sinceBeat / BEAT_DECAY_TAU_SEC);
       }
     }
 
-    bass = smoothStep(bass, targetBass, clampedDt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
-    mid = smoothStep(mid, targetMid, clampedDt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
-    high = smoothStep(high, targetHigh, clampedDt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
-    active = smoothStep(active, isPlaying ? 1 : RESTING.active, clampedDt, ACTIVE_TAU_SEC, ACTIVE_TAU_SEC);
-    beatPulse = smoothStep(beatPulse, targetBeat, clampedDt, 0.025, 0.14);
-
+    bass = smoothStep(bass, tBass, dt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
+    mid = smoothStep(mid, tMid, dt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
+    high = smoothStep(high, tHigh, dt, ATTACK_TAU_SEC, RELEASE_TAU_SEC);
+    active = smoothStep(active, isPlaying ? 1 : RESTING.active, dt, ACTIVE_TAU_SEC, ACTIVE_TAU_SEC);
+    beatPulse = smoothStep(beatPulse, tBeat, dt, 0.025, 0.14);
     applyCss();
     return beatPulse;
   };
 
   const reset = () => {
-    bass = RESTING.bass;
-    mid = RESTING.mid;
-    high = RESTING.high;
-    active = RESTING.active;
-    beatPulse = 0;
-    lastCssKey = '';
+    [bass, mid, high, active, beatPulse, lastCssKey] = [RESTING.bass, RESTING.mid, RESTING.high, RESTING.active, 0, ''];
     applyCss();
   };
 

@@ -80,15 +80,12 @@ export function createHighlightsRenderer(
       const ranges = parts.map(index.rangeFor);
       const validRanges = ranges.filter(isRange);
       if (ranges.length === 0 || validRanges.length !== ranges.length) continue;
+      validRanges.forEach((range) => bins[heatBinForVotes(votes)].add(range));
 
-      const bin = bins[heatBinForVotes(votes)];
-      validRanges.forEach((range) => bin.add(range));
-
-      const quote = validRanges.map((range) => range.toString().trim()).join(' ');
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = `${votes} ${votes === 1 ? 'reader' : 'readers'} · ${quote}`;
+      button.textContent = `${votes} ${votes === 1 ? 'reader' : 'readers'} · ${validRanges.map((r) => r.toString().trim()).join(' ')}`;
       button.onclick = () => jumpToPassage(registry, validRanges);
       item.append(button);
       readerList.append(item);

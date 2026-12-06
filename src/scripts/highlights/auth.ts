@@ -1,34 +1,12 @@
+import { verificationError } from './elements';
 import type { HighlightsWindow, SupabaseClient } from './types';
 
 const VERIFICATION_TIMEOUT_MS = 45_000;
-
-interface NavigatorWithBrands extends Navigator {
-  userAgentData?: { mobile?: boolean; brands?: { brand: string }[] };
-  brave?: unknown;
-}
 
 export interface HighlightsAuth {
   getExistingToken: () => Promise<string | null>;
   getOrCreateToken: () => Promise<string>;
   cleanupWidget: () => void;
-}
-
-function verificationError(message: string): Error {
-  const { userAgent: ua, userAgentData, brave } = navigator as NavigatorWithBrands;
-  const mobile = userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-
-  const chrome = userAgentData?.brands
-    ? userAgentData.brands.some(({ brand }) => brand === 'Google Chrome')
-    : /\bChrome\//.test(ua) &&
-      !/\b(?:Edg|OPR|Vivaldi|Electron|SamsungBrowser|YaBrowser)\//.test(ua) &&
-      !brave;
-
-  const hint =
-    !mobile && chrome
-      ? 'Turnstile can fail in desktop Chrome on this site. Please try a different browser, such as Firefox.'
-      : 'Please try again.';
-
-  return new Error(`${message} ${hint}`);
 }
 
 export function createHighlightsAuth(
