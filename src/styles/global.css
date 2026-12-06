@@ -375,7 +375,7 @@ html {
     background-clip: text;
     background-image: linear-gradient(
       90deg,
-      var(--color-sky-200) 0%,
+      var(--color-sky-300) 0%,
       var(--color-sky-200) calc(var(--word-progress) - 24%),
       var(--color-zinc-400) var(--word-progress),
       var(--color-zinc-400) 100%
@@ -385,10 +385,10 @@ html {
   .lyric-word[data-emphasis='muted'][data-state='lingering'] {
     color: color-mix(
       in srgb,
-      var(--color-sky-200) calc(var(--word-glow) * 82%),
-      var(--color-zinc-300)
+      var(--color-sky-300) calc(var(--word-glow) * 95%),
+      var(--color-zinc-200)
     );
-    text-shadow: 0 0 10px rgba(125, 211, 252, calc(var(--word-glow) * 0.22));
+    text-shadow: 0 0 16px rgba(125, 211, 252, calc(var(--word-glow) * 0.5));
   }
 
   .lyric-line[data-active='true'] .lyric-word[data-emphasis='muted'][data-state='spoken'] {
