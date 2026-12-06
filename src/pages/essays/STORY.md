@@ -822,10 +822,10 @@ lyrics:
       - { time: 192.17, text: "runs" }
       - { time: 192.37, text: "inside—" }
   - time: 192.81
-    text: "Like, "Where's the money? Did you get the money? Where's the bag you brought?" "Hey, I don't know, I think it's still behind the counter, prolly by the cashier I just shot." "Hey—""
+    text: "Like, \"Where's the money? Did you get the money? Where's the bag you brought?\" \"Hey, I don't know, I think it's still behind the counter, prolly by the cashier I just shot.\" \"Hey—\""
     words:
       - { time: 192.81, text: "Like," }
-      - { time: 193.09, text: ""Where's" }
+      - { time: 193.09, text: "\"Where's" }
       - { time: 193.29, text: "the" }
       - { time: 193.41, text: "money?" }
       - { time: 193.79, text: "Did" }
@@ -837,8 +837,8 @@ lyrics:
       - { time: 194.95, text: "the" }
       - { time: 195.11, text: "bag" }
       - { time: 195.29, text: "you" }
-      - { time: 195.47, text: "brought?"" }
-      - { time: 195.79, text: ""Hey," }
+      - { time: 195.47, text: "brought?\"" }
+      - { time: 195.79, text: "\"Hey," }
       - { time: 196.11, text: "I" }
       - { time: 196.15, text: "don't" }
       - { time: 196.47, text: "know," }
@@ -855,12 +855,12 @@ lyrics:
       - { time: 198.79, text: "cashier" }
       - { time: 199.19, text: "I" }
       - { time: 199.33, text: "just" }
-      - { time: 199.51, text: "shot."" }
-      - { time: 199.69, text: ""Hey—"" }
+      - { time: 199.51, text: "shot.\"" }
+      - { time: 199.69, text: "\"Hey—\"" }
   - time: 200.11
-    text: ""Who's this on the floor? Who's this on the floor?" "I don't know." "Well, did they call the cops?" He runs up to me, then he grabs my shoulder. As he flips me over, then my jaw, it drops 'cause—"
+    text: "\"Who's this on the floor? Who's this on the floor?\" \"I don't know.\" \"Well, did they call the cops?\" He runs up to me, then he grabs my shoulder. As he flips me over, then my jaw, it drops 'cause—"
     words:
-      - { time: 200.11, text: ""Who's" }
+      - { time: 200.11, text: "\"Who's" }
       - { time: 200.29, text: "this" }
       - { time: 200.51, text: "on" }
       - { time: 200.63, text: "the" }
@@ -869,16 +869,16 @@ lyrics:
       - { time: 201.33, text: "this" }
       - { time: 201.55, text: "on" }
       - { time: 201.65, text: "the" }
-      - { time: 201.81, text: "floor?"" }
-      - { time: 202.15, text: ""I" }
+      - { time: 201.81, text: "floor?\"" }
+      - { time: 202.15, text: "\"I" }
       - { time: 202.29, text: "don't" }
-      - { time: 202.47, text: "know."" }
-      - { time: 202.63, text: ""Well," }
+      - { time: 202.47, text: "know.\"" }
+      - { time: 202.63, text: "\"Well," }
       - { time: 202.81, text: "did" }
       - { time: 202.97, text: "they" }
       - { time: 203.13, text: "call" }
       - { time: 203.33, text: "the" }
-      - { time: 203.47, text: "cops?"" }
+      - { time: 203.47, text: "cops?\"" }
       - { time: 203.81, text: "He" }
       - { time: 203.87, text: "runs" }
       - { time: 204.05, text: "up" }
@@ -942,21 +942,21 @@ lyrics:
       - { time: 215.51, text: "embarrassed," }
       - { time: 215.83, text: "he—" }
   - time: 216.09
-    text: "Stands above me and says, "Sorry, Erin, but I don't have a choice." He holds the barrel up to my head, I scream, "You can't be serious!" He shakes his head and says, "I'm sorry," then the gun—"
+    text: "Stands above me and says, \"Sorry, Erin, but I don't have a choice.\" He holds the barrel up to my head, I scream, \"You can't be serious!\" He shakes his head and says, \"I'm sorry,\" then the gun—"
     words:
       - { time: 216.09, text: "Stands" }
       - { time: 216.35, text: "above" }
       - { time: 216.65, text: "me" }
       - { time: 216.81, text: "and" }
       - { time: 216.95, text: "says," }
-      - { time: 217.11, text: ""Sorry," }
+      - { time: 217.11, text: "\"Sorry," }
       - { time: 217.55, text: "Erin," }
       - { time: 217.81, text: "but" }
       - { time: 218.21, text: "I" }
       - { time: 218.29, text: "don't" }
       - { time: 218.49, text: "have" }
       - { time: 218.65, text: "a" }
-      - { time: 218.77, text: "choice."" }
+      - { time: 218.77, text: "choice.\"" }
       - { time: 218.97, text: "He" }
       - { time: 219.11, text: "holds" }
       - { time: 219.29, text: "the" }
@@ -967,18 +967,18 @@ lyrics:
       - { time: 220.45, text: "head," }
       - { time: 220.63, text: "I" }
       - { time: 220.73, text: "scream," }
-      - { time: 220.93, text: ""You" }
+      - { time: 220.93, text: "\"You" }
       - { time: 221.09, text: "can't" }
       - { time: 221.29, text: "be" }
-      - { time: 221.47, text: "serious!"" }
+      - { time: 221.47, text: "serious!\"" }
       - { time: 221.95, text: "He" }
       - { time: 222.11, text: "shakes" }
       - { time: 222.31, text: "his" }
       - { time: 222.47, text: "head" }
       - { time: 222.65, text: "and" }
       - { time: 222.77, text: "says," }
-      - { time: 222.93, text: ""I'm" }
-      - { time: 223.09, text: "sorry,"" }
+      - { time: 222.93, text: "\"I'm" }
+      - { time: 223.09, text: "sorry,\"" }
       - { time: 223.45, text: "then" }
       - { time: 223.61, text: "the" }
       - { time: 223.75, text: "gun—" }
@@ -989,15 +989,14 @@ lyrics:
   - time: 237
     text: "[Muffled shots]"
     words:
-      - { time: 237.0, text: "[Muffled" }
-      - { time: 241.0, text: "shots]" }
+      - { time: 237.0, text: "[Muffled shots]" }
   - time: 245
     text: "[Instrumental]"
     words:
       - { time: 245, text: "[Instrumental]" }
   - section: "Outro: The 911 Call"
     time: 254.51
-    text: "Cashier yells to ask if I'm okay, he's dialing 911. I run over to him, grab his phone and try to help him up. ("911, what's your emergency?")"
+    text: "Cashier yells to ask if I'm okay, he's dialing 911. I run over to him, grab his phone and try to help him up. (\"911, what's your emergency?\")"
     words:
       - { time: 254.51, text: "Cashier" }
       - { time: 254.87, text: "yells" }
@@ -1023,14 +1022,14 @@ lyrics:
       - { time: 260.53, text: "help" }
       - { time: 260.71, text: "him" }
       - { time: 260.79, text: "up." }
-      - { time: 260.87, text: "("911," }
+      - { time: 260.87, text: "(\"911," }
       - { time: 261.09, text: "what's" }
       - { time: 261.45, text: "your" }
-      - { time: 261.97, text: "emergency?")" }
+      - { time: 261.97, text: "emergency?\")" }
   - time: 262.47
-    text: ""There's been a robbery, the cashier was shot, he needs an ambulance! He looks kind of pale, I think he might've lost a lot of blood.""
+    text: "\"There's been a robbery, the cashier was shot, he needs an ambulance! He looks kind of pale, I think he might've lost a lot of blood.\""
     words:
-      - { time: 262.47, text: ""There's" }
+      - { time: 262.47, text: "\"There's" }
       - { time: 262.69, text: "been" }
       - { time: 262.81, text: "a" }
       - { time: 262.85, text: "robbery," }
@@ -1055,11 +1054,11 @@ lyrics:
       - { time: 268.43, text: "a" }
       - { time: 268.53, text: "lot" }
       - { time: 268.77, text: "of" }
-      - { time: 268.87, text: "blood."" }
+      - { time: 268.87, text: "blood.\"" }
   - time: 269.11
-    text: "("Okay, help is on the way. Has anybody else been injured?") "Yeah, the robbers, there were two of 'em." ("Can you tell me their condition? Are they still alive?") "Well, I'm not really sure, but they don't look so good.""
+    text: "(\"Okay, help is on the way. Has anybody else been injured?\") \"Yeah, the robbers, there were two of 'em.\" (\"Can you tell me their condition? Are they still alive?\") \"Well, I'm not really sure, but they don't look so good.\""
     words:
-      - { time: 269.11, text: "("Okay," }
+      - { time: 269.11, text: "(\"Okay," }
       - { time: 269.35, text: "help" }
       - { time: 269.47, text: "is" }
       - { time: 269.55, text: "on" }
@@ -1069,16 +1068,16 @@ lyrics:
       - { time: 270.05, text: "anybody" }
       - { time: 270.33, text: "else" }
       - { time: 270.59, text: "been" }
-      - { time: 270.75, text: "injured?")" }
-      - { time: 271.45, text: ""Yeah," }
+      - { time: 270.75, text: "injured?\")" }
+      - { time: 271.45, text: "\"Yeah," }
       - { time: 271.65, text: "the" }
       - { time: 271.83, text: "robbers," }
       - { time: 272.19, text: "there" }
       - { time: 272.35, text: "were" }
       - { time: 272.53, text: "two" }
       - { time: 272.63, text: "of" }
-      - { time: 272.69, text: "'em."" }
-      - { time: 272.81, text: "("Can" }
+      - { time: 272.69, text: "'em.\"" }
+      - { time: 272.81, text: "(\"Can" }
       - { time: 272.95, text: "you" }
       - { time: 273.05, text: "tell" }
       - { time: 273.53, text: "me" }
@@ -1087,8 +1086,8 @@ lyrics:
       - { time: 274.67, text: "Are" }
       - { time: 274.77, text: "they" }
       - { time: 274.89, text: "still" }
-      - { time: 275.01, text: "alive?")" }
-      - { time: 275.27, text: ""Well," }
+      - { time: 275.01, text: "alive?\")" }
+      - { time: 275.27, text: "\"Well," }
       - { time: 275.51, text: "I'm" }
       - { time: 275.67, text: "not" }
       - { time: 275.81, text: "really" }
@@ -1098,11 +1097,11 @@ lyrics:
       - { time: 276.35, text: "don't" }
       - { time: 276.51, text: "look" }
       - { time: 276.63, text: "so" }
-      - { time: 276.69, text: "good."" }
+      - { time: 276.69, text: "good.\"" }
   - time: 276.85
-    text: ""I'm pretty sure they're dead, yeah, I think they're dead." ("Alright, take a deep breath. Everything's going to be okay. You're going to be alright.")"
+    text: "\"I'm pretty sure they're dead, yeah, I think they're dead.\" (\"Alright, take a deep breath. Everything's going to be okay. You're going to be alright.\")"
     words:
-      - { time: 276.85, text: ""I'm" }
+      - { time: 276.85, text: "\"I'm" }
       - { time: 276.95, text: "pretty" }
       - { time: 277.09, text: "sure" }
       - { time: 277.21, text: "they're" }
@@ -1111,8 +1110,8 @@ lyrics:
       - { time: 278.61, text: "I" }
       - { time: 278.65, text: "think" }
       - { time: 278.79, text: "they're" }
-      - { time: 278.97, text: "dead."" }
-      - { time: 279.13, text: "("Alright," }
+      - { time: 278.97, text: "dead.\"" }
+      - { time: 279.13, text: "(\"Alright," }
       - { time: 280.73, text: "take" }
       - { time: 280.85, text: "a" }
       - { time: 280.89, text: "deep" }
@@ -1126,10 +1125,9 @@ lyrics:
       - { time: 284.19, text: "going" }
       - { time: 284.79, text: "to" }
       - { time: 284.85, text: "be" }
-      - { time: 284.91, text: "alright.")" }
+      - { time: 284.91, text: "alright.\")" }
   - time: 285.11
     text: "[Sirens approach]"
     words:
-      - { time: 285.11, text: "[Sirens" }
-      - { time: 287.50, text: "approach]" }
+      - { time: 285.11, text: "[Sirens approach]" }
 ---
