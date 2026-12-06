@@ -30,3 +30,6 @@ Desktop.ini
 # :)
 /GEMINI.md
 /prompts/
+/tools/
+src/content/lyrics/*.txt
+src/content/lyrics/*.raw.json

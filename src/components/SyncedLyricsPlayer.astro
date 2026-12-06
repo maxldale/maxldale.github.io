@@ -1,15 +1,5 @@
 ---
-interface LyricWord {
-  time: number;
-  text: string;
-}
-
-interface LyricLine {
-  time: number;
-  text?: string;
-  words?: LyricWord[];
-  section?: string;
-}
+import type { LyricLine, LyricWord } from '../types';
 
 interface Props {
   youtubeId: string;
@@ -21,11 +11,11 @@ interface Props {
 const { youtubeId, title, artist, lyrics } = Astro.props;
 
 const hasTimestamps = lyrics.some(
-  (l: LyricLine) => l.time > 0 || (l.words && l.words.some((w) => w.time > 0))
+  (l: LyricLine) => l.time > 0 || (l.words && l.words.some((w) => (w.time ?? 0) > 0))
 );
 
 const embedBase = 'https://www.youtube-nocookie.com/embed';
-const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1`;
+const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=1&playsinline=1`;
 ---
 
 <div
@@ -120,6 +110,27 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
           </button>
         )}
       </div>
+
+      {/* Ctrl+M Precision Timestamp Readout (Hidden until toggled) */}
+      <div
+        data-timecode-hud
+        class="hidden items-center justify-between gap-3 rounded-lg border border-amber-400/30 bg-zinc-900/95 px-3 py-2 font-mono text-xs text-amber-200"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-zinc-400">Exact Time:</span>
+          <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">
+            0.00s
+          </span>
+          <span class="text-zinc-500">(Ctrl+M to hide)</span>
+        </div>
+        <button
+          type="button"
+          data-copy-time
+          class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700"
+        >
+          Copy
+        </button>
+      </div>
     </div>
   </div>
 
@@ -134,7 +145,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       class="w-full space-y-3"
     >
       {lyrics.map((line: LyricLine, idx: number) => {
-        const lineWords =
+        const lineWords: LyricWord[] =
           line.words && line.words.length > 0
             ? line.words
             : (line.text || '')
@@ -155,20 +166,34 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
               data-lyric-line
               data-index={idx}
               data-time={line.time}
-              class="w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70"
+              data-end-time={line.endTime}
+              class:list={[
+                'w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+                line.overlap && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-sky-400/50 pl-3',
+              ]}
             >
+              {line.speaker && (
+                <span class="mr-2 inline-block align-baseline font-sans text-[11px] font-semibold uppercase tracking-wider text-sky-300/80">
+                  {line.speaker}
+                </span>
+              )}
               {lineWords.map((w, wIdx) => (
                 <>
-                  <span
-                    data-lyric-word
-                    data-line-index={idx}
-                    data-word-index={wIdx}
-                    data-time={w.time}
-                    class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
-                  >
-                    {w.text}
-                  </span>
-                  {wIdx < lineWords.length - 1 ? ' ' : ''}
+                  {wIdx > 0 && w.spaceBefore !== false ? ' ' : ''}
+                  {w.type === 'punctuation' ? (
+                    <span class="select-text">{w.text}</span>
+                  ) : (
+                    <span
+                      data-lyric-word
+                      data-line-index={idx}
+                      data-word-index={wIdx}
+                      data-time={w.time ?? line.time}
+                      data-end-time={w.endTime}
+                      class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
+                    >
+                      {w.text}
+                    </span>
+                  )}
                 </>
               ))}
             </div>
@@ -219,13 +244,19 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       const currentTimeEl = root.querySelector<HTMLElement>('[data-current-time]');
       const durationEl = root.querySelector<HTMLElement>('[data-duration]');
       const seekSlider = root.querySelector<HTMLInputElement>('[data-seek-slider]');
+      const timecodeHud = root.querySelector<HTMLElement>('[data-timecode-hud]');
+      const exactTimeEl = root.querySelector<HTMLElement>('[data-exact-time]');
+      const copyTimeBtn = root.querySelector<HTMLButtonElement>('[data-copy-time]');
 
       let autoScroll = true;
       let activeLineIndex = -1;
-      let activeWordIndex = -1;
+      const activeLineIndices = new Set<number>();
+      const activeWordIndices = new Set<number>();
       let timer: number | undefined;
       let isProgrammaticScroll = false;
       let isScrubbing = false;
+      let hudVisible = false;
+      let lastExactTimeStr = '0.00';
 
       const setPlayStateUI = (isPlaying: boolean) => {
         if (!playBtn || !iconPlay || !iconPause) return;
@@ -264,6 +295,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
         // Reset padding to measure true natural document offsets
         lyricsContainer.style.paddingTop = '0px';
         lyricsContainer.style.paddingBottom = '0px';
+        void lyricsContainer.offsetHeight;
 
         const freshIframeRect = videoContainer.getBoundingClientRect();
         const wrapperRect = stickyWrapper.getBoundingClientRect();
@@ -308,6 +340,8 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       };
 
       recalculateGeometry();
+      document.fonts?.ready?.then(() => recalculateGeometry());
+      window.addEventListener('load', recalculateGeometry, { passive: true });
       const resizeObserver = new ResizeObserver(() => recalculateGeometry());
       if (stickyWrapper) resizeObserver.observe(stickyWrapper);
       if (videoContainer) resizeObserver.observe(videoContainer);
@@ -332,50 +366,72 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       const updateHighlight = (currentTime: number) => {
         if (!hasTimestamps) return;
 
-        // 1. Determine active chunk/line
-        let nextLineIdx = -1;
+        // 1. Determine active lines (supports simultaneous overlapping speakers via data-end-time)
+        const nextLines = new Set<number>();
+        let latestStartedIdx = -1;
         for (let i = 0; i < lineEls.length; i++) {
-          const t = Number(lineEls[i].dataset.time || 0);
-          if (currentTime >= t) nextLineIdx = i;
-        }
-
-        if (nextLineIdx !== activeLineIndex) {
-          if (activeLineIndex >= 0) {
-            const prevLine = lineEls[activeLineIndex];
-            prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
-            prevLine.classList.add('text-zinc-400');
-            prevLine.removeAttribute('aria-current');
-          }
-          activeLineIndex = nextLineIdx;
-          if (activeLineIndex >= 0) {
-            const currLine = lineEls[activeLineIndex];
-            currLine.classList.remove('text-zinc-400');
-            currLine.classList.add('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
-            currLine.setAttribute('aria-current', 'true');
-            if (autoScroll) {
-              scrollPageToAlignLyric(currLine);
+          const start = Number(lineEls[i].dataset.time || 0);
+          const endRaw = lineEls[i].dataset.endTime;
+          if (currentTime >= start) {
+            latestStartedIdx = i;
+            if (endRaw !== undefined && currentTime <= Number(endRaw)) {
+              nextLines.add(i);
             }
           }
         }
+        if (nextLines.size === 0 && latestStartedIdx >= 0) {
+          nextLines.add(latestStartedIdx);
+        }
 
-        // 2. Determine active word inside the active line (slight warm yellow highlight)
-        let nextWordIdx = -1;
-        if (activeLineIndex >= 0) {
-          for (let i = 0; i < wordEls.length; i++) {
-            const lineIdx = Number(wordEls[i].dataset.lineIndex);
-            if (lineIdx !== activeLineIndex) continue;
-            const wt = Number(wordEls[i].dataset.time || 0);
-            if (currentTime >= wt) nextWordIdx = i;
+        for (const prevIdx of activeLineIndices) {
+          if (!nextLines.has(prevIdx)) {
+            const prevLine = lineEls[prevIdx];
+            prevLine.classList.remove('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+            prevLine.classList.add('text-zinc-400');
+            prevLine.removeAttribute('aria-current');
+            activeLineIndices.delete(prevIdx);
+          }
+        }
+        for (const nextIdx of nextLines) {
+          if (!activeLineIndices.has(nextIdx)) {
+            const currLine = lineEls[nextIdx];
+            currLine.classList.remove('text-zinc-400');
+            currLine.classList.add('bg-zinc-800/70', 'text-zinc-100', 'font-semibold');
+            currLine.setAttribute('aria-current', 'true');
+            activeLineIndices.add(nextIdx);
           }
         }
 
-        if (nextWordIdx !== activeWordIndex) {
-          if (activeWordIndex >= 0) {
-            wordEls[activeWordIndex].classList.remove('text-amber-200', 'bg-amber-300/15');
+        const primaryLineIdx = nextLines.size > 0 ? Math.max(...nextLines) : -1;
+        if (primaryLineIdx !== activeLineIndex) {
+          activeLineIndex = primaryLineIdx;
+          if (activeLineIndex >= 0 && autoScroll) {
+            scrollPageToAlignLyric(lineEls[activeLineIndex]);
           }
-          activeWordIndex = nextWordIdx;
-          if (activeWordIndex >= 0) {
-            wordEls[activeWordIndex].classList.add('text-amber-200', 'bg-amber-300/15');
+        }
+
+        // 2. Determine active word inside each active line
+        const nextWords = new Set<number>();
+        for (const lineIdx of nextLines) {
+          let lineWordIdx = -1;
+          for (let i = 0; i < wordEls.length; i++) {
+            if (Number(wordEls[i].dataset.lineIndex) !== lineIdx) continue;
+            const wt = Number(wordEls[i].dataset.time || 0);
+            if (currentTime >= wt) lineWordIdx = i;
+          }
+          if (lineWordIdx >= 0) nextWords.add(lineWordIdx);
+        }
+
+        for (const prevWordIdx of activeWordIndices) {
+          if (!nextWords.has(prevWordIdx)) {
+            wordEls[prevWordIdx].classList.remove('text-amber-200', 'bg-amber-300/15');
+            activeWordIndices.delete(prevWordIdx);
+          }
+        }
+        for (const nextWordIdx of nextWords) {
+          if (!activeWordIndices.has(nextWordIdx)) {
+            wordEls[nextWordIdx].classList.add('text-amber-200', 'bg-amber-300/15');
+            activeWordIndices.add(nextWordIdx);
           }
         }
       };
@@ -400,6 +456,10 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
               if (timer) clearInterval(timer);
               timer = window.setInterval(() => {
                 const currentTime = player.getCurrentTime?.() || 0;
+                lastExactTimeStr = currentTime.toFixed(2);
+                if (hudVisible && exactTimeEl) {
+                  exactTimeEl.textContent = `${lastExactTimeStr}s`;
+                }
                 if (!isScrubbing && seekSlider) {
                   seekSlider.value = String(currentTime);
                 }
@@ -407,7 +467,7 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
                   currentTimeEl.textContent = formatTime(currentTime);
                 }
                 updateHighlight(currentTime);
-              }, 100);
+              }, 40);
             } else if (timer) {
               clearInterval(timer);
             }
@@ -428,10 +488,44 @@ const embedUrl = `${embedBase}/${youtubeId}?enablejsapi=1&controls=0&disablekb=1
       playBtn?.addEventListener('click', togglePlayPause);
       videoOverlay?.addEventListener('click', togglePlayPause);
 
+      window.addEventListener('keydown', (e: KeyboardEvent) => {
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+          e.preventDefault();
+          togglePlayPause();
+        } else if (e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'm') {
+          e.preventDefault();
+          hudVisible = !hudVisible;
+          if (hudVisible && player?.setPlaybackRate) {
+            player.setPlaybackRate(0.25);
+          }
+          if (timecodeHud) {
+            timecodeHud.classList.toggle('hidden', !hudVisible);
+            timecodeHud.classList.toggle('flex', hudVisible);
+            if (hudVisible && exactTimeEl) {
+              const now = player?.getCurrentTime ? player.getCurrentTime() : 0;
+              lastExactTimeStr = now.toFixed(2);
+              exactTimeEl.textContent = `${lastExactTimeStr}s`;
+            }
+            recalculateGeometry();
+          }
+        }
+      });
+
+      copyTimeBtn?.addEventListener('click', async () => {
+        const now = player?.getCurrentTime ? player.getCurrentTime().toFixed(2) : lastExactTimeStr;
+        await navigator.clipboard?.writeText(now);
+        copyTimeBtn.textContent = 'Copied!';
+        window.setTimeout(() => {
+          copyTimeBtn.textContent = 'Copy';
+        }, 1200);
+      });
+
       seekSlider?.addEventListener('input', () => {
         isScrubbing = true;
         const target = Number(seekSlider.value);
         if (currentTimeEl) currentTimeEl.textContent = formatTime(target);
+        if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${target.toFixed(2)}s`;
         updateHighlight(target);
       });
 

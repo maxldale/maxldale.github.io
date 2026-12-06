@@ -1,0 +1,74 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const stanzaPairSchema = z.object({
+  original: z.array(z.string()),
+  variant: z.array(z.string()),
+});
+
+const lyricWordSchema = z.object({
+  time: z.number().optional(),
+  endTime: z.number().optional(),
+  text: z.string(),
+  type: z.enum(['word', 'punctuation', 'non-verbal']).optional(),
+  spaceBefore: z.boolean().optional(),
+});
+
+const lyricLineSchema = z.object({
+  section: z.string().optional(),
+  speaker: z.string().optional(),
+  overlap: z.boolean().optional(),
+  time: z.number(),
+  endTime: z.number().optional(),
+  text: z.string().optional(),
+  words: z.array(lyricWordSchema).optional(),
+});
+
+const pieces = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pieces' }),
+  schema: z.object({
+    // Format discriminator
+    format: z.enum(['essay', 'side-by-side', 'video']),
+
+    // Shared metadata
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string(),
+    tags: z.array(z.string()).default([]),
+    category: z.string().optional(),
+    month: z.string().optional(),
+    unpublished: z.boolean().default(false),
+
+    // Essay-specific optional fields
+    enableHighlights: z.boolean().default(false),
+
+    // Side-by-side optional fields
+    leftColumnTitle: z.string().optional(),
+    rightColumnTitle: z.string().optional(),
+    originalTitle: z.string().optional(),
+    originalAuthor: z.string().optional(),
+    originalYear: z.string().optional(),
+    originalSource: z.string().optional(),
+    variantTitle: z.string().optional(),
+    stanzas: z.array(stanzaPairSchema).optional(),
+
+    // Video presentation optional fields
+    videoUrl: z.url().optional(),
+    youtubeId: z.string().optional(),
+    artist: z.string().optional(),
+    year: z.string().optional(),
+    contentWarning: z.string().optional(),
+    lyricsRef: reference('lyrics').optional(),
+    lyrics: z.array(lyricLineSchema).optional(),
+  }),
+});
+
+const lyrics = defineCollection({
+  loader: glob({ pattern: ['**/*.json', '!**/*.raw.json'], base: './src/content/lyrics' }),
+  schema: z.object({
+    lines: z.array(lyricLineSchema),
+  }),
+});
+
+export const collections = { pieces, lyrics };

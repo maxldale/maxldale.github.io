@@ -42,4 +42,29 @@ export interface AboutProps {
     paragraphs: Array<String>,
 }
 
+export type PieceFormat = 'essay' | 'side-by-side' | 'video';
+
+export interface StanzaPair {
+    original: string[];
+    variant: string[];
+}
+
+export interface LyricWord {
+    time?: number;
+    endTime?: number;
+    text: string;
+    type?: 'word' | 'punctuation' | 'non-verbal';
+    spaceBefore?: boolean;
+}
+
+export interface LyricLine {
+    section?: string;
+    speaker?: string;
+    overlap?: boolean;
+    time: number;
+    endTime?: number;
+    text?: string;
+    words?: LyricWord[];
+}
+
 //export type ProjectModalProps = Omit<ProjectInfo, 'synopsis' | 'badgeProps'>;

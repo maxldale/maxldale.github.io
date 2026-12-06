@@ -1,10 +1,14 @@
 ---
-layout: ../../layouts/EssaysLayout.astro
-title: The Age of Extraction
-subtitle: How Corporate Short-Termism, Tech Bloat, and Currency Debasement Are Hollowing Out the Future
-category: Economy & Culture
-month: November 2026
-date: '2026-11'
+format: essay
+title: "The Age of Extraction"
+description: "How Corporate Short-Termism, Tech Bloat, and Currency Debasement Are Hollowing Out the Future"
+category: "Economy & Culture"
+month: "November 2026"
+date: "2026-11"
+tags:
+  - Economy
+  - Culture
+enableHighlights: true
 ---
 
 A few weeks ago, a major business publication ran a headline claiming that millennials are finally “satisfied” at work because they've stopped expecting more.

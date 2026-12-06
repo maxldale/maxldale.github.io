@@ -1,0 +1,6502 @@
+{
+  "lines": [
+    {
+      "section": "Intro",
+      "time": 0.0,
+      "endTime": 0.0,
+      "text": "[Instrumental]",
+      "words": [
+        {
+          "text": "[Instrumental]",
+          "type": "non-verbal",
+          "time": 0.0,
+          "endTime": 0.0
+        }
+      ]
+    },
+    {
+      "section": "Part 1: The Morning Routine",
+      "time": 16.59,
+      "endTime": 24.26,
+      "text": "Woke up in a bad place, should probably get up so I'm not late, stared at my phone for the past eight minutes at nothing, my head aches.",
+      "words": [
+        {
+          "text": "Woke",
+          "time": 16.59,
+          "endTime": 17.08
+        },
+        {
+          "text": "up",
+          "time": 17.08,
+          "endTime": 17.3
+        },
+        {
+          "text": "in",
+          "time": 17.3,
+          "endTime": 17.42
+        },
+        {
+          "text": "a",
+          "time": 17.42,
+          "endTime": 17.56
+        },
+        {
+          "text": "bad",
+          "time": 17.56,
+          "endTime": 17.92
+        },
+        {
+          "text": "place",
+          "time": 17.92,
+          "endTime": 18.26
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "should",
+          "time": 18.26,
+          "endTime": 18.6
+        },
+        {
+          "text": "probably",
+          "time": 18.6,
+          "endTime": 18.96
+        },
+        {
+          "text": "get",
+          "time": 18.96,
+          "endTime": 19.16
+        },
+        {
+          "text": "up",
+          "time": 19.16,
+          "endTime": 19.34
+        },
+        {
+          "text": "so",
+          "time": 19.34,
+          "endTime": 19.5
+        },
+        {
+          "text": "I'm",
+          "time": 19.5,
+          "endTime": 19.64
+        },
+        {
+          "text": "not",
+          "time": 19.64,
+          "endTime": 19.92
+        },
+        {
+          "text": "late",
+          "time": 19.92,
+          "endTime": 20.54
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "stared",
+          "time": 20.54,
+          "endTime": 20.8
+        },
+        {
+          "text": "at",
+          "time": 20.8,
+          "endTime": 20.92
+        },
+        {
+          "text": "my",
+          "time": 20.92,
+          "endTime": 21.1
+        },
+        {
+          "text": "phone",
+          "time": 21.1,
+          "endTime": 21.32
+        },
+        {
+          "text": "for",
+          "time": 21.32,
+          "endTime": 21.44
+        },
+        {
+          "text": "the",
+          "time": 21.44,
+          "endTime": 21.58
+        },
+        {
+          "text": "past",
+          "time": 21.58,
+          "endTime": 21.88
+        },
+        {
+          "text": "eight",
+          "time": 21.88,
+          "endTime": 22.2
+        },
+        {
+          "text": "minutes",
+          "time": 22.29,
+          "endTime": 22.92
+        },
+        {
+          "text": "at",
+          "time": 22.92,
+          "endTime": 23.08
+        },
+        {
+          "text": "nothing",
+          "time": 23.08,
+          "endTime": 23.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "my",
+          "time": 23.42,
+          "endTime": 23.62
+        },
+        {
+          "text": "head",
+          "time": 23.62,
+          "endTime": 23.84
+        },
+        {
+          "text": "aches",
+          "time": 23.84,
+          "endTime": 24.26
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 24.45,
+      "endTime": 32.18,
+      "text": "Bottle's empty by the lampshade, I'm out of Excedrin again, great. Too early to tell, but at this rate, I'm thinking this might be a bad day.",
+      "words": [
+        {
+          "text": "Bottle's",
+          "time": 24.45,
+          "endTime": 24.92
+        },
+        {
+          "text": "empty",
+          "time": 24.92,
+          "endTime": 25.26
+        },
+        {
+          "text": "by",
+          "time": 25.26,
+          "endTime": 25.44
+        },
+        {
+          "text": "the",
+          "time": 25.44,
+          "endTime": 25.58
+        },
+        {
+          "text": "lampshade",
+          "time": 25.58,
+          "endTime": 26.22
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 26.22,
+          "endTime": 26.68
+        },
+        {
+          "text": "out",
+          "time": 26.68,
+          "endTime": 26.82
+        },
+        {
+          "text": "of",
+          "time": 26.82,
+          "endTime": 26.92
+        },
+        {
+          "text": "Excedrin",
+          "time": 26.92,
+          "endTime": 27.44
+        },
+        {
+          "text": "again",
+          "time": 27.44,
+          "endTime": 27.88
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "great",
+          "time": 27.88,
+          "endTime": 28.2
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Too",
+          "time": 28.35,
+          "endTime": 28.7
+        },
+        {
+          "text": "early",
+          "time": 28.7,
+          "endTime": 28.94
+        },
+        {
+          "text": "to",
+          "time": 28.94,
+          "endTime": 29.08
+        },
+        {
+          "text": "tell",
+          "time": 29.08,
+          "endTime": 29.28
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 29.28,
+          "endTime": 29.42
+        },
+        {
+          "text": "at",
+          "time": 29.42,
+          "endTime": 29.56
+        },
+        {
+          "text": "this",
+          "time": 29.56,
+          "endTime": 29.84
+        },
+        {
+          "text": "rate",
+          "time": 29.84,
+          "endTime": 30.16
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 30.16,
+          "endTime": 30.58
+        },
+        {
+          "text": "thinking",
+          "time": 30.58,
+          "endTime": 30.92
+        },
+        {
+          "text": "this",
+          "time": 30.92,
+          "endTime": 31.06
+        },
+        {
+          "text": "might",
+          "time": 31.06,
+          "endTime": 31.28
+        },
+        {
+          "text": "be",
+          "time": 31.28,
+          "endTime": 31.46
+        },
+        {
+          "text": "a",
+          "time": 31.46,
+          "endTime": 31.56
+        },
+        {
+          "text": "bad",
+          "time": 31.56,
+          "endTime": 31.9
+        },
+        {
+          "text": "day",
+          "time": 31.9,
+          "endTime": 32.18
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 32.35,
+      "endTime": 40.26,
+      "text": "I walk out the bedroom, my roommate's asleep on the couch with her two-faced boyfriend who lives here, but don't pay a penny for rent, but he still stays.",
+      "words": [
+        {
+          "text": "I",
+          "time": 32.35,
+          "endTime": 32.58
+        },
+        {
+          "text": "walk",
+          "time": 32.58,
+          "endTime": 32.78
+        },
+        {
+          "text": "out",
+          "time": 32.78,
+          "endTime": 32.92
+        },
+        {
+          "text": "the",
+          "time": 32.92,
+          "endTime": 33.08
+        },
+        {
+          "text": "bedroom",
+          "time": 33.08,
+          "endTime": 33.44
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "my",
+          "time": 33.44,
+          "endTime": 33.62
+        },
+        {
+          "text": "roommate's",
+          "time": 33.62,
+          "endTime": 34.22
+        },
+        {
+          "text": "asleep",
+          "time": 34.22,
+          "endTime": 34.76
+        },
+        {
+          "text": "on",
+          "time": 34.76,
+          "endTime": 34.92
+        },
+        {
+          "text": "the",
+          "time": 34.92,
+          "endTime": 35.06
+        },
+        {
+          "text": "couch",
+          "time": 35.06,
+          "endTime": 35.28
+        },
+        {
+          "text": "with",
+          "time": 35.28,
+          "endTime": 35.44
+        },
+        {
+          "text": "her",
+          "time": 35.44,
+          "endTime": 35.6
+        },
+        {
+          "text": "two-faced",
+          "time": 35.6,
+          "endTime": 36.24
+        },
+        {
+          "text": "boyfriend",
+          "time": 36.25,
+          "endTime": 36.94
+        },
+        {
+          "text": "who",
+          "time": 36.94,
+          "endTime": 37.08
+        },
+        {
+          "text": "lives",
+          "time": 37.08,
+          "endTime": 37.28
+        },
+        {
+          "text": "here",
+          "time": 37.28,
+          "endTime": 37.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 37.42,
+          "endTime": 37.56
+        },
+        {
+          "text": "don't",
+          "time": 37.56,
+          "endTime": 37.88
+        },
+        {
+          "text": "pay",
+          "time": 37.88,
+          "endTime": 38.22
+        },
+        {
+          "text": "a",
+          "time": 38.22,
+          "endTime": 38.58
+        },
+        {
+          "text": "penny",
+          "time": 38.58,
+          "endTime": 38.9
+        },
+        {
+          "text": "for",
+          "time": 38.9,
+          "endTime": 39.06
+        },
+        {
+          "text": "rent",
+          "time": 39.06,
+          "endTime": 39.28
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 39.28,
+          "endTime": 39.4
+        },
+        {
+          "text": "he",
+          "time": 39.4,
+          "endTime": 39.56
+        },
+        {
+          "text": "still",
+          "time": 39.56,
+          "endTime": 39.86
+        },
+        {
+          "text": "stays",
+          "time": 39.86,
+          "endTime": 40.26
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 40.41,
+      "endTime": 48.26,
+      "text": "She says he's broke, I'm like, \"No way, probably sells drugs,\" but she won't say. Told me he dabbles in real estate—I mean, I don't believe it, but okay.",
+      "words": [
+        {
+          "text": "She",
+          "time": 40.41,
+          "endTime": 40.72
+        },
+        {
+          "text": "says",
+          "time": 40.72,
+          "endTime": 40.9
+        },
+        {
+          "text": "he's",
+          "time": 40.9,
+          "endTime": 41.06
+        },
+        {
+          "text": "broke",
+          "time": 41.06,
+          "endTime": 41.3
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 41.3,
+          "endTime": 41.44
+        },
+        {
+          "text": "like",
+          "time": 41.44,
+          "endTime": 41.58
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "No",
+          "spaceBefore": false,
+          "time": 41.58,
+          "endTime": 41.88
+        },
+        {
+          "text": "way",
+          "time": 41.88,
+          "endTime": 42.22
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "probably",
+          "time": 42.25,
+          "endTime": 42.92
+        },
+        {
+          "text": "sells",
+          "time": 42.92,
+          "endTime": 43.1
+        },
+        {
+          "text": "drugs",
+          "time": 43.1,
+          "endTime": 43.36
+        },
+        {
+          "text": ",\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 43.36,
+          "endTime": 43.48
+        },
+        {
+          "text": "she",
+          "time": 43.48,
+          "endTime": 43.64
+        },
+        {
+          "text": "won't",
+          "time": 43.64,
+          "endTime": 43.92
+        },
+        {
+          "text": "say",
+          "time": 43.92,
+          "endTime": 44.22
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Told",
+          "time": 44.43,
+          "endTime": 44.76
+        },
+        {
+          "text": "me",
+          "time": 44.76,
+          "endTime": 44.9
+        },
+        {
+          "text": "he",
+          "time": 44.9,
+          "endTime": 45.06
+        },
+        {
+          "text": "dabbles",
+          "time": 45.06,
+          "endTime": 45.44
+        },
+        {
+          "text": "in",
+          "time": 45.44,
+          "endTime": 45.58
+        },
+        {
+          "text": "real",
+          "time": 45.58,
+          "endTime": 45.76
+        },
+        {
+          "text": "estate",
+          "time": 45.76,
+          "endTime": 46.2
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "spaceBefore": false,
+          "time": 46.2,
+          "endTime": 46.4
+        },
+        {
+          "text": "mean",
+          "time": 46.4,
+          "endTime": 46.58
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 46.58,
+          "endTime": 46.74
+        },
+        {
+          "text": "don't",
+          "time": 46.74,
+          "endTime": 46.92
+        },
+        {
+          "text": "believe",
+          "time": 46.92,
+          "endTime": 47.26
+        },
+        {
+          "text": "it",
+          "time": 47.26,
+          "endTime": 47.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 47.42,
+          "endTime": 47.56
+        },
+        {
+          "text": "okay",
+          "time": 47.56,
+          "endTime": 48.26
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 48.33,
+      "endTime": 55.8,
+      "text": "Okay, pull out the driveway, notice my gas tank's on E again—well, of course it is. Guess I probably should stop at the gas station.",
+      "words": [
+        {
+          "text": "Okay",
+          "time": 48.33,
+          "endTime": 49.02
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "pull",
+          "time": 49.02,
+          "endTime": 49.24
+        },
+        {
+          "text": "out",
+          "time": 49.24,
+          "endTime": 49.4
+        },
+        {
+          "text": "the",
+          "time": 49.4,
+          "endTime": 49.56
+        },
+        {
+          "text": "driveway",
+          "time": 49.56,
+          "endTime": 50.22
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "notice",
+          "time": 50.27,
+          "endTime": 50.88
+        },
+        {
+          "text": "my",
+          "time": 50.88,
+          "endTime": 51.1
+        },
+        {
+          "text": "gas",
+          "time": 51.1,
+          "endTime": 51.42
+        },
+        {
+          "text": "tank's",
+          "time": 51.42,
+          "endTime": 51.8
+        },
+        {
+          "text": "on",
+          "time": 51.8,
+          "endTime": 52.1
+        },
+        {
+          "text": "E",
+          "time": 52.1,
+          "endTime": 52.26
+        },
+        {
+          "text": "again",
+          "time": 52.26,
+          "endTime": 52.66
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "well",
+          "spaceBefore": false,
+          "time": 52.66,
+          "endTime": 52.92
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "of",
+          "time": 52.92,
+          "endTime": 53.06
+        },
+        {
+          "text": "course",
+          "time": 53.06,
+          "endTime": 53.32
+        },
+        {
+          "text": "it",
+          "time": 53.32,
+          "endTime": 53.46
+        },
+        {
+          "text": "is",
+          "time": 53.46,
+          "endTime": 53.7
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Guess",
+          "time": 53.7,
+          "endTime": 53.96
+        },
+        {
+          "text": "I",
+          "time": 53.96,
+          "endTime": 54.08
+        },
+        {
+          "text": "probably",
+          "time": 54.08,
+          "endTime": 54.4
+        },
+        {
+          "text": "should",
+          "time": 54.4,
+          "endTime": 54.56
+        },
+        {
+          "text": "stop",
+          "time": 54.56,
+          "endTime": 54.76
+        },
+        {
+          "text": "at",
+          "time": 54.76,
+          "endTime": 54.9
+        },
+        {
+          "text": "the",
+          "time": 54.9,
+          "endTime": 55.06
+        },
+        {
+          "text": "gas",
+          "time": 55.06,
+          "endTime": 55.4
+        },
+        {
+          "text": "station",
+          "time": 55.4,
+          "endTime": 55.8
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "section": "Part 2: The Gas Station",
+      "time": 55.8,
+      "endTime": 63.72,
+      "text": "So I take a right, pull up to the pump. While it's pumpin', I look at my ashtray, then remember I need to get cigarettes (cigarettes)—anything to help my mind state.",
+      "words": [
+        {
+          "text": "So",
+          "time": 55.8,
+          "endTime": 55.96
+        },
+        {
+          "text": "I",
+          "time": 55.96,
+          "endTime": 56.1
+        },
+        {
+          "text": "take",
+          "time": 56.1,
+          "endTime": 56.28
+        },
+        {
+          "text": "a",
+          "time": 56.28,
+          "endTime": 56.44
+        },
+        {
+          "text": "right",
+          "time": 56.44,
+          "endTime": 56.7
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "pull",
+          "time": 56.7,
+          "endTime": 56.96
+        },
+        {
+          "text": "up",
+          "time": 56.96,
+          "endTime": 57.14
+        },
+        {
+          "text": "to",
+          "time": 57.14,
+          "endTime": 57.28
+        },
+        {
+          "text": "the",
+          "time": 57.28,
+          "endTime": 57.44
+        },
+        {
+          "text": "pump",
+          "time": 57.44,
+          "endTime": 57.76
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "While",
+          "time": 57.76,
+          "endTime": 57.94
+        },
+        {
+          "text": "it's",
+          "time": 57.94,
+          "endTime": 58.08
+        },
+        {
+          "text": "pumpin'",
+          "time": 58.08,
+          "endTime": 58.46
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 58.46,
+          "endTime": 58.62
+        },
+        {
+          "text": "look",
+          "time": 58.62,
+          "endTime": 58.74
+        },
+        {
+          "text": "at",
+          "time": 58.74,
+          "endTime": 58.92
+        },
+        {
+          "text": "my",
+          "time": 58.92,
+          "endTime": 59.16
+        },
+        {
+          "text": "ashtray",
+          "time": 59.16,
+          "endTime": 59.7
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 59.7,
+          "endTime": 59.98
+        },
+        {
+          "text": "remember",
+          "time": 59.98,
+          "endTime": 60.3
+        },
+        {
+          "text": "I",
+          "time": 60.3,
+          "endTime": 60.58
+        },
+        {
+          "text": "need",
+          "time": 60.58,
+          "endTime": 60.76
+        },
+        {
+          "text": "to",
+          "time": 60.76,
+          "endTime": 60.88
+        },
+        {
+          "text": "get",
+          "time": 60.88,
+          "endTime": 61.08
+        },
+        {
+          "text": "cigarettes",
+          "time": 61.08,
+          "endTime": 61.62
+        },
+        {
+          "text": "(",
+          "type": "punctuation"
+        },
+        {
+          "text": "cigarettes",
+          "spaceBefore": false,
+          "time": 61.62,
+          "endTime": 62.08
+        },
+        {
+          "text": ")—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "anything",
+          "spaceBefore": false,
+          "time": 62.08,
+          "endTime": 62.58
+        },
+        {
+          "text": "to",
+          "time": 62.58,
+          "endTime": 62.72
+        },
+        {
+          "text": "help",
+          "time": 62.72,
+          "endTime": 62.88
+        },
+        {
+          "text": "my",
+          "time": 62.88,
+          "endTime": 63.08
+        },
+        {
+          "text": "mind",
+          "time": 63.08,
+          "endTime": 63.38
+        },
+        {
+          "text": "state",
+          "time": 63.38,
+          "endTime": 63.72
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 63.72,
+      "endTime": 71.66,
+      "text": "So I park and walk inside. Wait, I should probably get something to drink and eat, I guess. So I find and grab a couple bags of chips. Where's the candy aisle? Oh yeah, here it is.",
+      "words": [
+        {
+          "text": "So",
+          "time": 63.72,
+          "endTime": 63.9
+        },
+        {
+          "text": "I",
+          "time": 63.9,
+          "endTime": 64.04
+        },
+        {
+          "text": "park",
+          "time": 64.04,
+          "endTime": 64.26
+        },
+        {
+          "text": "and",
+          "time": 64.26,
+          "endTime": 64.42
+        },
+        {
+          "text": "walk",
+          "time": 64.42,
+          "endTime": 64.6
+        },
+        {
+          "text": "inside",
+          "time": 64.6,
+          "endTime": 65.1
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Wait",
+          "time": 65.1,
+          "endTime": 65.4
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 65.4,
+          "endTime": 65.6
+        },
+        {
+          "text": "should",
+          "time": 65.6,
+          "endTime": 65.78
+        },
+        {
+          "text": "probably",
+          "time": 65.78,
+          "endTime": 66.1
+        },
+        {
+          "text": "get",
+          "time": 66.1,
+          "endTime": 66.26
+        },
+        {
+          "text": "something",
+          "time": 66.26,
+          "endTime": 66.6
+        },
+        {
+          "text": "to",
+          "time": 66.6,
+          "endTime": 66.74
+        },
+        {
+          "text": "drink",
+          "time": 66.74,
+          "endTime": 66.94
+        },
+        {
+          "text": "and",
+          "time": 66.94,
+          "endTime": 67.08
+        },
+        {
+          "text": "eat",
+          "time": 67.08,
+          "endTime": 67.26
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 67.26,
+          "endTime": 67.42
+        },
+        {
+          "text": "guess",
+          "time": 67.42,
+          "endTime": 67.72
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "So",
+          "time": 67.72,
+          "endTime": 67.94
+        },
+        {
+          "text": "I",
+          "time": 67.94,
+          "endTime": 68.06
+        },
+        {
+          "text": "find",
+          "time": 68.06,
+          "endTime": 68.26
+        },
+        {
+          "text": "and",
+          "time": 68.26,
+          "endTime": 68.4
+        },
+        {
+          "text": "grab",
+          "time": 68.4,
+          "endTime": 68.6
+        },
+        {
+          "text": "a",
+          "time": 68.6,
+          "endTime": 68.72
+        },
+        {
+          "text": "couple",
+          "time": 68.72,
+          "endTime": 69.06
+        },
+        {
+          "text": "bags",
+          "time": 69.06,
+          "endTime": 69.26
+        },
+        {
+          "text": "of",
+          "time": 69.26,
+          "endTime": 69.42
+        },
+        {
+          "text": "chips",
+          "time": 69.42,
+          "endTime": 69.7
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Where's",
+          "time": 69.7,
+          "endTime": 69.92
+        },
+        {
+          "text": "the",
+          "time": 69.92,
+          "endTime": 70.06
+        },
+        {
+          "text": "candy",
+          "time": 70.06,
+          "endTime": 70.48
+        },
+        {
+          "text": "aisle",
+          "time": 70.48,
+          "endTime": 70.68
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Oh",
+          "time": 70.68,
+          "endTime": 70.9
+        },
+        {
+          "text": "yeah",
+          "time": 70.9,
+          "endTime": 71.1
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "here",
+          "time": 71.1,
+          "endTime": 71.32
+        },
+        {
+          "text": "it",
+          "time": 71.32,
+          "endTime": 71.44
+        },
+        {
+          "text": "is",
+          "time": 71.44,
+          "endTime": 71.66
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 71.66,
+      "endTime": 79.72,
+      "text": "Which one should I get? Should I grab the Starburst or... change it up and maybe grab the Twix? Mmmm, grab the Starburst. Then I started walkin' as I pass the garbage and I reach the fridge.",
+      "words": [
+        {
+          "text": "Which",
+          "time": 71.66,
+          "endTime": 71.9
+        },
+        {
+          "text": "one",
+          "time": 71.9,
+          "endTime": 72.1
+        },
+        {
+          "text": "should",
+          "time": 72.1,
+          "endTime": 72.3
+        },
+        {
+          "text": "I",
+          "time": 72.3,
+          "endTime": 72.44
+        },
+        {
+          "text": "get",
+          "time": 72.44,
+          "endTime": 72.72
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Should",
+          "time": 72.72,
+          "endTime": 72.9
+        },
+        {
+          "text": "I",
+          "time": 72.9,
+          "endTime": 73.06
+        },
+        {
+          "text": "grab",
+          "time": 73.06,
+          "endTime": 73.26
+        },
+        {
+          "text": "the",
+          "time": 73.26,
+          "endTime": 73.4
+        },
+        {
+          "text": "Starburst",
+          "time": 73.4,
+          "endTime": 73.82
+        },
+        {
+          "text": "or",
+          "time": 73.82,
+          "endTime": 74.0
+        },
+        {
+          "text": "...",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "change",
+          "time": 74.0,
+          "endTime": 74.3
+        },
+        {
+          "text": "it",
+          "time": 74.3,
+          "endTime": 74.44
+        },
+        {
+          "text": "up",
+          "time": 74.44,
+          "endTime": 74.58
+        },
+        {
+          "text": "and",
+          "time": 74.58,
+          "endTime": 74.76
+        },
+        {
+          "text": "maybe",
+          "time": 74.76,
+          "endTime": 75.06
+        },
+        {
+          "text": "grab",
+          "time": 75.06,
+          "endTime": 75.26
+        },
+        {
+          "text": "the",
+          "time": 75.26,
+          "endTime": 75.42
+        },
+        {
+          "text": "Twix",
+          "time": 75.42,
+          "endTime": 75.7
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Mmmm",
+          "time": 75.7,
+          "endTime": 76.08
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "grab",
+          "time": 76.08,
+          "endTime": 76.28
+        },
+        {
+          "text": "the",
+          "time": 76.28,
+          "endTime": 76.42
+        },
+        {
+          "text": "Starburst",
+          "time": 76.42,
+          "endTime": 76.78
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Then",
+          "time": 76.78,
+          "endTime": 76.94
+        },
+        {
+          "text": "I",
+          "time": 76.94,
+          "endTime": 77.06
+        },
+        {
+          "text": "started",
+          "time": 77.06,
+          "endTime": 77.42
+        },
+        {
+          "text": "walkin'",
+          "time": 77.42,
+          "endTime": 77.78
+        },
+        {
+          "text": "as",
+          "time": 77.78,
+          "endTime": 77.92
+        },
+        {
+          "text": "I",
+          "time": 77.92,
+          "endTime": 78.06
+        },
+        {
+          "text": "pass",
+          "time": 78.06,
+          "endTime": 78.28
+        },
+        {
+          "text": "the",
+          "time": 78.28,
+          "endTime": 78.42
+        },
+        {
+          "text": "garbage",
+          "time": 78.42,
+          "endTime": 78.76
+        },
+        {
+          "text": "and",
+          "time": 78.76,
+          "endTime": 78.94
+        },
+        {
+          "text": "I",
+          "time": 78.94,
+          "endTime": 79.08
+        },
+        {
+          "text": "reach",
+          "time": 79.08,
+          "endTime": 79.24
+        },
+        {
+          "text": "the",
+          "time": 79.24,
+          "endTime": 79.4
+        },
+        {
+          "text": "fridge",
+          "time": 79.4,
+          "endTime": 79.72
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 79.72,
+      "endTime": 87.77,
+      "text": "I hear someone yelling at the front of the store. Probably just a homeless guy getting bored, probably just a customer whose card didn't work and now he wants to start a war.",
+      "words": [
+        {
+          "text": "I",
+          "time": 79.72,
+          "endTime": 79.77
+        },
+        {
+          "text": "hear",
+          "time": 79.77,
+          "endTime": 80.06
+        },
+        {
+          "text": "someone",
+          "time": 80.06,
+          "endTime": 80.42
+        },
+        {
+          "text": "yelling",
+          "time": 80.42,
+          "endTime": 80.77
+        },
+        {
+          "text": "at",
+          "time": 80.77,
+          "endTime": 80.89
+        },
+        {
+          "text": "the",
+          "time": 80.89,
+          "endTime": 81.05
+        },
+        {
+          "text": "front",
+          "time": 81.05,
+          "endTime": 81.39
+        },
+        {
+          "text": "of",
+          "time": 81.39,
+          "endTime": 81.56
+        },
+        {
+          "text": "the",
+          "time": 81.56,
+          "endTime": 81.7
+        },
+        {
+          "text": "store",
+          "time": 81.7,
+          "endTime": 82.06
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Probably",
+          "time": 82.06,
+          "endTime": 82.42
+        },
+        {
+          "text": "just",
+          "time": 82.42,
+          "endTime": 82.64
+        },
+        {
+          "text": "a",
+          "time": 82.64,
+          "endTime": 82.77
+        },
+        {
+          "text": "homeless",
+          "time": 82.77,
+          "endTime": 83.08
+        },
+        {
+          "text": "guy",
+          "time": 83.08,
+          "endTime": 83.41
+        },
+        {
+          "text": "getting",
+          "time": 83.41,
+          "endTime": 83.75
+        },
+        {
+          "text": "bored",
+          "time": 83.75,
+          "endTime": 84.08
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "probably",
+          "time": 84.08,
+          "endTime": 84.42
+        },
+        {
+          "text": "just",
+          "time": 84.42,
+          "endTime": 84.58
+        },
+        {
+          "text": "a",
+          "time": 84.58,
+          "endTime": 84.72
+        },
+        {
+          "text": "customer",
+          "time": 84.72,
+          "endTime": 85.25
+        },
+        {
+          "text": "whose",
+          "time": 85.25,
+          "endTime": 85.41
+        },
+        {
+          "text": "card",
+          "time": 85.41,
+          "endTime": 85.75
+        },
+        {
+          "text": "didn't",
+          "time": 85.75,
+          "endTime": 86.06
+        },
+        {
+          "text": "work",
+          "time": 86.06,
+          "endTime": 86.25
+        },
+        {
+          "text": "and",
+          "time": 86.25,
+          "endTime": 86.42
+        },
+        {
+          "text": "now",
+          "time": 86.42,
+          "endTime": 86.58
+        },
+        {
+          "text": "he",
+          "time": 86.58,
+          "endTime": 86.72
+        },
+        {
+          "text": "wants",
+          "time": 86.72,
+          "endTime": 86.91
+        },
+        {
+          "text": "to",
+          "time": 86.91,
+          "endTime": 87.03
+        },
+        {
+          "text": "start",
+          "time": 87.03,
+          "endTime": 87.28
+        },
+        {
+          "text": "a",
+          "time": 87.28,
+          "endTime": 87.41
+        },
+        {
+          "text": "war",
+          "time": 87.41,
+          "endTime": 87.77
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 87.77,
+      "endTime": 96.19,
+      "text": "Man, I can't afford to keep buying energy drinks every day. I shut the door then turn around, and as I'm heading towards the counter with my drink I hear, \"Hey, open up the drawer!\"",
+      "words": [
+        {
+          "text": "Man",
+          "time": 87.77,
+          "endTime": 87.92
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 87.92,
+          "endTime": 88.06
+        },
+        {
+          "text": "can't",
+          "time": 88.06,
+          "endTime": 88.28
+        },
+        {
+          "text": "afford",
+          "time": 88.28,
+          "endTime": 88.77
+        },
+        {
+          "text": "to",
+          "time": 88.77,
+          "endTime": 88.92
+        },
+        {
+          "text": "keep",
+          "time": 88.92,
+          "endTime": 89.39
+        },
+        {
+          "text": "buying",
+          "time": 89.39,
+          "endTime": 89.72
+        },
+        {
+          "text": "energy",
+          "time": 89.72,
+          "endTime": 90.25
+        },
+        {
+          "text": "drinks",
+          "time": 90.25,
+          "endTime": 90.42
+        },
+        {
+          "text": "every",
+          "time": 90.42,
+          "endTime": 90.72
+        },
+        {
+          "text": "day",
+          "time": 90.72,
+          "endTime": 91.03
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 91.03,
+          "endTime": 91.06
+        },
+        {
+          "text": "shut",
+          "time": 91.06,
+          "endTime": 91.22
+        },
+        {
+          "text": "the",
+          "time": 91.22,
+          "endTime": 91.41
+        },
+        {
+          "text": "door",
+          "time": 91.41,
+          "endTime": 91.77
+        },
+        {
+          "text": "then",
+          "time": 91.77,
+          "endTime": 91.97
+        },
+        {
+          "text": "turn",
+          "time": 91.97,
+          "endTime": 92.28
+        },
+        {
+          "text": "around",
+          "time": 92.28,
+          "endTime": 92.62
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "and",
+          "time": 92.62,
+          "endTime": 92.77
+        },
+        {
+          "text": "as",
+          "time": 92.77,
+          "endTime": 92.92
+        },
+        {
+          "text": "I'm",
+          "time": 92.92,
+          "endTime": 93.08
+        },
+        {
+          "text": "heading",
+          "time": 93.08,
+          "endTime": 93.42
+        },
+        {
+          "text": "towards",
+          "time": 93.42,
+          "endTime": 93.61
+        },
+        {
+          "text": "the",
+          "time": 93.61,
+          "endTime": 93.75
+        },
+        {
+          "text": "counter",
+          "time": 93.75,
+          "endTime": 94.08
+        },
+        {
+          "text": "with",
+          "time": 94.08,
+          "endTime": 94.25
+        },
+        {
+          "text": "my",
+          "time": 94.25,
+          "endTime": 94.41
+        },
+        {
+          "text": "drink",
+          "time": 94.41,
+          "endTime": 94.64
+        },
+        {
+          "text": "I",
+          "time": 94.64,
+          "endTime": 94.77
+        },
+        {
+          "text": "hear",
+          "time": 94.77,
+          "endTime": 94.97
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Hey",
+          "spaceBefore": false,
+          "time": 94.97,
+          "endTime": 95.11
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "open",
+          "time": 95.11,
+          "endTime": 95.42
+        },
+        {
+          "text": "up",
+          "time": 95.42,
+          "endTime": 95.58
+        },
+        {
+          "text": "the",
+          "time": 95.58,
+          "endTime": 95.77
+        },
+        {
+          "text": "drawer",
+          "time": 95.77,
+          "endTime": 96.19
+        },
+        {
+          "text": "!\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "section": "Part 3: The Robbery",
+      "time": 96.94,
+      "endTime": 104.99,
+      "text": "Crouching on the floor, peek around the aisle, gun is on the forehead of the man that's behind the counter. Now my heart is poundin' and I'm praying to the Lord I don't die today.",
+      "words": [
+        {
+          "text": "Crouching",
+          "time": 96.94,
+          "endTime": 97.45
+        },
+        {
+          "text": "on",
+          "time": 97.45,
+          "endTime": 97.59
+        },
+        {
+          "text": "the",
+          "time": 97.59,
+          "endTime": 97.71
+        },
+        {
+          "text": "floor",
+          "time": 97.71,
+          "endTime": 97.99
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "peek",
+          "time": 97.99,
+          "endTime": 98.33
+        },
+        {
+          "text": "around",
+          "time": 98.33,
+          "endTime": 98.63
+        },
+        {
+          "text": "the",
+          "time": 98.63,
+          "endTime": 98.75
+        },
+        {
+          "text": "aisle",
+          "time": 98.75,
+          "endTime": 99.03
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "gun",
+          "time": 99.03,
+          "endTime": 99.27
+        },
+        {
+          "text": "is",
+          "time": 99.27,
+          "endTime": 99.43
+        },
+        {
+          "text": "on",
+          "time": 99.43,
+          "endTime": 99.61
+        },
+        {
+          "text": "the",
+          "time": 99.61,
+          "endTime": 99.75
+        },
+        {
+          "text": "forehead",
+          "time": 99.75,
+          "endTime": 100.29
+        },
+        {
+          "text": "of",
+          "time": 100.29,
+          "endTime": 100.43
+        },
+        {
+          "text": "the",
+          "time": 100.43,
+          "endTime": 100.59
+        },
+        {
+          "text": "man",
+          "time": 100.59,
+          "endTime": 100.77
+        },
+        {
+          "text": "that's",
+          "time": 100.77,
+          "endTime": 100.91
+        },
+        {
+          "text": "behind",
+          "time": 100.91,
+          "endTime": 101.29
+        },
+        {
+          "text": "the",
+          "time": 101.29,
+          "endTime": 101.43
+        },
+        {
+          "text": "counter",
+          "time": 101.43,
+          "endTime": 101.81
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Now",
+          "time": 101.81,
+          "endTime": 101.95
+        },
+        {
+          "text": "my",
+          "time": 101.95,
+          "endTime": 102.09
+        },
+        {
+          "text": "heart",
+          "time": 102.09,
+          "endTime": 102.27
+        },
+        {
+          "text": "is",
+          "time": 102.27,
+          "endTime": 102.41
+        },
+        {
+          "text": "poundin'",
+          "time": 102.41,
+          "endTime": 102.79
+        },
+        {
+          "text": "and",
+          "time": 102.79,
+          "endTime": 102.93
+        },
+        {
+          "text": "I'm",
+          "time": 102.93,
+          "endTime": 103.09
+        },
+        {
+          "text": "praying",
+          "time": 103.09,
+          "endTime": 103.45
+        },
+        {
+          "text": "to",
+          "time": 103.45,
+          "endTime": 103.61
+        },
+        {
+          "text": "the",
+          "time": 103.61,
+          "endTime": 103.77
+        },
+        {
+          "text": "Lord",
+          "time": 103.77,
+          "endTime": 104.05
+        },
+        {
+          "text": "I",
+          "time": 104.05,
+          "endTime": 104.27
+        },
+        {
+          "text": "don't",
+          "time": 104.27,
+          "endTime": 104.43
+        },
+        {
+          "text": "die",
+          "time": 104.43,
+          "endTime": 104.63
+        },
+        {
+          "text": "today",
+          "time": 104.63,
+          "endTime": 104.99
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 105.02,
+      "endTime": 113.77,
+      "text": "I can't die today, I got things to do, trying not to shake, plotting my escape. Where's my cell phone at? Left it in my car—icing on the cake. I start crawling, I can hear 'em yelling.",
+      "words": [
+        {
+          "text": "I",
+          "time": 105.02,
+          "endTime": 105.27
+        },
+        {
+          "text": "can't",
+          "time": 105.27,
+          "endTime": 105.45
+        },
+        {
+          "text": "die",
+          "time": 105.45,
+          "endTime": 105.63
+        },
+        {
+          "text": "today",
+          "time": 105.63,
+          "endTime": 105.99
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 105.99,
+          "endTime": 106.25
+        },
+        {
+          "text": "got",
+          "time": 106.25,
+          "endTime": 106.39
+        },
+        {
+          "text": "things",
+          "time": 106.39,
+          "endTime": 106.61
+        },
+        {
+          "text": "to",
+          "time": 106.61,
+          "endTime": 106.75
+        },
+        {
+          "text": "do",
+          "time": 106.75,
+          "endTime": 106.95
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "trying",
+          "time": 106.95,
+          "endTime": 107.43
+        },
+        {
+          "text": "not",
+          "time": 107.43,
+          "endTime": 107.59
+        },
+        {
+          "text": "to",
+          "time": 107.59,
+          "endTime": 107.73
+        },
+        {
+          "text": "shake",
+          "time": 107.73,
+          "endTime": 107.97
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "plotting",
+          "time": 107.97,
+          "endTime": 108.45
+        },
+        {
+          "text": "my",
+          "time": 108.45,
+          "endTime": 108.71
+        },
+        {
+          "text": "escape",
+          "time": 108.71,
+          "endTime": 108.97
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Where's",
+          "time": 108.97,
+          "endTime": 109.25
+        },
+        {
+          "text": "my",
+          "time": 109.25,
+          "endTime": 109.43
+        },
+        {
+          "text": "cell",
+          "time": 109.43,
+          "endTime": 109.59
+        },
+        {
+          "text": "phone",
+          "time": 109.59,
+          "endTime": 109.79
+        },
+        {
+          "text": "at",
+          "time": 109.79,
+          "endTime": 109.97
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Left",
+          "time": 109.97,
+          "endTime": 110.23
+        },
+        {
+          "text": "it",
+          "time": 110.23,
+          "endTime": 110.41
+        },
+        {
+          "text": "in",
+          "time": 110.41,
+          "endTime": 110.55
+        },
+        {
+          "text": "my",
+          "time": 110.55,
+          "endTime": 110.73
+        },
+        {
+          "text": "car",
+          "time": 110.73,
+          "endTime": 111.05
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "icing",
+          "spaceBefore": false,
+          "time": 111.05,
+          "endTime": 111.43
+        },
+        {
+          "text": "on",
+          "time": 111.43,
+          "endTime": 111.59
+        },
+        {
+          "text": "the",
+          "time": 111.59,
+          "endTime": 111.75
+        },
+        {
+          "text": "cake",
+          "time": 111.75,
+          "endTime": 112.01
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 112.02,
+          "endTime": 112.25
+        },
+        {
+          "text": "start",
+          "time": 112.25,
+          "endTime": 112.43
+        },
+        {
+          "text": "crawling",
+          "time": 112.43,
+          "endTime": 112.79
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 112.79,
+          "endTime": 112.95
+        },
+        {
+          "text": "can",
+          "time": 112.95,
+          "endTime": 113.11
+        },
+        {
+          "text": "hear",
+          "time": 113.11,
+          "endTime": 113.25
+        },
+        {
+          "text": "'em",
+          "time": 113.25,
+          "endTime": 113.45
+        },
+        {
+          "text": "yelling",
+          "time": 113.45,
+          "endTime": 113.77
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 113.77,
+      "endTime": 122.05,
+      "text": "\"I want every penny, I want every dime, yeah! Once you finish with the cash, open up the back, throw some cigarettes inside.\" \"Yeah, which ones do you want? Which ones do you want?\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I",
+          "spaceBefore": false,
+          "time": 113.77,
+          "endTime": 113.91
+        },
+        {
+          "text": "want",
+          "time": 113.91,
+          "endTime": 114.09
+        },
+        {
+          "text": "every",
+          "time": 114.09,
+          "endTime": 114.39
+        },
+        {
+          "text": "penny",
+          "time": 114.39,
+          "endTime": 114.75
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 114.75,
+          "endTime": 114.91
+        },
+        {
+          "text": "want",
+          "time": 114.91,
+          "endTime": 115.07
+        },
+        {
+          "text": "every",
+          "time": 115.07,
+          "endTime": 115.39
+        },
+        {
+          "text": "dime",
+          "time": 115.39,
+          "endTime": 115.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "yeah",
+          "time": 115.77,
+          "endTime": 116.11
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Once",
+          "time": 116.11,
+          "endTime": 116.27
+        },
+        {
+          "text": "you",
+          "time": 116.27,
+          "endTime": 116.43
+        },
+        {
+          "text": "finish",
+          "time": 116.43,
+          "endTime": 116.73
+        },
+        {
+          "text": "with",
+          "time": 116.73,
+          "endTime": 116.91
+        },
+        {
+          "text": "the",
+          "time": 116.91,
+          "endTime": 117.07
+        },
+        {
+          "text": "cash",
+          "time": 117.07,
+          "endTime": 117.45
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "open",
+          "time": 117.45,
+          "endTime": 117.77
+        },
+        {
+          "text": "up",
+          "time": 117.77,
+          "endTime": 117.91
+        },
+        {
+          "text": "the",
+          "time": 117.91,
+          "endTime": 118.07
+        },
+        {
+          "text": "back",
+          "time": 118.07,
+          "endTime": 118.39
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "throw",
+          "time": 118.39,
+          "endTime": 118.59
+        },
+        {
+          "text": "some",
+          "time": 118.59,
+          "endTime": 118.77
+        },
+        {
+          "text": "cigarettes",
+          "time": 118.77,
+          "endTime": 119.25
+        },
+        {
+          "text": "inside",
+          "time": 119.25,
+          "endTime": 119.77
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Yeah",
+          "spaceBefore": false,
+          "time": 119.77,
+          "endTime": 120.11
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "which",
+          "time": 120.11,
+          "endTime": 120.29
+        },
+        {
+          "text": "ones",
+          "time": 120.29,
+          "endTime": 120.43
+        },
+        {
+          "text": "do",
+          "time": 120.43,
+          "endTime": 120.61
+        },
+        {
+          "text": "you",
+          "time": 120.61,
+          "endTime": 120.75
+        },
+        {
+          "text": "want",
+          "time": 120.75,
+          "endTime": 121.05
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Which",
+          "time": 121.05,
+          "endTime": 121.25
+        },
+        {
+          "text": "ones",
+          "time": 121.25,
+          "endTime": 121.45
+        },
+        {
+          "text": "do",
+          "time": 121.45,
+          "endTime": 121.61
+        },
+        {
+          "text": "you",
+          "time": 121.61,
+          "endTime": 121.73
+        },
+        {
+          "text": "want",
+          "time": 121.73,
+          "endTime": 122.05
+        },
+        {
+          "text": "?\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 122.05,
+      "endTime": 130.09,
+      "text": "\"I'm not picky, give me any kind—give me all of 'em! Yeah, just toss 'em in. Keep it moving though, I'm running low on time, and I'd advise ya to move a little quicker.\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I'm",
+          "spaceBefore": false,
+          "time": 122.05,
+          "endTime": 122.27
+        },
+        {
+          "text": "not",
+          "time": 122.27,
+          "endTime": 122.41
+        },
+        {
+          "text": "picky",
+          "time": 122.41,
+          "endTime": 122.75
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "give",
+          "time": 122.75,
+          "endTime": 122.93
+        },
+        {
+          "text": "me",
+          "time": 122.93,
+          "endTime": 123.11
+        },
+        {
+          "text": "any",
+          "time": 123.11,
+          "endTime": 123.43
+        },
+        {
+          "text": "kind",
+          "time": 123.43,
+          "endTime": 123.75
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "give",
+          "spaceBefore": false,
+          "time": 123.75,
+          "endTime": 123.95
+        },
+        {
+          "text": "me",
+          "time": 123.95,
+          "endTime": 124.11
+        },
+        {
+          "text": "all",
+          "time": 124.11,
+          "endTime": 124.29
+        },
+        {
+          "text": "of",
+          "time": 124.29,
+          "endTime": 124.43
+        },
+        {
+          "text": "'em",
+          "time": 124.43,
+          "endTime": 124.67
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Yeah",
+          "time": 124.67,
+          "endTime": 124.91
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "just",
+          "time": 124.91,
+          "endTime": 125.07
+        },
+        {
+          "text": "toss",
+          "time": 125.07,
+          "endTime": 125.29
+        },
+        {
+          "text": "'em",
+          "time": 125.29,
+          "endTime": 125.45
+        },
+        {
+          "text": "in",
+          "time": 125.45,
+          "endTime": 125.63
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Keep",
+          "time": 125.66,
+          "endTime": 125.95
+        },
+        {
+          "text": "it",
+          "time": 125.95,
+          "endTime": 126.11
+        },
+        {
+          "text": "moving",
+          "time": 126.11,
+          "endTime": 126.47
+        },
+        {
+          "text": "though",
+          "time": 126.47,
+          "endTime": 126.69
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 126.69,
+          "endTime": 126.79
+        },
+        {
+          "text": "running",
+          "time": 126.79,
+          "endTime": 127.09
+        },
+        {
+          "text": "low",
+          "time": 127.09,
+          "endTime": 127.33
+        },
+        {
+          "text": "on",
+          "time": 127.33,
+          "endTime": 127.43
+        },
+        {
+          "text": "time",
+          "time": 127.43,
+          "endTime": 127.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "and",
+          "time": 127.77,
+          "endTime": 127.99
+        },
+        {
+          "text": "I'd",
+          "time": 127.99,
+          "endTime": 128.27
+        },
+        {
+          "text": "advise",
+          "time": 128.27,
+          "endTime": 128.77
+        },
+        {
+          "text": "ya",
+          "time": 128.77,
+          "endTime": 128.95
+        },
+        {
+          "text": "to",
+          "time": 128.95,
+          "endTime": 129.07
+        },
+        {
+          "text": "move",
+          "time": 129.07,
+          "endTime": 129.27
+        },
+        {
+          "text": "a",
+          "time": 129.27,
+          "endTime": 129.43
+        },
+        {
+          "text": "little",
+          "time": 129.43,
+          "endTime": 129.71
+        },
+        {
+          "text": "quicker",
+          "time": 129.71,
+          "endTime": 130.09
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 130.09,
+      "endTime": 137.69,
+      "text": "\"Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture. What, you don't believe me? I'm just playin' with ya—well, no I'm not (no I'm not).\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Trust",
+          "spaceBefore": false,
+          "time": 130.09,
+          "endTime": 130.29
+        },
+        {
+          "text": "me",
+          "time": 130.29,
+          "endTime": 130.41
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 130.41,
+          "endTime": 130.59
+        },
+        {
+          "text": "don't",
+          "time": 130.59,
+          "endTime": 130.73
+        },
+        {
+          "text": "wanna",
+          "time": 130.73,
+          "endTime": 130.95
+        },
+        {
+          "text": "have",
+          "time": 130.95,
+          "endTime": 131.25
+        },
+        {
+          "text": "to",
+          "time": 131.25,
+          "endTime": 131.41
+        },
+        {
+          "text": "pull",
+          "time": 131.41,
+          "endTime": 131.61
+        },
+        {
+          "text": "the",
+          "time": 131.61,
+          "endTime": 131.75
+        },
+        {
+          "text": "trigger",
+          "time": 131.75,
+          "endTime": 132.09
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I've",
+          "time": 132.09,
+          "endTime": 132.27
+        },
+        {
+          "text": "done",
+          "time": 132.27,
+          "endTime": 132.45
+        },
+        {
+          "text": "it",
+          "time": 132.45,
+          "endTime": 132.59
+        },
+        {
+          "text": "before",
+          "time": 132.59,
+          "endTime": 132.95
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "it's",
+          "time": 132.95,
+          "endTime": 133.09
+        },
+        {
+          "text": "not",
+          "time": 133.09,
+          "endTime": 133.29
+        },
+        {
+          "text": "a",
+          "time": 133.29,
+          "endTime": 133.39
+        },
+        {
+          "text": "pretty",
+          "time": 133.39,
+          "endTime": 133.73
+        },
+        {
+          "text": "picture",
+          "time": 133.73,
+          "endTime": 134.11
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "What",
+          "time": 134.11,
+          "endTime": 134.27
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "you",
+          "time": 134.27,
+          "endTime": 134.45
+        },
+        {
+          "text": "don't",
+          "time": 134.45,
+          "endTime": 134.61
+        },
+        {
+          "text": "believe",
+          "time": 134.61,
+          "endTime": 134.97
+        },
+        {
+          "text": "me",
+          "time": 134.97,
+          "endTime": 135.09
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 135.09,
+          "endTime": 135.25
+        },
+        {
+          "text": "just",
+          "time": 135.25,
+          "endTime": 135.41
+        },
+        {
+          "text": "playin'",
+          "time": 135.41,
+          "endTime": 135.75
+        },
+        {
+          "text": "with",
+          "time": 135.75,
+          "endTime": 135.91
+        },
+        {
+          "text": "ya",
+          "time": 135.91,
+          "endTime": 136.11
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "well",
+          "spaceBefore": false,
+          "time": 136.11,
+          "endTime": 136.43
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "no",
+          "time": 136.43,
+          "endTime": 136.61
+        },
+        {
+          "text": "I'm",
+          "time": 136.61,
+          "endTime": 136.77
+        },
+        {
+          "text": "not",
+          "time": 136.77,
+          "endTime": 137.07
+        },
+        {
+          "text": "(",
+          "type": "punctuation"
+        },
+        {
+          "text": "no",
+          "spaceBefore": false,
+          "time": 137.07,
+          "endTime": 137.29
+        },
+        {
+          "text": "I'm",
+          "time": 137.29,
+          "endTime": 137.41
+        },
+        {
+          "text": "not",
+          "time": 137.41,
+          "endTime": 137.69
+        },
+        {
+          "text": ").\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 137.69,
+      "endTime": 144.89,
+      "text": "\"Just do what I say, 'cause if you even think of tryin' to pull a fast one on me, promise you'll be sorry. Oh, my driver's calling, I can't miss my pickup.\" That's when I did—",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Just",
+          "spaceBefore": false,
+          "time": 137.69,
+          "endTime": 137.93
+        },
+        {
+          "text": "do",
+          "time": 137.93,
+          "endTime": 138.09
+        },
+        {
+          "text": "what",
+          "time": 138.09,
+          "endTime": 138.29
+        },
+        {
+          "text": "I",
+          "time": 138.29,
+          "endTime": 138.43
+        },
+        {
+          "text": "say",
+          "time": 138.43,
+          "endTime": 138.61
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "'cause",
+          "time": 138.61,
+          "endTime": 138.77
+        },
+        {
+          "text": "if",
+          "time": 138.77,
+          "endTime": 138.93
+        },
+        {
+          "text": "you",
+          "time": 138.93,
+          "endTime": 139.11
+        },
+        {
+          "text": "even",
+          "time": 139.11,
+          "endTime": 139.41
+        },
+        {
+          "text": "think",
+          "time": 139.41,
+          "endTime": 139.59
+        },
+        {
+          "text": "of",
+          "time": 139.59,
+          "endTime": 139.75
+        },
+        {
+          "text": "tryin'",
+          "time": 139.75,
+          "endTime": 139.93
+        },
+        {
+          "text": "to",
+          "time": 139.93,
+          "endTime": 140.05
+        },
+        {
+          "text": "pull",
+          "time": 140.05,
+          "endTime": 140.27
+        },
+        {
+          "text": "a",
+          "time": 140.27,
+          "endTime": 140.39
+        },
+        {
+          "text": "fast",
+          "time": 140.39,
+          "endTime": 140.61
+        },
+        {
+          "text": "one",
+          "time": 140.61,
+          "endTime": 140.77
+        },
+        {
+          "text": "on",
+          "time": 140.77,
+          "endTime": 140.93
+        },
+        {
+          "text": "me",
+          "time": 140.93,
+          "endTime": 141.09
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "promise",
+          "time": 141.09,
+          "endTime": 141.43
+        },
+        {
+          "text": "you'll",
+          "time": 141.43,
+          "endTime": 141.61
+        },
+        {
+          "text": "be",
+          "time": 141.61,
+          "endTime": 141.77
+        },
+        {
+          "text": "sorry",
+          "time": 141.77,
+          "endTime": 142.09
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Oh",
+          "time": 142.09,
+          "endTime": 142.27
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "my",
+          "time": 142.27,
+          "endTime": 142.41
+        },
+        {
+          "text": "driver's",
+          "time": 142.41,
+          "endTime": 142.75
+        },
+        {
+          "text": "calling",
+          "time": 142.75,
+          "endTime": 143.09
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 143.09,
+          "endTime": 143.25
+        },
+        {
+          "text": "can't",
+          "time": 143.25,
+          "endTime": 143.43
+        },
+        {
+          "text": "miss",
+          "time": 143.43,
+          "endTime": 143.57
+        },
+        {
+          "text": "my",
+          "time": 143.57,
+          "endTime": 143.75
+        },
+        {
+          "text": "pickup",
+          "time": 143.75,
+          "endTime": 144.09
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "That's",
+          "time": 144.09,
+          "endTime": 144.27
+        },
+        {
+          "text": "when",
+          "time": 144.27,
+          "endTime": 144.45
+        },
+        {
+          "text": "I",
+          "time": 144.45,
+          "endTime": 144.71
+        },
+        {
+          "text": "did",
+          "time": 144.71,
+          "endTime": 144.89
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "section": "Part 4: Escalation",
+      "time": 144.89,
+      "endTime": 152.93,
+      "text": "Something stupid, and my jacket knocked over a can of soup and then it got quiet. Did he hear me moving? Shh. Hold my breath, he must've heard me do it, huh? I'm assuming the—",
+      "words": [
+        {
+          "text": "Something",
+          "time": 144.89,
+          "endTime": 145.39
+        },
+        {
+          "text": "stupid",
+          "time": 145.39,
+          "endTime": 145.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "and",
+          "time": 145.77,
+          "endTime": 145.91
+        },
+        {
+          "text": "my",
+          "time": 145.91,
+          "endTime": 146.09
+        },
+        {
+          "text": "jacket",
+          "time": 146.09,
+          "endTime": 146.41
+        },
+        {
+          "text": "knocked",
+          "time": 146.41,
+          "endTime": 146.59
+        },
+        {
+          "text": "over",
+          "time": 146.59,
+          "endTime": 146.89
+        },
+        {
+          "text": "a",
+          "time": 146.89,
+          "endTime": 147.05
+        },
+        {
+          "text": "can",
+          "time": 147.05,
+          "endTime": 147.27
+        },
+        {
+          "text": "of",
+          "time": 147.27,
+          "endTime": 147.39
+        },
+        {
+          "text": "soup",
+          "time": 147.39,
+          "endTime": 147.61
+        },
+        {
+          "text": "and",
+          "time": 147.61,
+          "endTime": 147.73
+        },
+        {
+          "text": "then",
+          "time": 147.73,
+          "endTime": 147.87
+        },
+        {
+          "text": "it",
+          "time": 147.87,
+          "endTime": 148.25
+        },
+        {
+          "text": "got",
+          "time": 148.25,
+          "endTime": 148.41
+        },
+        {
+          "text": "quiet",
+          "time": 148.41,
+          "endTime": 148.73
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Did",
+          "time": 148.73,
+          "endTime": 148.91
+        },
+        {
+          "text": "he",
+          "time": 148.91,
+          "endTime": 149.05
+        },
+        {
+          "text": "hear",
+          "time": 149.05,
+          "endTime": 149.25
+        },
+        {
+          "text": "me",
+          "time": 149.25,
+          "endTime": 149.41
+        },
+        {
+          "text": "moving",
+          "time": 149.41,
+          "endTime": 149.77
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Shh",
+          "time": 149.77,
+          "endTime": 149.85
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Hold",
+          "time": 149.98,
+          "endTime": 150.27
+        },
+        {
+          "text": "my",
+          "time": 150.27,
+          "endTime": 150.43
+        },
+        {
+          "text": "breath",
+          "time": 150.43,
+          "endTime": 150.59
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "he",
+          "time": 150.59,
+          "endTime": 150.73
+        },
+        {
+          "text": "must've",
+          "time": 150.73,
+          "endTime": 151.05
+        },
+        {
+          "text": "heard",
+          "time": 151.05,
+          "endTime": 151.23
+        },
+        {
+          "text": "me",
+          "time": 151.23,
+          "endTime": 151.41
+        },
+        {
+          "text": "do",
+          "time": 151.41,
+          "endTime": 151.59
+        },
+        {
+          "text": "it",
+          "time": 151.59,
+          "endTime": 151.69
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "huh",
+          "time": 151.69,
+          "endTime": 151.97
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 152.02,
+          "endTime": 152.27
+        },
+        {
+          "text": "assuming",
+          "time": 152.27,
+          "endTime": 152.75
+        },
+        {
+          "text": "the",
+          "time": 152.75,
+          "endTime": 152.93
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 152.93,
+      "endTime": 162.07,
+      "text": "Noise must've made him turn his head enough to let the guy that was at gunpoint grab his own gun—now they both got weapons. Maybe I should help him, sneak up slow and deck him. Time to go, time to go, time to go!",
+      "words": [
+        {
+          "text": "Noise",
+          "time": 152.93,
+          "endTime": 153.41
+        },
+        {
+          "text": "must've",
+          "time": 153.41,
+          "endTime": 153.75
+        },
+        {
+          "text": "made",
+          "time": 153.75,
+          "endTime": 153.93
+        },
+        {
+          "text": "him",
+          "time": 153.93,
+          "endTime": 154.09
+        },
+        {
+          "text": "turn",
+          "time": 154.09,
+          "endTime": 154.29
+        },
+        {
+          "text": "his",
+          "time": 154.29,
+          "endTime": 154.43
+        },
+        {
+          "text": "head",
+          "time": 154.43,
+          "endTime": 154.61
+        },
+        {
+          "text": "enough",
+          "time": 154.61,
+          "endTime": 154.91
+        },
+        {
+          "text": "to",
+          "time": 154.91,
+          "endTime": 155.07
+        },
+        {
+          "text": "let",
+          "time": 155.07,
+          "endTime": 155.25
+        },
+        {
+          "text": "the",
+          "time": 155.25,
+          "endTime": 155.41
+        },
+        {
+          "text": "guy",
+          "time": 155.41,
+          "endTime": 155.59
+        },
+        {
+          "text": "that",
+          "time": 155.59,
+          "endTime": 155.73
+        },
+        {
+          "text": "was",
+          "time": 155.73,
+          "endTime": 155.93
+        },
+        {
+          "text": "at",
+          "time": 155.93,
+          "endTime": 156.07
+        },
+        {
+          "text": "gunpoint",
+          "time": 156.07,
+          "endTime": 156.43
+        },
+        {
+          "text": "grab",
+          "time": 156.43,
+          "endTime": 156.61
+        },
+        {
+          "text": "his",
+          "time": 156.61,
+          "endTime": 156.77
+        },
+        {
+          "text": "own",
+          "time": 156.77,
+          "endTime": 156.95
+        },
+        {
+          "text": "gun",
+          "time": 156.95,
+          "endTime": 157.09
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "now",
+          "spaceBefore": false,
+          "time": 157.09,
+          "endTime": 157.27
+        },
+        {
+          "text": "they",
+          "time": 157.27,
+          "endTime": 157.41
+        },
+        {
+          "text": "both",
+          "time": 157.41,
+          "endTime": 157.61
+        },
+        {
+          "text": "got",
+          "time": 157.61,
+          "endTime": 157.77
+        },
+        {
+          "text": "weapons",
+          "time": 157.77,
+          "endTime": 158.09
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Maybe",
+          "time": 158.09,
+          "endTime": 158.39
+        },
+        {
+          "text": "I",
+          "time": 158.39,
+          "endTime": 158.59
+        },
+        {
+          "text": "should",
+          "time": 158.59,
+          "endTime": 158.75
+        },
+        {
+          "text": "help",
+          "time": 158.75,
+          "endTime": 158.93
+        },
+        {
+          "text": "him",
+          "time": 158.93,
+          "endTime": 159.01
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "sneak",
+          "time": 159.01,
+          "endTime": 159.25
+        },
+        {
+          "text": "up",
+          "time": 159.25,
+          "endTime": 159.41
+        },
+        {
+          "text": "slow",
+          "time": 159.41,
+          "endTime": 159.61
+        },
+        {
+          "text": "and",
+          "time": 159.61,
+          "endTime": 159.75
+        },
+        {
+          "text": "deck",
+          "time": 159.75,
+          "endTime": 159.91
+        },
+        {
+          "text": "him",
+          "time": 159.91,
+          "endTime": 160.09
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Time",
+          "time": 160.09,
+          "endTime": 160.27
+        },
+        {
+          "text": "to",
+          "time": 160.27,
+          "endTime": 160.43
+        },
+        {
+          "text": "go",
+          "time": 160.43,
+          "endTime": 160.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "time",
+          "time": 160.77,
+          "endTime": 160.93
+        },
+        {
+          "text": "to",
+          "time": 160.93,
+          "endTime": 161.09
+        },
+        {
+          "text": "go",
+          "time": 161.09,
+          "endTime": 161.39
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "time",
+          "time": 161.39,
+          "endTime": 161.59
+        },
+        {
+          "text": "to",
+          "time": 161.59,
+          "endTime": 161.75
+        },
+        {
+          "text": "go",
+          "time": 161.75,
+          "endTime": 162.07
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 162.07,
+      "endTime": 170.13,
+      "text": "It's goin' be a bloody miracle, now or never, God, if I had any blessings coming in my future, could you send them to my present? Peek around the edge, then I start running at him.",
+      "words": [
+        {
+          "text": "It's",
+          "time": 162.07,
+          "endTime": 162.23
+        },
+        {
+          "text": "goin'",
+          "time": 162.23,
+          "endTime": 162.45
+        },
+        {
+          "text": "be",
+          "time": 162.45,
+          "endTime": 162.59
+        },
+        {
+          "text": "a",
+          "time": 162.59,
+          "endTime": 162.73
+        },
+        {
+          "text": "bloody",
+          "time": 162.73,
+          "endTime": 163.09
+        },
+        {
+          "text": "miracle",
+          "time": 163.09,
+          "endTime": 163.73
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "now",
+          "time": 163.73,
+          "endTime": 163.95
+        },
+        {
+          "text": "or",
+          "time": 163.95,
+          "endTime": 164.11
+        },
+        {
+          "text": "never",
+          "time": 164.11,
+          "endTime": 164.41
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "God",
+          "time": 164.41,
+          "endTime": 164.61
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "if",
+          "time": 164.61,
+          "endTime": 164.73
+        },
+        {
+          "text": "I",
+          "time": 164.73,
+          "endTime": 164.97
+        },
+        {
+          "text": "had",
+          "time": 164.97,
+          "endTime": 165.11
+        },
+        {
+          "text": "any",
+          "time": 165.11,
+          "endTime": 165.41
+        },
+        {
+          "text": "blessings",
+          "time": 165.41,
+          "endTime": 165.77
+        },
+        {
+          "text": "coming",
+          "time": 165.77,
+          "endTime": 166.11
+        },
+        {
+          "text": "in",
+          "time": 166.11,
+          "endTime": 166.27
+        },
+        {
+          "text": "my",
+          "time": 166.27,
+          "endTime": 166.43
+        },
+        {
+          "text": "future",
+          "time": 166.43,
+          "endTime": 166.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "could",
+          "time": 166.77,
+          "endTime": 166.93
+        },
+        {
+          "text": "you",
+          "time": 166.93,
+          "endTime": 167.09
+        },
+        {
+          "text": "send",
+          "time": 167.09,
+          "endTime": 167.27
+        },
+        {
+          "text": "them",
+          "time": 167.27,
+          "endTime": 167.43
+        },
+        {
+          "text": "to",
+          "time": 167.43,
+          "endTime": 167.59
+        },
+        {
+          "text": "my",
+          "time": 167.59,
+          "endTime": 167.75
+        },
+        {
+          "text": "present",
+          "time": 167.75,
+          "endTime": 168.13
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Peek",
+          "time": 168.13,
+          "endTime": 168.29
+        },
+        {
+          "text": "around",
+          "time": 168.29,
+          "endTime": 168.63
+        },
+        {
+          "text": "the",
+          "time": 168.63,
+          "endTime": 168.77
+        },
+        {
+          "text": "edge",
+          "time": 168.77,
+          "endTime": 168.97
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 168.97,
+          "endTime": 169.13
+        },
+        {
+          "text": "I",
+          "time": 169.13,
+          "endTime": 169.27
+        },
+        {
+          "text": "start",
+          "time": 169.27,
+          "endTime": 169.47
+        },
+        {
+          "text": "running",
+          "time": 169.47,
+          "endTime": 169.81
+        },
+        {
+          "text": "at",
+          "time": 169.81,
+          "endTime": 169.97
+        },
+        {
+          "text": "him",
+          "time": 169.97,
+          "endTime": 170.13
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 170.13,
+      "endTime": 178.03,
+      "text": "He don't see me coming, does he? Steppin' closer, grab his neck and hold 'em, squeezing on his throat, I'm tryin' to choke 'em, then his elbow hits my nose and think he broke it, I—",
+      "words": [
+        {
+          "text": "He",
+          "time": 170.13,
+          "endTime": 170.29
+        },
+        {
+          "text": "don't",
+          "time": 170.29,
+          "endTime": 170.45
+        },
+        {
+          "text": "see",
+          "time": 170.45,
+          "endTime": 170.63
+        },
+        {
+          "text": "me",
+          "time": 170.63,
+          "endTime": 170.77
+        },
+        {
+          "text": "coming",
+          "time": 170.77,
+          "endTime": 171.11
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "does",
+          "time": 171.11,
+          "endTime": 171.27
+        },
+        {
+          "text": "he",
+          "time": 171.27,
+          "endTime": 171.43
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Steppin'",
+          "time": 171.43,
+          "endTime": 171.79
+        },
+        {
+          "text": "closer",
+          "time": 171.79,
+          "endTime": 172.15
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "grab",
+          "time": 172.15,
+          "endTime": 172.31
+        },
+        {
+          "text": "his",
+          "time": 172.31,
+          "endTime": 172.45
+        },
+        {
+          "text": "neck",
+          "time": 172.45,
+          "endTime": 172.63
+        },
+        {
+          "text": "and",
+          "time": 172.63,
+          "endTime": 172.79
+        },
+        {
+          "text": "hold",
+          "time": 172.79,
+          "endTime": 172.97
+        },
+        {
+          "text": "'em",
+          "time": 172.97,
+          "endTime": 173.11
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "squeezing",
+          "time": 173.11,
+          "endTime": 173.47
+        },
+        {
+          "text": "on",
+          "time": 173.47,
+          "endTime": 173.63
+        },
+        {
+          "text": "his",
+          "time": 173.63,
+          "endTime": 173.79
+        },
+        {
+          "text": "throat",
+          "time": 173.79,
+          "endTime": 173.97
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 173.97,
+          "endTime": 174.11
+        },
+        {
+          "text": "tryin'",
+          "time": 174.11,
+          "endTime": 174.29
+        },
+        {
+          "text": "to",
+          "time": 174.29,
+          "endTime": 174.43
+        },
+        {
+          "text": "choke",
+          "time": 174.43,
+          "endTime": 174.63
+        },
+        {
+          "text": "'em",
+          "time": 174.63,
+          "endTime": 174.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 174.77,
+          "endTime": 174.93
+        },
+        {
+          "text": "his",
+          "time": 174.93,
+          "endTime": 175.09
+        },
+        {
+          "text": "elbow",
+          "time": 175.09,
+          "endTime": 175.41
+        },
+        {
+          "text": "hits",
+          "time": 175.41,
+          "endTime": 175.57
+        },
+        {
+          "text": "my",
+          "time": 175.57,
+          "endTime": 175.77
+        },
+        {
+          "text": "nose",
+          "time": 175.77,
+          "endTime": 175.95
+        },
+        {
+          "text": "and",
+          "time": 175.95,
+          "endTime": 176.93
+        },
+        {
+          "text": "think",
+          "time": 176.93,
+          "endTime": 177.25
+        },
+        {
+          "text": "he",
+          "time": 177.25,
+          "endTime": 177.43
+        },
+        {
+          "text": "broke",
+          "time": 177.43,
+          "endTime": 177.61
+        },
+        {
+          "text": "it",
+          "time": 177.61,
+          "endTime": 177.79
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 177.79,
+          "endTime": 178.03
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 178.03,
+      "endTime": 184.79,
+      "text": "Think he broke it, my blood is leaking all over my clothes. I tried not to let go, but my hands begin to slip and bullets start to fly.",
+      "words": [
+        {
+          "text": "Think",
+          "time": 178.03,
+          "endTime": 178.25
+        },
+        {
+          "text": "he",
+          "time": 178.25,
+          "endTime": 178.43
+        },
+        {
+          "text": "broke",
+          "time": 178.43,
+          "endTime": 178.61
+        },
+        {
+          "text": "it",
+          "time": 178.61,
+          "endTime": 178.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "my",
+          "time": 178.77,
+          "endTime": 179.03
+        },
+        {
+          "text": "blood",
+          "time": 179.03,
+          "endTime": 179.27
+        },
+        {
+          "text": "is",
+          "time": 179.27,
+          "endTime": 179.41
+        },
+        {
+          "text": "leaking",
+          "time": 179.41,
+          "endTime": 179.77
+        },
+        {
+          "text": "all",
+          "time": 179.77,
+          "endTime": 179.93
+        },
+        {
+          "text": "over",
+          "time": 179.93,
+          "endTime": 180.09
+        },
+        {
+          "text": "my",
+          "time": 180.09,
+          "endTime": 180.41
+        },
+        {
+          "text": "clothes",
+          "time": 180.41,
+          "endTime": 180.63
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 180.63,
+          "endTime": 180.79
+        },
+        {
+          "text": "tried",
+          "time": 180.79,
+          "endTime": 181.07
+        },
+        {
+          "text": "not",
+          "time": 181.07,
+          "endTime": 181.27
+        },
+        {
+          "text": "to",
+          "time": 181.27,
+          "endTime": 181.43
+        },
+        {
+          "text": "let",
+          "time": 181.43,
+          "endTime": 181.61
+        },
+        {
+          "text": "go",
+          "time": 181.61,
+          "endTime": 181.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 181.77,
+          "endTime": 181.95
+        },
+        {
+          "text": "my",
+          "time": 181.95,
+          "endTime": 182.13
+        },
+        {
+          "text": "hands",
+          "time": 182.13,
+          "endTime": 182.27
+        },
+        {
+          "text": "begin",
+          "time": 182.27,
+          "endTime": 182.61
+        },
+        {
+          "text": "to",
+          "time": 182.61,
+          "endTime": 182.77
+        },
+        {
+          "text": "slip",
+          "time": 182.77,
+          "endTime": 182.93
+        },
+        {
+          "text": "and",
+          "time": 182.93,
+          "endTime": 183.11
+        },
+        {
+          "text": "bullets",
+          "time": 183.11,
+          "endTime": 183.43
+        },
+        {
+          "text": "start",
+          "time": 183.43,
+          "endTime": 183.63
+        },
+        {
+          "text": "to",
+          "time": 183.63,
+          "endTime": 183.77
+        },
+        {
+          "text": "fly",
+          "time": 183.77,
+          "endTime": 184.79
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 184.79,
+      "endTime": 184.79,
+      "text": "[Shot, shot]",
+      "words": [
+        {
+          "text": "[Shot, shot]",
+          "type": "non-verbal",
+          "time": 184.79,
+          "endTime": 184.79
+        }
+      ]
+    },
+    {
+      "section": "Part 5: The Reveal",
+      "time": 184.98,
+      "endTime": 192.77,
+      "text": "Can't see out my eyes. [Shot] Cashier still alive? I can't tell, I'm tryin' to crawl away. Here comes another guy, he runs inside—",
+      "words": [
+        {
+          "text": "Can't",
+          "time": 184.98,
+          "endTime": 185.29
+        },
+        {
+          "text": "see",
+          "time": 185.29,
+          "endTime": 185.47
+        },
+        {
+          "text": "out",
+          "time": 185.47,
+          "endTime": 185.61
+        },
+        {
+          "text": "my",
+          "time": 185.61,
+          "endTime": 185.81
+        },
+        {
+          "text": "eyes",
+          "time": 185.81,
+          "endTime": 187.01
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "[Shot]",
+          "type": "non-verbal",
+          "time": 187.01,
+          "endTime": 187.01
+        },
+        {
+          "text": "Cashier",
+          "time": 187.01,
+          "endTime": 187.43
+        },
+        {
+          "text": "still",
+          "time": 187.43,
+          "endTime": 187.63
+        },
+        {
+          "text": "alive",
+          "time": 187.63,
+          "endTime": 188.55
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 188.55,
+          "endTime": 189.03
+        },
+        {
+          "text": "can't",
+          "time": 189.03,
+          "endTime": 189.41
+        },
+        {
+          "text": "tell",
+          "time": 189.41,
+          "endTime": 189.63
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 189.63,
+          "endTime": 189.75
+        },
+        {
+          "text": "tryin'",
+          "time": 189.75,
+          "endTime": 190.09
+        },
+        {
+          "text": "to",
+          "time": 190.09,
+          "endTime": 190.27
+        },
+        {
+          "text": "crawl",
+          "time": 190.27,
+          "endTime": 190.43
+        },
+        {
+          "text": "away",
+          "time": 190.43,
+          "endTime": 190.59
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Here",
+          "time": 190.59,
+          "endTime": 190.71
+        },
+        {
+          "text": "comes",
+          "time": 190.71,
+          "endTime": 190.91
+        },
+        {
+          "text": "another",
+          "time": 190.91,
+          "endTime": 191.41
+        },
+        {
+          "text": "guy",
+          "time": 191.41,
+          "endTime": 191.75
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "he",
+          "time": 191.75,
+          "endTime": 191.97
+        },
+        {
+          "text": "runs",
+          "time": 191.97,
+          "endTime": 192.29
+        },
+        {
+          "text": "inside",
+          "time": 192.29,
+          "endTime": 192.77
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 192.77,
+      "endTime": 200.09,
+      "text": "Like, \"Where's the money? Did you get the money? Where's the bag you brought?\" Hey! \"I don't know, I think it's still behind the counter, prolly by the cashier I just shot.\" Hey!",
+      "words": [
+        {
+          "text": "Like",
+          "time": 192.77,
+          "endTime": 192.95
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Where's",
+          "spaceBefore": false,
+          "time": 192.95,
+          "endTime": 193.27
+        },
+        {
+          "text": "the",
+          "time": 193.27,
+          "endTime": 193.39
+        },
+        {
+          "text": "money",
+          "time": 193.39,
+          "endTime": 193.75
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Did",
+          "time": 193.75,
+          "endTime": 193.93
+        },
+        {
+          "text": "you",
+          "time": 193.93,
+          "endTime": 194.09
+        },
+        {
+          "text": "get",
+          "time": 194.09,
+          "endTime": 194.27
+        },
+        {
+          "text": "the",
+          "time": 194.27,
+          "endTime": 194.41
+        },
+        {
+          "text": "money",
+          "time": 194.41,
+          "endTime": 194.75
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Where's",
+          "time": 194.75,
+          "endTime": 194.93
+        },
+        {
+          "text": "the",
+          "time": 194.93,
+          "endTime": 195.07
+        },
+        {
+          "text": "bag",
+          "time": 195.07,
+          "endTime": 195.27
+        },
+        {
+          "text": "you",
+          "time": 195.27,
+          "endTime": 195.43
+        },
+        {
+          "text": "brought",
+          "time": 195.43,
+          "endTime": 195.75
+        },
+        {
+          "text": "?\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Hey",
+          "time": 195.75,
+          "endTime": 196.03
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I",
+          "spaceBefore": false,
+          "time": 196.03,
+          "endTime": 196.11
+        },
+        {
+          "text": "don't",
+          "time": 196.11,
+          "endTime": 196.45
+        },
+        {
+          "text": "know",
+          "time": 196.45,
+          "endTime": 196.63
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 196.63,
+          "endTime": 196.77
+        },
+        {
+          "text": "think",
+          "time": 196.77,
+          "endTime": 196.91
+        },
+        {
+          "text": "it's",
+          "time": 196.91,
+          "endTime": 197.05
+        },
+        {
+          "text": "still",
+          "time": 197.05,
+          "endTime": 197.25
+        },
+        {
+          "text": "behind",
+          "time": 197.25,
+          "endTime": 197.61
+        },
+        {
+          "text": "the",
+          "time": 197.61,
+          "endTime": 197.77
+        },
+        {
+          "text": "counter",
+          "time": 197.77,
+          "endTime": 198.11
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "prolly",
+          "time": 198.11,
+          "endTime": 198.43
+        },
+        {
+          "text": "by",
+          "time": 198.43,
+          "endTime": 198.63
+        },
+        {
+          "text": "the",
+          "time": 198.63,
+          "endTime": 198.77
+        },
+        {
+          "text": "cashier",
+          "time": 198.77,
+          "endTime": 199.13
+        },
+        {
+          "text": "I",
+          "time": 199.13,
+          "endTime": 199.29
+        },
+        {
+          "text": "just",
+          "time": 199.29,
+          "endTime": 199.47
+        },
+        {
+          "text": "shot",
+          "time": 199.47,
+          "endTime": 199.71
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Hey",
+          "time": 199.71,
+          "endTime": 200.09
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 200.09,
+      "endTime": 207.97,
+      "text": "\"Who's this on the floor? Who's this on the floor?\" \"I don't know.\" \"Well, did they call the cops?\" He runs up to me, then he grabs my shoulder. As he flips me over, then my jaw, it drops 'cause—",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Who's",
+          "spaceBefore": false,
+          "time": 200.09,
+          "endTime": 200.27
+        },
+        {
+          "text": "this",
+          "time": 200.27,
+          "endTime": 200.41
+        },
+        {
+          "text": "on",
+          "time": 200.41,
+          "endTime": 200.61
+        },
+        {
+          "text": "the",
+          "time": 200.61,
+          "endTime": 200.75
+        },
+        {
+          "text": "floor",
+          "time": 200.75,
+          "endTime": 201.11
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Who's",
+          "time": 201.11,
+          "endTime": 201.31
+        },
+        {
+          "text": "this",
+          "time": 201.31,
+          "endTime": 201.45
+        },
+        {
+          "text": "on",
+          "time": 201.45,
+          "endTime": 201.63
+        },
+        {
+          "text": "the",
+          "time": 201.63,
+          "endTime": 201.77
+        },
+        {
+          "text": "floor",
+          "time": 201.77,
+          "endTime": 202.11
+        },
+        {
+          "text": "?\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I",
+          "spaceBefore": false,
+          "time": 202.11,
+          "endTime": 202.27
+        },
+        {
+          "text": "don't",
+          "time": 202.27,
+          "endTime": 202.45
+        },
+        {
+          "text": "know",
+          "time": 202.45,
+          "endTime": 202.65
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Well",
+          "spaceBefore": false,
+          "time": 202.65,
+          "endTime": 202.79
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "did",
+          "time": 202.79,
+          "endTime": 202.95
+        },
+        {
+          "text": "they",
+          "time": 202.95,
+          "endTime": 203.11
+        },
+        {
+          "text": "call",
+          "time": 203.11,
+          "endTime": 203.31
+        },
+        {
+          "text": "the",
+          "time": 203.31,
+          "endTime": 203.45
+        },
+        {
+          "text": "cops",
+          "time": 203.45,
+          "endTime": 203.73
+        },
+        {
+          "text": "?\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "He",
+          "time": 203.73,
+          "endTime": 203.85
+        },
+        {
+          "text": "runs",
+          "time": 203.85,
+          "endTime": 204.03
+        },
+        {
+          "text": "up",
+          "time": 204.03,
+          "endTime": 204.29
+        },
+        {
+          "text": "to",
+          "time": 204.29,
+          "endTime": 204.43
+        },
+        {
+          "text": "me",
+          "time": 204.43,
+          "endTime": 204.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 204.77,
+          "endTime": 204.93
+        },
+        {
+          "text": "he",
+          "time": 204.93,
+          "endTime": 205.09
+        },
+        {
+          "text": "grabs",
+          "time": 205.09,
+          "endTime": 205.27
+        },
+        {
+          "text": "my",
+          "time": 205.27,
+          "endTime": 205.45
+        },
+        {
+          "text": "shoulder",
+          "time": 205.45,
+          "endTime": 205.79
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "As",
+          "time": 205.79,
+          "endTime": 205.95
+        },
+        {
+          "text": "he",
+          "time": 205.95,
+          "endTime": 206.11
+        },
+        {
+          "text": "flips",
+          "time": 206.11,
+          "endTime": 206.29
+        },
+        {
+          "text": "me",
+          "time": 206.29,
+          "endTime": 206.45
+        },
+        {
+          "text": "over",
+          "time": 206.45,
+          "endTime": 206.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 206.77,
+          "endTime": 206.91
+        },
+        {
+          "text": "my",
+          "time": 206.91,
+          "endTime": 207.09
+        },
+        {
+          "text": "jaw",
+          "time": 207.09,
+          "endTime": 207.31
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "it",
+          "time": 207.31,
+          "endTime": 207.41
+        },
+        {
+          "text": "drops",
+          "time": 207.41,
+          "endTime": 207.71
+        },
+        {
+          "text": "'cause",
+          "time": 207.71,
+          "endTime": 207.97
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 207.97,
+      "endTime": 215.99,
+      "text": "I thought his voice sounded real familiar. He's got a mask on, but the shirt he's wearing is the same one he had on this morning. Staring in my eyes, I know he knows I know, embarrassed, he—",
+      "words": [
+        {
+          "text": "I",
+          "time": 207.97,
+          "endTime": 208.23
+        },
+        {
+          "text": "thought",
+          "time": 208.23,
+          "endTime": 208.43
+        },
+        {
+          "text": "his",
+          "time": 208.43,
+          "endTime": 208.55
+        },
+        {
+          "text": "voice",
+          "time": 208.55,
+          "endTime": 208.77
+        },
+        {
+          "text": "sounded",
+          "time": 208.77,
+          "endTime": 209.09
+        },
+        {
+          "text": "real",
+          "time": 209.09,
+          "endTime": 209.29
+        },
+        {
+          "text": "familiar",
+          "time": 209.29,
+          "endTime": 209.81
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "He's",
+          "time": 209.81,
+          "endTime": 209.99
+        },
+        {
+          "text": "got",
+          "time": 209.99,
+          "endTime": 210.25
+        },
+        {
+          "text": "a",
+          "time": 210.25,
+          "endTime": 210.41
+        },
+        {
+          "text": "mask",
+          "time": 210.41,
+          "endTime": 210.59
+        },
+        {
+          "text": "on",
+          "time": 210.59,
+          "endTime": 210.75
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 210.75,
+          "endTime": 210.89
+        },
+        {
+          "text": "the",
+          "time": 210.89,
+          "endTime": 211.07
+        },
+        {
+          "text": "shirt",
+          "time": 211.07,
+          "endTime": 211.27
+        },
+        {
+          "text": "he's",
+          "time": 211.27,
+          "endTime": 211.41
+        },
+        {
+          "text": "wearing",
+          "time": 211.41,
+          "endTime": 211.79
+        },
+        {
+          "text": "is",
+          "time": 211.79,
+          "endTime": 211.93
+        },
+        {
+          "text": "the",
+          "time": 211.93,
+          "endTime": 212.09
+        },
+        {
+          "text": "same",
+          "time": 212.09,
+          "endTime": 212.29
+        },
+        {
+          "text": "one",
+          "time": 212.29,
+          "endTime": 212.45
+        },
+        {
+          "text": "he",
+          "time": 212.45,
+          "endTime": 212.59
+        },
+        {
+          "text": "had",
+          "time": 212.59,
+          "endTime": 212.75
+        },
+        {
+          "text": "on",
+          "time": 212.75,
+          "endTime": 212.91
+        },
+        {
+          "text": "this",
+          "time": 212.91,
+          "endTime": 213.05
+        },
+        {
+          "text": "morning",
+          "time": 213.05,
+          "endTime": 213.43
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Staring",
+          "time": 213.43,
+          "endTime": 213.81
+        },
+        {
+          "text": "in",
+          "time": 213.81,
+          "endTime": 213.97
+        },
+        {
+          "text": "my",
+          "time": 213.97,
+          "endTime": 214.11
+        },
+        {
+          "text": "eyes",
+          "time": 214.11,
+          "endTime": 214.29
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 214.29,
+          "endTime": 214.43
+        },
+        {
+          "text": "know",
+          "time": 214.43,
+          "endTime": 214.61
+        },
+        {
+          "text": "he",
+          "time": 214.61,
+          "endTime": 214.75
+        },
+        {
+          "text": "knows",
+          "time": 214.75,
+          "endTime": 214.95
+        },
+        {
+          "text": "I",
+          "time": 214.95,
+          "endTime": 215.11
+        },
+        {
+          "text": "know",
+          "time": 215.11,
+          "endTime": 215.27
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "embarrassed",
+          "time": 215.27,
+          "endTime": 215.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "he",
+          "time": 215.77,
+          "endTime": 215.99
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 215.99,
+      "endTime": 224.01,
+      "text": "Stands above me and says, \"Sorry, Erin, but I don't have a choice.\" He holds the barrel up to my head, I scream, \"You can't be serious!\" He shakes his head and says, \"I'm sorry,\" then the gun—",
+      "words": [
+        {
+          "text": "Stands",
+          "time": 215.99,
+          "endTime": 216.29
+        },
+        {
+          "text": "above",
+          "time": 216.29,
+          "endTime": 216.61
+        },
+        {
+          "text": "me",
+          "time": 216.61,
+          "endTime": 216.77
+        },
+        {
+          "text": "and",
+          "time": 216.77,
+          "endTime": 216.91
+        },
+        {
+          "text": "says",
+          "time": 216.91,
+          "endTime": 217.09
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Sorry",
+          "spaceBefore": false,
+          "time": 217.09,
+          "endTime": 217.45
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Erin",
+          "time": 217.45,
+          "endTime": 217.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 217.77,
+          "endTime": 217.97
+        },
+        {
+          "text": "I",
+          "time": 217.97,
+          "endTime": 218.27
+        },
+        {
+          "text": "don't",
+          "time": 218.27,
+          "endTime": 218.43
+        },
+        {
+          "text": "have",
+          "time": 218.43,
+          "endTime": 218.59
+        },
+        {
+          "text": "a",
+          "time": 218.59,
+          "endTime": 218.73
+        },
+        {
+          "text": "choice",
+          "time": 218.73,
+          "endTime": 218.93
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "He",
+          "time": 218.93,
+          "endTime": 219.07
+        },
+        {
+          "text": "holds",
+          "time": 219.07,
+          "endTime": 219.25
+        },
+        {
+          "text": "the",
+          "time": 219.25,
+          "endTime": 219.41
+        },
+        {
+          "text": "barrel",
+          "time": 219.41,
+          "endTime": 219.75
+        },
+        {
+          "text": "up",
+          "time": 219.75,
+          "endTime": 219.93
+        },
+        {
+          "text": "to",
+          "time": 219.93,
+          "endTime": 220.09
+        },
+        {
+          "text": "my",
+          "time": 220.09,
+          "endTime": 220.39
+        },
+        {
+          "text": "head",
+          "time": 220.39,
+          "endTime": 220.55
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 220.55,
+          "endTime": 220.71
+        },
+        {
+          "text": "scream",
+          "time": 220.71,
+          "endTime": 220.89
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "You",
+          "spaceBefore": false,
+          "time": 220.89,
+          "endTime": 221.05
+        },
+        {
+          "text": "can't",
+          "time": 221.05,
+          "endTime": 221.25
+        },
+        {
+          "text": "be",
+          "time": 221.25,
+          "endTime": 221.43
+        },
+        {
+          "text": "serious",
+          "time": 221.43,
+          "endTime": 221.91
+        },
+        {
+          "text": "!\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "He",
+          "time": 221.91,
+          "endTime": 222.07
+        },
+        {
+          "text": "shakes",
+          "time": 222.07,
+          "endTime": 222.27
+        },
+        {
+          "text": "his",
+          "time": 222.27,
+          "endTime": 222.41
+        },
+        {
+          "text": "head",
+          "time": 222.41,
+          "endTime": 222.61
+        },
+        {
+          "text": "and",
+          "time": 222.61,
+          "endTime": 222.73
+        },
+        {
+          "text": "says",
+          "time": 222.73,
+          "endTime": 222.91
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I'm",
+          "spaceBefore": false,
+          "time": 222.91,
+          "endTime": 223.07
+        },
+        {
+          "text": "sorry",
+          "time": 223.07,
+          "endTime": 223.43
+        },
+        {
+          "text": ",\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "then",
+          "time": 223.43,
+          "endTime": 223.59
+        },
+        {
+          "text": "the",
+          "time": 223.59,
+          "endTime": 223.73
+        },
+        {
+          "text": "gun",
+          "time": 223.73,
+          "endTime": 224.01
+        },
+        {
+          "text": "—",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 224.01,
+      "endTime": 224.01,
+      "text": "[Gunshot]",
+      "words": [
+        {
+          "text": "[Gunshot]",
+          "type": "non-verbal",
+          "time": 224.01,
+          "endTime": 224.01
+        }
+      ]
+    },
+    {
+      "time": 224.01,
+      "endTime": 224.01,
+      "text": "[Muffled shots]",
+      "words": [
+        {
+          "text": "[Muffled shots]",
+          "type": "non-verbal",
+          "time": 224.01,
+          "endTime": 224.01
+        }
+      ]
+    },
+    {
+      "time": 224.01,
+      "endTime": 224.01,
+      "text": "[Instrumental]",
+      "words": [
+        {
+          "text": "[Instrumental]",
+          "type": "non-verbal",
+          "time": 224.01,
+          "endTime": 224.01
+        }
+      ]
+    },
+    {
+      "section": "Outro: The 911 Call",
+      "time": 254.16,
+      "endTime": 262.07,
+      "text": "Cashier yells to ask if I'm okay, he's dialing nine one one. I run over to him, grab his phone and try to help him up. (\"Nine one one, what's your emergency?\")",
+      "words": [
+        {
+          "text": "Cashier",
+          "time": 254.16,
+          "endTime": 254.85
+        },
+        {
+          "text": "yells",
+          "time": 254.85,
+          "endTime": 255.05
+        },
+        {
+          "text": "to",
+          "time": 255.05,
+          "endTime": 255.19
+        },
+        {
+          "text": "ask",
+          "time": 255.19,
+          "endTime": 255.39
+        },
+        {
+          "text": "if",
+          "time": 255.39,
+          "endTime": 255.53
+        },
+        {
+          "text": "I'm",
+          "time": 255.53,
+          "endTime": 255.73
+        },
+        {
+          "text": "okay",
+          "time": 255.73,
+          "endTime": 256.06
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "he's",
+          "time": 256.06,
+          "endTime": 256.18
+        },
+        {
+          "text": "dialing",
+          "time": 256.18,
+          "endTime": 256.54
+        },
+        {
+          "text": "nine",
+          "time": 256.54,
+          "endTime": 256.74
+        },
+        {
+          "text": "one",
+          "time": 256.74,
+          "endTime": 256.89
+        },
+        {
+          "text": "one",
+          "time": 256.89,
+          "endTime": 257.15
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 258.37,
+          "endTime": 258.63
+        },
+        {
+          "text": "run",
+          "time": 258.63,
+          "endTime": 258.83
+        },
+        {
+          "text": "over",
+          "time": 258.83,
+          "endTime": 259.06
+        },
+        {
+          "text": "to",
+          "time": 259.06,
+          "endTime": 259.15
+        },
+        {
+          "text": "him",
+          "time": 259.15,
+          "endTime": 259.45
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "grab",
+          "time": 259.45,
+          "endTime": 259.65
+        },
+        {
+          "text": "his",
+          "time": 259.65,
+          "endTime": 259.8
+        },
+        {
+          "text": "phone",
+          "time": 259.8,
+          "endTime": 260.04
+        },
+        {
+          "text": "and",
+          "time": 260.04,
+          "endTime": 260.18
+        },
+        {
+          "text": "try",
+          "time": 260.18,
+          "endTime": 260.36
+        },
+        {
+          "text": "to",
+          "time": 260.36,
+          "endTime": 260.5
+        },
+        {
+          "text": "help",
+          "time": 260.5,
+          "endTime": 260.69
+        },
+        {
+          "text": "him",
+          "time": 260.69,
+          "endTime": 260.77
+        },
+        {
+          "text": "up",
+          "time": 260.77,
+          "endTime": 260.86
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "(\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Nine",
+          "spaceBefore": false,
+          "time": 260.86,
+          "endTime": 260.98
+        },
+        {
+          "text": "one",
+          "time": 260.98,
+          "endTime": 261.07
+        },
+        {
+          "text": "one",
+          "time": 261.07,
+          "endTime": 261.19
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "what's",
+          "time": 261.19,
+          "endTime": 261.39
+        },
+        {
+          "text": "your",
+          "time": 261.39,
+          "endTime": 261.57
+        },
+        {
+          "text": "emergency",
+          "time": 261.57,
+          "endTime": 262.07
+        },
+        {
+          "text": "?\")",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 262.17,
+      "endTime": 269.0,
+      "text": "\"There's been a robbery, the cashier was shot, he needs an ambulance! He looks kind of pale, I think he might've lost a lot of blood.\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "There's",
+          "spaceBefore": false,
+          "time": 262.17,
+          "endTime": 262.45
+        },
+        {
+          "text": "been",
+          "time": 262.45,
+          "endTime": 262.68
+        },
+        {
+          "text": "a",
+          "time": 262.68,
+          "endTime": 262.81
+        },
+        {
+          "text": "robbery",
+          "time": 262.81,
+          "endTime": 263.18
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "the",
+          "time": 263.18,
+          "endTime": 263.31
+        },
+        {
+          "text": "cashier",
+          "time": 263.31,
+          "endTime": 263.65
+        },
+        {
+          "text": "was",
+          "time": 263.65,
+          "endTime": 263.81
+        },
+        {
+          "text": "shot",
+          "time": 263.81,
+          "endTime": 264.06
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "he",
+          "time": 264.06,
+          "endTime": 264.15
+        },
+        {
+          "text": "needs",
+          "time": 264.15,
+          "endTime": 264.36
+        },
+        {
+          "text": "an",
+          "time": 264.36,
+          "endTime": 264.5
+        },
+        {
+          "text": "ambulance",
+          "time": 264.5,
+          "endTime": 265.13
+        },
+        {
+          "text": "!",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "He",
+          "time": 266.32,
+          "endTime": 266.57
+        },
+        {
+          "text": "looks",
+          "time": 266.57,
+          "endTime": 266.8
+        },
+        {
+          "text": "kind",
+          "time": 266.8,
+          "endTime": 267.0
+        },
+        {
+          "text": "of",
+          "time": 267.0,
+          "endTime": 267.13
+        },
+        {
+          "text": "pale",
+          "time": 267.13,
+          "endTime": 267.38
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 267.38,
+          "endTime": 267.5
+        },
+        {
+          "text": "think",
+          "time": 267.5,
+          "endTime": 267.68
+        },
+        {
+          "text": "he",
+          "time": 267.68,
+          "endTime": 267.83
+        },
+        {
+          "text": "might've",
+          "time": 267.83,
+          "endTime": 268.15
+        },
+        {
+          "text": "lost",
+          "time": 268.15,
+          "endTime": 268.36
+        },
+        {
+          "text": "a",
+          "time": 268.36,
+          "endTime": 268.5
+        },
+        {
+          "text": "lot",
+          "time": 268.5,
+          "endTime": 268.74
+        },
+        {
+          "text": "of",
+          "time": 268.74,
+          "endTime": 268.83
+        },
+        {
+          "text": "blood",
+          "time": 268.83,
+          "endTime": 269.0
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 269.0,
+      "endTime": 277.18,
+      "text": "(\"Okay, help is on the way. Has anybody else been injured?\") \"Yeah, the robbers, there were two of 'em.\" (\"Can you tell me their condition? Are they still alive?\") \"Well, I'm not really sure, but they don't look so good.\"",
+      "words": [
+        {
+          "text": "(\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Okay",
+          "spaceBefore": false,
+          "time": 269.0,
+          "endTime": 269.12
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "help",
+          "time": 269.12,
+          "endTime": 269.25
+        },
+        {
+          "text": "is",
+          "time": 269.25,
+          "endTime": 269.31
+        },
+        {
+          "text": "on",
+          "time": 269.31,
+          "endTime": 269.45
+        },
+        {
+          "text": "the",
+          "time": 269.45,
+          "endTime": 269.6
+        },
+        {
+          "text": "way",
+          "time": 269.6,
+          "endTime": 269.89
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Has",
+          "time": 269.89,
+          "endTime": 270.01
+        },
+        {
+          "text": "anybody",
+          "time": 270.01,
+          "endTime": 270.21
+        },
+        {
+          "text": "else",
+          "time": 270.21,
+          "endTime": 270.69
+        },
+        {
+          "text": "been",
+          "time": 270.69,
+          "endTime": 270.89
+        },
+        {
+          "text": "injured",
+          "time": 270.89,
+          "endTime": 271.45
+        },
+        {
+          "text": "?\")",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Yeah",
+          "spaceBefore": false,
+          "time": 271.45,
+          "endTime": 271.62
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "the",
+          "time": 271.62,
+          "endTime": 271.77
+        },
+        {
+          "text": "robbers",
+          "time": 271.77,
+          "endTime": 272.15
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "there",
+          "time": 272.15,
+          "endTime": 272.33
+        },
+        {
+          "text": "were",
+          "time": 272.33,
+          "endTime": 272.5
+        },
+        {
+          "text": "two",
+          "time": 272.5,
+          "endTime": 272.6
+        },
+        {
+          "text": "of",
+          "time": 272.6,
+          "endTime": 272.68
+        },
+        {
+          "text": "'em",
+          "time": 272.68,
+          "endTime": 272.75
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "(\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Can",
+          "spaceBefore": false,
+          "time": 272.75,
+          "endTime": 272.83
+        },
+        {
+          "text": "you",
+          "time": 272.83,
+          "endTime": 273.0
+        },
+        {
+          "text": "tell",
+          "time": 273.0,
+          "endTime": 273.13
+        },
+        {
+          "text": "me",
+          "time": 273.19,
+          "endTime": 273.68
+        },
+        {
+          "text": "their",
+          "time": 273.68,
+          "endTime": 273.88
+        },
+        {
+          "text": "condition",
+          "time": 273.88,
+          "endTime": 274.88
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Are",
+          "time": 274.88,
+          "endTime": 275.02
+        },
+        {
+          "text": "they",
+          "time": 275.02,
+          "endTime": 275.16
+        },
+        {
+          "text": "still",
+          "time": 275.16,
+          "endTime": 275.42
+        },
+        {
+          "text": "alive",
+          "time": 275.42,
+          "endTime": 275.56
+        },
+        {
+          "text": "?\")",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Well",
+          "spaceBefore": false,
+          "time": 275.56,
+          "endTime": 275.66
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I'm",
+          "time": 275.66,
+          "endTime": 275.78
+        },
+        {
+          "text": "not",
+          "time": 275.78,
+          "endTime": 275.86
+        },
+        {
+          "text": "really",
+          "time": 275.86,
+          "endTime": 276.12
+        },
+        {
+          "text": "sure",
+          "time": 276.12,
+          "endTime": 276.34
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 276.34,
+          "endTime": 276.5
+        },
+        {
+          "text": "they",
+          "time": 276.5,
+          "endTime": 276.68
+        },
+        {
+          "text": "don't",
+          "time": 276.68,
+          "endTime": 276.82
+        },
+        {
+          "text": "look",
+          "time": 276.82,
+          "endTime": 276.98
+        },
+        {
+          "text": "so",
+          "time": 276.98,
+          "endTime": 277.04
+        },
+        {
+          "text": "good",
+          "time": 277.04,
+          "endTime": 277.18
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 277.18,
+      "endTime": 285.06,
+      "text": "\"I'm pretty sure they're dead, yeah, I think they're dead.\" (\"Alright, take a deep breath. Everything's going to be okay. You're going to be alright.\")",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "I'm",
+          "spaceBefore": false,
+          "time": 277.18,
+          "endTime": 277.28
+        },
+        {
+          "text": "pretty",
+          "time": 277.28,
+          "endTime": 277.42
+        },
+        {
+          "text": "sure",
+          "time": 277.42,
+          "endTime": 278.42
+        },
+        {
+          "text": "they're",
+          "time": 278.42,
+          "endTime": 278.58
+        },
+        {
+          "text": "dead",
+          "time": 278.58,
+          "endTime": 278.68
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "yeah",
+          "time": 278.68,
+          "endTime": 278.78
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 278.78,
+          "endTime": 278.82
+        },
+        {
+          "text": "think",
+          "time": 278.82,
+          "endTime": 278.96
+        },
+        {
+          "text": "they're",
+          "time": 278.96,
+          "endTime": 279.12
+        },
+        {
+          "text": "dead",
+          "time": 279.12,
+          "endTime": 279.22
+        },
+        {
+          "text": ".\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "(\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "Alright",
+          "spaceBefore": false,
+          "time": 279.22,
+          "endTime": 279.38
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "take",
+          "time": 280.39,
+          "endTime": 280.82
+        },
+        {
+          "text": "a",
+          "time": 280.82,
+          "endTime": 280.88
+        },
+        {
+          "text": "deep",
+          "time": 280.88,
+          "endTime": 280.98
+        },
+        {
+          "text": "breath",
+          "time": 280.98,
+          "endTime": 281.14
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Everything's",
+          "time": 281.14,
+          "endTime": 281.6
+        },
+        {
+          "text": "going",
+          "time": 281.81,
+          "endTime": 282.3
+        },
+        {
+          "text": "to",
+          "time": 282.3,
+          "endTime": 282.38
+        },
+        {
+          "text": "be",
+          "time": 282.38,
+          "endTime": 282.46
+        },
+        {
+          "text": "okay",
+          "time": 282.65,
+          "endTime": 283.08
+        },
+        {
+          "text": ".",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "You're",
+          "time": 283.08,
+          "endTime": 284.06
+        },
+        {
+          "text": "going",
+          "time": 284.06,
+          "endTime": 284.78
+        },
+        {
+          "text": "to",
+          "time": 284.78,
+          "endTime": 284.84
+        },
+        {
+          "text": "be",
+          "time": 284.84,
+          "endTime": 284.9
+        },
+        {
+          "text": "alright",
+          "time": 284.9,
+          "endTime": 285.06
+        },
+        {
+          "text": ".\")",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 285.06,
+      "endTime": 285.06,
+      "text": "[Sirens approach]",
+      "words": [
+        {
+          "text": "[Sirens approach]",
+          "type": "non-verbal",
+          "time": 285.06,
+          "endTime": 285.06
+        }
+      ]
+    }
+  ]
+}

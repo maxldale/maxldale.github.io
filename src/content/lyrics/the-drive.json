@@ -1,0 +1,3462 @@
+{
+  "lines": [
+    {
+      "section": "Verse 1",
+      "time": 27.07,
+      "endTime": 30.0,
+      "text": "We're all jack the lads with bad habits",
+      "words": [
+        {
+          "text": "We're",
+          "time": 27.07,
+          "endTime": 27.78
+        },
+        {
+          "text": "all",
+          "time": 27.78,
+          "endTime": 28.08
+        },
+        {
+          "text": "jack",
+          "time": 28.08,
+          "endTime": 28.42
+        },
+        {
+          "text": "the",
+          "time": 28.42,
+          "endTime": 28.58
+        },
+        {
+          "text": "lads",
+          "time": 28.58,
+          "endTime": 28.86
+        },
+        {
+          "text": "with",
+          "time": 28.86,
+          "endTime": 29.08
+        },
+        {
+          "text": "bad",
+          "time": 29.08,
+          "endTime": 29.4
+        },
+        {
+          "text": "habits",
+          "time": 29.4,
+          "endTime": 30.0
+        }
+      ]
+    },
+    {
+      "time": 30.0,
+      "endTime": 32.66,
+      "text": "Backing jack, stacking fag packets in our jackets",
+      "words": [
+        {
+          "text": "Backing",
+          "time": 30.0,
+          "endTime": 30.5
+        },
+        {
+          "text": "jack",
+          "time": 30.5,
+          "endTime": 30.78
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "stacking",
+          "time": 30.78,
+          "endTime": 31.22
+        },
+        {
+          "text": "fag",
+          "time": 31.22,
+          "endTime": 31.48
+        },
+        {
+          "text": "packets",
+          "time": 31.48,
+          "endTime": 31.84
+        },
+        {
+          "text": "in",
+          "time": 31.84,
+          "endTime": 32.0
+        },
+        {
+          "text": "our",
+          "time": 32.0,
+          "endTime": 32.18
+        },
+        {
+          "text": "jackets",
+          "time": 32.18,
+          "endTime": 32.66
+        }
+      ]
+    },
+    {
+      "time": 32.66,
+      "endTime": 35.36,
+      "text": "Drinks come in pints and the drugs come in packets",
+      "words": [
+        {
+          "text": "Drinks",
+          "time": 32.66,
+          "endTime": 33.16
+        },
+        {
+          "text": "come",
+          "time": 33.16,
+          "endTime": 33.36
+        },
+        {
+          "text": "in",
+          "time": 33.36,
+          "endTime": 33.54
+        },
+        {
+          "text": "pints",
+          "time": 33.54,
+          "endTime": 33.88
+        },
+        {
+          "text": "and",
+          "time": 33.88,
+          "endTime": 34.04
+        },
+        {
+          "text": "the",
+          "time": 34.04,
+          "endTime": 34.22
+        },
+        {
+          "text": "drugs",
+          "time": 34.22,
+          "endTime": 34.48
+        },
+        {
+          "text": "come",
+          "time": 34.48,
+          "endTime": 34.7
+        },
+        {
+          "text": "in",
+          "time": 34.7,
+          "endTime": 34.88
+        },
+        {
+          "text": "packets",
+          "time": 34.88,
+          "endTime": 35.36
+        }
+      ]
+    },
+    {
+      "time": 35.36,
+      "endTime": 38.24,
+      "text": "Spilling cheap liquor on our Reebok Classics",
+      "words": [
+        {
+          "text": "Spilling",
+          "time": 35.36,
+          "endTime": 35.98
+        },
+        {
+          "text": "cheap",
+          "time": 35.98,
+          "endTime": 36.26
+        },
+        {
+          "text": "liquor",
+          "time": 36.26,
+          "endTime": 36.62
+        },
+        {
+          "text": "on",
+          "time": 36.62,
+          "endTime": 36.78
+        },
+        {
+          "text": "our",
+          "time": 36.78,
+          "endTime": 37.0
+        },
+        {
+          "text": "Reebok",
+          "time": 37.0,
+          "endTime": 37.56
+        },
+        {
+          "text": "Classics",
+          "time": 37.56,
+          "endTime": 38.24
+        }
+      ]
+    },
+    {
+      "time": 38.33,
+      "endTime": 40.64,
+      "text": "Giving boys that we don't like lip",
+      "words": [
+        {
+          "text": "Giving",
+          "time": 38.33,
+          "endTime": 39.0
+        },
+        {
+          "text": "boys",
+          "time": 39.0,
+          "endTime": 39.28
+        },
+        {
+          "text": "that",
+          "time": 39.28,
+          "endTime": 39.48
+        },
+        {
+          "text": "we",
+          "time": 39.48,
+          "endTime": 39.68
+        },
+        {
+          "text": "don't",
+          "time": 39.68,
+          "endTime": 39.98
+        },
+        {
+          "text": "like",
+          "time": 39.98,
+          "endTime": 40.38
+        },
+        {
+          "text": "lip",
+          "time": 40.38,
+          "endTime": 40.64
+        }
+      ]
+    },
+    {
+      "time": 40.64,
+      "endTime": 43.48,
+      "text": "In a 4 seater car but we've squeezed in 6",
+      "words": [
+        {
+          "text": "In",
+          "time": 40.64,
+          "endTime": 40.86
+        },
+        {
+          "text": "a",
+          "time": 40.86,
+          "endTime": 41.0
+        },
+        {
+          "text": "4",
+          "time": 41.0,
+          "endTime": 41.36
+        },
+        {
+          "text": "seater",
+          "time": 41.36,
+          "endTime": 41.72
+        },
+        {
+          "text": "car",
+          "time": 41.72,
+          "endTime": 42.04
+        },
+        {
+          "text": "but",
+          "time": 42.04,
+          "endTime": 42.18
+        },
+        {
+          "text": "we've",
+          "time": 42.18,
+          "endTime": 42.42
+        },
+        {
+          "text": "squeezed",
+          "time": 42.42,
+          "endTime": 43.06
+        },
+        {
+          "text": "in",
+          "time": 43.06,
+          "endTime": 43.44
+        },
+        {
+          "text": "6",
+          "time": 43.44,
+          "endTime": 43.48
+        }
+      ]
+    },
+    {
+      "time": 43.49,
+      "endTime": 46.12,
+      "text": "Eric's in the backseat rolling a spliff",
+      "words": [
+        {
+          "text": "Eric's",
+          "time": 43.49,
+          "endTime": 44.12
+        },
+        {
+          "text": "in",
+          "time": 44.12,
+          "endTime": 44.32
+        },
+        {
+          "text": "the",
+          "time": 44.32,
+          "endTime": 44.48
+        },
+        {
+          "text": "backseat",
+          "time": 44.48,
+          "endTime": 45.14
+        },
+        {
+          "text": "rolling",
+          "time": 45.14,
+          "endTime": 45.62
+        },
+        {
+          "text": "a",
+          "time": 45.62,
+          "endTime": 45.8
+        },
+        {
+          "text": "spliff",
+          "time": 45.8,
+          "endTime": 46.12
+        }
+      ]
+    },
+    {
+      "time": 46.12,
+      "endTime": 49.22,
+      "text": "If we get pulled over then we're all getting nicked, but",
+      "words": [
+        {
+          "text": "If",
+          "time": 46.12,
+          "endTime": 46.3
+        },
+        {
+          "text": "we",
+          "time": 46.3,
+          "endTime": 46.52
+        },
+        {
+          "text": "get",
+          "time": 46.52,
+          "endTime": 46.82
+        },
+        {
+          "text": "pulled",
+          "time": 46.82,
+          "endTime": 47.16
+        },
+        {
+          "text": "over",
+          "time": 47.16,
+          "endTime": 47.52
+        },
+        {
+          "text": "then",
+          "time": 47.52,
+          "endTime": 47.68
+        },
+        {
+          "text": "we're",
+          "time": 47.68,
+          "endTime": 47.88
+        },
+        {
+          "text": "all",
+          "time": 47.88,
+          "endTime": 48.18
+        },
+        {
+          "text": "getting",
+          "time": 48.18,
+          "endTime": 48.56
+        },
+        {
+          "text": "nicked",
+          "time": 48.56,
+          "endTime": 48.8
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 48.8,
+          "endTime": 49.22
+        }
+      ]
+    },
+    {
+      "section": "Chorus",
+      "time": 49.22,
+      "endTime": 54.52,
+      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster",
+      "words": [
+        {
+          "text": "The",
+          "time": 49.22,
+          "endTime": 49.54
+        },
+        {
+          "text": "blue",
+          "time": 49.54,
+          "endTime": 49.94
+        },
+        {
+          "text": "lights",
+          "time": 49.94,
+          "endTime": 50.18
+        },
+        {
+          "text": "just",
+          "time": 50.18,
+          "endTime": 50.48
+        },
+        {
+          "text": "drove",
+          "time": 50.48,
+          "endTime": 50.88
+        },
+        {
+          "text": "straight",
+          "time": 50.88,
+          "endTime": 51.22
+        },
+        {
+          "text": "past",
+          "time": 51.22,
+          "endTime": 51.58
+        },
+        {
+          "text": "us",
+          "time": 51.58,
+          "endTime": 51.9
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "turn",
+          "time": 51.9,
+          "endTime": 52.26
+        },
+        {
+          "text": "up",
+          "time": 52.26,
+          "endTime": 52.44
+        },
+        {
+          "text": "the",
+          "time": 52.44,
+          "endTime": 52.62
+        },
+        {
+          "text": "tunes",
+          "time": 52.62,
+          "endTime": 52.96
+        },
+        {
+          "text": "and",
+          "time": 52.96,
+          "endTime": 53.16
+        },
+        {
+          "text": "move",
+          "time": 53.16,
+          "endTime": 53.32
+        },
+        {
+          "text": "the",
+          "time": 53.32,
+          "endTime": 53.64
+        },
+        {
+          "text": "car",
+          "time": 53.64,
+          "endTime": 53.94
+        },
+        {
+          "text": "faster",
+          "time": 53.94,
+          "endTime": 54.52
+        }
+      ]
+    },
+    {
+      "time": 54.52,
+      "endTime": 57.34,
+      "text": "Crying inside but we'll gonna laugh 'cos",
+      "words": [
+        {
+          "text": "Crying",
+          "time": 54.52,
+          "endTime": 55.06
+        },
+        {
+          "text": "inside",
+          "time": 55.06,
+          "endTime": 55.69
+        },
+        {
+          "text": "but",
+          "time": 55.69,
+          "endTime": 55.84
+        },
+        {
+          "text": "we'll",
+          "time": 55.84,
+          "endTime": 56.06
+        },
+        {
+          "text": "gonna",
+          "time": 56.06,
+          "endTime": 56.52
+        },
+        {
+          "text": "laugh",
+          "time": 56.52,
+          "endTime": 56.7
+        },
+        {
+          "text": "'cos",
+          "time": 56.7,
+          "endTime": 57.34
+        }
+      ]
+    },
+    {
+      "time": 57.34,
+      "endTime": 59.01,
+      "text": "None of us will ever learn",
+      "words": [
+        {
+          "text": "None",
+          "time": 57.34,
+          "endTime": 57.59
+        },
+        {
+          "text": "of",
+          "time": 57.59,
+          "endTime": 57.7
+        },
+        {
+          "text": "us",
+          "time": 57.7,
+          "endTime": 57.92
+        },
+        {
+          "text": "will",
+          "time": 57.92,
+          "endTime": 58.1
+        },
+        {
+          "text": "ever",
+          "time": 58.1,
+          "endTime": 58.45
+        },
+        {
+          "text": "learn",
+          "time": 58.45,
+          "endTime": 59.01
+        }
+      ]
+    },
+    {
+      "time": 60.2,
+      "endTime": 62.69,
+      "text": "Everybody is a back seat preacher",
+      "words": [
+        {
+          "text": "Everybody",
+          "time": 60.2,
+          "endTime": 60.98
+        },
+        {
+          "text": "is",
+          "time": 60.98,
+          "endTime": 61.3
+        },
+        {
+          "text": "a",
+          "time": 61.3,
+          "endTime": 61.48
+        },
+        {
+          "text": "back",
+          "time": 61.48,
+          "endTime": 61.77
+        },
+        {
+          "text": "seat",
+          "time": 61.77,
+          "endTime": 62.1
+        },
+        {
+          "text": "preacher",
+          "time": 62.1,
+          "endTime": 62.69
+        }
+      ]
+    },
+    {
+      "time": 62.69,
+      "endTime": 65.53,
+      "text": "P's and Q's plays through a blown out speaker",
+      "words": [
+        {
+          "text": "P's",
+          "time": 62.69,
+          "endTime": 62.95
+        },
+        {
+          "text": "and",
+          "time": 62.95,
+          "endTime": 63.19
+        },
+        {
+          "text": "Q's",
+          "time": 63.19,
+          "endTime": 63.47
+        },
+        {
+          "text": "plays",
+          "time": 63.47,
+          "endTime": 63.83
+        },
+        {
+          "text": "through",
+          "time": 63.83,
+          "endTime": 64.08
+        },
+        {
+          "text": "a",
+          "time": 64.08,
+          "endTime": 64.22
+        },
+        {
+          "text": "blown",
+          "time": 64.22,
+          "endTime": 64.55
+        },
+        {
+          "text": "out",
+          "time": 64.55,
+          "endTime": 64.84
+        },
+        {
+          "text": "speaker",
+          "time": 64.84,
+          "endTime": 65.53
+        }
+      ]
+    },
+    {
+      "time": 65.53,
+      "endTime": 70.41,
+      "text": "Sipping on a bottle of the cheapest tequila, can you take the next turn?",
+      "words": [
+        {
+          "text": "Sipping",
+          "time": 65.53,
+          "endTime": 65.92
+        },
+        {
+          "text": "on",
+          "time": 65.92,
+          "endTime": 66.08
+        },
+        {
+          "text": "a",
+          "time": 66.08,
+          "endTime": 66.25
+        },
+        {
+          "text": "bottle",
+          "time": 66.25,
+          "endTime": 66.58
+        },
+        {
+          "text": "of",
+          "time": 66.58,
+          "endTime": 66.75
+        },
+        {
+          "text": "the",
+          "time": 66.75,
+          "endTime": 66.93
+        },
+        {
+          "text": "cheapest",
+          "time": 66.93,
+          "endTime": 67.41
+        },
+        {
+          "text": "tequila",
+          "time": 67.41,
+          "endTime": 68.21
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "can",
+          "time": 68.3,
+          "endTime": 68.81
+        },
+        {
+          "text": "you",
+          "time": 68.81,
+          "endTime": 68.99
+        },
+        {
+          "text": "take",
+          "time": 68.99,
+          "endTime": 69.29
+        },
+        {
+          "text": "the",
+          "time": 69.29,
+          "endTime": 69.51
+        },
+        {
+          "text": "next",
+          "time": 69.51,
+          "endTime": 69.75
+        },
+        {
+          "text": "turn",
+          "time": 69.75,
+          "endTime": 70.41
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "section": "Verse 2",
+      "time": 71.1,
+      "endTime": 73.69,
+      "text": "We're all jack the lads we're all wreckless",
+      "words": [
+        {
+          "text": "We're",
+          "time": 71.1,
+          "endTime": 71.49
+        },
+        {
+          "text": "all",
+          "time": 71.49,
+          "endTime": 71.67
+        },
+        {
+          "text": "jack",
+          "time": 71.67,
+          "endTime": 72.05
+        },
+        {
+          "text": "the",
+          "time": 72.05,
+          "endTime": 72.23
+        },
+        {
+          "text": "lads",
+          "time": 72.23,
+          "endTime": 72.55
+        },
+        {
+          "text": "we're",
+          "time": 72.55,
+          "endTime": 72.79
+        },
+        {
+          "text": "all",
+          "time": 72.79,
+          "endTime": 73.07
+        },
+        {
+          "text": "wreckless",
+          "time": 73.07,
+          "endTime": 73.69
+        }
+      ]
+    },
+    {
+      "time": 73.69,
+      "endTime": 76.43,
+      "text": "Couldn't care less if the olders respect us",
+      "words": [
+        {
+          "text": "Couldn't",
+          "time": 73.69,
+          "endTime": 74.13
+        },
+        {
+          "text": "care",
+          "time": 74.13,
+          "endTime": 74.43
+        },
+        {
+          "text": "less",
+          "time": 74.43,
+          "endTime": 74.71
+        },
+        {
+          "text": "if",
+          "time": 74.71,
+          "endTime": 74.95
+        },
+        {
+          "text": "the",
+          "time": 74.95,
+          "endTime": 75.15
+        },
+        {
+          "text": "olders",
+          "time": 75.15,
+          "endTime": 75.61
+        },
+        {
+          "text": "respect",
+          "time": 75.61,
+          "endTime": 76.13
+        },
+        {
+          "text": "us",
+          "time": 76.13,
+          "endTime": 76.43
+        }
+      ]
+    },
+    {
+      "time": 76.43,
+      "endTime": 79.15,
+      "text": "Didn't have a motive 'til these girls just text us",
+      "words": [
+        {
+          "text": "Didn't",
+          "time": 76.43,
+          "endTime": 76.81
+        },
+        {
+          "text": "have",
+          "time": 76.81,
+          "endTime": 77.01
+        },
+        {
+          "text": "a",
+          "time": 77.01,
+          "endTime": 77.17
+        },
+        {
+          "text": "motive",
+          "time": 77.17,
+          "endTime": 77.53
+        },
+        {
+          "text": "'til",
+          "time": 77.53,
+          "endTime": 77.69
+        },
+        {
+          "text": "these",
+          "time": 77.69,
+          "endTime": 77.93
+        },
+        {
+          "text": "girls",
+          "time": 77.93,
+          "endTime": 78.21
+        },
+        {
+          "text": "just",
+          "time": 78.21,
+          "endTime": 78.53
+        },
+        {
+          "text": "text",
+          "time": 78.53,
+          "endTime": 78.83
+        },
+        {
+          "text": "us",
+          "time": 78.83,
+          "endTime": 79.15
+        }
+      ]
+    },
+    {
+      "time": 79.15,
+      "endTime": 81.89,
+      "text": "Now we're backing shots and sparking cigarettes up",
+      "words": [
+        {
+          "text": "Now",
+          "time": 79.15,
+          "endTime": 79.41
+        },
+        {
+          "text": "we're",
+          "time": 79.41,
+          "endTime": 79.57
+        },
+        {
+          "text": "backing",
+          "time": 79.57,
+          "endTime": 79.95
+        },
+        {
+          "text": "shots",
+          "time": 79.95,
+          "endTime": 80.23
+        },
+        {
+          "text": "and",
+          "time": 80.23,
+          "endTime": 80.43
+        },
+        {
+          "text": "sparking",
+          "time": 80.43,
+          "endTime": 80.95
+        },
+        {
+          "text": "cigarettes",
+          "time": 80.95,
+          "endTime": 81.57
+        },
+        {
+          "text": "up",
+          "time": 81.57,
+          "endTime": 81.89
+        }
+      ]
+    },
+    {
+      "time": 81.96,
+      "endTime": 84.31,
+      "text": "Giving boys that we don't like grief",
+      "words": [
+        {
+          "text": "Giving",
+          "time": 81.96,
+          "endTime": 82.65
+        },
+        {
+          "text": "boys",
+          "time": 82.65,
+          "endTime": 82.95
+        },
+        {
+          "text": "that",
+          "time": 82.95,
+          "endTime": 83.13
+        },
+        {
+          "text": "we",
+          "time": 83.13,
+          "endTime": 83.33
+        },
+        {
+          "text": "don't",
+          "time": 83.33,
+          "endTime": 83.59
+        },
+        {
+          "text": "like",
+          "time": 83.59,
+          "endTime": 83.99
+        },
+        {
+          "text": "grief",
+          "time": 83.99,
+          "endTime": 84.31
+        }
+      ]
+    },
+    {
+      "time": 84.31,
+      "endTime": 87.07,
+      "text": "6 people in a car that has got 4 seats",
+      "words": [
+        {
+          "text": "6",
+          "time": 84.31,
+          "endTime": 84.61
+        },
+        {
+          "text": "people",
+          "time": 84.61,
+          "endTime": 85.03
+        },
+        {
+          "text": "in",
+          "time": 85.03,
+          "endTime": 85.19
+        },
+        {
+          "text": "a",
+          "time": 85.19,
+          "endTime": 85.35
+        },
+        {
+          "text": "car",
+          "time": 85.35,
+          "endTime": 85.69
+        },
+        {
+          "text": "that",
+          "time": 85.69,
+          "endTime": 85.89
+        },
+        {
+          "text": "has",
+          "time": 85.89,
+          "endTime": 86.05
+        },
+        {
+          "text": "got",
+          "time": 86.05,
+          "endTime": 86.39
+        },
+        {
+          "text": "4",
+          "time": 86.39,
+          "endTime": 86.73
+        },
+        {
+          "text": "seats",
+          "time": 86.73,
+          "endTime": 87.07
+        }
+      ]
+    },
+    {
+      "time": 87.07,
+      "endTime": 92.77,
+      "text": "Whoever's got the aux better pass it to me, in a car full of smoke and we just seen the police, but",
+      "words": [
+        {
+          "text": "Whoever's",
+          "time": 87.07,
+          "endTime": 87.77
+        },
+        {
+          "text": "got",
+          "time": 87.77,
+          "endTime": 87.95
+        },
+        {
+          "text": "the",
+          "time": 87.95,
+          "endTime": 88.13
+        },
+        {
+          "text": "aux",
+          "time": 88.13,
+          "endTime": 88.39
+        },
+        {
+          "text": "better",
+          "time": 88.39,
+          "endTime": 88.75
+        },
+        {
+          "text": "pass",
+          "time": 88.75,
+          "endTime": 89.07
+        },
+        {
+          "text": "it",
+          "time": 89.07,
+          "endTime": 89.29
+        },
+        {
+          "text": "to",
+          "time": 89.29,
+          "endTime": 89.49
+        },
+        {
+          "text": "me",
+          "time": 89.49,
+          "endTime": 89.79
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "in",
+          "time": 89.79,
+          "endTime": 89.95
+        },
+        {
+          "text": "a",
+          "time": 89.95,
+          "endTime": 90.11
+        },
+        {
+          "text": "car",
+          "time": 90.11,
+          "endTime": 90.45
+        },
+        {
+          "text": "full",
+          "time": 90.45,
+          "endTime": 90.65
+        },
+        {
+          "text": "of",
+          "time": 90.65,
+          "endTime": 90.81
+        },
+        {
+          "text": "smoke",
+          "time": 90.81,
+          "endTime": 91.15
+        },
+        {
+          "text": "and",
+          "time": 91.15,
+          "endTime": 91.31
+        },
+        {
+          "text": "we",
+          "time": 91.31,
+          "endTime": 91.49
+        },
+        {
+          "text": "just",
+          "time": 91.49,
+          "endTime": 91.69
+        },
+        {
+          "text": "seen",
+          "time": 91.69,
+          "endTime": 92.01
+        },
+        {
+          "text": "the",
+          "time": 92.01,
+          "endTime": 92.13
+        },
+        {
+          "text": "police",
+          "time": 92.13,
+          "endTime": 92.43
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "but",
+          "time": 92.43,
+          "endTime": 92.77
+        }
+      ]
+    },
+    {
+      "section": "Chorus",
+      "time": 92.77,
+      "endTime": 98.17,
+      "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster",
+      "words": [
+        {
+          "text": "The",
+          "time": 92.77,
+          "endTime": 93.19
+        },
+        {
+          "text": "blue",
+          "time": 93.19,
+          "endTime": 93.61
+        },
+        {
+          "text": "lights",
+          "time": 93.61,
+          "endTime": 93.83
+        },
+        {
+          "text": "just",
+          "time": 93.83,
+          "endTime": 94.13
+        },
+        {
+          "text": "drove",
+          "time": 94.13,
+          "endTime": 94.53
+        },
+        {
+          "text": "straight",
+          "time": 94.53,
+          "endTime": 94.87
+        },
+        {
+          "text": "past",
+          "time": 94.87,
+          "endTime": 95.23
+        },
+        {
+          "text": "us",
+          "time": 95.23,
+          "endTime": 95.55
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "turn",
+          "time": 95.55,
+          "endTime": 95.91
+        },
+        {
+          "text": "up",
+          "time": 95.91,
+          "endTime": 96.09
+        },
+        {
+          "text": "the",
+          "time": 96.09,
+          "endTime": 96.27
+        },
+        {
+          "text": "tunes",
+          "time": 96.27,
+          "endTime": 96.61
+        },
+        {
+          "text": "and",
+          "time": 96.61,
+          "endTime": 96.81
+        },
+        {
+          "text": "move",
+          "time": 96.81,
+          "endTime": 97.07
+        },
+        {
+          "text": "the",
+          "time": 97.07,
+          "endTime": 97.29
+        },
+        {
+          "text": "car",
+          "time": 97.29,
+          "endTime": 97.59
+        },
+        {
+          "text": "faster",
+          "time": 97.59,
+          "endTime": 98.17
+        }
+      ]
+    },
+    {
+      "time": 98.17,
+      "endTime": 100.97,
+      "text": "Crying inside but we'll gonna laugh 'cos",
+      "words": [
+        {
+          "text": "Crying",
+          "time": 98.17,
+          "endTime": 98.71
+        },
+        {
+          "text": "inside",
+          "time": 98.71,
+          "endTime": 99.31
+        },
+        {
+          "text": "but",
+          "time": 99.31,
+          "endTime": 99.49
+        },
+        {
+          "text": "we'll",
+          "time": 99.49,
+          "endTime": 99.99
+        },
+        {
+          "text": "gonna",
+          "time": 99.99,
+          "endTime": 100.35
+        },
+        {
+          "text": "laugh",
+          "time": 100.35,
+          "endTime": 100.67
+        },
+        {
+          "text": "'cos",
+          "time": 100.67,
+          "endTime": 100.97
+        }
+      ]
+    },
+    {
+      "time": 100.97,
+      "endTime": 102.69,
+      "text": "None of us will ever learn",
+      "words": [
+        {
+          "text": "None",
+          "time": 100.97,
+          "endTime": 101.21
+        },
+        {
+          "text": "of",
+          "time": 101.21,
+          "endTime": 101.35
+        },
+        {
+          "text": "us",
+          "time": 101.35,
+          "endTime": 101.55
+        },
+        {
+          "text": "will",
+          "time": 101.55,
+          "endTime": 101.73
+        },
+        {
+          "text": "ever",
+          "time": 101.73,
+          "endTime": 102.07
+        },
+        {
+          "text": "learn",
+          "time": 102.07,
+          "endTime": 102.69
+        }
+      ]
+    },
+    {
+      "time": 103.82,
+      "endTime": 106.33,
+      "text": "Everybody is a back seat preacher",
+      "words": [
+        {
+          "text": "Everybody",
+          "time": 103.82,
+          "endTime": 104.75
+        },
+        {
+          "text": "is",
+          "time": 104.75,
+          "endTime": 104.95
+        },
+        {
+          "text": "a",
+          "time": 104.95,
+          "endTime": 105.13
+        },
+        {
+          "text": "back",
+          "time": 105.13,
+          "endTime": 105.41
+        },
+        {
+          "text": "seat",
+          "time": 105.41,
+          "endTime": 105.73
+        },
+        {
+          "text": "preacher",
+          "time": 105.73,
+          "endTime": 106.33
+        }
+      ]
+    },
+    {
+      "time": 106.33,
+      "endTime": 109.15,
+      "text": "P's and Q's plays through a blown out speaker",
+      "words": [
+        {
+          "text": "P's",
+          "time": 106.33,
+          "endTime": 106.59
+        },
+        {
+          "text": "and",
+          "time": 106.59,
+          "endTime": 106.83
+        },
+        {
+          "text": "Q's",
+          "time": 106.83,
+          "endTime": 107.11
+        },
+        {
+          "text": "plays",
+          "time": 107.11,
+          "endTime": 107.45
+        },
+        {
+          "text": "through",
+          "time": 107.45,
+          "endTime": 107.71
+        },
+        {
+          "text": "a",
+          "time": 107.71,
+          "endTime": 107.87
+        },
+        {
+          "text": "blown",
+          "time": 107.87,
+          "endTime": 108.19
+        },
+        {
+          "text": "out",
+          "time": 108.19,
+          "endTime": 108.45
+        },
+        {
+          "text": "speaker",
+          "time": 108.45,
+          "endTime": 109.15
+        }
+      ]
+    },
+    {
+      "time": 109.15,
+      "endTime": 114.07,
+      "text": "Sipping on a bottle of the cheapest tequila, oh shit the police have returned",
+      "words": [
+        {
+          "text": "Sipping",
+          "time": 109.15,
+          "endTime": 109.57
+        },
+        {
+          "text": "on",
+          "time": 109.57,
+          "endTime": 109.71
+        },
+        {
+          "text": "a",
+          "time": 109.71,
+          "endTime": 109.89
+        },
+        {
+          "text": "bottle",
+          "time": 109.89,
+          "endTime": 110.23
+        },
+        {
+          "text": "of",
+          "time": 110.23,
+          "endTime": 110.39
+        },
+        {
+          "text": "the",
+          "time": 110.39,
+          "endTime": 110.57
+        },
+        {
+          "text": "cheapest",
+          "time": 110.57,
+          "endTime": 111.05
+        },
+        {
+          "text": "tequila",
+          "time": 111.05,
+          "endTime": 111.83
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "oh",
+          "time": 111.83,
+          "endTime": 112.15
+        },
+        {
+          "text": "shit",
+          "time": 112.15,
+          "endTime": 112.43
+        },
+        {
+          "text": "the",
+          "time": 112.43,
+          "endTime": 112.63
+        },
+        {
+          "text": "police",
+          "time": 112.63,
+          "endTime": 112.89
+        },
+        {
+          "text": "have",
+          "time": 112.89,
+          "endTime": 113.19
+        },
+        {
+          "text": "returned",
+          "time": 113.19,
+          "endTime": 114.07
+        }
+      ]
+    },
+    {
+      "section": "Refrain",
+      "time": 115.56,
+      "endTime": 118.41,
+      "text": "Oh well, oh well",
+      "words": [
+        {
+          "text": "Oh",
+          "time": 115.56,
+          "endTime": 116.07
+        },
+        {
+          "text": "well",
+          "time": 116.18,
+          "endTime": 116.69
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "oh",
+          "time": 116.9,
+          "endTime": 117.35
+        },
+        {
+          "text": "well",
+          "time": 117.74,
+          "endTime": 118.41
+        }
+      ]
+    },
+    {
+      "time": 119.1,
+      "endTime": 121.35,
+      "text": "Just another story to tell",
+      "words": [
+        {
+          "text": "Just",
+          "time": 119.1,
+          "endTime": 119.63
+        },
+        {
+          "text": "another",
+          "time": 119.63,
+          "endTime": 119.99
+        },
+        {
+          "text": "story",
+          "time": 119.99,
+          "endTime": 120.45
+        },
+        {
+          "text": "to",
+          "time": 120.45,
+          "endTime": 120.67
+        },
+        {
+          "text": "tell",
+          "time": 120.67,
+          "endTime": 121.35
+        }
+      ]
+    },
+    {
+      "time": 121.8,
+      "endTime": 125.67,
+      "text": "Just another story to tell when the morning comes",
+      "words": [
+        {
+          "text": "Just",
+          "time": 121.8,
+          "endTime": 122.37
+        },
+        {
+          "text": "another",
+          "time": 122.37,
+          "endTime": 122.71
+        },
+        {
+          "text": "story",
+          "time": 122.71,
+          "endTime": 123.17
+        },
+        {
+          "text": "to",
+          "time": 123.17,
+          "endTime": 123.45
+        },
+        {
+          "text": "tell",
+          "time": 123.45,
+          "endTime": 123.87
+        },
+        {
+          "text": "when",
+          "time": 123.87,
+          "endTime": 124.01
+        },
+        {
+          "text": "the",
+          "time": 124.01,
+          "endTime": 124.13
+        },
+        {
+          "text": "morning",
+          "time": 124.13,
+          "endTime": 124.99
+        },
+        {
+          "text": "comes",
+          "time": 124.99,
+          "endTime": 125.67
+        }
+      ]
+    },
+    {
+      "time": 126.48,
+      "endTime": 129.45,
+      "text": "Oh well, oh well",
+      "words": [
+        {
+          "text": "Oh",
+          "time": 126.48,
+          "endTime": 126.95
+        },
+        {
+          "text": "well",
+          "time": 127.02,
+          "endTime": 127.57
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "oh",
+          "time": 127.74,
+          "endTime": 128.95
+        },
+        {
+          "text": "well",
+          "time": 128.95,
+          "endTime": 129.45
+        }
+      ]
+    },
+    {
+      "time": 129.98,
+      "endTime": 132.25,
+      "text": "Just another story to tell",
+      "words": [
+        {
+          "text": "Just",
+          "time": 129.98,
+          "endTime": 130.55
+        },
+        {
+          "text": "another",
+          "time": 130.55,
+          "endTime": 130.91
+        },
+        {
+          "text": "story",
+          "time": 130.91,
+          "endTime": 131.37
+        },
+        {
+          "text": "to",
+          "time": 131.37,
+          "endTime": 131.59
+        },
+        {
+          "text": "tell",
+          "time": 131.59,
+          "endTime": 132.25
+        }
+      ]
+    },
+    {
+      "time": 132.7,
+      "endTime": 136.27,
+      "text": "Just another story to tell in the morning",
+      "words": [
+        {
+          "text": "Just",
+          "time": 132.7,
+          "endTime": 133.29
+        },
+        {
+          "text": "another",
+          "time": 133.29,
+          "endTime": 134.09
+        },
+        {
+          "text": "story",
+          "time": 134.09,
+          "endTime": 134.93
+        },
+        {
+          "text": "to",
+          "time": 134.93,
+          "endTime": 135.47
+        },
+        {
+          "text": "tell",
+          "time": 135.47,
+          "endTime": 135.65
+        },
+        {
+          "text": "in",
+          "time": 135.65,
+          "endTime": 135.75
+        },
+        {
+          "text": "the",
+          "time": 135.75,
+          "endTime": 135.89
+        },
+        {
+          "text": "morning",
+          "time": 135.89,
+          "endTime": 136.27
+        }
+      ]
+    },
+    {
+      "section": "Verse 3",
+      "time": 136.27,
+      "endTime": 138.35,
+      "text": "Now my mate that's driving starts moving shifty",
+      "words": [
+        {
+          "text": "Now",
+          "time": 136.27,
+          "endTime": 136.43
+        },
+        {
+          "text": "my",
+          "time": 136.43,
+          "endTime": 136.51
+        },
+        {
+          "text": "mate",
+          "time": 136.51,
+          "endTime": 136.67
+        },
+        {
+          "text": "that's",
+          "time": 136.67,
+          "endTime": 136.81
+        },
+        {
+          "text": "driving",
+          "time": 136.81,
+          "endTime": 137.21
+        },
+        {
+          "text": "starts",
+          "time": 137.21,
+          "endTime": 137.53
+        },
+        {
+          "text": "moving",
+          "time": 137.53,
+          "endTime": 137.91
+        },
+        {
+          "text": "shifty",
+          "time": 137.91,
+          "endTime": 138.35
+        }
+      ]
+    },
+    {
+      "time": 138.35,
+      "endTime": 141.73,
+      "text": "I said slow the fuck down bruv, you're doing 90 in a 50",
+      "words": [
+        {
+          "text": "I",
+          "time": 138.35,
+          "endTime": 138.69
+        },
+        {
+          "text": "said",
+          "time": 138.69,
+          "endTime": 138.91
+        },
+        {
+          "text": "slow",
+          "time": 138.91,
+          "endTime": 139.09
+        },
+        {
+          "text": "the",
+          "time": 139.09,
+          "endTime": 139.33
+        },
+        {
+          "text": "fuck",
+          "time": 139.33,
+          "endTime": 139.51
+        },
+        {
+          "text": "down",
+          "time": 139.51,
+          "endTime": 139.89
+        },
+        {
+          "text": "bruv",
+          "time": 139.89,
+          "endTime": 140.09
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "you're",
+          "time": 140.09,
+          "endTime": 140.31
+        },
+        {
+          "text": "doing",
+          "time": 140.31,
+          "endTime": 140.65
+        },
+        {
+          "text": "90",
+          "time": 140.65,
+          "endTime": 140.97
+        },
+        {
+          "text": "in",
+          "time": 140.97,
+          "endTime": 141.11
+        },
+        {
+          "text": "a",
+          "time": 141.11,
+          "endTime": 141.27
+        },
+        {
+          "text": "50",
+          "time": 141.27,
+          "endTime": 141.73
+        }
+      ]
+    },
+    {
+      "time": 141.73,
+      "endTime": 143.57,
+      "text": "So what if they wanna pull us over?",
+      "words": [
+        {
+          "text": "So",
+          "time": 141.73,
+          "endTime": 142.13
+        },
+        {
+          "text": "what",
+          "time": 142.13,
+          "endTime": 142.27
+        },
+        {
+          "text": "if",
+          "time": 142.27,
+          "endTime": 142.39
+        },
+        {
+          "text": "they",
+          "time": 142.39,
+          "endTime": 142.67
+        },
+        {
+          "text": "wanna",
+          "time": 142.67,
+          "endTime": 142.97
+        },
+        {
+          "text": "pull",
+          "time": 142.97,
+          "endTime": 143.17
+        },
+        {
+          "text": "us",
+          "time": 143.17,
+          "endTime": 143.31
+        },
+        {
+          "text": "over",
+          "time": 143.31,
+          "endTime": 143.57
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 143.57,
+      "endTime": 146.41,
+      "text": "You haven't had a smoke and you're stone cold sober",
+      "words": [
+        {
+          "text": "You",
+          "time": 143.57,
+          "endTime": 143.99
+        },
+        {
+          "text": "haven't",
+          "time": 143.99,
+          "endTime": 144.37
+        },
+        {
+          "text": "had",
+          "time": 144.37,
+          "endTime": 144.53
+        },
+        {
+          "text": "a",
+          "time": 144.53,
+          "endTime": 144.77
+        },
+        {
+          "text": "smoke",
+          "time": 144.77,
+          "endTime": 145.07
+        },
+        {
+          "text": "and",
+          "time": 145.07,
+          "endTime": 145.23
+        },
+        {
+          "text": "you're",
+          "time": 145.23,
+          "endTime": 145.41
+        },
+        {
+          "text": "stone",
+          "time": 145.41,
+          "endTime": 145.69
+        },
+        {
+          "text": "cold",
+          "time": 145.69,
+          "endTime": 145.99
+        },
+        {
+          "text": "sober",
+          "time": 145.99,
+          "endTime": 146.41
+        }
+      ]
+    },
+    {
+      "time": 146.41,
+      "endTime": 148.51,
+      "text": "He said mate shut the fuck up",
+      "words": [
+        {
+          "text": "He",
+          "time": 146.41,
+          "endTime": 146.55
+        },
+        {
+          "text": "said",
+          "time": 146.55,
+          "endTime": 146.83
+        },
+        {
+          "text": "mate",
+          "time": 146.83,
+          "endTime": 146.99
+        },
+        {
+          "text": "shut",
+          "time": 146.99,
+          "endTime": 147.19
+        },
+        {
+          "text": "the",
+          "time": 147.7,
+          "endTime": 148.19
+        },
+        {
+          "text": "fuck",
+          "time": 148.19,
+          "endTime": 148.43
+        },
+        {
+          "text": "up",
+          "time": 148.43,
+          "endTime": 148.51
+        }
+      ]
+    },
+    {
+      "time": 148.51,
+      "endTime": 152.17,
+      "text": "Are you dumb boss, look inside my glove box, this is where the fun stops",
+      "words": [
+        {
+          "text": "Are",
+          "time": 148.51,
+          "endTime": 148.61
+        },
+        {
+          "text": "you",
+          "time": 148.61,
+          "endTime": 148.79
+        },
+        {
+          "text": "dumb",
+          "time": 148.79,
+          "endTime": 149.05
+        },
+        {
+          "text": "boss",
+          "time": 149.05,
+          "endTime": 149.31
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "look",
+          "time": 149.31,
+          "endTime": 149.63
+        },
+        {
+          "text": "inside",
+          "time": 149.63,
+          "endTime": 150.03
+        },
+        {
+          "text": "my",
+          "time": 150.03,
+          "endTime": 150.21
+        },
+        {
+          "text": "glove",
+          "time": 150.21,
+          "endTime": 150.47
+        },
+        {
+          "text": "box",
+          "time": 150.47,
+          "endTime": 150.77
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "this",
+          "time": 150.77,
+          "endTime": 150.97
+        },
+        {
+          "text": "is",
+          "time": 150.97,
+          "endTime": 151.15
+        },
+        {
+          "text": "where",
+          "time": 151.15,
+          "endTime": 151.35
+        },
+        {
+          "text": "the",
+          "time": 151.35,
+          "endTime": 151.55
+        },
+        {
+          "text": "fun",
+          "time": 151.55,
+          "endTime": 151.85
+        },
+        {
+          "text": "stops",
+          "time": 151.85,
+          "endTime": 152.17
+        }
+      ]
+    },
+    {
+      "time": 152.17,
+      "endTime": 154.79,
+      "text": "I look inside I can't believe it really I'm shocked",
+      "words": [
+        {
+          "text": "I",
+          "time": 152.17,
+          "endTime": 152.57
+        },
+        {
+          "text": "look",
+          "time": 152.57,
+          "endTime": 152.69
+        },
+        {
+          "text": "inside",
+          "time": 152.69,
+          "endTime": 153.09
+        },
+        {
+          "text": "I",
+          "time": 153.09,
+          "endTime": 153.21
+        },
+        {
+          "text": "can't",
+          "time": 153.21,
+          "endTime": 153.43
+        },
+        {
+          "text": "believe",
+          "time": 153.43,
+          "endTime": 153.73
+        },
+        {
+          "text": "it",
+          "time": 153.73,
+          "endTime": 153.91
+        },
+        {
+          "text": "really",
+          "time": 153.91,
+          "endTime": 154.21
+        },
+        {
+          "text": "I'm",
+          "time": 154.21,
+          "endTime": 154.49
+        },
+        {
+          "text": "shocked",
+          "time": 154.49,
+          "endTime": 154.79
+        }
+      ]
+    },
+    {
+      "time": 154.79,
+      "endTime": 157.51,
+      "text": "Tell me why the fuck you got this fella I'm lost",
+      "words": [
+        {
+          "text": "Tell",
+          "time": 154.79,
+          "endTime": 155.19
+        },
+        {
+          "text": "me",
+          "time": 155.19,
+          "endTime": 155.31
+        },
+        {
+          "text": "why",
+          "time": 155.31,
+          "endTime": 155.49
+        },
+        {
+          "text": "the",
+          "time": 155.49,
+          "endTime": 155.67
+        },
+        {
+          "text": "fuck",
+          "time": 155.67,
+          "endTime": 155.95
+        },
+        {
+          "text": "you",
+          "time": 155.95,
+          "endTime": 156.13
+        },
+        {
+          "text": "got",
+          "time": 156.13,
+          "endTime": 156.33
+        },
+        {
+          "text": "this",
+          "time": 156.33,
+          "endTime": 156.61
+        },
+        {
+          "text": "fella",
+          "time": 156.61,
+          "endTime": 156.99
+        },
+        {
+          "text": "I'm",
+          "time": 156.99,
+          "endTime": 157.21
+        },
+        {
+          "text": "lost",
+          "time": 157.21,
+          "endTime": 157.51
+        }
+      ]
+    },
+    {
+      "time": 157.51,
+      "endTime": 160.09,
+      "text": "He said will you just stop talking for a second",
+      "words": [
+        {
+          "text": "He",
+          "time": 157.51,
+          "endTime": 157.87
+        },
+        {
+          "text": "said",
+          "time": 157.87,
+          "endTime": 158.09
+        },
+        {
+          "text": "will",
+          "time": 158.09,
+          "endTime": 158.19
+        },
+        {
+          "text": "you",
+          "time": 158.19,
+          "endTime": 158.43
+        },
+        {
+          "text": "just",
+          "time": 158.43,
+          "endTime": 158.71
+        },
+        {
+          "text": "stop",
+          "time": 158.71,
+          "endTime": 158.93
+        },
+        {
+          "text": "talking",
+          "time": 158.93,
+          "endTime": 159.39
+        },
+        {
+          "text": "for",
+          "time": 159.39,
+          "endTime": 159.69
+        },
+        {
+          "text": "a",
+          "time": 159.69,
+          "endTime": 159.73
+        },
+        {
+          "text": "second",
+          "time": 159.73,
+          "endTime": 160.09
+        }
+      ]
+    },
+    {
+      "time": 160.09,
+      "endTime": 162.89,
+      "text": "I'm staring at a lot of narcotics and a weapon",
+      "words": [
+        {
+          "text": "I'm",
+          "time": 160.09,
+          "endTime": 160.47
+        },
+        {
+          "text": "staring",
+          "time": 160.47,
+          "endTime": 160.83
+        },
+        {
+          "text": "at",
+          "time": 160.83,
+          "endTime": 161.07
+        },
+        {
+          "text": "a",
+          "time": 161.07,
+          "endTime": 161.11
+        },
+        {
+          "text": "lot",
+          "time": 161.11,
+          "endTime": 161.25
+        },
+        {
+          "text": "of",
+          "time": 161.25,
+          "endTime": 161.47
+        },
+        {
+          "text": "narcotics",
+          "time": 161.47,
+          "endTime": 162.13
+        },
+        {
+          "text": "and",
+          "time": 162.13,
+          "endTime": 162.31
+        },
+        {
+          "text": "a",
+          "time": 162.31,
+          "endTime": 162.47
+        },
+        {
+          "text": "weapon",
+          "time": 162.47,
+          "endTime": 162.89
+        }
+      ]
+    },
+    {
+      "time": 162.89,
+      "endTime": 165.53,
+      "text": "Left or right boys please tell me what you reckon",
+      "words": [
+        {
+          "text": "Left",
+          "time": 162.89,
+          "endTime": 163.35
+        },
+        {
+          "text": "or",
+          "time": 163.35,
+          "endTime": 163.51
+        },
+        {
+          "text": "right",
+          "time": 163.51,
+          "endTime": 163.81
+        },
+        {
+          "text": "boys",
+          "time": 163.81,
+          "endTime": 164.11
+        },
+        {
+          "text": "please",
+          "time": 164.11,
+          "endTime": 164.39
+        },
+        {
+          "text": "tell",
+          "time": 164.39,
+          "endTime": 164.67
+        },
+        {
+          "text": "me",
+          "time": 164.67,
+          "endTime": 164.79
+        },
+        {
+          "text": "what",
+          "time": 164.79,
+          "endTime": 164.95
+        },
+        {
+          "text": "you",
+          "time": 164.95,
+          "endTime": 165.13
+        },
+        {
+          "text": "reckon",
+          "time": 165.13,
+          "endTime": 165.53
+        }
+      ]
+    },
+    {
+      "time": 165.53,
+      "endTime": 168.37,
+      "text": "The jakes are getting closer and I don't know where I'm heading",
+      "words": [
+        {
+          "text": "The",
+          "time": 165.53,
+          "endTime": 165.85
+        },
+        {
+          "text": "jakes",
+          "time": 165.85,
+          "endTime": 166.05
+        },
+        {
+          "text": "are",
+          "time": 166.05,
+          "endTime": 166.19
+        },
+        {
+          "text": "getting",
+          "time": 166.19,
+          "endTime": 166.49
+        },
+        {
+          "text": "closer",
+          "time": 166.49,
+          "endTime": 166.75
+        },
+        {
+          "text": "and",
+          "time": 166.75,
+          "endTime": 166.91
+        },
+        {
+          "text": "I",
+          "time": 166.91,
+          "endTime": 167.05
+        },
+        {
+          "text": "don't",
+          "time": 167.05,
+          "endTime": 167.37
+        },
+        {
+          "text": "know",
+          "time": 167.37,
+          "endTime": 167.53
+        },
+        {
+          "text": "where",
+          "time": 167.53,
+          "endTime": 167.69
+        },
+        {
+          "text": "I'm",
+          "time": 167.69,
+          "endTime": 167.95
+        },
+        {
+          "text": "heading",
+          "time": 167.95,
+          "endTime": 168.37
+        }
+      ]
+    },
+    {
+      "time": 168.37,
+      "endTime": 169.49,
+      "text": "I said bruv please talk",
+      "words": [
+        {
+          "text": "I",
+          "time": 168.37,
+          "endTime": 168.41
+        },
+        {
+          "text": "said",
+          "time": 168.41,
+          "endTime": 168.65
+        },
+        {
+          "text": "bruv",
+          "time": 168.65,
+          "endTime": 168.91
+        },
+        {
+          "text": "please",
+          "time": 168.91,
+          "endTime": 169.25
+        },
+        {
+          "text": "talk",
+          "time": 169.25,
+          "endTime": 169.49
+        }
+      ]
+    },
+    {
+      "time": 169.56,
+      "endTime": 171.21,
+      "text": "I don't know where to start fam",
+      "words": [
+        {
+          "text": "I",
+          "time": 169.56,
+          "endTime": 169.97
+        },
+        {
+          "text": "don't",
+          "time": 169.97,
+          "endTime": 170.11
+        },
+        {
+          "text": "know",
+          "time": 170.11,
+          "endTime": 170.25
+        },
+        {
+          "text": "where",
+          "time": 170.25,
+          "endTime": 170.41
+        },
+        {
+          "text": "to",
+          "time": 170.41,
+          "endTime": 170.63
+        },
+        {
+          "text": "start",
+          "time": 170.63,
+          "endTime": 170.97
+        },
+        {
+          "text": "fam",
+          "time": 170.97,
+          "endTime": 171.21
+        }
+      ]
+    },
+    {
+      "time": 171.21,
+      "endTime": 174.25,
+      "text": "How d'you think I went and bought a car and",
+      "words": [
+        {
+          "text": "How",
+          "time": 171.21,
+          "endTime": 171.95
+        },
+        {
+          "text": "d'you",
+          "time": 171.95,
+          "endTime": 172.31
+        },
+        {
+          "text": "think",
+          "time": 172.31,
+          "endTime": 172.49
+        },
+        {
+          "text": "I",
+          "time": 172.49,
+          "endTime": 172.75
+        },
+        {
+          "text": "went",
+          "time": 172.75,
+          "endTime": 172.97
+        },
+        {
+          "text": "and",
+          "time": 172.97,
+          "endTime": 173.37
+        },
+        {
+          "text": "bought",
+          "time": 173.37,
+          "endTime": 173.65
+        },
+        {
+          "text": "a",
+          "time": 173.65,
+          "endTime": 173.69
+        },
+        {
+          "text": "car",
+          "time": 173.69,
+          "endTime": 173.91
+        },
+        {
+          "text": "and",
+          "time": 173.91,
+          "endTime": 174.25
+        }
+      ]
+    },
+    {
+      "time": 174.42,
+      "endTime": 180.31,
+      "text": "How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man",
+      "words": [
+        {
+          "text": "How",
+          "time": 174.42,
+          "endTime": 174.87
+        },
+        {
+          "text": "d'you",
+          "time": 174.87,
+          "endTime": 175.05
+        },
+        {
+          "text": "think",
+          "time": 175.05,
+          "endTime": 175.23
+        },
+        {
+          "text": "I",
+          "time": 175.23,
+          "endTime": 175.39
+        },
+        {
+          "text": "went",
+          "time": 175.39,
+          "endTime": 175.73
+        },
+        {
+          "text": "and",
+          "time": 175.73,
+          "endTime": 176.06
+        },
+        {
+          "text": "bought",
+          "time": 176.06,
+          "endTime": 176.38
+        },
+        {
+          "text": "a",
+          "time": 176.38,
+          "endTime": 176.57
+        },
+        {
+          "text": "yard",
+          "time": 176.57,
+          "endTime": 176.91
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "Look",
+          "time": 176.91,
+          "endTime": 177.09
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "I",
+          "time": 177.09,
+          "endTime": 177.24
+        },
+        {
+          "text": "wanted",
+          "time": 177.24,
+          "endTime": 177.5
+        },
+        {
+          "text": "to",
+          "time": 177.5,
+          "endTime": 177.78
+        },
+        {
+          "text": "be",
+          "time": 177.78,
+          "endTime": 177.97
+        },
+        {
+          "text": "top",
+          "time": 177.97,
+          "endTime": 178.13
+        },
+        {
+          "text": "boy",
+          "time": 178.13,
+          "endTime": 178.29
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "wanted",
+          "time": 178.29,
+          "endTime": 178.47
+        },
+        {
+          "text": "to",
+          "time": 178.47,
+          "endTime": 178.63
+        },
+        {
+          "text": "be",
+          "time": 178.63,
+          "endTime": 179.81
+        },
+        {
+          "text": "hard",
+          "time": 179.81,
+          "endTime": 180.12
+        },
+        {
+          "text": "man",
+          "time": 180.12,
+          "endTime": 180.31
+        }
+      ]
+    },
+    {
+      "time": 180.31,
+      "endTime": 182.01,
+      "text": "I said none of us have ever been about that",
+      "words": [
+        {
+          "text": "I",
+          "time": 180.31,
+          "endTime": 180.35
+        },
+        {
+          "text": "said",
+          "time": 180.35,
+          "endTime": 180.51
+        },
+        {
+          "text": "none",
+          "time": 180.51,
+          "endTime": 180.66
+        },
+        {
+          "text": "of",
+          "time": 180.66,
+          "endTime": 180.74
+        },
+        {
+          "text": "us",
+          "time": 180.74,
+          "endTime": 180.9
+        },
+        {
+          "text": "have",
+          "time": 180.9,
+          "endTime": 181.06
+        },
+        {
+          "text": "ever",
+          "time": 181.06,
+          "endTime": 181.22
+        },
+        {
+          "text": "been",
+          "time": 181.22,
+          "endTime": 181.35
+        },
+        {
+          "text": "about",
+          "time": 181.35,
+          "endTime": 181.81
+        },
+        {
+          "text": "that",
+          "time": 181.81,
+          "endTime": 182.01
+        }
+      ]
+    },
+    {
+      "time": 182.01,
+      "endTime": 184.57,
+      "text": "So why d'you think doing this would get you extra clout?",
+      "words": [
+        {
+          "text": "So",
+          "time": 182.01,
+          "endTime": 182.25
+        },
+        {
+          "text": "why",
+          "time": 182.25,
+          "endTime": 182.41
+        },
+        {
+          "text": "d'you",
+          "time": 182.41,
+          "endTime": 182.57
+        },
+        {
+          "text": "think",
+          "time": 182.57,
+          "endTime": 182.88
+        },
+        {
+          "text": "doing",
+          "time": 182.88,
+          "endTime": 183.07
+        },
+        {
+          "text": "this",
+          "time": 183.07,
+          "endTime": 183.34
+        },
+        {
+          "text": "would",
+          "time": 183.34,
+          "endTime": 183.56
+        },
+        {
+          "text": "get",
+          "time": 183.56,
+          "endTime": 183.75
+        },
+        {
+          "text": "you",
+          "time": 183.75,
+          "endTime": 183.9
+        },
+        {
+          "text": "extra",
+          "time": 183.9,
+          "endTime": 184.25
+        },
+        {
+          "text": "clout",
+          "time": 184.25,
+          "endTime": 184.57
+        },
+        {
+          "text": "?",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 184.57,
+      "endTime": 187.18,
+      "text": "He said shut the fuck up in the back you're too loud",
+      "words": [
+        {
+          "text": "He",
+          "time": 184.57,
+          "endTime": 184.75
+        },
+        {
+          "text": "said",
+          "time": 184.75,
+          "endTime": 184.97
+        },
+        {
+          "text": "shut",
+          "time": 184.97,
+          "endTime": 185.18
+        },
+        {
+          "text": "the",
+          "time": 185.18,
+          "endTime": 185.34
+        },
+        {
+          "text": "fuck",
+          "time": 185.34,
+          "endTime": 185.66
+        },
+        {
+          "text": "up",
+          "time": 185.66,
+          "endTime": 185.91
+        },
+        {
+          "text": "in",
+          "time": 185.91,
+          "endTime": 186.09
+        },
+        {
+          "text": "the",
+          "time": 186.09,
+          "endTime": 186.28
+        },
+        {
+          "text": "back",
+          "time": 186.28,
+          "endTime": 186.53
+        },
+        {
+          "text": "you're",
+          "time": 186.53,
+          "endTime": 186.79
+        },
+        {
+          "text": "too",
+          "time": 186.79,
+          "endTime": 187.0
+        },
+        {
+          "text": "loud",
+          "time": 187.0,
+          "endTime": 187.18
+        }
+      ]
+    },
+    {
+      "time": 187.18,
+      "endTime": 190.94,
+      "text": "And I don't need a lecture from you lot right now",
+      "words": [
+        {
+          "text": "And",
+          "time": 187.18,
+          "endTime": 187.56
+        },
+        {
+          "text": "I",
+          "time": 187.56,
+          "endTime": 188.0
+        },
+        {
+          "text": "don't",
+          "time": 188.0,
+          "endTime": 188.78
+        },
+        {
+          "text": "need",
+          "time": 188.78,
+          "endTime": 189.02
+        },
+        {
+          "text": "a",
+          "time": 189.02,
+          "endTime": 189.08
+        },
+        {
+          "text": "lecture",
+          "time": 189.08,
+          "endTime": 189.48
+        },
+        {
+          "text": "from",
+          "time": 189.48,
+          "endTime": 189.7
+        },
+        {
+          "text": "you",
+          "time": 189.7,
+          "endTime": 189.98
+        },
+        {
+          "text": "lot",
+          "time": 189.98,
+          "endTime": 190.26
+        },
+        {
+          "text": "right",
+          "time": 190.26,
+          "endTime": 190.8
+        },
+        {
+          "text": "now",
+          "time": 190.8,
+          "endTime": 190.94
+        }
+      ]
+    },
+    {
+      "time": 190.94,
+      "endTime": 193.94,
+      "text": "Now my boy's driving manic swinging left and right",
+      "words": [
+        {
+          "text": "Now",
+          "time": 190.94,
+          "endTime": 191.08
+        },
+        {
+          "text": "my",
+          "time": 191.08,
+          "endTime": 191.16
+        },
+        {
+          "text": "boy's",
+          "time": 191.16,
+          "endTime": 191.38
+        },
+        {
+          "text": "driving",
+          "time": 191.38,
+          "endTime": 191.74
+        },
+        {
+          "text": "manic",
+          "time": 191.74,
+          "endTime": 192.08
+        },
+        {
+          "text": "swinging",
+          "time": 192.08,
+          "endTime": 192.92
+        },
+        {
+          "text": "left",
+          "time": 192.92,
+          "endTime": 193.54
+        },
+        {
+          "text": "and",
+          "time": 193.54,
+          "endTime": 193.66
+        },
+        {
+          "text": "right",
+          "time": 193.66,
+          "endTime": 193.94
+        }
+      ]
+    },
+    {
+      "time": 193.94,
+      "endTime": 196.04,
+      "text": "Doing 85 but the police are out of sight",
+      "words": [
+        {
+          "text": "Doing",
+          "time": 193.94,
+          "endTime": 194.1
+        },
+        {
+          "text": "85",
+          "time": 194.1,
+          "endTime": 194.46
+        },
+        {
+          "text": "but",
+          "time": 194.46,
+          "endTime": 194.66
+        },
+        {
+          "text": "the",
+          "time": 194.66,
+          "endTime": 194.8
+        },
+        {
+          "text": "police",
+          "time": 194.8,
+          "endTime": 195.04
+        },
+        {
+          "text": "are",
+          "time": 195.04,
+          "endTime": 195.24
+        },
+        {
+          "text": "out",
+          "time": 195.24,
+          "endTime": 195.48
+        },
+        {
+          "text": "of",
+          "time": 195.48,
+          "endTime": 195.68
+        },
+        {
+          "text": "sight",
+          "time": 195.68,
+          "endTime": 196.04
+        }
+      ]
+    },
+    {
+      "time": 196.04,
+      "endTime": 199.6,
+      "text": "He pulls over, our hearts are heavier, now he turns round, says:",
+      "words": [
+        {
+          "text": "He",
+          "time": 196.04,
+          "endTime": 196.22
+        },
+        {
+          "text": "pulls",
+          "time": 196.22,
+          "endTime": 196.54
+        },
+        {
+          "text": "over",
+          "time": 196.54,
+          "endTime": 196.82
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "our",
+          "time": 196.82,
+          "endTime": 197.0
+        },
+        {
+          "text": "hearts",
+          "time": 197.0,
+          "endTime": 197.52
+        },
+        {
+          "text": "are",
+          "time": 197.52,
+          "endTime": 197.74
+        },
+        {
+          "text": "heavier",
+          "time": 197.74,
+          "endTime": 198.4
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "now",
+          "time": 198.4,
+          "endTime": 198.58
+        },
+        {
+          "text": "he",
+          "time": 198.58,
+          "endTime": 198.86
+        },
+        {
+          "text": "turns",
+          "time": 198.86,
+          "endTime": 199.18
+        },
+        {
+          "text": "round",
+          "time": 199.18,
+          "endTime": 199.42
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "says",
+          "time": 199.42,
+          "endTime": 199.6
+        },
+        {
+          "text": ":",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "time": 199.6,
+      "endTime": 201.52,
+      "text": "\"What were you worried about?\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
+        },
+        {
+          "text": "What",
+          "spaceBefore": false,
+          "time": 199.6,
+          "endTime": 199.94
+        },
+        {
+          "text": "were",
+          "time": 200.11,
+          "endTime": 200.68
+        },
+        {
+          "text": "you",
+          "time": 200.68,
+          "endTime": 200.8
+        },
+        {
+          "text": "worried",
+          "time": 200.8,
+          "endTime": 201.16
+        },
+        {
+          "text": "about",
+          "time": 201.16,
+          "endTime": 201.52
+        },
+        {
+          "text": "?\"",
+          "type": "punctuation",
+          "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "section": "Outro",
+      "time": 203.07,
+      "endTime": 205.62,
+      "text": "Oh well, oh well",
+      "words": [
+        {
+          "text": "Oh",
+          "time": 203.07,
+          "endTime": 203.36
+        },
+        {
+          "text": "well",
+          "time": 203.36,
+          "endTime": 203.92
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "oh",
+          "time": 204.21,
+          "endTime": 204.76
+        },
+        {
+          "text": "well",
+          "time": 204.99,
+          "endTime": 205.62
+        }
+      ]
+    },
+    {
+      "time": 206.35,
+      "endTime": 208.6,
+      "text": "Just another story to tell",
+      "words": [
+        {
+          "text": "Just",
+          "time": 206.35,
+          "endTime": 206.92
+        },
+        {
+          "text": "another",
+          "time": 206.92,
+          "endTime": 207.26
+        },
+        {
+          "text": "story",
+          "time": 207.26,
+          "endTime": 207.7
+        },
+        {
+          "text": "to",
+          "time": 207.7,
+          "endTime": 207.9
+        },
+        {
+          "text": "tell",
+          "time": 207.9,
+          "endTime": 208.6
+        }
+      ]
+    },
+    {
+      "time": 209.07,
+      "endTime": 212.96,
+      "text": "Just another story to tell when the morning comes",
+      "words": [
+        {
+          "text": "Just",
+          "time": 209.07,
+          "endTime": 209.66
+        },
+        {
+          "text": "another",
+          "time": 209.66,
+          "endTime": 210.0
+        },
+        {
+          "text": "story",
+          "time": 210.0,
+          "endTime": 210.44
+        },
+        {
+          "text": "to",
+          "time": 210.44,
+          "endTime": 210.62
+        },
+        {
+          "text": "tell",
+          "time": 210.62,
+          "endTime": 211.16
+        },
+        {
+          "text": "when",
+          "time": 211.16,
+          "endTime": 211.28
+        },
+        {
+          "text": "the",
+          "time": 211.28,
+          "endTime": 211.4
+        },
+        {
+          "text": "morning",
+          "time": 211.4,
+          "endTime": 212.24
+        },
+        {
+          "text": "comes",
+          "time": 212.24,
+          "endTime": 212.96
+        }
+      ]
+    },
+    {
+      "time": 213.81,
+      "endTime": 216.6,
+      "text": "Oh well, oh well",
+      "words": [
+        {
+          "text": "Oh",
+          "time": 213.81,
+          "endTime": 214.24
+        },
+        {
+          "text": "well",
+          "time": 214.24,
+          "endTime": 214.78
+        },
+        {
+          "text": ",",
+          "type": "punctuation",
+          "spaceBefore": false
+        },
+        {
+          "text": "oh",
+          "time": 214.87,
+          "endTime": 215.98
+        },
+        {
+          "text": "well",
+          "time": 215.98,
+          "endTime": 216.6
+        }
+      ]
+    },
+    {
+      "time": 217.25,
+      "endTime": 219.46,
+      "text": "Just another story to tell",
+      "words": [
+        {
+          "text": "Just",
+          "time": 217.25,
+          "endTime": 217.82
+        },
+        {
+          "text": "another",
+          "time": 217.82,
+          "endTime": 218.16
+        },
+        {
+          "text": "story",
+          "time": 218.16,
+          "endTime": 218.64
+        },
+        {
+          "text": "to",
+          "time": 218.64,
+          "endTime": 218.8
+        },
+        {
+          "text": "tell",
+          "time": 218.8,
+          "endTime": 219.46
+        }
+      ]
+    },
+    {
+      "time": 219.99,
+      "endTime": 223.02,
+      "text": "Just another story to tell in the morning",
+      "words": [
+        {
+          "text": "Just",
+          "time": 219.99,
+          "endTime": 220.56
+        },
+        {
+          "text": "another",
+          "time": 220.56,
+          "endTime": 220.88
+        },
+        {
+          "text": "story",
+          "time": 220.88,
+          "endTime": 221.36
+        },
+        {
+          "text": "to",
+          "time": 221.36,
+          "endTime": 221.66
+        },
+        {
+          "text": "tell",
+          "time": 221.66,
+          "endTime": 222.1
+        },
+        {
+          "text": "in",
+          "time": 222.1,
+          "endTime": 222.22
+        },
+        {
+          "text": "the",
+          "time": 222.22,
+          "endTime": 222.4
+        },
+        {
+          "text": "morning",
+          "time": 222.4,
+          "endTime": 223.02
+        }
+      ]
+    }
+  ]
+}

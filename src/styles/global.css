@@ -3,3 +3,56 @@
 html {
   scrollbar-gutter: stable;
 }
+
+@layer components {
+  .essay-body a {
+    color: var(--color-sky-300);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.14em;
+    transition: color 140ms ease;
+  }
+
+  .essay-body a:visited {
+    color: var(--color-sky-300);
+  }
+
+  .essay-body a:hover,
+  .essay-body a:focus-visible {
+    color: var(--color-sky-200);
+  }
+
+  .essay-body p + p {
+    margin-top: 1em;
+  }
+
+  .essay-body h2 {
+    margin-block: 1.8em 0.55em;
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-zinc-100);
+  }
+
+  .essay-body ol,
+  .essay-body ul {
+    margin-top: 1em;
+    padding-left: 1.4em;
+  }
+
+  .essay-body ol {
+    list-style: decimal;
+  }
+
+  .essay-body ul {
+    list-style: disc;
+  }
+
+  .essay-body li + li {
+    margin-top: 0.45em;
+  }
+
+  .essay-body li::marker {
+    color: var(--color-zinc-300);
+  }
+}

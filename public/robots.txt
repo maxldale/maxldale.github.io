@@ -1,8 +1,11 @@
-# Ask crawlers to skip the essay index and everything under it.
+# Ask crawlers to skip the pieces and essay indexes and everything under them.
 User-agent: *
 Disallow: /essays$
 Disallow: /essays?
 Disallow: /essays/
+Disallow: /pieces$
+Disallow: /pieces?
+Disallow: /pieces/
 
 # Explicit rules for AI search, training, and web archives.
 User-agent: GPTBot
@@ -21,9 +24,15 @@ User-agent: meta-webindexer
 Disallow: /essays$
 Disallow: /essays?
 Disallow: /essays/
+Disallow: /pieces$
+Disallow: /pieces?
+Disallow: /pieces/
 
 # Shared AI-training preference. Support varies by provider.
 User-agent: __usage_ai-training
 Disallow: /essays$
 Disallow: /essays?
 Disallow: /essays/
+Disallow: /pieces$
+Disallow: /pieces?
+Disallow: /pieces/

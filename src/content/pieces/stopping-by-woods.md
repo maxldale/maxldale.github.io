@@ -1,10 +1,15 @@
 ---
-layout: ../../layouts/SideBySideLayout.astro
+format: side-by-side
 title: Stopping by Woods (A Red Lodge Variant)
-subtitle: Trading a 1923 sleigh for snowshoes, mountain air, and firelight above a quiet Montana ridge.
+description: Trading a 1923 sleigh for snowshoes, mountain air, and firelight above a quiet Montana ridge.
 category: Poetry & Philosophy
 month: December 2026
 date: '2026-12'
+tags:
+  - Poetry
+  - Philosophy
+leftColumnTitle: Stopping by Woods on a Snowy Evening
+rightColumnTitle: Above the Lodge, Below the Pass
 originalTitle: Stopping by Woods on a Snowy Evening
 originalAuthor: Robert Frost
 originalYear: '1923'

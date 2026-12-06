@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PoemComparison from '../PoemComparison.astro';
+import type { StanzaPair } from '../../types';
+import { formatPieceDate } from '../../utils';
+
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  tags?: string[];
+  category?: string;
+  month?: string;
+  leftColumnTitle?: string;
+  rightColumnTitle?: string;
+  originalTitle?: string;
+  originalAuthor?: string;
+  originalYear?: string;
+  originalSource?: string;
+  variantTitle?: string;
+  stanzas?: StanzaPair[];
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title, date, description, tags = [], category, month,
+  leftColumnTitle, rightColumnTitle, originalTitle, originalAuthor = '',
+  originalYear, originalSource, variantTitle, stanzas = [],
+  backHref = '/pieces/', backLabel = 'Pieces',
+} = Astro.props;
+
+const resolvedLeftTitle = leftColumnTitle ?? originalTitle ?? 'Original';
+const resolvedRightTitle = rightColumnTitle ?? variantTitle ?? title;
+const isoDate = date.toISOString().slice(0, 10);
+const displayDate = formatPieceDate(date, month);
+const hasIntro = Astro.slots.has('default');
+---
+
+<BaseLayout
+  title={title}
+  showSectionLink={true}
+  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-10 pb-16 sm:px-10 sm:pt-16"
+>
+  <article>
+    <header class="mx-auto max-w-3xl border-b border-zinc-700 pb-8">
+      <a href={backHref} class="text-sm text-zinc-300 underline underline-offset-4">{backLabel}</a>
+      <p class="mt-8 text-sm text-zinc-400">
+        Transformations{category && ` · ${category}`} · <time datetime={isoDate}>{displayDate}</time>
+      </p>
+      <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
+      <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{description}</p>
+      {tags.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+          {tags.map((tag) => (
+            <li class="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-300">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    {hasIntro && (
+      <div class="essay-body mx-auto mt-8 max-w-3xl font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
+        <slot />
+      </div>
+    )}
+
+    {stanzas.length > 0 && (
+      <div class="mt-12">
+        <PoemComparison
+          originalTitle={resolvedLeftTitle}
+          originalAuthor={originalAuthor}
+          variantTitle={resolvedRightTitle}
+          stanzas={stanzas}
+        />
+      </div>
+    )}
+
+    {originalAuthor && (
+      <aside class="mx-auto mt-14 max-w-3xl border-t border-zinc-800 pt-6 text-sm text-zinc-400">
+        <p>
+          Original text: <span class="text-zinc-300">“{resolvedLeftTitle}”</span> by {originalAuthor}
+          {originalYear && ` (${originalYear})`}{originalSource && `, ${originalSource}`}. Public domain.
+        </p>
+        <p class="mt-2 flex items-center gap-4 text-xs text-zinc-500">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2 w-2 rounded-full bg-zinc-100"></span> Rewritten line
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2 w-2 rounded-full bg-zinc-500"></span> Unchanged from original
+          </span>
+        </p>
+      </aside>
+    )}
+  </article>
+</BaseLayout>

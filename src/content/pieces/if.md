@@ -1,10 +1,15 @@
 ---
-layout: ../../layouts/SideBySideLayout.astro
+format: side-by-side
 title: If— (A Modern Variant)
-subtitle: Reworking Rudyard Kipling’s 1910 classic for noise, agency, and shared humanity.
+description: Reworking Rudyard Kipling’s 1910 classic for noise, agency, and shared humanity.
 category: Poetry & Philosophy
 month: December 2026
 date: '2026-12'
+tags:
+  - Poetry
+  - Philosophy
+leftColumnTitle: If—
+rightColumnTitle: The If Wall— (If w[e ]all)
 originalTitle: If—
 originalAuthor: Rudyard Kipling
 originalYear: '1910'
