@@ -3813,6 +3813,17 @@
           "endTime": 206.1
         }
       ]
+    },
+    {
+      "time": 206.5,
+      "text": "[FIN]",
+      "words": [
+        {
+          "text": "[FIN]",
+          "type": "non-verbal",
+          "time": 206.5
+        }
+      ]
     }
   ]
 }

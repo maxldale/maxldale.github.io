@@ -10,9 +10,11 @@ tags:
   - Rhythm
   - Defying Gravity
 artist: Fatboy Slim ft. Bootsy Collins
+rightsHolder: "Fatboy Slim / Skint Records (BMG)"
 year: '2001'
 youtubeId: wCDIYvFmgW8
 videoUrl: https://www.youtube.com/watch?v=wCDIYvFmgW8
-lyricsRef: weapon-of-choice-official-4k-video
+lyricsRef: weapon-of-choice
 theaterBundle: v1
+repeatable: true
 ---

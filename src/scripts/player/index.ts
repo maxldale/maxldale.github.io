@@ -16,16 +16,24 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
 
   const els = queryPlayerElements(root);
   const geometry = createGeometryController(els);
-  const highlighter = createSyncHighlighter(els.lineEls, els.wordEls, {
-    backdropEl: els.viewportFxBackdrop,
-    overlayEl: els.viewportFxOverlay,
-    videoContainer: els.videoContainer,
-    videoIrisEl: els.videoIris,
-    theaterManifestUrl: els.theaterManifestUrl,
-  });
+  const highlighter = createSyncHighlighter(
+    els.lineEls,
+    els.wordEls,
+    {
+      backdropEl: els.viewportFxBackdrop,
+      dialogueEl: els.viewportFxDialogue,
+      overlayEl: els.viewportFxOverlay,
+      videoContainer: els.videoContainer,
+      videoIrisEl: els.videoIris,
+      theaterManifestUrl: els.theaterManifestUrl,
+    },
+    geometry.getLayoutSnapshot,
+  );
   const clock = createSmoothClock();
   const ambient = createAmbientGlowController(els.ambientGlow, els.videoContainer, els.syncDot, els.audioProfile);
   let player: YTPlayer | undefined;
+  let cancelLoopTransition: (() => void) | undefined;
+  let hideEndScreen: (() => void) | undefined;
 
   const scrollToActiveLine = () => {
     if (els.lineEls.length === 0) return;
@@ -45,6 +53,8 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     onSeekElement: (el, lineEl) => {
       if (!els.hasTimestamps || !player?.seekTo) return;
       const time = Number(el.dataset.time || 0);
+      cancelLoopTransition?.();
+      hideEndScreen?.();
       clock.seek(time, performance.now());
       player.seekTo(time, true);
       player.playVideo();
@@ -65,11 +75,35 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     yt,
     onScrubPreview: (s) => handleScrub(s, false),
     onScrubCommit: (s) => handleScrub(s, true),
+    onLoopWrap: (startSec) => {
+      clock.seek(startSec, performance.now());
+      updateHighlight(startSec, false, 0);
+      if (interactions.isAutoScroll() && els.lineEls.length > 0) {
+        geometry.scrollToLine(els.lineEls[0]);
+      }
+    },
     onLayoutChanged: () => geometry.recalculate(),
+    fxQuality: {
+      getQualityState: highlighter.getQualityState,
+      cycleTierOverride: highlighter.cycleTierOverride,
+      onQualityChange: highlighter.onQualityChange,
+    },
   });
+  cancelLoopTransition = transport.cancelLoopTransition;
+  hideEndScreen = () => transport.setCurtainState('playing');
 
   const loop = createPlaybackLoop({
-    getPlayer: () => player, clock, ambient, transport, onHighlight: updateHighlight,
+    getPlayer: () => player,
+    clock,
+    ambient,
+    transport,
+    onHighlight: updateHighlight,
+    onFrameDelta: highlighter.recordFrameDelta,
+  });
+
+  // Trigger a single repaint on resize/scroll while paused so overlays never drift out of alignment
+  const unbindViewportShift = geometry.onViewportShift(() => {
+    if (!loop.isPlaying()) highlighter.repaint();
   });
 
   player = createYouTubePlayerInstance({
@@ -82,7 +116,23 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     scrollToActiveLine,
   });
 
-  window.addEventListener('pagehide', loop.stop, { once: true });
+  let cleanedUp = false;
+  const destroy = () => {
+    if (cleanedUp) return;
+    cleanedUp = true;
+    unbindViewportShift();
+    loop.stop();
+    transport.destroy();
+    interactions.destroy();
+    highlighter.destroy();
+    geometry.destroy();
+    delete root.dataset.initialized;
+    window.removeEventListener('pagehide', destroy);
+    document.removeEventListener('astro:before-swap', destroy);
+  };
+
+  window.addEventListener('pagehide', destroy, { once: true });
+  document.addEventListener('astro:before-swap', destroy, { once: true });
 }
 
 export function initSyncedLyricsPlayers(): void {

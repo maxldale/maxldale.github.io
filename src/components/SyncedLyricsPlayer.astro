@@ -14,9 +14,25 @@ interface Props {
   lyrics: LyricLine[];
   audio?: LyricsAudioProfile;
   theaterManifestUrl?: string;
+  repeatable?: boolean;
+  loopStart?: number;
+  loopEnd?: number;
+  loopFadeSec?: number;
 }
 
-const { youtubeId, title, artist, year, lyrics, audio, theaterManifestUrl } = Astro.props;
+const {
+  youtubeId,
+  title,
+  artist,
+  year,
+  lyrics,
+  audio,
+  theaterManifestUrl,
+  repeatable = false,
+  loopStart,
+  loopEnd,
+  loopFadeSec,
+} = Astro.props;
 const hasTimestamps = hasLyricsTimestamps(lyrics);
 const serializedAudio = audio ? JSON.stringify(audio) : null;
 ---
@@ -27,6 +43,10 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
   data-theater-manifest={theaterManifestUrl}
+  data-repeatable={String(repeatable)}
+  data-loop-start={loopStart !== undefined ? String(loopStart) : undefined}
+  data-loop-end={loopEnd !== undefined ? String(loopEnd) : undefined}
+  data-loop-fade-sec={loopFadeSec !== undefined ? String(loopFadeSec) : undefined}
 >
   {serializedAudio && (
     <script
@@ -42,7 +62,6 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
       class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
       style="top: 16px;"
     >
-      <VideoViewport youtubeId={youtubeId} title={title} artist={artist} />
       <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
         <SyncStatusBar
           title={title}
@@ -50,7 +69,10 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
           year={year}
           hasTimestamps={hasTimestamps}
         />
-        <PlayerTransport />
+      </div>
+      <VideoViewport youtubeId={youtubeId} title={title} artist={artist} />
+      <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
+        <PlayerTransport repeatable={repeatable} />
       </div>
     </div>
   </div>
@@ -62,6 +84,11 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   <div
     data-viewport-fx-backdrop
     class="viewport-fx-backdrop pointer-events-none fixed inset-0 z-10"
+    aria-hidden="true"
+  ></div>
+  <div
+    data-viewport-fx-dialogue
+    class="viewport-fx-dialogue pointer-events-none fixed inset-0 z-30"
     aria-hidden="true"
   ></div>
   <div

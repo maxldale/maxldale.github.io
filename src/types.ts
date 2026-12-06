@@ -61,7 +61,7 @@ export interface StanzaPair {
 
 export type LyricEmphasis = 'strong' | 'muted';
 export type LyricCueFx = 'recoil' | 'swell';
-export const VIEWPORT_FX_NAMES = ['itsThePolice', 'smoke', 'gunSmoke', 'tunnelVision'] as const;
+export const VIEWPORT_FX_NAMES = ['itsThePolice', 'smoke', 'gunSmoke', 'carSmoke', 'tunnelVision'] as const;
 export type ViewportFx = (typeof VIEWPORT_FX_NAMES)[number];
 
 export interface LyricWord {

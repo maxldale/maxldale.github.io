@@ -12,6 +12,7 @@ export interface PlaybackLoopDeps {
   ambient: AmbientGlowController;
   transport: TransportController;
   onHighlight: (time: number, allowScroll: boolean, beatPulse: number) => void;
+  onFrameDelta?: (deltaMs: number) => void;
 }
 
 export interface PlaybackLoop {
@@ -36,11 +37,16 @@ export function createPlaybackLoop(deps: PlaybackLoopDeps): PlaybackLoop {
   };
 
   const tick = (nowMs: number) => {
-    const dtSec = lastFrameMs > 0 ? (nowMs - lastFrameMs) / 1000 : 1 / 60;
+    const rawDeltaMs = lastFrameMs > 0 ? nowMs - lastFrameMs : 1000 / 60;
+    const dtSec = rawDeltaMs / 1000;
     lastFrameMs = nowMs;
 
     if (playing) {
+      if (rawDeltaMs > 0 && rawDeltaMs < 250) {
+        deps.onFrameDelta?.(rawDeltaMs);
+      }
       const smoothTime = deps.clock.sample(deps.getPlayer(), nowMs);
+      deps.transport.updateLoop(smoothTime, true);
       const beatPulse = deps.ambient.update(smoothTime, true, dtSec);
       deps.onHighlight(smoothTime, true, beatPulse);
       if (nowMs - lastTransportSyncMs >= TRANSPORT_SYNC_INTERVAL_MS) {

@@ -1,3 +1,11 @@
+---
+interface Props {
+  repeatable?: boolean;
+}
+
+const { repeatable = false } = Astro.props;
+---
+
 <div
   data-transport-bar
   class="flex items-center gap-3 px-3.5 py-2.5 text-xs text-zinc-300"
@@ -34,6 +42,21 @@
   <span data-duration class="w-10 shrink-0 text-right font-mono text-[11px] text-zinc-400 tabular-nums">
     0:00
   </span>
+
+  {repeatable && (
+    <button
+      type="button"
+      data-repeat-btn
+      aria-label="Enable loop repeat (R)"
+      aria-pressed="false"
+      title="Repeat with smooth fade transition (R)"
+      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 data-[active=true]:bg-amber-300/15 data-[active=true]:text-amber-300"
+    >
+      <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+      </svg>
+    </button>
+  )}
 
   <div class="flex shrink-0 items-center gap-1.5 border-l border-zinc-800 pl-2.5">
     <button

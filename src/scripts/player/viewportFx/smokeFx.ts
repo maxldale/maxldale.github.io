@@ -1,9 +1,19 @@
 import type { IndexedLine } from '../syncTypes';
-import { getVideoRectInCanvas } from './canvasUtils';
+import { type CanvasVideoRect, getVideoRectInCanvas } from './canvasUtils';
 import { renderSmokeFrame } from './smoke/render';
-import { buildSmokeCacheKey, ensureSheetsForTracks, type SmokeSheetMap } from './smoke/sheets';
+import {
+  buildSmokeCacheKey,
+  createEmptySmokeSheetMap,
+  disposeSmokeSheets,
+  ensureSheetsForTracks,
+  type SmokeSheetMap,
+} from './smoke/sheets';
 import { indexSmokeCues, probeLiveSmokeTracks } from './smoke/tracks';
-import { MAX_CANVAS_WIDTH, type SmokeCueTrack, type SmokeFxLayer } from './smoke/types';
+import {
+  resolveSmokeCanvasWidth,
+  type SmokeCueTrack,
+  type SmokeFxLayer,
+} from './smoke/types';
 import type { ViewportFxFrame, ViewportFxTargets } from './types';
 
 export type {
@@ -11,6 +21,7 @@ export type {
   SmokeEmitterSpec,
   SmokeFxLayer,
   SmokeLayerKind,
+  SmokeLayerName,
   SmokeSpace,
 } from './smoke/types';
 
@@ -22,15 +33,12 @@ export function createSmokeFxLayer(
   const canvas = targets.overlayEl?.querySelector<HTMLCanvasElement>('[data-viewport-fx-smoke]') ?? null;
   const ctx = canvas?.getContext('2d') ?? null;
   if (!canvas || !ctx) {
-    return { update: () => {}, reset: () => {}, setCustomTracks: () => {} };
+    return { update: () => {}, reset: () => {}, setCustomTracks: () => {}, destroy: () => {} };
   }
 
-  const { videoContainer } = targets;
-  const playerRoot = targets.overlayEl?.closest<HTMLElement>('[data-synced-player]') ?? null;
-  const lyricsEl = playerRoot?.querySelector<HTMLElement>('[data-lyrics-container], [data-lyrics-flow]') ?? null;
-  const sheets: SmokeSheetMap = { volume: null, wisps: null, gun: null };
+  const sheets: SmokeSheetMap = createEmptySmokeSheetMap();
   let tracks: SmokeCueTrack[] = customTracks && customTracks.length > 0 ? customTracks : indexSmokeCues(lines);
-  ensureSheetsForTracks(sheets, tracks);
+  const rectScratch: CanvasVideoRect = { vx: 0, vy: 0, rw: 0, rh: 0 };
 
   const inVideoBuffer = document.createElement('canvas');
   const inVideoCtx = inVideoBuffer.getContext('2d');
@@ -38,9 +46,11 @@ export function createSmokeFxLayer(
   let isActive = false;
   let lastKey = '';
   let lastSmokeDensity = 0;
+  let lastExhaustDensity = 0;
 
   const setInactive = () => {
     lastSmokeDensity = 0;
+    lastExhaustDensity = 0;
     if (!isActive) return;
     isActive = false;
     lastKey = '';
@@ -48,7 +58,8 @@ export function createSmokeFxLayer(
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   };
 
-  const update = ({ currentTime, light }: ViewportFxFrame) => {
+  const update = (frame: ViewportFxFrame) => {
+    const { currentTime, light, videoRect, lyricsRect, viewportWidth, viewportHeight, dpr, qualityTier } = frame;
     const { anyLive, muzzleFlash } = probeLiveSmokeTracks(tracks, currentTime);
     light.muzzleFlash = Math.max(light.muzzleFlash, muzzleFlash);
     if (!anyLive) {
@@ -56,29 +67,57 @@ export function createSmokeFxLayer(
       return;
     }
 
-    const key = buildSmokeCacheKey(currentTime, light, muzzleFlash, sheets, videoContainer);
+    const reduced = reducedMotionQuery.matches;
+    // Potato-mode zero-WebP guarantee: never fetch sheets on lite or reduced motion
+    ensureSheetsForTracks(sheets, tracks, qualityTier, reduced);
+
+    const key = buildSmokeCacheKey(
+      currentTime,
+      light,
+      muzzleFlash,
+      sheets,
+      videoRect,
+      viewportWidth,
+      qualityTier,
+      reduced,
+    );
     if (isActive && key === lastKey) {
       light.smokeDensity = Math.max(light.smokeDensity, lastSmokeDensity);
+      light.exhaustDensity = Math.max(light.exhaustDensity, lastExhaustDensity);
       return;
     }
     lastKey = key;
 
-    const vw = Math.max(1, window.innerWidth);
-    const vh = Math.max(1, window.innerHeight);
-    const cw = Math.min(MAX_CANVAS_WIDTH, Math.round(vw * 0.62));
+    const vw = Math.max(1, viewportWidth);
+    const vh = Math.max(1, viewportHeight);
+    const cw = resolveSmokeCanvasWidth(vw, dpr, qualityTier);
     const ch = Math.max(1, Math.round((cw * vh) / vw));
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = inVideoBuffer.width = cw;
       canvas.height = inVideoBuffer.height = ch;
     }
 
-    const smokeDensity = renderSmokeFrame({
-      ctx, inVideoBuffer, inVideoCtx, sheets, tracks, lyricsEl,
-      rect: getVideoRectInCanvas(videoContainer, vw, vh, cw, ch),
-      vw, vh, cw, ch, currentTime, light, reduced: reducedMotionQuery.matches,
+    const { smokeDensity, exhaustDensity } = renderSmokeFrame({
+      ctx,
+      inVideoBuffer,
+      inVideoCtx,
+      sheets,
+      tracks,
+      lyricsRect,
+      rect: getVideoRectInCanvas(videoRect, vw, vh, cw, ch, rectScratch),
+      vw,
+      vh,
+      cw,
+      ch,
+      currentTime,
+      light,
+      qualityTier,
+      reduced,
     });
     lastSmokeDensity = smokeDensity;
+    lastExhaustDensity = exhaustDensity;
     light.smokeDensity = Math.max(light.smokeDensity, smokeDensity);
+    light.exhaustDensity = Math.max(light.exhaustDensity, exhaustDensity);
 
     if (!isActive) {
       isActive = true;
@@ -91,8 +130,11 @@ export function createSmokeFxLayer(
     reset: setInactive,
     setCustomTracks: (nextTracks: SmokeCueTrack[]) => {
       tracks = nextTracks;
-      ensureSheetsForTracks(sheets, tracks);
       lastKey = '';
+    },
+    destroy: () => {
+      setInactive();
+      disposeSmokeSheets(sheets);
     },
   };
 }

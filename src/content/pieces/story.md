@@ -10,6 +10,7 @@ tags:
   - Hidden Lives
   - Split-Second Decisions
 artist: NF
+rightsHolder: "NF Real Music, LLC"
 year: '2021'
 youtubeId: XSAGLJckRWM
 videoUrl: https://www.youtube.com/watch?v=XSAGLJckRWM

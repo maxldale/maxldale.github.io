@@ -1,8 +1,16 @@
 import type { ViewportFx } from '../../types';
+import type { ViewportFxQualityState } from './syncViewportFx';
+import type { TheaterTierOverride } from './viewportFx/theaterTypes';
 
 export interface SyncHighlighter {
   update: (currentTime: number, beatPulse?: number) => { primaryLineIdx: number; lineChanged: boolean };
   getPrimaryLineIndex: () => number;
+  repaint: () => void;
+  recordFrameDelta: (deltaMs: number) => void;
+  getQualityState: () => ViewportFxQualityState;
+  cycleTierOverride: () => TheaterTierOverride;
+  onQualityChange: (listener: () => void) => () => void;
+  destroy: () => void;
 }
 
 export type WordVisualState = 'upcoming' | 'active' | 'lingering' | 'spoken';

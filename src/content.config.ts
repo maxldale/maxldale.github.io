@@ -76,15 +76,20 @@ const pieces = defineCollection({
     youtubeId: z.string().optional(),
     artist: z.string().optional(),
     year: z.string().optional(),
+    rightsHolder: z.string().optional(),
     contentWarning: z.string().optional(),
     lyricsRef: reference('lyrics').optional(),
     lyrics: z.array(lyricLineSchema).optional(),
     theaterBundle: z.string().optional(),
+    repeatable: z.boolean().default(false),
+    loopStart: z.number().min(0).optional(),
+    loopEnd: z.number().positive().optional(),
+    loopFadeSec: z.number().min(0).max(6).default(1.8),
   }),
 });
 
 const lyrics = defineCollection({
-  loader: glob({ pattern: ['**/*.json', '!**/*.raw.json'], base: './src/content/lyrics' }),
+  loader: glob({ pattern: ['**/*.json', '!**/*.raw.json', '!**/*.dialogue.json'], base: './src/content/lyrics' }),
   schema: z.object({
     audio: lyricsAudioProfileSchema.optional(),
     lines: z.array(lyricLineSchema),

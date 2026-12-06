@@ -17,7 +17,7 @@ export function createTunnelVisionFxLayer(
   targets: ViewportFxTargets,
   lines: IndexedLine[],
 ): ViewportFxLayer {
-  const { backdropEl, videoContainer, videoIrisEl } = targets;
+  const { backdropEl, videoIrisEl } = targets;
   const runs = indexTunnelRuns(lines);
   if ((!backdropEl && !videoIrisEl) || runs.length === 0) {
     return { update: () => {}, reset: () => {} };
@@ -40,7 +40,7 @@ export function createTunnelVisionFxLayer(
     }
   };
 
-  const update = ({ currentTime, light }: ViewportFxFrame) => {
+  const update = ({ currentTime, light, videoRect, viewportWidth, viewportHeight }: ViewportFxFrame) => {
     const { level, tightness } = evaluateTunnelEnvelope(runs, currentTime);
     if (level <= 0.008) {
       clear();
@@ -53,20 +53,17 @@ export function createTunnelVisionFxLayer(
       : Math.sin(currentTime * Math.PI * 2 * HEARTBEAT_HZ) * 0.045;
     const tightFinal = clamp01(tightness + pulse);
 
-    let cxPx = window.innerWidth * 0.35;
-    let cyPx = window.innerHeight * 0.42;
-    let rxPx = window.innerWidth * 0.32;
-    let ryPx = window.innerHeight * 0.32;
+    let cxPx = viewportWidth * 0.35;
+    let cyPx = viewportHeight * 0.42;
+    let rxPx = viewportWidth * 0.32;
+    let ryPx = viewportHeight * 0.32;
 
-    if (videoContainer) {
-      const r = videoContainer.getBoundingClientRect();
-      if (r.width > 10 && r.height > 10) {
-        cxPx = r.left + r.width * 0.5;
-        cyPx = r.top + r.height * 0.5;
-        const shrink = 1 - tightFinal * 0.28;
-        rxPx = r.width * 0.62 * shrink;
-        ryPx = r.height * 0.68 * shrink;
-      }
+    if (videoRect && videoRect.width > 10 && videoRect.height > 10) {
+      cxPx = videoRect.left + videoRect.width * 0.5;
+      cyPx = videoRect.top + videoRect.height * 0.5;
+      const shrink = 1 - tightFinal * 0.28;
+      rxPx = videoRect.width * 0.62 * shrink;
+      ryPx = videoRect.height * 0.68 * shrink;
     }
 
     const key = `${level.toFixed(2)}|${tightFinal.toFixed(2)}|${Math.round(cxPx)}|${Math.round(cyPx)}|${Math.round(rxPx)}`;

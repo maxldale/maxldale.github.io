@@ -2279,6 +2279,17 @@
           "endTime": 225.0
         }
       ]
+    },
+    {
+      "time": 225.0,
+      "text": "[FIN]",
+      "words": [
+        {
+          "text": "[FIN]",
+          "type": "non-verbal",
+          "time": 225.0
+        }
+      ]
     }
   ]
 }

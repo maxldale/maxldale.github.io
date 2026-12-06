@@ -1,3 +1,4 @@
+import type { LayoutSnapshot } from './geometry';
 import { resolveActiveLines, syncLinePhases } from './syncActiveLines';
 import { clearLineCueFx, updateCueFxWord } from './syncCueFx';
 import { deactivateLine, syncLineBeatPulse } from './syncDom';
@@ -13,13 +14,15 @@ export function createSyncHighlighter(
   wordEls: HTMLElement[],
   viewportFxTargets: ViewportFxTargets = {
     backdropEl: null,
+    dialogueEl: null,
     overlayEl: null,
     videoContainer: null,
     videoIrisEl: null,
   },
+  getLayoutSnapshot?: () => LayoutSnapshot,
 ): SyncHighlighter {
   const { lines, globalGroups } = indexLyrics(lineEls, wordEls);
-  const viewportFx = createViewportFxController(viewportFxTargets, lines);
+  const viewportFx = createViewportFxController(viewportFxTargets, lines, getLayoutSnapshot);
   let primaryLineIdx = -1;
   const activeLines = new Set<number>();
 
@@ -70,5 +73,14 @@ export function createSyncHighlighter(
     return { primaryLineIdx, lineChanged };
   };
 
-  return { update, getPrimaryLineIndex: () => primaryLineIdx };
+  return {
+    update,
+    getPrimaryLineIndex: () => primaryLineIdx,
+    repaint: viewportFx.repaint,
+    recordFrameDelta: viewportFx.recordFrameDelta,
+    getQualityState: viewportFx.getQualityState,
+    cycleTierOverride: viewportFx.cycleTierOverride,
+    onQualityChange: viewportFx.onQualityChange,
+    destroy: viewportFx.destroy,
+  };
 }

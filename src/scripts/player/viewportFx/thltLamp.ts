@@ -16,16 +16,26 @@ export function resolveCutAlpha(
   return rawAlpha;
 }
 
-export function boostChroma(r: number, g: number, b: number, gain = 1.18): RgbTriplet {
+export function boostChromaInto(
+  out: RgbTriplet,
+  r: number,
+  g: number,
+  b: number,
+  gain = 1.18,
+): RgbTriplet {
   const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return [
-    clampByte(lum + (r - lum) * gain),
-    clampByte(lum + (g - lum) * gain),
-    clampByte(lum + (b - lum) * gain),
-  ];
+  out[0] = clampByte(lum + (r - lum) * gain);
+  out[1] = clampByte(lum + (g - lum) * gain);
+  out[2] = clampByte(lum + (b - lum) * gain);
+  return out;
 }
 
-export function sampleLampRange(
+export function boostChroma(r: number, g: number, b: number, gain = 1.18): RgbTriplet {
+  return boostChromaInto([0, 0, 0], r, g, b, gain);
+}
+
+export function sampleLampRangeInto(
+  out: [number, number, number],
   data: Uint8Array,
   o0: number,
   o1: number,
@@ -45,5 +55,20 @@ export function sampleLampRange(
     g += data[o0 + off + 1] * inv + data[o1 + off + 1] * alpha;
     b += data[o0 + off + 2] * inv + data[o1 + off + 2] * alpha;
   }
-  return [r / count, g / count, b / count];
+  out[0] = r / count;
+  out[1] = g / count;
+  out[2] = b / count;
+  return out;
+}
+
+export function sampleLampRange(
+  data: Uint8Array,
+  o0: number,
+  o1: number,
+  alpha: number,
+  indices: readonly number[],
+  from: number,
+  to: number,
+): [number, number, number] {
+  return sampleLampRangeInto([0, 0, 0], data, o0, o1, alpha, indices, from, to);
 }

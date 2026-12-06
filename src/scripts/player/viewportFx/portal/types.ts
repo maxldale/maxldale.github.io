@@ -1,3 +1,4 @@
+import type { TheaterRayBurst, TheaterTierName } from '../theaterTypes';
 import type { ViewportFxFrame, ViewportLightState } from '../types';
 
 export type PortalEdgeName = 'top' | 'right' | 'bottom' | 'left';
@@ -16,6 +17,7 @@ export type PortalEdgeLightMap = Record<PortalEdgeName, PortalEdgeLight>;
 
 export interface PortalLightingFxOptions {
   sampleEdgeLights?: (frame: ViewportFxFrame) => Partial<PortalEdgeLightMap> | null | undefined;
+  getRayBursts?: () => readonly TheaterRayBurst[];
 }
 
 export type ViewportLightStateWithEdges = ViewportLightState & {
@@ -31,6 +33,32 @@ export interface EdgeAnimationConfig {
 
 export const MAX_LIGHT_CANVAS_WIDTH = 768;
 export const PORTAL_EDGES: readonly PortalEdgeName[] = ['top', 'right', 'bottom', 'left'];
+
+export function resolvePortalCanvasWidth(vw: number, tier: TheaterTierName): number {
+  switch (tier) {
+    case 'lite':
+      return 0;
+    case 'standard':
+      return Math.min(768, Math.max(1, Math.round(vw * 0.52)));
+    case 'high':
+      return Math.min(1024, Math.max(1, Math.round(vw * 0.65)));
+    case 'ultra':
+      return Math.min(1280, Math.max(1, Math.round(vw * 0.78)));
+  }
+}
+
+export function resolveRayScratchSize(tier: TheaterTierName): number {
+  switch (tier) {
+    case 'lite':
+      return 0;
+    case 'standard':
+      return 256;
+    case 'high':
+      return 384;
+    case 'ultra':
+      return 512;
+  }
+}
 
 /** Per-edge temporal phase & flip offsets so no two edges mirror identical smoke shafts. */
 export const EDGE_ANIMATION_CONFIG: Record<PortalEdgeName, EdgeAnimationConfig> = {

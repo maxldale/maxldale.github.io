@@ -10,9 +10,11 @@ tags:
   - Escalation
   - Unchecked Power
 artist: Flobots
+rightsHolder: "Universal Republic Records / UMG Recordings, Inc."
 year: '2008'
 youtubeId: HLUX0y4EptA
 videoUrl: https://www.youtube.com/watch?v=HLUX0y4EptA
 lyricsRef: handlebars
 theaterBundle: v1
+repeatable: true
 ---

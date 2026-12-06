@@ -977,6 +977,17 @@
           "endTime": 201.5
         }
       ]
+    },
+    {
+      "time": 201.5,
+      "text": "[FIN]",
+      "words": [
+        {
+          "text": "[FIN]",
+          "type": "non-verbal",
+          "time": 201.5
+        }
+      ]
     }
   ]
 }

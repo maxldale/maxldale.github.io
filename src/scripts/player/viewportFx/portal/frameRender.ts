@@ -1,4 +1,5 @@
 import { type CanvasVideoRect, taperLyricsLegibilityMask } from '../canvasUtils';
+import type { LayoutRect } from '../types';
 import { drawCleanAirBezelBloom } from './bloomRender';
 import type { RaySheetResource } from './raySheet';
 import { drawEdgeTyndallRays } from './raysRender';
@@ -12,7 +13,7 @@ export interface PortalFrameDrawParams {
   raySheet: RaySheetResource | null;
   scratchCanvas: HTMLCanvasElement | null;
   scratchCtx: CanvasRenderingContext2D | null;
-  lyricsEl: HTMLElement | null;
+  lyricsRect: LayoutRect | null;
   edges: PortalEdgeLightMap;
   rect: CanvasVideoRect;
   vw: number;
@@ -37,7 +38,7 @@ export function renderPortalCanvasFrame(p: PortalFrameDrawParams): void {
     const edgeLight = edges[edge];
     if (edgeLight.intensity <= 0.008) continue;
     drawCleanAirBezelBloom(ctx, edge, edgeLight, rect, tyndallVisibility);
-    if (tyndallVisibility > 0.01) {
+    if (tyndallVisibility > 0.01 && !p.reducedMotion) {
       drawEdgeTyndallRays(
         ctx,
         p.raySheet,
@@ -53,7 +54,7 @@ export function renderPortalCanvasFrame(p: PortalFrameDrawParams): void {
     }
   }
 
-  taperLyricsLegibilityMask(ctx, p.lyricsEl, vw, vh, cw, ch, PORTAL_LYRICS_TAPER);
+  taperLyricsLegibilityMask(ctx, p.lyricsRect, vw, vh, cw, ch, PORTAL_LYRICS_TAPER);
 
   // Keep the video interior clean so light spills outward from the screen without hazing the iframe
   ctx.save();

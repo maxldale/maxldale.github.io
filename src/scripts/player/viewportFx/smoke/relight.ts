@@ -94,6 +94,15 @@ export function applyDynamicLightToSmoke(
       [1, 'rgba(245, 178, 114, 0)'],
     ]);
   }
+  if (light.exhaustDensity > 0.01) {
+    const ex = Math.min(1, light.exhaustDensity);
+    paintRadialLight(ctx, cw, ch, vx + rw * 0.5, vy + rh * 0.94, rw * 0.06, maxDim * 0.92, [
+      [0, `rgba(232, 158, 76, ${(ex * 0.36).toFixed(3)})`],
+      [0.45, `rgba(176, 108, 52, ${(ex * 0.18).toFixed(3)})`],
+      [0.82, `rgba(92, 68, 56, ${(ex * 0.08).toFixed(3)})`],
+      [1, 'rgba(60, 48, 42, 0)'],
+    ]);
+  }
 
   ctx.restore();
 }

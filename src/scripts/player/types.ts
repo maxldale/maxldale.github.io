@@ -14,6 +14,7 @@ export interface YTPlayer {
   unMute?: () => void;
   getVolume?: () => number;
   setVolume?: (volume: number) => void;
+  unloadModule?: (module: string) => void;
 }
 
 export interface YTStateChangeEvent {
@@ -27,10 +28,12 @@ export interface YTNamespace {
       events: {
         onReady?: () => void;
         onStateChange?: (event: YTStateChangeEvent) => void;
+        onApiChange?: () => void;
       };
     },
   ) => YTPlayer;
   PlayerState: {
+    ENDED?: number;
     PLAYING: number;
   };
 }
@@ -40,12 +43,22 @@ export interface PlayerElements {
   videoId: string;
   hasTimestamps: boolean;
   theaterManifestUrl: string | undefined;
+  repeatable: boolean;
+  loopStart: number | undefined;
+  loopEnd: number | undefined;
+  loopFadeSec: number | undefined;
   stickyWrapper: HTMLElement | null;
   ambientGlow: HTMLElement | null;
   viewportFxBackdrop: HTMLElement | null;
+  viewportFxDialogue: HTMLElement | null;
   viewportFxOverlay: HTMLElement | null;
   videoContainer: HTMLElement | null;
   videoIris: HTMLElement | null;
+  videoLoopVeil: HTMLElement | null;
+  videoCurtain: HTMLElement | null;
+  curtainLabel: HTMLElement | null;
+  curtainIconPlay: SVGElement | null;
+  curtainIconReplay: SVGElement | null;
   lyricsContainer: HTMLElement | null;
   audioProfile: LyricsAudioProfile | undefined;
   lineEls: HTMLElement[];
@@ -60,6 +73,7 @@ export interface PlayerElements {
   currentTimeEl: HTMLElement | null;
   durationEl: HTMLElement | null;
   seekSlider: HTMLInputElement | null;
+  repeatBtn: HTMLButtonElement | null;
   muteBtn: HTMLButtonElement | null;
   iconVolOn: SVGElement | null;
   iconVolMuted: SVGElement | null;

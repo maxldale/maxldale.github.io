@@ -1,7 +1,8 @@
 import type { PortalEdgeLightMap, PortalEdgeName, RgbTriplet } from './portalLightingFx';
 import type { SmokeCueTrack } from './smokeFx';
 
-export type TheaterTierName = 'lite' | 'standard' | 'high';
+export type TheaterTierName = 'lite' | 'standard' | 'high' | 'ultra';
+export type TheaterTierOverride = 'auto' | TheaterTierName;
 
 export interface TheaterTierDescriptor {
   url: string;
@@ -38,6 +39,41 @@ export interface TheaterRayBurst {
   secondaryRgb?: RgbTriplet;
   secondaryEdge?: PortalEdgeName;
   modulationHz?: number;
+  cutBoundaries?: number[];
+  origin?: { x: number; y: number };
+  angleDeg?: number;
+  spreadDeg?: number;
+}
+
+export interface DialogueFxMaskFill {
+  kind: 'solid' | 'gradient';
+  color: string;
+  colorEnd?: string;
+  featherPx?: number;
+}
+
+export interface DialogueFxCue {
+  id: string;
+  start: number;
+  end: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  mode: 'maskReplace' | 'callout';
+  text: string;
+  speaker?: string;
+  accentRgb?: [number, number, number];
+  maskFill?: DialogueFxMaskFill;
+  style?: 'comic' | 'kinetic' | 'shadowPop';
+  effect?: 'pop' | 'shake' | 'tilt3d' | 'float' | 'slam';
+  tiltDeg?: { x: number; y: number; z?: number };
+  breakout?: boolean;
+  shadowDepth?: number;
+}
+
+export interface TheaterDialogueFxManifest {
+  cues: DialogueFxCue[];
 }
 
 export interface TheaterManifest {
@@ -49,8 +85,8 @@ export interface TheaterManifest {
   portalLighting: {
     binaryFormat: 'THLT-v1';
     defaultTier: TheaterTierName;
-    tiers: Record<TheaterTierName, TheaterTierDescriptor>;
-    edgeStopMapping: Record<TheaterTierName, Record<PortalEdgeName, TheaterEdgeStopMap>>;
+    tiers: Partial<Record<TheaterTierName, TheaterTierDescriptor>>;
+    edgeStopMapping: Partial<Record<TheaterTierName, Record<PortalEdgeName, TheaterEdgeStopMap>>>;
     shotCuts: number[];
     legibilityGuard: TheaterLegibilityGuard;
     rayBursts?: TheaterRayBurst[];
@@ -58,6 +94,7 @@ export interface TheaterManifest {
   smokeFx?: {
     tracks?: SmokeCueTrack[];
   };
+  dialogueFx?: TheaterDialogueFxManifest;
 }
 
 export interface ThltBinaryTrack {
@@ -75,5 +112,10 @@ export interface TheaterBundleRuntime {
   tier: TheaterTierName;
   manifest: TheaterManifest;
   smokeTracks: SmokeCueTrack[];
-  sampleEdgeLights: (currentTime: number) => Partial<PortalEdgeLightMap> | null;
+  rayBursts: TheaterRayBurst[];
+  dialogueFx?: TheaterDialogueFxManifest;
+  sampleEdgeLights: (
+    currentTime: number,
+    isStackedMobile?: boolean,
+  ) => Partial<PortalEdgeLightMap> | null;
 }

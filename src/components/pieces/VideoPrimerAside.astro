@@ -5,6 +5,7 @@ interface Props {
   hasBody?: boolean;
   contentWarning?: string;
   artist?: string;
+  rightsHolder?: string;
   year?: string;
   videoUrl?: string;
   isoDate: string;
@@ -17,11 +18,14 @@ const {
   hasBody = false,
   contentWarning,
   artist,
+  rightsHolder,
   year,
   videoUrl,
   isoDate,
   displayDate,
 } = Astro.props;
+
+const creditEntity = rightsHolder ?? artist;
 ---
 
 <aside
@@ -64,9 +68,9 @@ const {
   )}
 
   <p class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-snug text-zinc-500">
-    {artist && (
+    {creditEntity && (
       <span>
-        Video &amp; audio © {artist}{year && ` (${year})`}
+        Video &amp; audio © {creditEntity}{year && ` (${year})`}
       </span>
     )}
     {videoUrl && (

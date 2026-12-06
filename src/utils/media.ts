@@ -1,10 +1,10 @@
 const YOUTUBE_ID_RE =
-  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/))([\w-]{11})/;
+  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/;
 
 const YOUTUBE_EMBED_BASE = 'https://www.youtube-nocookie.com/embed';
 
 const YOUTUBE_EMBED_PARAMS =
-  'enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=1&playsinline=1';
+  'enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1';
 
 export function extractYouTubeId(url?: string): string | undefined {
   if (!url) return undefined;

@@ -73,11 +73,16 @@ const theaterManifestUrl =
     videoUrl={data.videoUrl}
     youtubeId={data.youtubeId}
     artist={data.artist}
+    rightsHolder={data.rightsHolder}
     year={data.year}
     contentWarning={data.contentWarning}
     lyrics={resolvedLyrics}
     audio={resolvedAudio}
     theaterManifestUrl={theaterManifestUrl}
+    repeatable={data.repeatable}
+    loopStart={data.loopStart}
+    loopEnd={data.loopEnd}
+    loopFadeSec={data.loopFadeSec}
   >
     {Content && <Content />}
   </VideoShell>

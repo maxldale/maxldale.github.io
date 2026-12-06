@@ -2,8 +2,9 @@ import type { IndexedLine } from '../../syncTypes';
 import { clamp01 } from '../math';
 import { buildCarCloudEmitters } from './carClouds';
 import { buildCarRimWispEmitters } from './carWisps';
+import { buildCarExhaustEmitters } from './exhaustPreset';
 import { buildGunSmokeEmitters } from './gunPreset';
-import { CAR_SMOKE_TAIL_SEC, type SmokeCueTrack } from './types';
+import { CAR_EXHAUST_TAIL_SEC, CAR_SMOKE_TAIL_SEC, type SmokeCueTrack } from './types';
 
 export function probeLiveSmokeTracks(
   tracks: readonly SmokeCueTrack[],
@@ -30,11 +31,13 @@ export function probeLiveSmokeTracks(
 export function indexSmokeCues(lines: IndexedLine[]): SmokeCueTrack[] {
   const tracks: SmokeCueTrack[] = [];
   let prevCarSmokeEnd = -999;
+  let prevExhaustEnd = -999;
 
   lines.forEach((line, idx) => {
     const hasSmoke = line.viewportFx.includes('smoke');
     const hasGunSmoke = line.viewportFx.includes('gunSmoke');
-    if (!hasSmoke && !hasGunSmoke) return;
+    const hasCarSmoke = line.viewportFx.includes('carSmoke');
+    if (!hasSmoke && !hasGunSmoke && !hasCarSmoke) return;
     const end = line.end ?? line.start + 4;
     const rawHits = line.words.flatMap((w) => (w.hits.length > 0 ? w.hits : []));
 
@@ -51,6 +54,18 @@ export function indexSmokeCues(lines: IndexedLine[]): SmokeCueTrack[] {
       const until = Math.max(end + CAR_SMOKE_TAIL_SEC, ...emitters.map((p) => p.birth + p.life));
       tracks.push({ kind: 'smoke', start: line.start, end, until, hits, emitters });
       prevCarSmokeEnd = end;
+    }
+
+    if (hasCarSmoke) {
+      const isNonVerbalOnly =
+        line.words.length > 0 && line.words.every((w) => w.el.dataset.wordType === 'non-verbal');
+      const hits = isNonVerbalOnly ? (rawHits.length > 0 ? rawHits : [line.start]) : [];
+      const stacked = line.start - prevExhaustEnd < 12;
+      const seed = (idx + 1) * 157.3;
+      const emitters = buildCarExhaustEmitters(line.start, end, hits, seed, stacked);
+      const until = Math.max(end + CAR_EXHAUST_TAIL_SEC, ...emitters.map((p) => p.birth + p.life));
+      tracks.push({ kind: 'carSmoke', start: line.start, end, until, hits, emitters });
+      prevExhaustEnd = end;
     }
 
     if (hasGunSmoke) {

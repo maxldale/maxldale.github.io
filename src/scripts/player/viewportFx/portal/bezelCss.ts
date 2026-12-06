@@ -1,6 +1,9 @@
 import type { CanvasVideoRect } from '../canvasUtils';
-import { averageEdgeRgb } from './colorMath';
-import { PORTAL_EDGES, type PortalEdgeLightMap } from './types';
+import type { TheaterTierName } from '../theaterTypes';
+import { averageEdgeRgbInto } from './colorMath';
+import { PORTAL_EDGES, type PortalEdgeLightMap, type RgbTriplet } from './types';
+
+const AVG_SCRATCH: RgbTriplet = [255, 255, 255];
 
 export function clearBezelVars(videoContainer: HTMLElement | null): void {
   if (!videoContainer) return;
@@ -19,7 +22,7 @@ export function applyBezelVars(
   videoContainer.dataset.portalLit = 'true';
   for (const edge of PORTAL_EDGES) {
     const e = edges[edge];
-    const [r, g, b] = averageEdgeRgb(e);
+    const [r, g, b] = averageEdgeRgbInto(AVG_SCRATCH, e);
     videoContainer.style.setProperty(`--portal-${edge}-rgb`, `${r} ${g} ${b}`);
     videoContainer.style.setProperty(`--portal-${edge}-alpha`, e.intensity.toFixed(3));
   }
@@ -30,15 +33,18 @@ export function buildPortalCacheKey(
   rect: CanvasVideoRect,
   tyndallVisibility: number,
   currentTime: number,
-  sheetReady: boolean,
+  sheetState: number,
   reducedMotion: boolean,
+  qualityTier: TheaterTierName,
 ): string {
   const animTick = !reducedMotion && tyndallVisibility > 0.01 ? Math.round(currentTime * 24) : 0;
-  const edgeSig = PORTAL_EDGES.map((edge) => {
-    const e = edges[edge];
-    const avg = averageEdgeRgb(e);
-    return `${e.intensity.toFixed(2)}:${avg[0]},${avg[1]},${avg[2]}`;
-  }).join(';');
+  let edgeSig = '';
+  for (let i = 0; i < PORTAL_EDGES.length; i++) {
+    const e = edges[PORTAL_EDGES[i]];
+    const avg = averageEdgeRgbInto(AVG_SCRATCH, e);
+    if (i > 0) edgeSig += ';';
+    edgeSig += `${e.intensity.toFixed(2)}:${avg[0]},${avg[1]},${avg[2]}`;
+  }
   const geomSig = `${Math.round(rect.vx)},${Math.round(rect.vy)},${Math.round(rect.rw)},${Math.round(rect.rh)}`;
-  return `${edgeSig}|${tyndallVisibility.toFixed(2)}|${animTick}|${sheetReady ? 1 : 0}|${geomSig}|${reducedMotion ? 1 : 0}`;
+  return `${edgeSig}|${tyndallVisibility.toFixed(2)}|${animTick}|${sheetState}|${geomSig}|${reducedMotion ? 1 : 0}|${qualityTier}`;
 }

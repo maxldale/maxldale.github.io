@@ -2369,7 +2369,10 @@
     },
     {
       "speaker": "Passenger",
-      "viewportFx": "itsThePolice",
+      "viewportFx": [
+        "itsThePolice",
+        "carSmoke"
+      ],
       "time": 138.84,
       "endTime": 141.6,
       "text": "\"Slow the fuck down bruv, you're doing 90 in a 50.\"",
@@ -4142,6 +4145,7 @@
       ]
     },
     {
+      "viewportFx": "carSmoke",
       "time": 190.75,
       "endTime": 196.06,
       "text": "Now my boy's driving manic swinging left and right. Doing 85 but the police are out of sight.",

@@ -10,9 +10,11 @@ tags:
   - Convergence
   - Standing Ground
 artist: "2WEI & Edda Hayes"
+rightsHolder: "Riot Games / 2WEI & Edda Hayes"
 year: '2020'
 youtubeId: aR-KAldshAE
 videoUrl: https://www.youtube.com/watch?v=aR-KAldshAE
 lyricsRef: warriors
 theaterBundle: v1
+repeatable: true
 ---

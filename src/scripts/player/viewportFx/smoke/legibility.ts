@@ -1,11 +1,12 @@
 import { taperLyricsLegibilityMask } from '../canvasUtils';
+import type { LayoutRect } from '../types';
 
 const SMOKE_LYRICS_TAPER = { padFrac: 0.04, sideWidthFrac: 0.36, sideAlpha: 0.62, stackAlpha: 0.66 };
 
 /** Keeps lyrics in `LyricsFlow` (`z-[15]`) and transport controls clean & legible. */
 export function protectUiLegibility(
   ctx: CanvasRenderingContext2D,
-  lyricsEl: HTMLElement | null,
+  lyricsRect: LayoutRect | null,
   vw: number,
   vh: number,
   cw: number,
@@ -26,5 +27,5 @@ export function protectUiLegibility(
     ctx.restore();
   }
 
-  taperLyricsLegibilityMask(ctx, lyricsEl, vw, vh, cw, ch, SMOKE_LYRICS_TAPER);
+  taperLyricsLegibilityMask(ctx, lyricsRect, vw, vh, cw, ch, SMOKE_LYRICS_TAPER);
 }

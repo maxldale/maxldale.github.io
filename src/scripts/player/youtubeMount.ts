@@ -17,23 +17,48 @@ export interface YouTubeMountDeps {
 export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
   const { videoId, yt, transport, geometry, loop, interactions, scrollToActiveLine } = deps;
   let player: YTPlayer | undefined;
+  let unloadedCaptionsOnPlay = false;
+
+  const disableCaptions = () => {
+    player?.unloadModule?.('captions');
+    player?.unloadModule?.('cc');
+  };
 
   player = new yt.Player(`yt-player-${videoId}`, {
     events: {
       onReady: () => {
+        disableCaptions();
         transport.setDuration(player?.getDuration?.() ?? 0);
         transport.syncVolume();
         geometry.recalculate();
       },
+      onApiChange: () => {
+        disableCaptions();
+      },
       onStateChange: (event) => {
+        const endedCode = yt.PlayerState.ENDED ?? 0;
+        const pausedCode = 2;
+        if (event.data === endedCode) {
+          if (transport.handleEnded()) return;
+          transport.setPlayingUI(false);
+          transport.setCurtainState('ended');
+          loop.pause(performance.now());
+          return;
+        }
         const nextPlaying = event.data === yt.PlayerState.PLAYING;
         transport.setPlayingUI(nextPlaying);
         transport.setDuration(player?.getDuration?.() ?? 0);
         const nowMs = performance.now();
         if (nextPlaying) {
+          if (!unloadedCaptionsOnPlay) {
+            unloadedCaptionsOnPlay = true;
+            disableCaptions();
+          }
           loop.start(nowMs);
           if (interactions.isAutoScroll()) scrollToActiveLine();
         } else {
+          if (event.data === pausedCode) transport.setCurtainState('paused');
+          transport.updateLoop(player?.getCurrentTime?.() ?? 0, false);
           loop.pause(nowMs);
         }
       },

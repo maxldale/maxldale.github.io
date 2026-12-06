@@ -4,6 +4,7 @@ import type { PlayerElements } from './types';
 export interface LyricInteractionController {
   isAutoScroll: () => boolean;
   setAutoScroll: (enabled: boolean) => void;
+  destroy: () => void;
 }
 
 export interface LyricBindingCallbacks {
@@ -17,6 +18,7 @@ export function bindLyricInteractions(
   cb: LyricBindingCallbacks,
 ): LyricInteractionController {
   let autoScroll = true;
+  const cleanups: Array<() => void> = [];
 
   const setAutoScroll = (enabled: boolean) => {
     autoScroll = enabled;
@@ -34,29 +36,51 @@ export function bindLyricInteractions(
 
   window.addEventListener('wheel', handleManualScroll, { passive: true });
   window.addEventListener('touchmove', handleManualScroll, { passive: true });
-
-  els.syncToggle?.addEventListener('click', () => {
-    setAutoScroll(!autoScroll);
-    if (autoScroll) cb.scrollToActiveLine();
+  cleanups.push(() => {
+    window.removeEventListener('wheel', handleManualScroll);
+    window.removeEventListener('touchmove', handleManualScroll);
   });
 
+  if (els.syncToggle) {
+    const onToggleClick = () => {
+      setAutoScroll(!autoScroll);
+      if (autoScroll) cb.scrollToActiveLine();
+    };
+    els.syncToggle.addEventListener('click', onToggleClick);
+    cleanups.push(() => els.syncToggle?.removeEventListener('click', onToggleClick));
+  }
+
   els.wordEls.forEach((wordEl) => {
-    wordEl.addEventListener('click', (event) => {
+    const onWordClick = (event: MouseEvent) => {
       event.stopPropagation();
       const parentLine = els.lineEls[Number(wordEl.dataset.lineIndex)];
       if (parentLine) cb.onSeekElement(wordEl, parentLine);
-    });
+    };
+    wordEl.addEventListener('click', onWordClick);
+    cleanups.push(() => wordEl.removeEventListener('click', onWordClick));
   });
 
   els.lineEls.forEach((lineEl) => {
-    lineEl.addEventListener('click', () => cb.onSeekElement(lineEl, lineEl));
-    lineEl.addEventListener('keydown', (event) => {
+    const onLineClick = () => cb.onSeekElement(lineEl, lineEl);
+    const onLineKeydown = (event: KeyboardEvent) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         cb.onSeekElement(lineEl, lineEl);
       }
+    };
+    lineEl.addEventListener('click', onLineClick);
+    lineEl.addEventListener('keydown', onLineKeydown);
+    cleanups.push(() => {
+      lineEl.removeEventListener('click', onLineClick);
+      lineEl.removeEventListener('keydown', onLineKeydown);
     });
   });
 
-  return { isAutoScroll: () => autoScroll, setAutoScroll };
+  return {
+    isAutoScroll: () => autoScroll,
+    setAutoScroll,
+    destroy: () => {
+      while (cleanups.length > 0) cleanups.pop()?.();
+    },
+  };
 }

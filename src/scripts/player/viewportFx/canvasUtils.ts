@@ -1,3 +1,5 @@
+import type { LayoutRect } from './types';
+
 export interface CanvasVideoRect {
   vx: number;
   vy: number;
@@ -13,43 +15,48 @@ export interface LyricsTaperOptions {
 }
 
 export function getVideoRectInCanvas(
-  videoContainer: HTMLElement | null,
+  videoRect: LayoutRect | null,
   vw: number,
   vh: number,
   cw: number,
   ch: number,
+  out?: CanvasVideoRect,
 ): CanvasVideoRect {
   const sx = cw / vw;
   const sy = ch / vh;
-  if (videoContainer) {
-    const r = videoContainer.getBoundingClientRect();
-    if (r.width > 10 && r.height > 10) {
-      return { vx: r.left * sx, vy: r.top * sy, rw: r.width * sx, rh: r.height * sy };
-    }
+  const target = out ?? { vx: 0, vy: 0, rw: 0, rh: 0 };
+  if (videoRect && videoRect.width > 10 && videoRect.height > 10) {
+    target.vx = videoRect.left * sx;
+    target.vy = videoRect.top * sy;
+    target.rw = videoRect.width * sx;
+    target.rh = videoRect.height * sy;
+    return target;
   }
-  return { vx: cw * 0.08, vy: ch * 0.16, rw: cw * 0.5, rh: ch * 0.42 };
+  target.vx = cw * 0.08;
+  target.vy = ch * 0.16;
+  target.rw = cw * 0.5;
+  target.rh = ch * 0.42;
+  return target;
 }
 
 /** Softly tapers a viewport FX canvas over the lyrics column so text stays legible. */
 export function taperLyricsLegibilityMask(
   ctx: CanvasRenderingContext2D,
-  lyricsEl: HTMLElement | null,
+  lyricsRect: LayoutRect | null,
   vw: number,
   vh: number,
   cw: number,
   ch: number,
   opts: LyricsTaperOptions,
 ): void {
-  if (!lyricsEl) return;
-  const r = lyricsEl.getBoundingClientRect();
-  if (r.width < 40 || r.height < 40) return;
+  if (!lyricsRect || lyricsRect.width < 40 || lyricsRect.height < 40) return;
 
   const sx = cw / vw;
   const sy = ch / vh;
-  const lx = r.left * sx;
-  const ly = r.top * sy;
-  const lw = r.width * sx;
-  const lh = r.height * sy;
+  const lx = lyricsRect.left * sx;
+  const ly = lyricsRect.top * sy;
+  const lw = lyricsRect.width * sx;
+  const lh = lyricsRect.height * sy;
 
   ctx.save();
   ctx.globalCompositeOperation = 'destination-out';
