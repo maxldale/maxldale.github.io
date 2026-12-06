@@ -52,9 +52,10 @@ interface IndexedLine {
   lastPhase: string;
 }
 
-const DEFAULT_ROLLING_TAIL_SEC = 0.24;
-const GROUP_EXTRA_TAIL_SEC = 0.24;
-const ACCENT_MIN_HOLD_SEC = 0.44;
+const DEFAULT_ROLLING_TAIL_SEC = 0.28;
+const GROUP_EXTRA_TAIL_SEC = 0.18;
+const ACCENT_MIN_HOLD_SEC = 0.42;
+const ACCENT_DECAY_TAIL_SEC = 0.28;
 const STACCATO_PUNCH_SEC = 0.16;
 const WARMTH_ENERGY_THRESHOLD = 0.72;
 const LEGATO_ATTACK_SEC = 0.055;
@@ -322,15 +323,16 @@ export function createSyncHighlighter(
     };
   });
 
-  // Precompute each line's independent release tail (so words/groups finish decaying cleanly
-  // even after the next line starts)
+  // Precompute each line's independent release tail so words/groups/accents finish
+  // lingering briefly even after the line hands off to the next one
   for (const line of lines) {
     if (line.end === undefined) continue;
     let maxRelease = line.end;
     for (const w of line.words) {
-      const wTail =
-        w.motion === 'staccato'
-          ? Math.max(0.18, w.linger * 0.8)
+      const wTail = line.isAccent
+        ? Math.max(ACCENT_DECAY_TAIL_SEC, w.linger)
+        : w.motion === 'staccato'
+          ? Math.max(0.24, w.linger * 0.85)
           : Math.max(DEFAULT_ROLLING_TAIL_SEC, w.linger);
       maxRelease = Math.max(maxRelease, w.end + wTail);
       if (w.groupId) {
@@ -426,17 +428,11 @@ export function createSyncHighlighter(
     const lineChanged = nextPrimaryIdx !== primaryLineIdx;
     primaryLineIdx = nextPrimaryIdx;
 
-    // Keep already-read lines in the active section solidified while unread lines stay in initial state
-    const activeSectionIdx = nextPrimaryIdx >= 0 ? lines[nextPrimaryIdx].sectionIdx : -1;
+    // Every previously covered line stays solidified after settling; unread text ahead stays in initial state
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      let nextPhase = '';
-      if (activeSectionIdx >= 0 && line.sectionIdx === activeSectionIdx) {
-        const lineFinished = line.end !== undefined && currentTime >= line.end;
-        if (lineFinished && !line.isAccent) {
-          nextPhase = 'solidified';
-        }
-      }
+      const lineFinished = line.end !== undefined && currentTime >= line.end;
+      const nextPhase = lineFinished ? 'solidified' : '';
       if (line.lastPhase !== nextPhase) {
         if (nextPhase) {
           line.el.dataset.phase = nextPhase;
@@ -516,9 +512,11 @@ export function createSyncHighlighter(
           continue;
         }
 
-        const tailSec = isStaccato
-          ? Math.max(0.18, word.linger * 0.8)
-          : Math.max(DEFAULT_ROLLING_TAIL_SEC, word.linger);
+        const tailSec = line.isAccent
+          ? Math.max(ACCENT_DECAY_TAIL_SEC, word.linger)
+          : isStaccato
+            ? Math.max(0.24, word.linger * 0.85)
+            : Math.max(DEFAULT_ROLLING_TAIL_SEC, word.linger);
 
         if (currentTime < word.start) {
           applyWordVisuals(word, 'upcoming', 0, 0, 0);
