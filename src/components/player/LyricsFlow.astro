@@ -82,6 +82,8 @@ const { title, artist, lyrics } = Astro.props;
     {lyrics.map((line, idx) => {
       const lineWords = resolveLineWords(line);
       const segments = segmentLineWords(lineWords);
+      const spokenWordCount = lineWords.filter((w) => w.type !== 'punctuation').length;
+      const isBeatAccent = Boolean(line.overlap) && spokenWordCount <= 2;
 
       return (
         <div>
@@ -97,9 +99,11 @@ const { title, artist, lyrics } = Astro.props;
             data-index={idx}
             data-time={line.time}
             data-end-time={line.endTime}
+            data-accent={isBeatAccent ? 'true' : undefined}
             class:list={[
-              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-200 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
-              line.overlap && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',
+              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-200 hover:bg-zinc-800/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+              line.overlap && !isBeatAccent && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',
+              isBeatAccent && 'ml-4 w-[calc(100%-1rem)]',
             ]}
           >
             {line.speaker && (

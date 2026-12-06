@@ -706,15 +706,13 @@
           "spaceBefore": false,
           "time": 41.61,
           "endTime": 41.79,
-          "energy": 0.6,
-          "group": "g2"
+          "energy": 0.6
         },
         {
           "text": "way",
           "time": 41.91,
           "endTime": 42.17,
-          "energy": 0.57,
-          "group": "g2"
+          "energy": 0.57
         },
         {
           "text": ",",
@@ -725,22 +723,19 @@
           "text": "probably",
           "time": 42.53,
           "endTime": 42.87,
-          "energy": 0.59,
-          "group": "g2"
+          "energy": 0.59
         },
         {
           "text": "sells",
           "time": 42.87,
           "endTime": 43.09,
-          "energy": 0.38,
-          "group": "g2"
+          "energy": 0.38
         },
         {
           "text": "drugs",
           "time": 43.11,
           "endTime": 43.35,
-          "energy": 0.48,
-          "group": "g2"
+          "energy": 0.48
         },
         {
           "text": ",\"",
@@ -2342,7 +2337,7 @@
           "endTime": 95.08,
           "energy": 0.87,
           "emphasis": "strong",
-          "group": "g3"
+          "group": "g2"
         },
         {
           "text": ",",
@@ -2355,7 +2350,7 @@
           "endTime": 95.4,
           "energy": 0.63,
           "emphasis": "strong",
-          "group": "g3"
+          "group": "g2"
         },
         {
           "text": "up",
@@ -2363,7 +2358,7 @@
           "endTime": 95.58,
           "energy": 0.0,
           "emphasis": "strong",
-          "group": "g3"
+          "group": "g2"
         },
         {
           "text": "the",
@@ -2371,7 +2366,7 @@
           "endTime": 95.7,
           "energy": 0.74,
           "emphasis": "strong",
-          "group": "g3",
+          "group": "g2",
           "linger": 0.44
         },
         {
@@ -2380,7 +2375,7 @@
           "endTime": 97.36,
           "energy": 0.54,
           "emphasis": "strong",
-          "group": "g3"
+          "group": "g2"
         },
         {
           "text": "!\"",
@@ -2578,63 +2573,63 @@
           "time": 102.92,
           "endTime": 103.06,
           "energy": 0.48,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "praying",
           "time": 103.06,
           "endTime": 103.38,
           "energy": 0.63,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "to",
           "time": 103.38,
           "endTime": 103.52,
           "energy": 0.47,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "the",
           "time": 103.57,
           "endTime": 103.7,
           "energy": 0.72,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "Lord",
           "time": 103.75,
           "endTime": 103.98,
           "energy": 0.69,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "I",
           "time": 104.07,
           "endTime": 104.26,
           "energy": 0.71,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "don't",
           "time": 104.26,
           "endTime": 104.42,
           "energy": 0.45,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "die",
           "time": 104.42,
           "endTime": 104.6,
           "energy": 0.7,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": "today",
           "time": 104.6,
           "endTime": 104.92,
           "energy": 0.54,
-          "group": "g4"
+          "group": "g3"
         },
         {
           "text": ".",
@@ -2948,7 +2943,7 @@
           "endTime": 113.95,
           "energy": 0.84,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "want",
@@ -2956,7 +2951,7 @@
           "endTime": 114.09,
           "energy": 0.85,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "every",
@@ -2964,7 +2959,7 @@
           "endTime": 114.33,
           "energy": 0.68,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "penny",
@@ -2972,7 +2967,7 @@
           "endTime": 114.69,
           "energy": 0.84,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": ",",
@@ -2985,7 +2980,7 @@
           "endTime": 114.93,
           "energy": 0.81,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "want",
@@ -2993,7 +2988,7 @@
           "endTime": 115.07,
           "energy": 0.83,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "every",
@@ -3001,7 +2996,7 @@
           "endTime": 115.33,
           "energy": 0.69,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": "dime",
@@ -3009,7 +3004,7 @@
           "endTime": 115.73,
           "energy": 0.83,
           "emphasis": "strong",
-          "group": "g5"
+          "group": "g4"
         },
         {
           "text": ".\"",
@@ -3019,6 +3014,7 @@
       ]
     },
     {
+      "overlap": true,
       "time": 115.73,
       "endTime": 116.03,
       "text": "Yeah!",
@@ -3028,7 +3024,7 @@
           "time": 115.73,
           "endTime": 116.03,
           "energy": 0.77,
-          "emphasis": "muted"
+          "emphasis": "strong"
         },
         {
           "text": "!",
@@ -3150,6 +3146,7 @@
       ]
     },
     {
+      "overlap": true,
       "time": 119.73,
       "endTime": 120.07,
       "text": "Yeah!",
@@ -3159,7 +3156,7 @@
           "time": 119.73,
           "endTime": 120.07,
           "energy": 0.78,
-          "emphasis": "muted"
+          "emphasis": "strong"
         },
         {
           "text": "!",
@@ -3183,36 +3180,31 @@
           "spaceBefore": false,
           "time": 120.09,
           "endTime": 120.29,
-          "energy": 0.5,
-          "group": "g6"
+          "energy": 0.5
         },
         {
           "text": "ones",
           "time": 120.29,
           "endTime": 120.43,
-          "energy": 0.57,
-          "group": "g6"
+          "energy": 0.57
         },
         {
           "text": "do",
           "time": 120.43,
           "endTime": 120.55,
-          "energy": 0.75,
-          "group": "g6"
+          "energy": 0.75
         },
         {
           "text": "you",
           "time": 120.6,
           "endTime": 120.73,
-          "energy": 0.72,
-          "group": "g6"
+          "energy": 0.72
         },
         {
           "text": "want",
           "time": 120.75,
           "endTime": 121.01,
-          "energy": 0.68,
-          "group": "g6"
+          "energy": 0.68
         },
         {
           "text": "?",
@@ -3223,36 +3215,31 @@
           "text": "Which",
           "time": 121.06,
           "endTime": 121.27,
-          "energy": 0.63,
-          "group": "g6"
+          "energy": 0.63
         },
         {
           "text": "ones",
           "time": 121.27,
           "endTime": 121.43,
-          "energy": 0.69,
-          "group": "g6"
+          "energy": 0.69
         },
         {
           "text": "do",
           "time": 121.44,
           "endTime": 121.55,
-          "energy": 0.88,
-          "group": "g6"
+          "energy": 0.88
         },
         {
           "text": "you",
           "time": 121.55,
           "endTime": 121.71,
-          "energy": 0.8,
-          "group": "g6"
+          "energy": 0.8
         },
         {
           "text": "want",
           "time": 121.73,
           "endTime": 122.01,
-          "energy": 0.73,
-          "group": "g6"
+          "energy": 0.73
         },
         {
           "text": "?\"",
@@ -3331,7 +3318,7 @@
           "endTime": 123.93,
           "energy": 0.8,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g5"
         },
         {
           "text": "me",
@@ -3339,7 +3326,7 @@
           "endTime": 124.05,
           "energy": 0.81,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g5"
         },
         {
           "text": "all",
@@ -3347,7 +3334,7 @@
           "endTime": 124.31,
           "energy": 0.56,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g5"
         },
         {
           "text": "of",
@@ -3355,7 +3342,7 @@
           "endTime": 124.49,
           "energy": 0.4,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g5"
         },
         {
           "text": "'em",
@@ -3363,7 +3350,7 @@
           "endTime": 124.61,
           "energy": 0.74,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g5"
         },
         {
           "text": "!\"",
@@ -3373,6 +3360,7 @@
       ]
     },
     {
+      "overlap": true,
       "time": 124.73,
       "endTime": 124.87,
       "text": "Yeah!",
@@ -3382,7 +3370,7 @@
           "time": 124.73,
           "endTime": 124.87,
           "energy": 0.81,
-          "emphasis": "muted"
+          "emphasis": "strong"
         },
         {
           "text": "!",
@@ -3472,7 +3460,7 @@
           "endTime": 127.09,
           "energy": 0.82,
           "emphasis": "strong",
-          "group": "g8"
+          "group": "g6"
         },
         {
           "text": "low",
@@ -3480,7 +3468,7 @@
           "endTime": 127.27,
           "energy": 0.92,
           "emphasis": "strong",
-          "group": "g8"
+          "group": "g6"
         },
         {
           "text": "on",
@@ -3488,7 +3476,7 @@
           "endTime": 127.39,
           "energy": 0.64,
           "emphasis": "strong",
-          "group": "g8"
+          "group": "g6"
         },
         {
           "text": "time",
@@ -3496,7 +3484,7 @@
           "endTime": 127.77,
           "energy": 0.87,
           "emphasis": "strong",
-          "group": "g8"
+          "group": "g6"
         },
         {
           "text": ",",
@@ -3580,14 +3568,14 @@
           "time": 130.03,
           "endTime": 130.27,
           "energy": 0.51,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "me",
           "time": 130.27,
           "endTime": 130.39,
           "energy": 0.86,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": ",",
@@ -3599,56 +3587,56 @@
           "time": 130.39,
           "endTime": 130.61,
           "energy": 0.79,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "don't",
           "time": 130.61,
           "endTime": 130.73,
           "energy": 0.77,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "wanna",
           "time": 130.73,
           "endTime": 131.01,
           "energy": 0.84,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "have",
           "time": 131.1,
           "endTime": 131.23,
           "energy": 0.17,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "to",
           "time": 131.23,
           "endTime": 131.33,
           "energy": 0.77,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "pull",
           "time": 131.37,
           "endTime": 131.59,
           "energy": 0.64,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "the",
           "time": 131.59,
           "endTime": 131.71,
           "energy": 0.61,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": "trigger",
           "time": 131.71,
           "endTime": 132.03,
           "energy": 0.68,
-          "group": "g9"
+          "group": "g7"
         },
         {
           "text": ".",
@@ -3814,7 +3802,7 @@
           "endTime": 136.38,
           "energy": 0.75,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g8"
         },
         {
           "text": ",",
@@ -3827,7 +3815,7 @@
           "endTime": 136.56,
           "energy": 0.95,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g8"
         },
         {
           "text": "I'm",
@@ -3835,7 +3823,7 @@
           "endTime": 136.76,
           "energy": 0.49,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g8"
         },
         {
           "text": "not",
@@ -3843,7 +3831,7 @@
           "endTime": 137.0,
           "energy": 0.69,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g8"
         },
         {
           "text": "(",
@@ -4018,28 +4006,28 @@
           "time": 141.04,
           "endTime": 141.42,
           "energy": 0.67,
-          "group": "g11"
+          "group": "g9"
         },
         {
           "text": "you'll",
           "time": 141.42,
           "endTime": 141.62,
           "energy": 0.56,
-          "group": "g11"
+          "group": "g9"
         },
         {
           "text": "be",
           "time": 141.62,
           "endTime": 141.72,
           "energy": 0.61,
-          "group": "g11"
+          "group": "g9"
         },
         {
           "text": "sorry",
           "time": 141.72,
           "endTime": 142.06,
           "energy": 0.72,
-          "group": "g11"
+          "group": "g9"
         },
         {
           "text": ".\"",
@@ -4249,7 +4237,7 @@
           "endTime": 147.7,
           "energy": 0.6,
           "emphasis": "muted",
-          "group": "g12"
+          "group": "g10"
         },
         {
           "text": "then",
@@ -4257,7 +4245,7 @@
           "endTime": 147.84,
           "energy": 0.49,
           "emphasis": "muted",
-          "group": "g12"
+          "group": "g10"
         },
         {
           "text": "it",
@@ -4265,7 +4253,7 @@
           "endTime": 148.2,
           "energy": 0.52,
           "emphasis": "muted",
-          "group": "g12"
+          "group": "g10"
         },
         {
           "text": "got",
@@ -4273,7 +4261,7 @@
           "endTime": 148.4,
           "energy": 0.4,
           "emphasis": "muted",
-          "group": "g12"
+          "group": "g10"
         },
         {
           "text": "quiet",
@@ -4281,7 +4269,7 @@
           "endTime": 148.7,
           "energy": 0.48,
           "emphasis": "muted",
-          "group": "g12"
+          "group": "g10"
         },
         {
           "text": ".",
@@ -4336,7 +4324,7 @@
           "endTime": 149.86,
           "energy": 0.31,
           "emphasis": "muted",
-          "group": "g13"
+          "group": "g11"
         },
         {
           "text": ".",
@@ -4579,35 +4567,35 @@
           "time": 157.13,
           "endTime": 157.23,
           "energy": 0.64,
-          "group": "g14"
+          "group": "g12"
         },
         {
           "text": "they",
           "time": 157.25,
           "endTime": 157.37,
           "energy": 0.45,
-          "group": "g14"
+          "group": "g12"
         },
         {
           "text": "both",
           "time": 157.39,
           "endTime": 157.59,
           "energy": 0.53,
-          "group": "g14"
+          "group": "g12"
         },
         {
           "text": "got",
           "time": 157.59,
           "endTime": 157.75,
           "energy": 0.4,
-          "group": "g14"
+          "group": "g12"
         },
         {
           "text": "weapons",
           "time": 157.75,
           "endTime": 158.09,
           "energy": 0.37,
-          "group": "g14"
+          "group": "g12"
         },
         {
           "text": ".",
@@ -4703,7 +4691,7 @@
           "endTime": 160.25,
           "energy": 0.59,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "to",
@@ -4711,7 +4699,7 @@
           "endTime": 160.35,
           "energy": 0.57,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "go",
@@ -4719,7 +4707,7 @@
           "endTime": 160.59,
           "energy": 0.72,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": ",",
@@ -4732,7 +4720,7 @@
           "endTime": 160.93,
           "energy": 0.68,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "to",
@@ -4740,7 +4728,7 @@
           "endTime": 161.01,
           "energy": 0.61,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "go",
@@ -4748,7 +4736,7 @@
           "endTime": 161.23,
           "energy": 0.8,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": ",",
@@ -4761,7 +4749,7 @@
           "endTime": 161.59,
           "energy": 0.69,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "to",
@@ -4769,7 +4757,7 @@
           "endTime": 161.69,
           "energy": 0.48,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "go",
@@ -4777,7 +4765,7 @@
           "endTime": 161.93,
           "energy": 0.81,
           "emphasis": "strong",
-          "group": "g15"
+          "group": "g13"
         },
         {
           "text": "!",
@@ -4796,42 +4784,42 @@
           "time": 162.07,
           "endTime": 162.23,
           "energy": 0.34,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "goin'",
           "time": 162.23,
           "endTime": 162.41,
           "energy": 0.69,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "be",
           "time": 162.41,
           "endTime": 162.57,
           "energy": 0.77,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "a",
           "time": 162.57,
           "endTime": 162.75,
           "energy": 0.44,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "bloody",
           "time": 162.75,
           "endTime": 163.01,
           "energy": 0.67,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "miracle",
           "time": 163.07,
           "endTime": 163.63,
           "energy": 0.63,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": ",",
@@ -4843,21 +4831,21 @@
           "time": 163.73,
           "endTime": 163.91,
           "energy": 0.78,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "or",
           "time": 163.91,
           "endTime": 164.13,
           "energy": 0.66,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": "never",
           "time": 164.13,
           "endTime": 164.35,
           "energy": 0.67,
-          "group": "g16"
+          "group": "g14"
         },
         {
           "text": ",",
@@ -5140,7 +5128,7 @@
           "endTime": 172.35,
           "energy": 0.97,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "his",
@@ -5148,7 +5136,7 @@
           "endTime": 172.45,
           "energy": 0.85,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "neck",
@@ -5156,7 +5144,7 @@
           "endTime": 172.61,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "and",
@@ -5164,7 +5152,7 @@
           "endTime": 172.85,
           "energy": 0.97,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "hold",
@@ -5172,7 +5160,7 @@
           "endTime": 172.95,
           "energy": 0.88,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "'em",
@@ -5180,7 +5168,7 @@
           "endTime": 173.17,
           "energy": 0.77,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": ",",
@@ -5193,7 +5181,7 @@
           "endTime": 173.51,
           "energy": 0.93,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "on",
@@ -5201,7 +5189,7 @@
           "endTime": 173.61,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "his",
@@ -5209,7 +5197,7 @@
           "endTime": 173.77,
           "energy": 0.87,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": "throat",
@@ -5217,7 +5205,7 @@
           "endTime": 174.01,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g17"
+          "group": "g15"
         },
         {
           "text": ",",
@@ -5391,7 +5379,7 @@
           "endTime": 178.92,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "blood",
@@ -5399,7 +5387,7 @@
           "endTime": 179.28,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "is",
@@ -5407,7 +5395,7 @@
           "endTime": 179.42,
           "energy": 0.35,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "leaking",
@@ -5415,7 +5403,7 @@
           "endTime": 179.76,
           "energy": 0.91,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "all",
@@ -5423,7 +5411,7 @@
           "endTime": 179.94,
           "energy": 0.91,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "over",
@@ -5431,7 +5419,7 @@
           "endTime": 180.18,
           "energy": 0.54,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "my",
@@ -5439,7 +5427,7 @@
           "endTime": 180.34,
           "energy": 0.76,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": "clothes",
@@ -5447,7 +5435,7 @@
           "endTime": 180.64,
           "energy": 0.68,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g16"
         },
         {
           "text": ".",
@@ -5549,28 +5537,28 @@
           "time": 183.1,
           "endTime": 183.42,
           "energy": 0.9,
-          "group": "g19"
+          "group": "g17"
         },
         {
           "text": "start",
           "time": 183.42,
           "endTime": 183.62,
           "energy": 0.95,
-          "group": "g19"
+          "group": "g17"
         },
         {
           "text": "to",
           "time": 183.62,
           "endTime": 183.74,
           "energy": 0.87,
-          "group": "g19"
+          "group": "g17"
         },
         {
           "text": "fly",
           "time": 183.77,
           "endTime": 183.98,
           "energy": 1.0,
-          "group": "g19",
+          "group": "g17",
           "linger": 0.44
         },
         {
@@ -5605,7 +5593,7 @@
           "endTime": 185.3,
           "energy": 0.7,
           "emphasis": "strong",
-          "group": "g20"
+          "group": "g18"
         },
         {
           "text": "see",
@@ -5613,7 +5601,7 @@
           "endTime": 185.44,
           "energy": 0.97,
           "emphasis": "strong",
-          "group": "g20"
+          "group": "g18"
         },
         {
           "text": "out",
@@ -5621,7 +5609,7 @@
           "endTime": 185.6,
           "energy": 0.86,
           "emphasis": "strong",
-          "group": "g20"
+          "group": "g18"
         },
         {
           "text": "my",
@@ -5629,7 +5617,7 @@
           "endTime": 185.74,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g20"
+          "group": "g18"
         },
         {
           "text": "eyes",
@@ -5637,7 +5625,7 @@
           "endTime": 186.04,
           "energy": 0.76,
           "emphasis": "strong",
-          "group": "g20",
+          "group": "g18",
           "linger": 0.44
         },
         {
@@ -5830,7 +5818,7 @@
           "endTime": 193.3,
           "energy": 0.71,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "the",
@@ -5838,7 +5826,7 @@
           "endTime": 193.46,
           "energy": 0.98,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "money",
@@ -5846,7 +5834,7 @@
           "endTime": 193.7,
           "energy": 0.95,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "?",
@@ -5859,7 +5847,7 @@
           "endTime": 193.88,
           "energy": 0.91,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "you",
@@ -5867,7 +5855,7 @@
           "endTime": 194.02,
           "energy": 0.92,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "get",
@@ -5875,7 +5863,7 @@
           "endTime": 194.22,
           "energy": 0.9,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "the",
@@ -5883,7 +5871,7 @@
           "endTime": 194.34,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "money",
@@ -5891,7 +5879,7 @@
           "endTime": 194.68,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "?",
@@ -5904,7 +5892,7 @@
           "endTime": 194.94,
           "energy": 0.8,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "the",
@@ -5912,7 +5900,7 @@
           "endTime": 195.07,
           "energy": 0.74,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "bag",
@@ -5920,7 +5908,7 @@
           "endTime": 195.24,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "you",
@@ -5928,7 +5916,7 @@
           "endTime": 195.36,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "brought",
@@ -5936,7 +5924,7 @@
           "endTime": 195.66,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g21"
+          "group": "g19"
         },
         {
           "text": "?\"",
@@ -5946,6 +5934,7 @@
       ]
     },
     {
+      "overlap": true,
       "time": 195.66,
       "endTime": 196.15,
       "text": "Hey!",
@@ -6050,49 +6039,49 @@
           "time": 198.06,
           "endTime": 198.46,
           "energy": 0.92,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "by",
           "time": 198.46,
           "endTime": 198.64,
           "energy": 1.0,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "the",
           "time": 198.64,
           "endTime": 198.7,
           "energy": 0.93,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "cashier",
           "time": 198.73,
           "endTime": 199.1,
           "energy": 0.98,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "I",
           "time": 199.15,
           "endTime": 199.34,
           "energy": 0.69,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "just",
           "time": 199.34,
           "endTime": 199.46,
           "energy": 0.93,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": "shot",
           "time": 199.46,
           "endTime": 199.68,
           "energy": 1.0,
-          "group": "g22"
+          "group": "g20"
         },
         {
           "text": ".\"",
@@ -6102,6 +6091,7 @@
       ]
     },
     {
+      "overlap": true,
       "time": 199.68,
       "endTime": 199.76,
       "text": "Hey!",
@@ -6137,7 +6127,7 @@
           "endTime": 200.28,
           "energy": 0.66,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "this",
@@ -6145,7 +6135,7 @@
           "endTime": 200.4,
           "energy": 0.71,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "on",
@@ -6153,7 +6143,7 @@
           "endTime": 200.6,
           "energy": 0.92,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "the",
@@ -6161,7 +6151,7 @@
           "endTime": 200.76,
           "energy": 0.63,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "floor",
@@ -6169,7 +6159,7 @@
           "endTime": 200.99,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "?",
@@ -6182,7 +6172,7 @@
           "endTime": 201.31,
           "energy": 0.91,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "this",
@@ -6190,7 +6180,7 @@
           "endTime": 201.44,
           "energy": 0.8,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "on",
@@ -6198,7 +6188,7 @@
           "endTime": 201.62,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "the",
@@ -6206,7 +6196,7 @@
           "endTime": 201.78,
           "energy": 0.6,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "floor",
@@ -6214,7 +6204,7 @@
           "endTime": 202.03,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g23"
+          "group": "g21"
         },
         {
           "text": "?\"",
@@ -6568,98 +6558,98 @@
           "time": 210.71,
           "endTime": 210.87,
           "energy": 0.87,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "the",
           "time": 210.87,
           "endTime": 210.99,
           "energy": 1.0,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "shirt",
           "time": 211.01,
           "endTime": 211.29,
           "energy": 0.84,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "he's",
           "time": 211.29,
           "endTime": 211.39,
           "energy": 0.78,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "wearing",
           "time": 211.39,
           "endTime": 211.79,
           "energy": 0.96,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "is",
           "time": 211.79,
           "endTime": 211.93,
           "energy": 0.71,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "the",
           "time": 211.93,
           "endTime": 212.03,
           "energy": 0.94,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "same",
           "time": 212.04,
           "endTime": 212.29,
           "energy": 0.55,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "one",
           "time": 212.34,
           "endTime": 212.47,
           "energy": 0.88,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "he",
           "time": 212.47,
           "endTime": 212.63,
           "energy": 0.85,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "had",
           "time": 212.63,
           "endTime": 212.75,
           "energy": 0.86,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "on",
           "time": 212.81,
           "endTime": 212.99,
           "energy": 0.86,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "this",
           "time": 212.99,
           "endTime": 213.05,
           "energy": 0.49,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": "morning",
           "time": 213.07,
           "endTime": 213.41,
           "energy": 0.95,
-          "group": "g24"
+          "group": "g22"
         },
         {
           "text": ".",
@@ -6707,42 +6697,42 @@
           "time": 214.29,
           "endTime": 214.45,
           "energy": 0.94,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": "know",
           "time": 214.45,
           "endTime": 214.55,
           "energy": 1.0,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": "he",
           "time": 214.57,
           "endTime": 214.69,
           "energy": 1.0,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": "knows",
           "time": 214.72,
           "endTime": 214.95,
           "energy": 0.88,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": "I",
           "time": 214.95,
           "endTime": 215.11,
           "energy": 0.96,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": "know",
           "time": 215.11,
           "endTime": 215.23,
           "energy": 1.0,
-          "group": "g25"
+          "group": "g23"
         },
         {
           "text": ",",
@@ -6831,7 +6821,7 @@
           "time": 217.09,
           "endTime": 217.39,
           "energy": 0.97,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": ",",
@@ -6843,7 +6833,7 @@
           "time": 217.41,
           "endTime": 217.73,
           "energy": 1.0,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": ",",
@@ -6855,42 +6845,42 @@
           "time": 217.74,
           "endTime": 217.91,
           "energy": 1.0,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": "I",
           "time": 217.96,
           "endTime": 218.29,
           "energy": 0.91,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": "don't",
           "time": 218.29,
           "endTime": 218.45,
           "energy": 1.0,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": "have",
           "time": 218.45,
           "endTime": 218.61,
           "energy": 0.9,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": "a",
           "time": 218.61,
           "endTime": 218.73,
           "energy": 0.68,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": "choice",
           "time": 218.73,
           "endTime": 218.93,
           "energy": 0.8,
-          "group": "g26"
+          "group": "g24"
         },
         {
           "text": ".\"",
@@ -6993,7 +6983,7 @@
           "endTime": 221.03,
           "energy": 0.85,
           "emphasis": "strong",
-          "group": "g27"
+          "group": "g25"
         },
         {
           "text": "can't",
@@ -7001,7 +6991,7 @@
           "endTime": 221.25,
           "energy": 0.86,
           "emphasis": "strong",
-          "group": "g27"
+          "group": "g25"
         },
         {
           "text": "be",
@@ -7009,7 +6999,7 @@
           "endTime": 221.37,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g27"
+          "group": "g25"
         },
         {
           "text": "serious",
@@ -7017,7 +7007,7 @@
           "endTime": 221.93,
           "energy": 0.98,
           "emphasis": "strong",
-          "group": "g27"
+          "group": "g25"
         },
         {
           "text": "!\"",
@@ -7090,7 +7080,7 @@
           "time": 222.93,
           "endTime": 223.11,
           "energy": 0.61,
-          "group": "g28",
+          "group": "g26",
           "linger": 0.9
         },
         {
@@ -7098,7 +7088,7 @@
           "time": 223.11,
           "endTime": 223.37,
           "energy": 1.0,
-          "group": "g28",
+          "group": "g26",
           "linger": 0.9
         },
         {
@@ -7368,8 +7358,7 @@
           "time": 261.0,
           "endTime": 261.54,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g29"
+          "emphasis": "muted"
         },
         {
           "text": ",",
@@ -7381,24 +7370,21 @@
           "time": 261.54,
           "endTime": 261.72,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g29"
+          "emphasis": "muted"
         },
         {
           "text": "your",
           "time": 261.72,
           "endTime": 261.84,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g29"
+          "emphasis": "muted"
         },
         {
           "text": "emergency",
           "time": 261.84,
           "endTime": 262.1,
           "energy": 0.0,
-          "emphasis": "muted",
-          "group": "g29"
+          "emphasis": "muted"
         },
         {
           "text": "?\"",
@@ -7722,8 +7708,7 @@
           "spaceBefore": false,
           "time": 271.42,
           "endTime": 271.63,
-          "energy": 0.45,
-          "group": "g30"
+          "energy": 0.45
         },
         {
           "text": ",",
@@ -7734,15 +7719,13 @@
           "text": "the",
           "time": 271.63,
           "endTime": 271.73,
-          "energy": 0.38,
-          "group": "g30"
+          "energy": 0.38
         },
         {
           "text": "robbers",
           "time": 271.78,
           "endTime": 272.13,
-          "energy": 0.29,
-          "group": "g30"
+          "energy": 0.29
         },
         {
           "text": ",",
@@ -7753,36 +7736,31 @@
           "text": "there",
           "time": 272.13,
           "endTime": 272.31,
-          "energy": 0.31,
-          "group": "g30"
+          "energy": 0.31
         },
         {
           "text": "were",
           "time": 272.31,
           "endTime": 272.45,
-          "energy": 0.21,
-          "group": "g30"
+          "energy": 0.21
         },
         {
           "text": "two",
           "time": 272.45,
           "endTime": 272.65,
-          "energy": 0.24,
-          "group": "g30"
+          "energy": 0.24
         },
         {
           "text": "of",
           "time": 272.71,
           "endTime": 272.89,
-          "energy": 0.0,
-          "group": "g30"
+          "energy": 0.0
         },
         {
           "text": "'em",
           "time": 272.89,
           "endTime": 273.07,
-          "energy": 0.37,
-          "group": "g30"
+          "energy": 0.37
         },
         {
           "text": ".\"",
@@ -7996,7 +7974,7 @@
           "endTime": 278.39,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g31"
+          "group": "g27"
         },
         {
           "text": "pretty",
@@ -8004,7 +7982,7 @@
           "endTime": 278.69,
           "energy": 0.18,
           "emphasis": "muted",
-          "group": "g31"
+          "group": "g27"
         },
         {
           "text": "sure",
@@ -8012,7 +7990,7 @@
           "endTime": 278.91,
           "energy": 0.02,
           "emphasis": "muted",
-          "group": "g31"
+          "group": "g27"
         },
         {
           "text": "they're",
@@ -8020,7 +7998,7 @@
           "endTime": 279.11,
           "energy": 0.19,
           "emphasis": "muted",
-          "group": "g31"
+          "group": "g27"
         },
         {
           "text": "dead",
@@ -8028,7 +8006,7 @@
           "endTime": 279.33,
           "energy": 0.34,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.44
         },
         {
@@ -8042,7 +8020,7 @@
           "endTime": 280.83,
           "energy": 0.2,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.9
         },
         {
@@ -8056,7 +8034,7 @@
           "endTime": 280.99,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.9
         },
         {
@@ -8065,7 +8043,7 @@
           "endTime": 281.13,
           "energy": 0.09,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.9
         },
         {
@@ -8074,7 +8052,7 @@
           "endTime": 281.35,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.9
         },
         {
@@ -8083,7 +8061,7 @@
           "endTime": 281.57,
           "energy": 0.12,
           "emphasis": "muted",
-          "group": "g31",
+          "group": "g27",
           "linger": 0.9
         },
         {
@@ -8156,7 +8134,7 @@
           "endTime": 285.93,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.38
         },
         {
@@ -8165,7 +8143,7 @@
           "endTime": 286.1,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32"
+          "group": "g28"
         },
         {
           "text": "to",
@@ -8173,7 +8151,7 @@
           "endTime": 286.34,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32"
+          "group": "g28"
         },
         {
           "text": "be",
@@ -8181,7 +8159,7 @@
           "endTime": 286.47,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32"
+          "group": "g28"
         },
         {
           "text": "okay",
@@ -8189,7 +8167,7 @@
           "endTime": 287.02,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32"
+          "group": "g28"
         },
         {
           "text": ".",
@@ -8202,7 +8180,7 @@
           "endTime": 287.2,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.8
         },
         {
@@ -8211,7 +8189,7 @@
           "endTime": 287.43,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.8
         },
         {
@@ -8220,7 +8198,7 @@
           "endTime": 287.64,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.8
         },
         {
@@ -8229,7 +8207,7 @@
           "endTime": 287.88,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.8
         },
         {
@@ -8238,7 +8216,7 @@
           "endTime": 288.63,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g32",
+          "group": "g28",
           "linger": 0.8
         },
         {

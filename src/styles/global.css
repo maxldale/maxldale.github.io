@@ -120,120 +120,225 @@ html {
         rgba(245, 158, 11, calc(0.05 + var(--spec-bass, 0.1) * 0.13 + var(--beat-pulse, 0) * 0.04));
   }
 
-  /* ── Synced Lyrics: Progressive Sweep, Warm Trail & Rolling Glow ────────── */
+  /* ── Synced Lyrics: Ink-Only Phrase Sweep, Complete Thoughts & Staccato Hits ── */
   .lyric-line {
     --beat-pulse: 0;
   }
 
   .lyric-line[data-active='true'] {
-    background-color: color-mix(
-      in srgb,
-      var(--color-zinc-800) 76%,
-      rgba(251, 191, 36, calc(var(--beat-pulse, 0) * 0.12))
-    );
-    border-color: rgba(251, 191, 36, calc(0.08 + var(--beat-pulse, 0) * 0.18));
+    background-color: rgba(39, 39, 42, 0.34);
+    border-left-color: rgba(251, 191, 36, calc(0.26 + var(--beat-pulse, 0) * 0.32));
+    color: var(--color-zinc-500);
+  }
+
+  /* Line whose own sustain ended while a trailing linger word/group is still decaying */
+  .lyric-line[data-active='true'][data-lingering='true'] {
+    background-color: transparent;
+    border-left-color: transparent;
+    transition: background-color 280ms ease, border-color 280ms ease;
+  }
+
+  /* Non-lingering words on a receding line gently settle back into resting zinc-400 */
+  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='spoken'] {
     color: var(--color-zinc-400);
+    transition: color 360ms ease;
+  }
+
+  /* Lingering words on a receding line dissolve smoothly all the way into resting zinc-400 (no snap at end) */
+  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='lingering'][data-motion='legato'] {
+    color: color-mix(
+      in srgb,
+      color-mix(
+        in srgb,
+        var(--color-amber-200) calc(var(--word-warmth) * 88%),
+        var(--color-zinc-100)
+      ) calc(var(--word-glow) * 100%),
+      var(--color-zinc-400)
+    );
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='lingering'][data-motion='staccato'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--word-glow) * 95%),
+      var(--color-zinc-400)
+    );
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-emphasis='muted'][data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      var(--color-sky-200) calc(var(--word-glow) * 90%),
+      var(--color-zinc-400)
+    );
+  }
+
+  /* Beat accents (`Yeah!`, `Hey!`) cool continuously back to their resting zinc-500 ink */
+  .lyric-line[data-accent='true'] .lyric-word[data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--word-glow) * 95%),
+      var(--color-zinc-500)
+    );
+  }
+
+  .lyric-line[data-accent='true'] .lyric-word[data-state='spoken'] {
+    color: var(--color-zinc-500);
+    transition: color 260ms ease;
+  }
+
+  /* Compact beat-accent lines (e.g. `> **Yeah!**`, `> **Hey!**`) — hold the beat without a heavy card jump */
+  .lyric-line[data-accent='true'] {
+    margin-top: -0.35rem;
+    padding-block: 0.2rem;
+    padding-inline: 0.75rem;
+    border-left-width: 2px;
+    border-left-color: rgba(113, 113, 122, 0.35);
+    background-color: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-zinc-500);
+  }
+
+  .lyric-line[data-accent='true'][data-active='true'] {
+    background-color: transparent;
+    border-left-color: rgba(251, 191, 36, 0.85);
   }
 
   .lyric-word {
     --word-glow: 0;
     --word-progress: 0%;
     --word-energy: 0.5;
+    --word-warmth: 0;
+    --word-punch: 0;
     position: relative;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    transition: color 120ms ease;
+    display: inline-block;
+    transition: color 140ms ease;
   }
 
-  /* Warm spoken trail inside the active line */
+  /* Spoken ink inside the active line: calm, legible ivory (no background box) */
   .lyric-line[data-active='true'] .lyric-word[data-state='spoken'] {
-    color: color-mix(in srgb, var(--color-zinc-100) 86%, var(--color-amber-100));
-  }
-
-  /* Active rolling sweep + soft bloom */
-  .lyric-word[data-state='active'],
-  .lyric-word[data-state='lingering'] {
     color: color-mix(
       in srgb,
-      var(--color-amber-200) calc(var(--word-glow) * 100%),
+      var(--color-amber-100) calc(var(--word-warmth) * 38%),
       var(--color-zinc-100)
     );
-    background-image: linear-gradient(
-      90deg,
-      rgba(252, 211, 77, calc(var(--word-glow) * (0.13 + var(--word-energy) * 0.14))) 0%,
-      rgba(252, 211, 77, calc(var(--word-glow) * (0.11 + var(--word-energy) * 0.13)))
-        var(--word-progress),
-      rgba(252, 211, 77, calc(var(--word-glow) * 0.05)) calc(var(--word-progress) + 18%),
-      transparent calc(var(--word-progress) + 34%)
-    );
-    text-shadow: 0 0 calc(8px + var(--word-energy) * 10px)
-      rgba(251, 191, 36, calc(var(--word-glow) * (0.18 + var(--word-energy) * 0.28)));
   }
 
-  /* Complete-thought phrase ribbons (unbroken across spaces & punctuation) */
+  /* Legato fluid sweep: luminous ink glides smoothly across the letterforms */
+  .lyric-word[data-state='active'][data-motion='legato'] {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(
+          in srgb,
+          var(--color-amber-200) calc(var(--word-warmth) * 85%),
+          var(--color-zinc-100)
+        )
+        0%,
+      color-mix(
+          in srgb,
+          var(--color-amber-100) calc(var(--word-warmth) * 95%),
+          #ffffff
+        )
+        var(--word-progress),
+      var(--color-zinc-500) calc(var(--word-progress) + 28%),
+      var(--color-zinc-500) 100%
+    );
+  }
+
+  /* Lingering after legato sweep: gentle settle back to crisp spoken ink */
+  .lyric-word[data-state='lingering'][data-motion='legato'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--word-glow) * var(--word-warmth) * 88%),
+      var(--color-zinc-100)
+    );
+    text-shadow: 0 0 calc(10px * var(--word-warmth))
+      rgba(251, 191, 36, calc(var(--word-glow) * var(--word-warmth) * 0.28));
+  }
+
+  /* Staccato hit (intense/loud/strong/accents): crisp onset strike + micro-lift, zero mushy sweep */
+  .lyric-word[data-state='active'][data-motion='staccato'],
+  .lyric-word[data-state='lingering'][data-motion='staccato'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--word-glow) * 92%),
+      var(--color-zinc-100)
+    );
+    transform: translateY(calc(var(--word-punch) * -1.5px));
+    text-shadow: 0 0 calc(8px + var(--word-punch) * 10px)
+      rgba(251, 191, 36, calc(var(--word-glow) * (0.28 + var(--word-punch) * 0.34)));
+  }
+
+  /* Complete-thought phrase sweep (`{...}`): ZERO box — one continuous hairline progress trace + cohesive warmth */
   .lyric-group {
     --group-glow: 0;
-    padding: 0.04em 0.28em 0.08em;
-    margin-inline: -0.06em;
-    border-radius: 0.34rem;
+    --group-progress: 0%;
+    padding-bottom: 0.08em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    transition: background-color 140ms ease, box-shadow 160ms ease, color 140ms ease;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1.5px;
+    transition: color 140ms ease;
   }
 
   .lyric-group[data-group-state='active'],
   .lyric-group[data-group-state='lingering'] {
-    background-color: rgba(251, 191, 36, calc(var(--group-glow) * 0.16));
-    box-shadow:
-      inset 0 0 0 1px rgba(251, 191, 36, calc(var(--group-glow) * 0.24)),
-      inset 0 -2px 0 rgba(251, 191, 36, calc(var(--group-glow) * 0.62)),
-      0 0 18px rgba(251, 191, 36, calc(var(--group-glow) * 0.16));
+    background-image: linear-gradient(
+      90deg,
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.68)) 0%,
+      rgba(252, 211, 77, calc(var(--group-glow) * 0.78)) var(--group-progress),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.14)) calc(var(--group-progress) + 10%),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.14)) 100%
+    );
   }
 
   .lyric-group[data-group-state='active'] .lyric-punct,
   .lyric-group[data-group-state='lingering'] .lyric-punct {
     color: color-mix(
       in srgb,
-      var(--color-amber-200) calc(var(--group-glow) * 78%),
+      var(--color-amber-200) calc(var(--group-glow) * 72%),
       var(--color-zinc-200)
     );
   }
 
   .lyric-group[data-group-emphasis='strong'][data-group-state='active'],
   .lyric-group[data-group-emphasis='strong'][data-group-state='lingering'] {
-    background-color: rgba(251, 191, 36, calc(var(--group-glow) * 0.24));
-    box-shadow:
-      inset 0 0 0 1px rgba(252, 211, 77, calc(var(--group-glow) * 0.42)),
-      inset 0 -2px 0 rgba(252, 211, 77, calc(var(--group-glow) * 0.85)),
-      0 0 24px rgba(251, 191, 36, calc(var(--group-glow) * 0.28));
+    background-size: 100% 2px;
+    background-image: linear-gradient(
+      90deg,
+      rgba(252, 211, 77, calc(var(--group-glow) * 0.92)) 0%,
+      rgba(254, 240, 138, calc(var(--group-glow) * 0.96)) var(--group-progress),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.22)) calc(var(--group-progress) + 8%),
+      rgba(251, 191, 36, calc(var(--group-glow) * 0.22)) 100%
+    );
   }
 
   .lyric-group[data-group-emphasis='muted'][data-group-state='active'],
   .lyric-group[data-group-emphasis='muted'][data-group-state='lingering'] {
-    background-color: rgba(125, 211, 252, calc(var(--group-glow) * 0.13));
-    box-shadow:
-      inset 0 0 0 1px rgba(125, 211, 252, calc(var(--group-glow) * 0.24)),
-      inset 0 -2px 0 rgba(125, 211, 252, calc(var(--group-glow) * 0.55)),
-      0 0 16px rgba(125, 211, 252, calc(var(--group-glow) * 0.15));
+    background-image: linear-gradient(
+      90deg,
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.56)) 0%,
+      rgba(186, 230, 253, calc(var(--group-glow) * 0.62)) var(--group-progress),
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.12)) calc(var(--group-progress) + 12%),
+      rgba(125, 211, 252, calc(var(--group-glow) * 0.12)) 100%
+    );
   }
 
   .lyric-group[data-group-emphasis='muted'][data-group-state='active'] .lyric-punct,
   .lyric-group[data-group-emphasis='muted'][data-group-state='lingering'] .lyric-punct {
     color: color-mix(
       in srgb,
-      var(--color-sky-200) calc(var(--group-glow) * 76%),
+      var(--color-sky-200) calc(var(--group-glow) * 72%),
       var(--color-zinc-300)
     );
-  }
-
-  .lyric-group[data-group-state='spoken'] {
-    background-color: rgba(251, 191, 36, 0.045);
-  }
-
-  /* Words inside a ribbon blend smoothly without double-boxed backgrounds */
-  .lyric-group .lyric-word[data-group] {
-    padding-inline: 0.05em;
-    margin-inline: 0;
   }
 
   /* Expressive emphasis & muffled/quiet voice treatments */
@@ -242,41 +347,34 @@ html {
     letter-spacing: 0.005em;
   }
 
-  .lyric-word[data-emphasis='strong'][data-state='active'],
-  .lyric-word[data-emphasis='strong'][data-state='lingering'] {
-    color: color-mix(
-      in srgb,
-      var(--color-amber-100) calc(var(--word-glow) * 100%),
-      var(--color-amber-200)
-    );
-    background-image: linear-gradient(
-      90deg,
-      rgba(251, 191, 36, calc(var(--word-glow) * 0.3)) 0%,
-      rgba(251, 191, 36, calc(var(--word-glow) * 0.24)) var(--word-progress),
-      rgba(251, 191, 36, calc(var(--word-glow) * 0.09)) calc(var(--word-progress) + 20%),
-      transparent calc(var(--word-progress) + 38%)
-    );
-    text-shadow: 0 0 16px rgba(251, 191, 36, calc(var(--word-glow) * 0.52));
-  }
-
   .lyric-word[data-emphasis='muted'] {
     font-style: italic;
   }
 
-  .lyric-word[data-emphasis='muted'][data-state='active'],
+  .lyric-word[data-emphasis='muted'][data-state='active'][data-motion='legato'] {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-sky-200) 0%,
+      var(--color-sky-100) var(--word-progress),
+      var(--color-zinc-500) calc(var(--word-progress) + 30%),
+      var(--color-zinc-500) 100%
+    );
+  }
+
   .lyric-word[data-emphasis='muted'][data-state='lingering'] {
     color: color-mix(
       in srgb,
       var(--color-sky-200) calc(var(--word-glow) * 82%),
       var(--color-zinc-300)
     );
-    background-image: linear-gradient(
-      90deg,
-      rgba(125, 211, 252, calc(var(--word-glow) * 0.14)) 0%,
-      rgba(125, 211, 252, calc(var(--word-glow) * 0.1)) var(--word-progress),
-      transparent calc(var(--word-progress) + 26%)
-    );
-    text-shadow: 0 0 10px rgba(125, 211, 252, calc(var(--word-glow) * 0.24));
+    text-shadow: 0 0 10px rgba(125, 211, 252, calc(var(--word-glow) * 0.22));
+  }
+
+  .lyric-line[data-active='true'] .lyric-word[data-emphasis='muted'][data-state='spoken'] {
+    color: color-mix(in srgb, var(--color-sky-200) 42%, var(--color-zinc-200));
   }
 
   .lyric-word[data-word-type='non-verbal'] {
