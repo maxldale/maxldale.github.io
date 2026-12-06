@@ -23,6 +23,7 @@ const lyricLineSchema = z.object({
   section: z.string().optional(),
   speaker: z.string().optional(),
   overlap: z.boolean().optional(),
+  note: z.string().optional(),
   time: z.number(),
   endTime: z.number().optional(),
   text: z.string().optional(),

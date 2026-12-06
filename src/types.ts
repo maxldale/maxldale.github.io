@@ -81,6 +81,7 @@ export interface LyricLine {
   section?: string;
   speaker?: string;
   overlap?: boolean;
+  note?: string;
   time: number;
   endTime?: number;
   text?: string;

@@ -78,6 +78,11 @@ const lineSectionIndices = computeLineSectionIndices(lyrics);
               ),
             )}
           </div>
+          {line.note && (
+            <p class="mt-1 px-3 text-right font-sans text-[11px] leading-snug whitespace-pre-line text-zinc-500 italic">
+              {line.note}
+            </p>
+          )}
         </div>
       );
     })}
