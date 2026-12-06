@@ -31,5 +31,6 @@ Desktop.ini
 /GEMINI.md
 /prompts/
 /tools/
+/.cache/
 src/content/lyrics/*.txt
 src/content/lyrics/*.raw.json
