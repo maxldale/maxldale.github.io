@@ -38,8 +38,10 @@ const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
   <article>
     <PieceHeader
       format="video"
-      headerClass="max-w-3xl border-b border-zinc-700 pb-8"
+      centered={true}
+      headerClass="mx-auto max-w-5xl border-b border-zinc-700 pb-8"
       titleClass="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl"
+      descriptionClass="mx-auto mt-4 text-base text-zinc-300 sm:text-lg lg:whitespace-nowrap"
       {...meta}
     >
       {artist && (
@@ -50,7 +52,7 @@ const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
       {contentWarning && (
         <div
           role="note"
-          class="mt-5 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90"
+          class="mx-auto mt-5 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90"
         >
           <strong class="font-semibold text-amber-300">Content Warning:</strong> {contentWarning}
         </div>

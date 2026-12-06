@@ -6,6 +6,8 @@ interface Props extends PieceMeta {
   format: PieceFormat;
   headerClass?: string;
   titleClass?: string;
+  descriptionClass?: string;
+  centered?: boolean;
 }
 
 const {
@@ -20,6 +22,8 @@ const {
   backLabel = 'Pieces',
   headerClass = 'border-b border-zinc-700 pb-8',
   titleClass = 'mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl',
+  descriptionClass = 'mt-4 text-lg text-zinc-300 sm:text-xl',
+  centered = false,
 } = Astro.props;
 
 const isoDate = formatIsoDate(date);
@@ -27,7 +31,7 @@ const displayDate = formatPieceDate(date, month);
 const formatLabel = PIECE_FORMAT_LABELS[format];
 ---
 
-<header class={headerClass}>
+<header class:list={[headerClass, centered && 'text-center']}>
   <a href={backHref} class="text-sm text-zinc-300 underline underline-offset-4">
     {backLabel}
   </a>
@@ -38,9 +42,9 @@ const formatLabel = PIECE_FORMAT_LABELS[format];
     {title}
     <slot name="title-extra" />
   </h1>
-  <p class="mt-4 text-lg text-zinc-300 sm:text-xl">{description}</p>
+  <p class={descriptionClass}>{description}</p>
   {tags.length > 0 && (
-    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+    <ul class:list={['mt-5 flex flex-wrap gap-2', centered && 'justify-center']} aria-label="Tags">
       {tags.map((tag) => (
         <li class="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-300">
           {tag}

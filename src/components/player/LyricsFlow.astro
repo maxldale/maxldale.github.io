@@ -13,58 +13,100 @@ interface IndexedWordToken {
   wordIdx: number;
 }
 
+interface WordCluster {
+  items: IndexedWordToken[];
+  spaceBefore: boolean;
+}
+
 type LineSegment =
-  | { kind: 'single'; item: IndexedWordToken }
+  | { kind: 'cluster'; cluster: WordCluster }
   | {
       kind: 'group';
       groupId: string;
       emphasis?: LyricEmphasis;
-      items: IndexedWordToken[];
+      clusters: WordCluster[];
+      spaceBefore: boolean;
     };
 
-function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
-  const segments: LineSegment[] = [];
-  let i = 0;
+/**
+ * Binds each word together with its attached leading/trailing punctuation (`spaceBefore === false`)
+ * so the browser can never break a line between a word and its `,`, `.`, `?"`, `!"`, or `"`.
+ */
+function buildWordClusters(items: IndexedWordToken[]): WordCluster[] {
+  const clusters: WordCluster[] = [];
 
-  while (i < lineWords.length) {
-    const cur = lineWords[i];
-    if (!cur.group) {
-      segments.push({ kind: 'single', item: { word: cur, wordIdx: i } });
+  for (const item of items) {
+    const prevCluster = clusters[clusters.length - 1];
+    const prevTok = prevCluster?.items[prevCluster.items.length - 1]?.word;
+    const attachesToPrev = Boolean(prevCluster) && item.word.spaceBefore === false;
+    // Allow optional wrap right AFTER an em-dash joining two words (`estate—I`),
+    // while keeping the dash glued to the preceding word
+    const afterEmDashWordBreak =
+      attachesToPrev && prevTok?.text === '—' && item.word.type === 'word';
+
+    if (attachesToPrev && !afterEmDashWordBreak) {
+      prevCluster.items.push(item);
+    } else {
+      clusters.push({
+        items: [item],
+        spaceBefore: item.wordIdx > 0 && item.word.spaceBefore !== false,
+      });
+    }
+  }
+
+  return clusters;
+}
+
+function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
+  const indexed: IndexedWordToken[] = lineWords.map((word, wordIdx) => ({ word, wordIdx }));
+  const allClusters = buildWordClusters(indexed);
+  const segments: LineSegment[] = [];
+
+  let i = 0;
+  while (i < allClusters.length) {
+    const first = allClusters[i];
+    const groupId = first.items.find((it) => it.word.group)?.word.group;
+    if (!groupId) {
+      segments.push({ kind: 'cluster', cluster: first });
       i += 1;
       continue;
     }
 
-    const groupId = cur.group;
-    const items: IndexedWordToken[] = [];
-    let groupEmphasis: LyricEmphasis | undefined = cur.emphasis;
+    const clusters: WordCluster[] = [];
+    let groupEmphasis: LyricEmphasis | undefined;
 
-    // Include contiguous tokens belonging to this group plus internal/trailing punctuation
-    while (i < lineWords.length) {
-      const tok = lineWords[i];
-      if (tok.group === groupId) {
-        items.push({ word: tok, wordIdx: i });
-        if (tok.emphasis === 'strong') groupEmphasis = 'strong';
-        else if (!groupEmphasis && tok.emphasis) groupEmphasis = tok.emphasis;
+    while (i < allClusters.length) {
+      const c = allClusters[i];
+      const hasSameGroup = c.items.some((it) => it.word.group === groupId);
+      if (hasSameGroup) {
+        clusters.push(c);
+        for (const it of c.items) {
+          if (it.word.emphasis === 'strong') groupEmphasis = 'strong';
+          else if (!groupEmphasis && it.word.emphasis) groupEmphasis = it.word.emphasis;
+        }
         i += 1;
         continue;
       }
-      if (tok.type === 'punctuation') {
-        // Pull punctuation into the ribbon if another token in the same group follows,
-        // or if it attaches immediately without a space (e.g. trailing `,`, `!`, `.`, `"`)
-        const nextTok = lineWords[i + 1];
-        const bridgesGroup = nextTok?.group === groupId;
-        const attachedCloser = tok.spaceBefore === false && !/[("“'‘]/.test(tok.text);
-        if (bridgesGroup || attachedCloser) {
-          items.push({ word: tok, wordIdx: i });
-          i += 1;
-          if (!bridgesGroup) break;
-          continue;
-        }
+      // Include pure-punctuation cluster bridging two tokens in the same group
+      const isPurePunct = c.items.every((it) => it.word.type === 'punctuation');
+      const nextHasSameGroup =
+        i + 1 < allClusters.length &&
+        allClusters[i + 1].items.some((it) => it.word.group === groupId);
+      if (isPurePunct && nextHasSameGroup) {
+        clusters.push(c);
+        i += 1;
+        continue;
       }
       break;
     }
 
-    segments.push({ kind: 'group', groupId, emphasis: groupEmphasis, items });
+    segments.push({
+      kind: 'group',
+      groupId,
+      emphasis: groupEmphasis,
+      clusters,
+      spaceBefore: clusters[0].spaceBefore,
+    });
   }
 
   return segments;
@@ -121,48 +163,39 @@ const lineSectionIndices = lyrics.map((line) => {
               </span>
             )}
             {segments.map((seg) => {
-              if (seg.kind === 'single') {
-                const { word, wordIdx } = seg.item;
+              if (seg.kind === 'cluster') {
+                const { cluster } = seg;
                 return (
                   <>
-                    {wordIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
-                    {word.type === 'punctuation' ? (
-                      <span class="lyric-punct select-text">{word.text}</span>
-                    ) : (
-                      <span
-                        data-lyric-word
-                        data-line-index={idx}
-                        data-word-index={wordIdx}
-                        data-time={word.time ?? line.time}
-                        data-end-time={word.endTime}
-                        data-energy={word.energy}
-                        data-emphasis={word.emphasis}
-                        data-group={word.group}
-                        data-linger={word.linger}
-                        data-word-type={word.type}
-                        class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
-                      >
-                        {word.text}
+                    {cluster.spaceBefore ? ' ' : ''}
+                    {cluster.items.length > 1 ? (
+                      <span class="whitespace-nowrap">
+                        {cluster.items.map(({ word, wordIdx }) =>
+                          word.type === 'punctuation' ? (
+                            <span class="lyric-punct select-text">{word.text}</span>
+                          ) : (
+                            <span
+                              data-lyric-word
+                              data-line-index={idx}
+                              data-word-index={wordIdx}
+                              data-time={word.time ?? line.time}
+                              data-end-time={word.endTime}
+                              data-energy={word.energy}
+                              data-emphasis={word.emphasis}
+                              data-group={word.group}
+                              data-linger={word.linger}
+                              data-word-type={word.type}
+                              class="lyric-word hover:text-amber-200"
+                            >
+                              {word.text}
+                            </span>
+                          ),
+                        )}
                       </span>
-                    )}
-                  </>
-                );
-              }
-
-              const firstItem = seg.items[0];
-              return (
-                <>
-                  {firstItem.wordIdx > 0 && firstItem.word.spaceBefore !== false ? ' ' : ''}
-                  <span
-                    class="lyric-group"
-                    data-lyric-group={seg.groupId}
-                    data-line-index={idx}
-                    data-group-emphasis={seg.emphasis}
-                  >
-                    {seg.items.map(({ word, wordIdx }, innerIdx) => (
-                      <>
-                        {innerIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
-                        {word.type === 'punctuation' ? (
+                    ) : (
+                      (() => {
+                        const { word, wordIdx } = cluster.items[0];
+                        return word.type === 'punctuation' ? (
                           <span class="lyric-punct select-text">{word.text}</span>
                         ) : (
                           <span
@@ -176,10 +209,76 @@ const lineSectionIndices = lyrics.map((line) => {
                             data-group={word.group}
                             data-linger={word.linger}
                             data-word-type={word.type}
-                            class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
+                            class="lyric-word hover:text-amber-200"
                           >
                             {word.text}
                           </span>
+                        );
+                      })()
+                    )}
+                  </>
+                );
+              }
+
+              return (
+                <>
+                  {seg.spaceBefore ? ' ' : ''}
+                  <span
+                    class="lyric-group"
+                    data-lyric-group={seg.groupId}
+                    data-line-index={idx}
+                    data-group-emphasis={seg.emphasis}
+                  >
+                    {seg.clusters.map((cluster, cIdx) => (
+                      <>
+                        {cIdx > 0 && cluster.spaceBefore ? ' ' : ''}
+                        {cluster.items.length > 1 ? (
+                          <span class="whitespace-nowrap">
+                            {cluster.items.map(({ word, wordIdx }) =>
+                              word.type === 'punctuation' ? (
+                                <span class="lyric-punct select-text">{word.text}</span>
+                              ) : (
+                                <span
+                                  data-lyric-word
+                                  data-line-index={idx}
+                                  data-word-index={wordIdx}
+                                  data-time={word.time ?? line.time}
+                                  data-end-time={word.endTime}
+                                  data-energy={word.energy}
+                                  data-emphasis={word.emphasis}
+                                  data-group={word.group}
+                                  data-linger={word.linger}
+                                  data-word-type={word.type}
+                                  class="lyric-word hover:text-amber-200"
+                                >
+                                  {word.text}
+                                </span>
+                              ),
+                            )}
+                          </span>
+                        ) : (
+                          (() => {
+                            const { word, wordIdx } = cluster.items[0];
+                            return word.type === 'punctuation' ? (
+                              <span class="lyric-punct select-text">{word.text}</span>
+                            ) : (
+                              <span
+                                data-lyric-word
+                                data-line-index={idx}
+                                data-word-index={wordIdx}
+                                data-time={word.time ?? line.time}
+                                data-end-time={word.endTime}
+                                data-energy={word.energy}
+                                data-emphasis={word.emphasis}
+                                data-group={word.group}
+                                data-linger={word.linger}
+                                data-word-type={word.type}
+                                class="lyric-word hover:text-amber-200"
+                              >
+                                {word.text}
+                              </span>
+                            );
+                          })()
                         )}
                       </>
                     ))}

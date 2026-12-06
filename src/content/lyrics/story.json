@@ -394,42 +394,48 @@
           "time": 30.91,
           "endTime": 31.05,
           "energy": 0.38,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": "might",
           "time": 31.07,
           "endTime": 31.27,
           "energy": 0.39,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": "be",
           "time": 31.27,
           "endTime": 31.43,
           "energy": 0.57,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": "a",
           "time": 31.43,
           "endTime": 31.53,
           "energy": 0.23,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": "bad",
           "time": 31.56,
           "endTime": 31.87,
           "energy": 0.42,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": "day",
           "time": 31.92,
           "endTime": 32.17,
           "energy": 0.44,
-          "group": "g1"
+          "group": "g1",
+          "linger": 1.8
         },
         {
           "text": ".",
@@ -440,8 +446,8 @@
     },
     {
       "time": 32.3,
-      "endTime": 36.23,
-      "text": "I walk out the bedroom, my roommate's asleep on the couch with her two-faced",
+      "endTime": 35.29,
+      "text": "I walk out the bedroom, my roommate's asleep on the couch",
       "words": [
         {
           "text": "I",
@@ -513,7 +519,14 @@
           "time": 35.04,
           "endTime": 35.29,
           "energy": 0.48
-        },
+        }
+      ]
+    },
+    {
+      "time": 35.31,
+      "endTime": 40.23,
+      "text": "with her two-faced boyfriend who lives here, but don't pay a penny for rent, but he still stays.",
+      "words": [
         {
           "text": "with",
           "time": 35.31,
@@ -531,14 +544,7 @@
           "time": 35.57,
           "endTime": 36.23,
           "energy": 0.43
-        }
-      ]
-    },
-    {
-      "time": 36.55,
-      "endTime": 40.23,
-      "text": "boyfriend who lives here, but don't pay a penny for rent, but he still stays.",
-      "words": [
+        },
         {
           "text": "boyfriend",
           "time": 36.55,
@@ -1173,8 +1179,8 @@
     },
     {
       "time": 57.76,
-      "endTime": 63.68,
-      "text": "While it's pumpin', I look at my ashtray, then remember I need to get cigarettes (cigarettes)—anything to help my mind state.",
+      "endTime": 59.62,
+      "text": "While it's pumpin', I look at my ashtray,",
       "words": [
         {
           "text": "While",
@@ -1233,7 +1239,14 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 59.81,
+      "endTime": 63.68,
+      "text": "then remember I need to get cigarettes (cigarettes)—anything to help my mind state.",
+      "words": [
         {
           "text": "then",
           "time": 59.81,
@@ -1953,8 +1966,8 @@
     },
     {
       "time": 82.07,
-      "endTime": 87.67,
-      "text": "Probably just a homeless guy getting bored, probably just a customer whose card didn't work and now he wants to start a war.",
+      "endTime": 84.05,
+      "text": "Probably just a homeless guy getting bored,",
       "words": [
         {
           "text": "Probably",
@@ -2002,7 +2015,14 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 84.07,
+      "endTime": 87.67,
+      "text": "probably just a customer whose card didn't work and now he wants to start a war.",
+      "words": [
         {
           "text": "probably",
           "time": 84.07,
@@ -2337,7 +2357,8 @@
           "endTime": 95.08,
           "energy": 0.87,
           "emphasis": "strong",
-          "group": "g2"
+          "group": "g2",
+          "linger": 2.0
         },
         {
           "text": ",",
@@ -2350,7 +2371,8 @@
           "endTime": 95.4,
           "energy": 0.63,
           "emphasis": "strong",
-          "group": "g2"
+          "group": "g2",
+          "linger": 2.0
         },
         {
           "text": "up",
@@ -2358,7 +2380,8 @@
           "endTime": 95.58,
           "energy": 0.0,
           "emphasis": "strong",
-          "group": "g2"
+          "group": "g2",
+          "linger": 2.0
         },
         {
           "text": "the",
@@ -2367,7 +2390,7 @@
           "energy": 0.74,
           "emphasis": "strong",
           "group": "g2",
-          "linger": 0.44
+          "linger": 2.0
         },
         {
           "text": "drawer",
@@ -2375,7 +2398,8 @@
           "endTime": 97.36,
           "energy": 0.54,
           "emphasis": "strong",
-          "group": "g2"
+          "group": "g2",
+          "linger": 2.0
         },
         {
           "text": "!\"",
@@ -2387,8 +2411,8 @@
     {
       "section": "Part 3: The Robbery",
       "time": 97.36,
-      "endTime": 101.74,
-      "text": "Crouching on the floor, peek around the aisle, gun is on the forehead of the man that's behind the counter.",
+      "endTime": 99.0,
+      "text": "Crouching on the floor, peek around the aisle,",
       "words": [
         {
           "text": "Crouching",
@@ -2447,7 +2471,14 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 99.06,
+      "endTime": 101.74,
+      "text": "gun is on the forehead of the man that's behind the counter.",
+      "words": [
         {
           "text": "gun",
           "time": 99.06,
@@ -2763,8 +2794,8 @@
     },
     {
       "time": 109.0,
-      "endTime": 113.77,
-      "text": "Where's my cell phone at? Left it in my car—icing on the cake. I start crawling, I can hear 'em yelling.",
+      "endTime": 112.01,
+      "text": "Where's my cell phone at? Left it in my car—icing on the cake.",
       "words": [
         {
           "text": "Where's",
@@ -2865,7 +2896,14 @@
           "text": ".",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 112.06,
+      "endTime": 113.77,
+      "text": "I start crawling, I can hear 'em yelling.",
+      "words": [
         {
           "text": "I",
           "time": 112.06,
@@ -3555,8 +3593,8 @@
     {
       "speaker": "Robber",
       "time": 130.03,
-      "endTime": 134.09,
-      "text": "\"Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture.\"",
+      "endTime": 132.03,
+      "text": "\"Trust me, I don't wanna have to pull the trigger.\"",
       "words": [
         {
           "text": "\"",
@@ -3639,12 +3677,25 @@
           "group": "g7"
         },
         {
-          "text": ".",
+          "text": ".\"",
           "type": "punctuation",
           "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "speaker": "Robber",
+      "time": 132.08,
+      "endTime": 134.09,
+      "text": "\"I've done it before, it's not a pretty picture.\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
         },
         {
           "text": "I've",
+          "spaceBefore": false,
           "time": 132.08,
           "endTime": 132.28,
           "energy": 0.56
@@ -4253,7 +4304,8 @@
           "endTime": 148.2,
           "energy": 0.52,
           "emphasis": "muted",
-          "group": "g10"
+          "group": "g10",
+          "linger": 2.0
         },
         {
           "text": "got",
@@ -4261,7 +4313,8 @@
           "endTime": 148.4,
           "energy": 0.4,
           "emphasis": "muted",
-          "group": "g10"
+          "group": "g10",
+          "linger": 2.0
         },
         {
           "text": "quiet",
@@ -4269,7 +4322,8 @@
           "endTime": 148.7,
           "energy": 0.48,
           "emphasis": "muted",
-          "group": "g10"
+          "group": "g10",
+          "linger": 2.0
         },
         {
           "text": ".",
@@ -4433,8 +4487,8 @@
     },
     {
       "time": 153.07,
-      "endTime": 158.09,
-      "text": "Noise must've made him turn his head enough to let the guy that was at gunpoint grab his own gun—now they both got weapons.",
+      "endTime": 157.13,
+      "text": "Noise must've made him turn his head enough to let the guy that was at gunpoint grab his own gun—",
       "words": [
         {
           "text": "Noise",
@@ -4560,10 +4614,16 @@
           "text": "—",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 157.13,
+      "endTime": 158.09,
+      "text": "now they both got weapons.",
+      "words": [
         {
           "text": "now",
-          "spaceBefore": false,
           "time": 157.13,
           "endTime": 157.23,
           "energy": 0.64,
@@ -4776,8 +4836,8 @@
     },
     {
       "time": 162.07,
-      "endTime": 168.13,
-      "text": "It's goin' be a bloody miracle, now or never, God, if I had any blessings coming in my future, could you send them to my present?",
+      "endTime": 164.35,
+      "text": "It's goin' be a bloody miracle, now or never,",
       "words": [
         {
           "text": "It's",
@@ -4851,7 +4911,14 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 164.38,
+      "endTime": 168.13,
+      "text": "God, if I had any blessings coming in my future, could you send them to my present?",
+      "words": [
         {
           "text": "God",
           "time": 164.38,
@@ -5050,8 +5117,8 @@
     },
     {
       "time": 170.1,
-      "endTime": 174.74,
-      "text": "He don't see me coming, does he? Steppin' closer, grab his neck and hold 'em, squeezing on his throat, I'm tryin' to choke 'em,",
+      "endTime": 172.09,
+      "text": "He don't see me coming, does he? Steppin' closer,",
       "words": [
         {
           "text": "He",
@@ -5121,7 +5188,14 @@
           "text": ",",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 172.11,
+      "endTime": 174.74,
+      "text": "grab his neck and hold 'em, squeezing on his throat, I'm tryin' to choke 'em,",
+      "words": [
         {
           "text": "grab",
           "time": 172.11,
@@ -5537,21 +5611,24 @@
           "time": 183.1,
           "endTime": 183.42,
           "energy": 0.9,
-          "group": "g17"
+          "group": "g17",
+          "linger": 2.2
         },
         {
           "text": "start",
           "time": 183.42,
           "endTime": 183.62,
           "energy": 0.95,
-          "group": "g17"
+          "group": "g17",
+          "linger": 2.2
         },
         {
           "text": "to",
           "time": 183.62,
           "endTime": 183.74,
           "energy": 0.87,
-          "group": "g17"
+          "group": "g17",
+          "linger": 2.2
         },
         {
           "text": "fly",
@@ -5559,7 +5636,7 @@
           "endTime": 183.98,
           "energy": 1.0,
           "group": "g17",
-          "linger": 0.44
+          "linger": 2.2
         },
         {
           "text": ".",
@@ -5593,7 +5670,8 @@
           "endTime": 185.3,
           "energy": 0.7,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g18",
+          "linger": 1.8
         },
         {
           "text": "see",
@@ -5601,7 +5679,8 @@
           "endTime": 185.44,
           "energy": 0.97,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g18",
+          "linger": 1.8
         },
         {
           "text": "out",
@@ -5609,7 +5688,8 @@
           "endTime": 185.6,
           "energy": 0.86,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g18",
+          "linger": 1.8
         },
         {
           "text": "my",
@@ -5617,7 +5697,8 @@
           "endTime": 185.74,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g18"
+          "group": "g18",
+          "linger": 1.8
         },
         {
           "text": "eyes",
@@ -5626,7 +5707,7 @@
           "energy": 0.76,
           "emphasis": "strong",
           "group": "g18",
-          "linger": 0.44
+          "linger": 1.8
         },
         {
           "text": ".",
@@ -5650,8 +5731,8 @@
     },
     {
       "time": 187.04,
-      "endTime": 192.94,
-      "text": "Cashier still alive? I can't tell, I'm tryin' to crawl away. Here comes another guy, he runs inside—like,",
+      "endTime": 190.56,
+      "text": "Cashier still alive? I can't tell, I'm tryin' to crawl away.",
       "words": [
         {
           "text": "Cashier",
@@ -5734,7 +5815,14 @@
           "text": ".",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 190.56,
+      "endTime": 192.94,
+      "text": "Here comes another guy, he runs inside—like,",
+      "words": [
         {
           "text": "Here",
           "time": 190.56,
@@ -6468,8 +6556,8 @@
     },
     {
       "time": 208.12,
-      "endTime": 213.41,
-      "text": "I thought his voice sounded real familiar. He's got a mask on, but the shirt he's wearing is the same one he had on this morning.",
+      "endTime": 209.71,
+      "text": "I thought his voice sounded real familiar.",
       "words": [
         {
           "text": "I",
@@ -6517,7 +6605,14 @@
           "text": ".",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 209.75,
+      "endTime": 213.41,
+      "text": "He's got a mask on, but the shirt he's wearing is the same one he had on this morning.",
+      "words": [
         {
           "text": "He's",
           "time": 209.75,
@@ -6600,56 +6695,64 @@
           "time": 211.93,
           "endTime": 212.03,
           "energy": 0.94,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "same",
           "time": 212.04,
           "endTime": 212.29,
           "energy": 0.55,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "one",
           "time": 212.34,
           "endTime": 212.47,
           "energy": 0.88,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "he",
           "time": 212.47,
           "endTime": 212.63,
           "energy": 0.85,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "had",
           "time": 212.63,
           "endTime": 212.75,
           "energy": 0.86,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "on",
           "time": 212.81,
           "endTime": 212.99,
           "energy": 0.86,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "this",
           "time": 212.99,
           "endTime": 213.05,
           "energy": 0.49,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": "morning",
           "time": 213.07,
           "endTime": 213.41,
           "energy": 0.95,
-          "group": "g22"
+          "group": "g22",
+          "linger": 2.8
         },
         {
           "text": ".",
@@ -6725,14 +6828,16 @@
           "time": 214.95,
           "endTime": 215.11,
           "energy": 0.96,
-          "group": "g23"
+          "group": "g23",
+          "linger": 2.4
         },
         {
           "text": "know",
           "time": 215.11,
           "endTime": 215.23,
           "energy": 1.0,
-          "group": "g23"
+          "group": "g23",
+          "linger": 2.4
         },
         {
           "text": ",",
@@ -6821,7 +6926,8 @@
           "time": 217.09,
           "endTime": 217.39,
           "energy": 0.97,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": ",",
@@ -6833,7 +6939,8 @@
           "time": 217.41,
           "endTime": 217.73,
           "energy": 1.0,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": ",",
@@ -6845,42 +6952,48 @@
           "time": 217.74,
           "endTime": 217.91,
           "energy": 1.0,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": "I",
           "time": 217.96,
           "endTime": 218.29,
           "energy": 0.91,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": "don't",
           "time": 218.29,
           "endTime": 218.45,
           "energy": 1.0,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": "have",
           "time": 218.45,
           "endTime": 218.61,
           "energy": 0.9,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": "a",
           "time": 218.61,
           "endTime": 218.73,
           "energy": 0.68,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": "choice",
           "time": 218.73,
           "endTime": 218.93,
           "energy": 0.8,
-          "group": "g24"
+          "group": "g24",
+          "linger": 2.6
         },
         {
           "text": ".\"",
@@ -6983,7 +7096,8 @@
           "endTime": 221.03,
           "energy": 0.85,
           "emphasis": "strong",
-          "group": "g25"
+          "group": "g25",
+          "linger": 2.4
         },
         {
           "text": "can't",
@@ -6991,7 +7105,8 @@
           "endTime": 221.25,
           "energy": 0.86,
           "emphasis": "strong",
-          "group": "g25"
+          "group": "g25",
+          "linger": 2.4
         },
         {
           "text": "be",
@@ -6999,7 +7114,8 @@
           "endTime": 221.37,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g25"
+          "group": "g25",
+          "linger": 2.4
         },
         {
           "text": "serious",
@@ -7007,7 +7123,8 @@
           "endTime": 221.93,
           "energy": 0.98,
           "emphasis": "strong",
-          "group": "g25"
+          "group": "g25",
+          "linger": 2.4
         },
         {
           "text": "!\"",
@@ -7081,7 +7198,7 @@
           "endTime": 223.11,
           "energy": 0.61,
           "group": "g26",
-          "linger": 0.9
+          "linger": 4.5
         },
         {
           "text": "sorry",
@@ -7089,7 +7206,7 @@
           "endTime": 223.37,
           "energy": 1.0,
           "group": "g26",
-          "linger": 0.9
+          "linger": 4.5
         },
         {
           "text": ",\"",
@@ -7107,20 +7224,25 @@
           "text": "then",
           "time": 223.39,
           "endTime": 223.57,
-          "energy": 0.99
+          "energy": 0.99,
+          "group": "g27",
+          "linger": 3.5
         },
         {
           "text": "the",
           "time": 223.57,
           "endTime": 223.69,
-          "energy": 0.91
+          "energy": 0.91,
+          "group": "g27",
+          "linger": 3.5
         },
         {
           "text": "gun",
           "time": 223.69,
           "endTime": 223.95,
           "energy": 1.0,
-          "linger": 0.44
+          "group": "g27",
+          "linger": 3.5
         },
         {
           "text": "—",
@@ -7171,8 +7293,8 @@
     {
       "section": "Outro: The 911 Call",
       "time": 254.42,
-      "endTime": 261.0,
-      "text": "Cashier yells to ask if I'm okay, he's dialing 911. I run over to him, grab his phone and try to help him up.",
+      "endTime": 257.1,
+      "text": "Cashier yells to ask if I'm okay, he's dialing 911.",
       "words": [
         {
           "text": "Cashier",
@@ -7244,7 +7366,14 @@
           "text": ".",
           "type": "punctuation",
           "spaceBefore": false
-        },
+        }
+      ]
+    },
+    {
+      "time": 257.94,
+      "endTime": 261.0,
+      "text": "I run over to him, grab his phone and try to help him up.",
+      "words": [
         {
           "text": "I",
           "time": 257.94,
@@ -7396,8 +7525,8 @@
     {
       "speaker": "Erin",
       "time": 262.18,
-      "endTime": 269.06,
-      "text": "\"There's been a robbery, the cashier was shot, he needs an ambulance! He looks kind of pale, I think he might've lost a lot of blood.\"",
+      "endTime": 265.12,
+      "text": "\"There's been a robbery, the cashier was shot, he needs an ambulance!\"",
       "words": [
         {
           "text": "\"",
@@ -7488,12 +7617,25 @@
           "linger": 0.44
         },
         {
-          "text": "!",
+          "text": "!\"",
           "type": "punctuation",
           "spaceBefore": false
+        }
+      ]
+    },
+    {
+      "speaker": "Erin",
+      "time": 266.4,
+      "endTime": 269.06,
+      "text": "\"He looks kind of pale, I think he might've lost a lot of blood.\"",
+      "words": [
+        {
+          "text": "\"",
+          "type": "punctuation"
         },
         {
           "text": "He",
+          "spaceBefore": false,
           "time": 266.4,
           "endTime": 266.52,
           "energy": 0.24
@@ -7917,38 +8059,49 @@
           "text": "but",
           "time": 276.31,
           "endTime": 276.45,
-          "energy": 0.21
+          "energy": 0.21,
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": "they",
           "time": 276.47,
           "endTime": 276.61,
-          "energy": 0.51
+          "energy": 0.51,
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": "don't",
           "time": 276.61,
           "endTime": 276.81,
-          "energy": 0.26
+          "energy": 0.26,
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": "look",
           "time": 276.81,
           "endTime": 276.97,
-          "energy": 0.28
+          "energy": 0.28,
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": "so",
           "time": 277.01,
           "endTime": 277.19,
-          "energy": 0.1
+          "energy": 0.1,
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": "good",
           "time": 277.19,
           "endTime": 277.37,
           "energy": 0.3,
-          "linger": 0.43
+          "group": "g28",
+          "linger": 1.8
         },
         {
           "text": ".\"",
@@ -7974,7 +8127,7 @@
           "endTime": 278.39,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g27"
+          "group": "g29"
         },
         {
           "text": "pretty",
@@ -7982,7 +8135,7 @@
           "endTime": 278.69,
           "energy": 0.18,
           "emphasis": "muted",
-          "group": "g27"
+          "group": "g29"
         },
         {
           "text": "sure",
@@ -7990,7 +8143,7 @@
           "endTime": 278.91,
           "energy": 0.02,
           "emphasis": "muted",
-          "group": "g27"
+          "group": "g29"
         },
         {
           "text": "they're",
@@ -7998,7 +8151,7 @@
           "endTime": 279.11,
           "energy": 0.19,
           "emphasis": "muted",
-          "group": "g27"
+          "group": "g29"
         },
         {
           "text": "dead",
@@ -8006,7 +8159,7 @@
           "endTime": 279.33,
           "energy": 0.34,
           "emphasis": "muted",
-          "group": "g27",
+          "group": "g29",
           "linger": 0.44
         },
         {
@@ -8020,8 +8173,8 @@
           "endTime": 280.83,
           "energy": 0.2,
           "emphasis": "muted",
-          "group": "g27",
-          "linger": 0.9
+          "group": "g29",
+          "linger": 3.2
         },
         {
           "text": ",",
@@ -8034,8 +8187,8 @@
           "endTime": 280.99,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g27",
-          "linger": 0.9
+          "group": "g29",
+          "linger": 3.2
         },
         {
           "text": "think",
@@ -8043,8 +8196,8 @@
           "endTime": 281.13,
           "energy": 0.09,
           "emphasis": "muted",
-          "group": "g27",
-          "linger": 0.9
+          "group": "g29",
+          "linger": 3.2
         },
         {
           "text": "they're",
@@ -8052,8 +8205,8 @@
           "endTime": 281.35,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g27",
-          "linger": 0.9
+          "group": "g29",
+          "linger": 3.2
         },
         {
           "text": "dead",
@@ -8061,8 +8214,8 @@
           "endTime": 281.57,
           "energy": 0.12,
           "emphasis": "muted",
-          "group": "g27",
-          "linger": 0.9
+          "group": "g29",
+          "linger": 3.2
         },
         {
           "text": ".\"",
@@ -8134,7 +8287,7 @@
           "endTime": 285.93,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
+          "group": "g30",
           "linger": 0.38
         },
         {
@@ -8143,7 +8296,7 @@
           "endTime": 286.1,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28"
+          "group": "g30"
         },
         {
           "text": "to",
@@ -8151,7 +8304,7 @@
           "endTime": 286.34,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28"
+          "group": "g30"
         },
         {
           "text": "be",
@@ -8159,7 +8312,7 @@
           "endTime": 286.47,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28"
+          "group": "g30"
         },
         {
           "text": "okay",
@@ -8167,7 +8320,7 @@
           "endTime": 287.02,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28"
+          "group": "g30"
         },
         {
           "text": ".",
@@ -8180,8 +8333,8 @@
           "endTime": 287.2,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
-          "linger": 0.8
+          "group": "g30",
+          "linger": 3.0
         },
         {
           "text": "going",
@@ -8189,8 +8342,8 @@
           "endTime": 287.43,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
-          "linger": 0.8
+          "group": "g30",
+          "linger": 3.0
         },
         {
           "text": "to",
@@ -8198,8 +8351,8 @@
           "endTime": 287.64,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
-          "linger": 0.8
+          "group": "g30",
+          "linger": 3.0
         },
         {
           "text": "be",
@@ -8207,8 +8360,8 @@
           "endTime": 287.88,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
-          "linger": 0.8
+          "group": "g30",
+          "linger": 3.0
         },
         {
           "text": "alright",
@@ -8216,8 +8369,8 @@
           "endTime": 288.63,
           "energy": 0.0,
           "emphasis": "muted",
-          "group": "g28",
-          "linger": 0.8
+          "group": "g30",
+          "linger": 3.0
         },
         {
           "text": ".\"",

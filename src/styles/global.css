@@ -123,6 +123,7 @@ html {
   /* ── Synced Lyrics: Ink-Only Phrase Sweep, Complete Thoughts & Staccato Hits ── */
   .lyric-line {
     --beat-pulse: 0;
+    text-wrap: pretty;
   }
 
   /* Unread text stays at exact initial zinc-400 (zero darkening jump when a line starts) */

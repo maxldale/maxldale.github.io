@@ -56,6 +56,7 @@ const DEFAULT_ROLLING_TAIL_SEC = 0.28;
 const GROUP_EXTRA_TAIL_SEC = 0.18;
 const ACCENT_MIN_HOLD_SEC = 0.42;
 const ACCENT_DECAY_TAIL_SEC = 0.28;
+const HEAVY_LINGER_SEC = 1.4;
 const STACCATO_PUNCH_SEC = 0.16;
 const WARMTH_ENERGY_THRESHOLD = 0.72;
 const LEGATO_ATTACK_SEC = 0.055;
@@ -332,7 +333,7 @@ export function createSyncHighlighter(
       const wTail = line.isAccent
         ? Math.max(ACCENT_DECAY_TAIL_SEC, w.linger)
         : w.motion === 'staccato'
-          ? Math.max(0.24, w.linger * 0.85)
+          ? Math.max(0.24, w.linger)
           : Math.max(DEFAULT_ROLLING_TAIL_SEC, w.linger);
       maxRelease = Math.max(maxRelease, w.end + wTail);
       if (w.groupId) {
@@ -474,7 +475,8 @@ export function createSyncHighlighter(
           applyGroupVisuals(grp, 'active', 0.45 + 0.55 * attack, progress);
         } else if (currentTime < groupWin.end + groupTail) {
           const fadeU = (currentTime - groupWin.end) / groupTail;
-          const glow = Math.pow(1 - clamp01(fadeU), 1.45);
+          const gPower = groupTail >= HEAVY_LINGER_SEC ? 1.15 : 1.45;
+          const glow = Math.pow(1 - clamp01(fadeU), gPower);
           applyGroupVisuals(grp, 'lingering', glow, 1);
         } else {
           clearGroupVisuals(grp);
@@ -503,7 +505,8 @@ export function createSyncHighlighter(
               applyWordVisuals(word, 'lingering', 0.82, 1, punch);
             } else {
               const fadeU = (currentTime - groupWin.end) / groupTail;
-              const glow = Math.pow(1 - clamp01(fadeU), word.decayPower);
+              const power = groupTail >= HEAVY_LINGER_SEC ? 1.15 : word.decayPower;
+              const glow = Math.pow(1 - clamp01(fadeU), power);
               applyWordVisuals(word, 'lingering', glow, 1, 0);
             }
           } else {
@@ -515,7 +518,7 @@ export function createSyncHighlighter(
         const tailSec = line.isAccent
           ? Math.max(ACCENT_DECAY_TAIL_SEC, word.linger)
           : isStaccato
-            ? Math.max(0.24, word.linger * 0.85)
+            ? Math.max(0.24, word.linger)
             : Math.max(DEFAULT_ROLLING_TAIL_SEC, word.linger);
 
         if (currentTime < word.start) {
@@ -528,7 +531,8 @@ export function createSyncHighlighter(
           applyWordVisuals(word, 'active', glow, progress, punch);
         } else if (currentTime < word.end + tailSec) {
           const fadeU = (currentTime - word.end) / tailSec;
-          const glow = Math.pow(1 - clamp01(fadeU), word.decayPower);
+          const power = tailSec >= HEAVY_LINGER_SEC ? 1.15 : word.decayPower;
+          const glow = Math.pow(1 - clamp01(fadeU), power);
           applyWordVisuals(word, 'lingering', glow, 1, punch);
         } else {
           applyWordVisuals(word, 'spoken', 0, 1, 0);
