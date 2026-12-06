@@ -1,39 +1,6 @@
 import type { CanvasVideoRect } from '../canvasUtils';
 import type { ViewportLightState } from '../types';
 
-/** Softly feathers `inVideo` smoke inside the video rect so it blends organically with zero hard edges. */
-export function featherInVideoBuffer(
-  ctx: CanvasRenderingContext2D,
-  cw: number,
-  ch: number,
-  rect: CanvasVideoRect,
-): void {
-  const { vx, vy, rw, rh } = rect;
-  const featherX = Math.max(10, rw * 0.11);
-  const featherY = Math.max(10, rh * 0.12);
-
-  ctx.save();
-  ctx.globalCompositeOperation = 'destination-in';
-
-  const gradX = ctx.createLinearGradient(vx, 0, vx + rw, 0);
-  gradX.addColorStop(0, 'rgba(255,255,255,0)');
-  gradX.addColorStop(Math.min(0.25, featherX / Math.max(1, rw)), 'rgba(255,255,255,1)');
-  gradX.addColorStop(Math.max(0.75, 1 - featherX / Math.max(1, rw)), 'rgba(255,255,255,1)');
-  gradX.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = gradX;
-  ctx.fillRect(0, 0, cw, ch);
-
-  const gradY = ctx.createLinearGradient(0, vy, 0, vy + rh);
-  gradY.addColorStop(0, 'rgba(255,255,255,0)');
-  gradY.addColorStop(Math.min(0.25, featherY / Math.max(1, rh)), 'rgba(255,255,255,1)');
-  gradY.addColorStop(Math.max(0.75, 1 - featherY / Math.max(1, rh)), 'rgba(255,255,255,1)');
-  gradY.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = gradY;
-  ctx.fillRect(0, 0, cw, ch);
-
-  ctx.restore();
-}
-
 function paintRadialLight(
   ctx: CanvasRenderingContext2D,
   cw: number,

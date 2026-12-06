@@ -1,4 +1,4 @@
-import { clamp01 } from '../audioMath';
+import { clamp01 } from './math';
 import type { IndexedLine } from '../syncTypes';
 import { evaluateTunnelEnvelope, indexTunnelRuns } from './tunnelTimeline';
 import type { ViewportFxFrame, ViewportFxLayer, ViewportFxTargets } from './types';
@@ -23,7 +23,6 @@ export function createTunnelVisionFxLayer(
     return { update: () => {}, reset: () => {} };
   }
 
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let lastKey = '';
 
   const clear = () => {
@@ -40,17 +39,13 @@ export function createTunnelVisionFxLayer(
     }
   };
 
-  const update = ({ currentTime, light, videoRect, viewportWidth, viewportHeight }: ViewportFxFrame) => {
+  const update = (frame: ViewportFxFrame) => {
+    const { currentTime, light, videoRect, viewportWidth, viewportHeight, reducedMotion } = frame;
     const { level, tightness } = evaluateTunnelEnvelope(runs, currentTime);
-    if (level <= 0.008) {
-      clear();
-      return;
-    }
+    if (level <= 0.008) { clear(); return; }
     light.tunnelLevel = level;
 
-    const pulse = reducedMotionQuery.matches
-      ? 0
-      : Math.sin(currentTime * Math.PI * 2 * HEARTBEAT_HZ) * 0.045;
+    const pulse = reducedMotion ? 0 : Math.sin(currentTime * Math.PI * 2 * HEARTBEAT_HZ) * 0.045;
     const tightFinal = clamp01(tightness + pulse);
 
     let cxPx = viewportWidth * 0.35;

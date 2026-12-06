@@ -1,52 +1,42 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { LyricLine, PieceMeta } from '../../types';
+import { extractYouTubeId, formatIsoDate, formatPieceDate } from '../../utils';
 import SyncedLyricsPlayer from '../SyncedLyricsPlayer.astro';
 import VideoPrimerAside from './VideoPrimerAside.astro';
-import type { LyricLine, LyricsAudioProfile, PieceMeta } from '../../types';
-import { extractYouTubeId, formatIsoDate, formatPieceDate } from '../../utils';
 
-interface Props extends PieceMeta {
+type SharedPlayerProps = Omit<
+  ComponentProps<typeof SyncedLyricsPlayer>,
+  'youtubeId' | 'title' | 'artist' | 'lyrics'
+>;
+
+interface Props extends PieceMeta, SharedPlayerProps {
   videoUrl?: string;
   youtubeId?: string;
   artist?: string;
   rightsHolder?: string;
-  year?: string;
   contentWarning?: string;
   lyrics?: LyricLine[];
-  audio?: LyricsAudioProfile;
-  theaterManifestUrl?: string;
-  repeatable?: boolean;
-  loopStart?: number;
-  loopEnd?: number;
-  loopFadeSec?: number;
   hasBody?: boolean;
 }
 
 const {
-  videoUrl,
-  youtubeId,
-  artist,
-  rightsHolder,
-  year,
-  contentWarning,
-  lyrics = [],
-  audio,
-  theaterManifestUrl,
-  repeatable = false,
-  loopStart,
-  loopEnd,
-  loopFadeSec,
-  hasBody = Astro.slots.has('default'),
-  ...meta
+  videoUrl, youtubeId, artist, rightsHolder, contentWarning,
+  lyrics = [], hasBody = Astro.slots.has('default'),
+  title, date, description, tags = [], category: _category, month,
+  backHref = '/pieces/', backLabel = 'Pieces',
+  ...playerExtras
 } = Astro.props;
 
 const resolvedYoutubeId = youtubeId ?? extractYouTubeId(videoUrl);
-const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
-const tags = meta.tags ?? [];
-const isoDate = formatIsoDate(meta.date);
-const displayDate = formatPieceDate(meta.date, meta.month);
-const backHref = meta.backHref ?? '/pieces/';
-const backLabel = meta.backLabel ?? 'Pieces';
+const pageTitle = artist ? `${title} — ${artist}` : title;
+const primerProps = {
+  tags, description, hasBody, contentWarning, artist, rightsHolder,
+  year: playerExtras.year, videoUrl,
+  isoDate: formatIsoDate(date),
+  displayDate: formatPieceDate(date, month),
+};
 ---
 
 <BaseLayout
@@ -68,30 +58,12 @@ const backLabel = meta.backLabel ?? 'Pieces';
     {resolvedYoutubeId ? (
       <SyncedLyricsPlayer
         youtubeId={resolvedYoutubeId}
-        title={meta.title}
+        title={title}
         artist={artist ?? ''}
-        year={year}
         lyrics={lyrics}
-        audio={audio}
-        theaterManifestUrl={theaterManifestUrl}
-        repeatable={repeatable}
-        loopStart={loopStart}
-        loopEnd={loopEnd}
-        loopFadeSec={loopFadeSec}
+        {...playerExtras}
       >
-        <VideoPrimerAside
-          slot="above-lyrics"
-          tags={tags}
-          description={meta.description}
-          hasBody={hasBody}
-          contentWarning={contentWarning}
-          artist={artist}
-          rightsHolder={rightsHolder}
-          year={year}
-          videoUrl={videoUrl}
-          isoDate={isoDate}
-          displayDate={displayDate}
-        >
+        <VideoPrimerAside slot="above-lyrics" {...primerProps}>
           <slot />
         </VideoPrimerAside>
       </SyncedLyricsPlayer>
@@ -100,8 +72,8 @@ const backLabel = meta.backLabel ?? 'Pieces';
         <div class="overflow-hidden rounded-xl border border-zinc-800 bg-black">
           <video src={videoUrl} controls class="aspect-video w-full" />
         </div>
-        <h1 class="mt-4 font-serif text-2xl font-semibold text-zinc-100">{meta.title}</h1>
-        {meta.description && <p class="mt-2 font-serif text-base text-zinc-300">{meta.description}</p>}
+        <h1 class="mt-4 font-serif text-2xl font-semibold text-zinc-100">{title}</h1>
+        {description && <p class="mt-2 font-serif text-base text-zinc-300">{description}</p>}
       </div>
     ) : null}
   </article>

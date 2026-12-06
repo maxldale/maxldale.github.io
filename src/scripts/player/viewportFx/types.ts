@@ -1,5 +1,5 @@
 import type { IndexedLine } from '../syncTypes';
-import type { TheaterTierName } from './theaterTypes';
+import type { TheaterTierName, TheaterTierOverride } from './theaterTypes';
 
 export interface LayoutRect {
   left: number;
@@ -43,10 +43,29 @@ export interface ViewportFxFrame {
   viewportHeight: number;
   dpr: number;
   qualityTier: TheaterTierName;
+  reducedMotion: boolean;
 }
 
 export interface ViewportFxLayer {
   update: (frame: ViewportFxFrame) => void;
   reset: () => void;
   destroy?: () => void;
+}
+
+export interface ViewportFxQualityState {
+  tier: TheaterTierName;
+  effectiveQuality: TheaterTierName;
+  override: TheaterTierOverride;
+}
+
+export interface ViewportFxController {
+  update: (lines: IndexedLine[], activeIndices: Set<number>, currentTime: number) => void;
+  repaint: () => void;
+  reset: () => void;
+  recordFrameDelta: (deltaMs: number) => void;
+  getQualityState: () => ViewportFxQualityState;
+  setTierOverride: (override: TheaterTierOverride) => void;
+  cycleTierOverride: () => TheaterTierOverride;
+  onQualityChange: (listener: () => void) => () => void;
+  destroy: () => void;
 }

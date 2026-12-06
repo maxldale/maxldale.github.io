@@ -1,5 +1,29 @@
 import { clampByte } from './math';
-import type { RgbTriplet } from './portalLightingFx';
+import type { PortalEdgeLight, PortalEdgeLightMap, PortalEdgeName, RgbTriplet } from './portal/types';
+
+export interface ThltSampleScratch {
+  edges: Record<PortalEdgeName, PortalEdgeLight>;
+  rgbEndPool: Record<PortalEdgeName, RgbTriplet>;
+  result: Partial<PortalEdgeLightMap>;
+  lampA: [number, number, number];
+  lampB: [number, number, number];
+}
+
+export function createThltSampleScratch(): ThltSampleScratch {
+  const edge = (): PortalEdgeLight => ({ rgb: [255, 255, 255], intensity: 0, reachScale: 0.92 });
+  return {
+    edges: { top: edge(), right: edge(), bottom: edge(), left: edge() },
+    rgbEndPool: {
+      top: [255, 255, 255],
+      right: [255, 255, 255],
+      bottom: [255, 255, 255],
+      left: [255, 255, 255],
+    },
+    result: {},
+    lampA: [0, 0, 0],
+    lampB: [0, 0, 0],
+  };
+}
 
 export function resolveCutAlpha(
   timeSec: number,
@@ -30,10 +54,6 @@ export function boostChromaInto(
   return out;
 }
 
-export function boostChroma(r: number, g: number, b: number, gain = 1.18): RgbTriplet {
-  return boostChromaInto([0, 0, 0], r, g, b, gain);
-}
-
 export function sampleLampRangeInto(
   out: [number, number, number],
   data: Uint8Array,
@@ -59,16 +79,4 @@ export function sampleLampRangeInto(
   out[1] = g / count;
   out[2] = b / count;
   return out;
-}
-
-export function sampleLampRange(
-  data: Uint8Array,
-  o0: number,
-  o1: number,
-  alpha: number,
-  indices: readonly number[],
-  from: number,
-  to: number,
-): [number, number, number] {
-  return sampleLampRangeInto([0, 0, 0], data, o0, o1, alpha, indices, from, to);
 }

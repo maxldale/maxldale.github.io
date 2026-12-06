@@ -1,5 +1,5 @@
 @layer components {
-  /* Whole-viewport atmospheric FX layer: police edge sweep (::before) + procedural smoke canvas */
+  /* Whole-viewport atmospheric FX layer: police edge sweep (::before) + procedural rays/smoke canvases */
   .viewport-fx-overlay {
     --its-the-police-level: 0;
     --its-the-police-red: 0;
@@ -19,48 +19,33 @@
   .viewport-fx-overlay[data-viewport-fx='itsThePolice']::before {
     opacity: var(--its-the-police-level);
     background:
-      radial-gradient(
-        ellipse 42% 88% at 0% 48%,
-        rgba(220, 38, 38, calc(0.22 * var(--its-the-police-red))) 0%,
-        rgba(153, 27, 27, calc(0.08 * var(--its-the-police-red))) 46%,
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 42% 88% at 100% 52%,
-        rgba(37, 99, 235, calc(0.24 * var(--its-the-police-blue))) 0%,
-        rgba(29, 78, 216, calc(0.09 * var(--its-the-police-blue))) 46%,
-        transparent 100%
-      );
+      radial-gradient(ellipse 42% 88% at 0% 48%, rgba(220, 38, 38, calc(0.22 * var(--its-the-police-red))) 0%, rgba(153, 27, 27, calc(0.08 * var(--its-the-police-red))) 46%, transparent 100%),
+      radial-gradient(ellipse 42% 88% at 100% 52%, rgba(37, 99, 235, calc(0.24 * var(--its-the-police-blue))) 0%, rgba(29, 78, 216, calc(0.09 * var(--its-the-police-blue))) 46%, transparent 100%);
     box-shadow:
       inset 18px 0 64px -22px rgba(220, 38, 38, calc(0.32 * var(--its-the-police-red))),
       inset -18px 0 64px -22px rgba(59, 130, 246, calc(0.34 * var(--its-the-police-blue)));
   }
 
-  .viewport-fx-rays {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    mix-blend-mode: screen;
-    transition: opacity 260ms ease-out;
-    will-change: opacity;
-  }
-
-  .viewport-fx-rays[data-rays-active='true'] {
-    opacity: 1;
-  }
-
+  .viewport-fx-rays,
   .viewport-fx-smoke {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 320ms ease-out;
     will-change: opacity;
   }
 
+  .viewport-fx-rays {
+    mix-blend-mode: screen;
+    transition: opacity 260ms ease-out;
+  }
+
+  .viewport-fx-smoke {
+    transition: opacity 320ms ease-out;
+  }
+
+  .viewport-fx-rays[data-rays-active='true'],
   .viewport-fx-smoke[data-smoke-active='true'] {
     opacity: 1;
   }
@@ -77,183 +62,18 @@
     --portal-left-alpha: 0;
     box-shadow:
       0 25px 50px -12px rgba(0, 0, 0, 0.74),
-      /* Tight inverse-square bezel rim glow per edge */
       0 -6px 22px -6px rgb(var(--portal-top-rgb) / calc(0.46 * var(--portal-top-alpha))),
       6px 0 22px -6px rgb(var(--portal-right-rgb) / calc(0.46 * var(--portal-right-alpha))),
       0 6px 20px -8px rgb(var(--portal-bottom-rgb) / calc(0.32 * var(--portal-bottom-alpha))),
       -6px 0 22px -6px rgb(var(--portal-left-rgb) / calc(0.46 * var(--portal-left-alpha))),
-      /* Wider soft room-wall spill per edge */
       0 -16px 52px -12px rgb(var(--portal-top-rgb) / calc(0.28 * var(--portal-top-alpha))),
       16px 0 52px -12px rgb(var(--portal-right-rgb) / calc(0.26 * var(--portal-right-alpha))),
       0 14px 44px -14px rgb(var(--portal-bottom-rgb) / calc(0.18 * var(--portal-bottom-alpha))),
       -16px 0 52px -12px rgb(var(--portal-left-rgb) / calc(0.28 * var(--portal-left-alpha))),
-      /* Inner specular rim catch along the physical screen border */
       inset 0 2px 14px -3px rgb(var(--portal-top-rgb) / calc(0.42 * var(--portal-top-alpha))),
       inset -2px 0 14px -3px rgb(var(--portal-right-rgb) / calc(0.42 * var(--portal-right-alpha))),
       inset 0 -2px 12px -4px rgb(var(--portal-bottom-rgb) / calc(0.28 * var(--portal-bottom-alpha))),
       inset 2px 0 14px -3px rgb(var(--portal-left-rgb) / calc(0.42 * var(--portal-left-alpha)));
-  }
-
-  /* Tunnel vision backdrop (z-10, behind lyrics at z-15): centers on video viewport without dimming text */
-  .viewport-fx-backdrop {
-    --tunnel-level: 0;
-    --tunnel-tightness: 0.5;
-    --tunnel-cx: 35vw;
-    --tunnel-cy: 42vh;
-    --tunnel-rx: 32vw;
-    --tunnel-ry: 32vh;
-    opacity: 0;
-    transition: opacity 380ms ease-out;
-    will-change: opacity;
-  }
-
-  .viewport-fx-backdrop[data-tunnel-active='true'] {
-    opacity: var(--tunnel-level);
-    background: radial-gradient(
-      ellipse var(--tunnel-rx) var(--tunnel-ry) at var(--tunnel-cx) var(--tunnel-cy),
-      transparent 0%,
-      rgba(0, 0, 0, calc(0.18 + var(--tunnel-tightness) * 0.24)) 58%,
-      rgba(0, 0, 0, calc(0.62 + var(--tunnel-tightness) * 0.28)) 100%
-    );
-  }
-
-  /* Video-frame corner iris: narrows directly inside the video bezel, never overlapping lyrics */
-  .viewport-fx-video-iris {
-    --tunnel-level: 0;
-    --tunnel-tightness: 0.5;
-    opacity: 0;
-    transition: opacity 340ms ease-out;
-    will-change: opacity;
-  }
-
-  .viewport-fx-video-iris[data-tunnel-active='true'] {
-    opacity: var(--tunnel-level);
-    background: radial-gradient(
-      ellipse calc(68% - var(--tunnel-tightness) * 18%) calc(68% - var(--tunnel-tightness) * 18%) at 50% 50%,
-      transparent 35%,
-      rgba(0, 0, 0, calc(0.28 + var(--tunnel-tightness) * 0.3)) 76%,
-      rgba(0, 0, 0, calc(0.62 + var(--tunnel-tightness) * 0.28)) 100%
-    );
-    box-shadow: inset 0 0 calc(32px + var(--tunnel-tightness) * 38px) rgba(0, 0, 0, 0.72);
-  }
-
-  /* Augmented kinetic / comic / mask-replace dialogue overlay layer (z-30, breakout-capable) */
-  .viewport-fx-dialogue {
-    overflow: visible;
-    contain: layout style;
-  }
-
-  .viewport-fx-dialogue-mask {
-    --mask-feather: 8px;
-    --mask-color: rgb(9 9 11);
-    position: absolute;
-    border-radius: calc(var(--mask-feather) * 0.85);
-    box-shadow: 0 0 var(--mask-feather) calc(var(--mask-feather) * 0.55) var(--mask-color);
-    will-change: opacity;
-  }
-
-  .viewport-fx-dialogue-card {
-    --dialogue-accent: 252 211 77;
-    --shadow-y: 8px;
-    --shadow-blur: 14px;
-    --shadow-deep-y: 18px;
-    --shadow-deep-blur: 28px;
-    position: absolute;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.22em;
-    text-align: center;
-    line-height: 1.14;
-    transform-origin: center center;
-    transform-style: preserve-3d;
-    will-change: transform, opacity;
-    filter:
-      drop-shadow(0 var(--shadow-y) var(--shadow-blur) rgba(0, 0, 0, 0.72))
-      drop-shadow(0 var(--shadow-deep-y) var(--shadow-deep-blur) rgba(0, 0, 0, 0.48));
-  }
-
-  .viewport-fx-dialogue-speaker {
-    display: inline-block;
-    padding: 0.14em 0.55em;
-    border-radius: 9999px;
-    font-size: 0.48em;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgb(24 24 27);
-    background: rgb(var(--dialogue-accent));
-  }
-
-  .viewport-fx-dialogue-text {
-    display: block;
-    color: rgb(244 244 245);
-    text-wrap: balance;
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='comic'] {
-    padding: 0.42em 0.76em;
-    border-radius: 0.58em;
-    border: 2.5px solid rgb(24 24 27);
-    background: rgb(244 244 245);
-    box-shadow:
-      0 0 0 1.5px rgb(var(--dialogue-accent) / 0.85),
-      0 10px 26px -6px rgba(0, 0, 0, 0.72);
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='comic']::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -0.34em;
-    width: 0.62em;
-    height: 0.62em;
-    background: rgb(244 244 245);
-    border-right: 2.5px solid rgb(24 24 27);
-    border-bottom: 2.5px solid rgb(24 24 27);
-    transform: translateX(-50%) rotate(45deg);
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='comic'] .viewport-fx-dialogue-text {
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: rgb(24 24 27);
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='kinetic'] {
-    padding: 0.32em 0.68em;
-    border-radius: 0.45em;
-    border: 1px solid rgb(var(--dialogue-accent) / 0.42);
-    background: linear-gradient(160deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.84));
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='kinetic'] .viewport-fx-dialogue-text {
-    font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    text-shadow: 0 2px 12px rgb(var(--dialogue-accent) / 0.28);
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='shadowPop'] {
-    padding: 0.2em 0.45em;
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-style='shadowPop'] .viewport-fx-dialogue-text {
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: rgb(250 250 250);
-    text-shadow:
-      0 2px 0 rgba(9, 9, 11, 0.92),
-      0 6px 18px rgba(0, 0, 0, 0.85),
-      0 0 22px rgb(var(--dialogue-accent) / 0.42);
-  }
-
-  .viewport-fx-dialogue-card[data-dialogue-breakout='true'] {
-    z-index: 2;
-    filter:
-      drop-shadow(0 calc(var(--shadow-y) * 1.25) calc(var(--shadow-blur) * 1.2) rgba(0, 0, 0, 0.82))
-      drop-shadow(0 calc(var(--shadow-deep-y) * 1.35) calc(var(--shadow-deep-blur) * 1.3) rgba(0, 0, 0, 0.58));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -264,16 +84,8 @@
       box-shadow: none;
     }
 
-    .viewport-fx-rays[data-rays-active='true'] {
-      opacity: 0.72;
-    }
-
-    .viewport-fx-smoke {
-      filter: blur(10px);
-    }
-
-    .viewport-fx-dialogue {
-      display: none;
-    }
+    .viewport-fx-rays[data-rays-active='true'] { opacity: 0.72; }
+    .viewport-fx-smoke { filter: blur(10px); }
+    .viewport-fx-dialogue { display: none; }
   }
 }

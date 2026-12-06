@@ -326,6 +326,7 @@
           "time": 18.68,
           "endTime": 19.05,
           "energy": 0.28,
+          "emphasis": "muted",
           "group": "g3"
         },
         {
@@ -333,6 +334,7 @@
           "time": 19.05,
           "endTime": 19.25,
           "energy": 0.43,
+          "emphasis": "muted",
           "group": "g3"
         },
         {
@@ -340,6 +342,7 @@
           "time": 19.31,
           "endTime": 19.45,
           "energy": 0.06,
+          "emphasis": "muted",
           "group": "g3"
         },
         {
@@ -347,6 +350,7 @@
           "time": 19.53,
           "endTime": 20.03,
           "energy": 0.08,
+          "emphasis": "muted",
           "group": "g3",
           "linger": 0.9
         },
@@ -1030,7 +1034,7 @@
           "endTime": 50.06,
           "energy": 0.0,
           "group": "g9",
-          "linger": 1.3
+          "linger": 2.0
         },
         {
           "text": ".",
@@ -1088,7 +1092,7 @@
           "time": 53.2,
           "endTime": 53.26,
           "energy": 0.0,
-          "linger": 2.0
+          "linger": 3.2
         },
         {
           "text": ".\"",
@@ -2858,7 +2862,7 @@
           "time": 129.7,
           "endTime": 130.02,
           "energy": 0.0,
-          "linger": 1.2
+          "linger": 2.4
         },
         {
           "text": ".",
@@ -3804,7 +3808,7 @@
           "energy": 0.73,
           "emphasis": "strong",
           "group": "g34",
-          "linger": 1.5
+          "linger": 2.2
         },
         {
           "text": ".",

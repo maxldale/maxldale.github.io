@@ -1,33 +1,13 @@
-import type { ViewportFxQualityState } from './syncViewportFx';
+import { mountTierControls, type DevHudFxQualityHandle } from './devHudTier';
 import type { PlayerElements, YTPlayer } from './types';
-import type { TheaterTierName, TheaterTierOverride } from './viewportFx/theaterTypes';
 
-export interface DevHudFxQualityHandle {
-  getQualityState: () => ViewportFxQualityState;
-  cycleTierOverride: () => TheaterTierOverride;
-  onQualityChange: (listener: () => void) => () => void;
-}
+export type { DevHudFxQualityHandle };
 
 export interface DevHudController {
   syncTime: (seconds: number) => void;
   toggleHud: () => void;
   destroy: () => void;
 }
-
-const TIER_SHORT_LABELS: Record<TheaterTierName, string> = {
-  lite: 'Lite',
-  standard: 'Std',
-  high: 'High',
-  ultra: 'Ultra',
-};
-
-const OVERRIDE_LABELS: Record<TheaterTierOverride, string> = {
-  auto: 'Auto',
-  lite: 'Lite',
-  standard: 'Std',
-  high: 'High',
-  ultra: 'Ultra',
-};
 
 export function createDevHudController(
   els: PlayerElements,
@@ -52,18 +32,8 @@ export function createDevHudController(
     if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${lastExactTimeStr}s`;
   };
 
-  let tierStatusEl: HTMLSpanElement | null = null;
-  let tierCycleBtn: HTMLButtonElement | null = null;
-
-  const renderTierState = () => {
-    if (!fxQuality || !tierStatusEl || !tierCycleBtn) return;
-    const { tier, effectiveQuality, override } = fxQuality.getQualityState();
-    const tierLabel = TIER_SHORT_LABELS[tier];
-    const effLabel = TIER_SHORT_LABELS[effectiveQuality];
-    tierStatusEl.textContent =
-      tier === effectiveQuality ? `FX: ${effLabel}` : `FX: ${tierLabel}→${effLabel}`;
-    tierCycleBtn.textContent = `Tier: ${OVERRIDE_LABELS[override]}`;
-  };
+  const tierControls = import.meta.env.DEV ? mountTierControls(timecodeHud, fxQuality) : null;
+  if (tierControls) cleanups.push(tierControls.destroy);
 
   const toggleHud = () => {
     if (!import.meta.env.DEV || !timecodeHud) return;
@@ -76,7 +46,7 @@ export function createDevHudController(
       lastExactTimeStr = now.toFixed(2);
       exactTimeEl.textContent = `${lastExactTimeStr}s`;
     }
-    if (hudVisible) renderTierState();
+    if (hudVisible) tierControls?.render();
     onLayoutChanged();
   };
 
@@ -97,42 +67,10 @@ export function createDevHudController(
         const pinText = `@${now}`;
         await navigator.clipboard?.writeText(pinText);
         copyTimeBtn.textContent = `Copied ${pinText}`;
-        window.setTimeout(() => {
-          copyTimeBtn.textContent = 'Copy @time';
-        }, 1200);
+        window.setTimeout(() => { copyTimeBtn.textContent = 'Copy @time'; }, 1200);
       };
       copyTimeBtn.addEventListener('click', onCopyClick);
       cleanups.push(() => copyTimeBtn.removeEventListener('click', onCopyClick));
-    }
-
-    if (timecodeHud && fxQuality) {
-      const tierWrap = document.createElement('div');
-      tierWrap.className = 'flex items-center gap-1.5';
-
-      tierStatusEl = document.createElement('span');
-      tierStatusEl.className = 'text-zinc-400';
-
-      tierCycleBtn = document.createElement('button');
-      tierCycleBtn.type = 'button';
-      tierCycleBtn.className =
-        'rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700';
-      tierCycleBtn.title = 'Cycle theater FX quality tier (Auto / Lite / Std / High / Ultra)';
-
-      const onCycleClick = () => {
-        fxQuality.cycleTierOverride();
-        renderTierState();
-      };
-      tierCycleBtn.addEventListener('click', onCycleClick);
-      tierWrap.append(tierStatusEl, tierCycleBtn);
-      timecodeHud.appendChild(tierWrap);
-
-      const unsubscribe = fxQuality.onQualityChange(renderTierState);
-      renderTierState();
-      cleanups.push(() => {
-        unsubscribe();
-        tierCycleBtn?.removeEventListener('click', onCycleClick);
-        tierWrap.remove();
-      });
     }
   }
 

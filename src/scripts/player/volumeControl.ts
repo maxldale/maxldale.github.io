@@ -1,3 +1,4 @@
+import { clamp01 } from './audioMath';
 import type { PlayerElements, YTPlayer } from './types';
 
 export interface VolumeController {
@@ -6,6 +7,8 @@ export interface VolumeController {
   setFadeGain: (gain: number) => void;
   destroy: () => void;
 }
+
+const clampPercent = (value: number): number => Math.round(clamp01(value / 100) * 100);
 
 export function createVolumeController(
   els: PlayerElements,
@@ -25,84 +28,65 @@ export function createVolumeController(
     }
     iconVolOn?.classList.toggle('hidden', effectivelyMuted);
     iconVolMuted?.classList.toggle('hidden', !effectivelyMuted);
-    if (volumeSlider) {
-      volumeSlider.value = String(effectivelyMuted ? 0 : Math.round(volume));
-    }
+    if (volumeSlider) volumeSlider.value = String(effectivelyMuted ? 0 : Math.round(volume));
   };
 
   const applyEffectiveVolume = () => {
     const player = getPlayer();
     if (!player) return;
-    if (userMuted || userVolume <= 0) {
-      player.mute?.();
-      return;
-    }
+    if (userMuted || userVolume <= 0) { player.mute?.(); return; }
     player.unMute?.();
-    player.setVolume?.(Math.round(Math.max(0, Math.min(100, userVolume * fadeGain))));
+    player.setVolume?.(clampPercent(userVolume * fadeGain));
+  };
+
+  const commitUserVolume = (volume: number, muted: boolean) => {
+    userVolume = volume;
+    userMuted = muted;
+    if (!muted && volume > 0) lastNonZeroVolume = volume;
+    applyEffectiveVolume();
+    setVolumeUI(volume, muted);
   };
 
   const syncVolume = () => {
     const player = getPlayer();
     if (!player) return;
-    const vol = player.getVolume?.() ?? 100;
-    const muted = player.isMuted?.() ?? false;
     if (fadeGain >= 0.99) {
-      userVolume = vol;
-      userMuted = muted;
-      if (vol > 0) lastNonZeroVolume = vol;
+      userVolume = player.getVolume?.() ?? 100;
+      userMuted = player.isMuted?.() ?? false;
+      if (userVolume > 0) lastNonZeroVolume = userVolume;
     }
     setVolumeUI(userVolume, userMuted);
   };
 
   const toggleMute = () => {
-    const player = getPlayer();
-    if (!player) return;
-    const currentlyMuted = userMuted || userVolume <= 0;
-    if (currentlyMuted) {
-      const restored = lastNonZeroVolume > 0 ? lastNonZeroVolume : 100;
-      userVolume = restored;
-      userMuted = false;
-      applyEffectiveVolume();
-      setVolumeUI(restored, false);
+    if (!getPlayer()) return;
+    if (userMuted || userVolume <= 0) {
+      commitUserVolume(lastNonZeroVolume > 0 ? lastNonZeroVolume : 100, false);
     } else {
       if (userVolume > 0) lastNonZeroVolume = userVolume;
-      userMuted = true;
-      player.mute?.();
-      setVolumeUI(userVolume, true);
+      commitUserVolume(userVolume, true);
     }
   };
 
   const setFadeGain = (gain: number) => {
-    fadeGain = Math.max(0, Math.min(1, gain));
-    if (!userMuted && userVolume > 0) {
-      getPlayer()?.setVolume?.(Math.round(Math.max(0, Math.min(100, userVolume * fadeGain))));
-    }
+    fadeGain = clamp01(gain);
+    if (!userMuted && userVolume > 0) getPlayer()?.setVolume?.(clampPercent(userVolume * fadeGain));
   };
 
   const onSliderInput = () => {
-    const player = getPlayer();
-    const vol = Math.max(0, Math.min(100, Number(volumeSlider?.value ?? 100)));
-    userVolume = vol;
-    if (vol > 0) {
-      lastNonZeroVolume = vol;
-      userMuted = false;
-      applyEffectiveVolume();
-      setVolumeUI(vol, false);
-    } else {
-      userMuted = true;
-      player?.setVolume?.(0);
-      player?.mute?.();
-      setVolumeUI(0, true);
-    }
+    const vol = clampPercent(Number(volumeSlider?.value ?? 100));
+    if (vol <= 0) getPlayer()?.setVolume?.(0);
+    commitUserVolume(vol, vol <= 0);
   };
 
   muteBtn?.addEventListener('click', toggleMute);
   volumeSlider?.addEventListener('input', onSliderInput);
 
-  const destroy = () => {
-    muteBtn?.removeEventListener('click', toggleMute);
-    volumeSlider?.removeEventListener('input', onSliderInput);
+  return {
+    syncVolume, toggleMute, setFadeGain,
+    destroy: () => {
+      muteBtn?.removeEventListener('click', toggleMute);
+      volumeSlider?.removeEventListener('input', onSliderInput);
+    },
   };
-
-  return { syncVolume, toggleMute, setFadeGain, destroy };
 }

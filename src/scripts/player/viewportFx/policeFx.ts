@@ -1,4 +1,4 @@
-import { clamp01 } from '../audioMath';
+import { clamp01 } from './math';
 import type { IndexedLine } from '../syncTypes';
 import type { ViewportFxFrame, ViewportFxLayer, ViewportFxTargets } from './types';
 

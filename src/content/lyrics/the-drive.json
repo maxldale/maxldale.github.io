@@ -2900,6 +2900,7 @@
     },
     {
       "speaker": "Passenger",
+      "viewportFx": "itsThePolice",
       "time": 154.96,
       "endTime": 157.51,
       "text": "\"Tell me why the fuck you got this, fella I'm lost.\"",
@@ -3189,61 +3190,71 @@
           "spaceBefore": false,
           "time": 162.82,
           "endTime": 163.3,
-          "energy": 0.16
+          "energy": 0.16,
+          "emphasis": "muted"
         },
         {
           "text": "or",
           "time": 163.31,
           "endTime": 163.47,
-          "energy": 0.3
+          "energy": 0.3,
+          "emphasis": "muted"
         },
         {
           "text": "right",
           "time": 163.49,
           "endTime": 163.81,
-          "energy": 0.32
+          "energy": 0.32,
+          "emphasis": "muted"
         },
         {
           "text": "boys",
           "time": 163.81,
           "endTime": 164.11,
-          "energy": 0.35
+          "energy": 0.35,
+          "emphasis": "muted"
         },
         {
           "text": "please",
           "time": 164.12,
           "endTime": 164.39,
-          "energy": 0.05
+          "energy": 0.05,
+          "emphasis": "muted"
         },
         {
           "text": "tell",
           "time": 164.46,
           "endTime": 164.67,
-          "energy": 0.26
+          "energy": 0.26,
+          "emphasis": "muted"
         },
         {
           "text": "me",
           "time": 164.67,
           "endTime": 164.8,
-          "energy": 0.2
+          "energy": 0.2,
+          "emphasis": "muted"
         },
         {
           "text": "what",
           "time": 164.8,
           "endTime": 164.96,
-          "energy": 0.3
+          "energy": 0.3,
+          "emphasis": "muted"
         },
         {
           "text": "you",
           "time": 164.96,
           "endTime": 165.05,
-          "energy": 0.36
+          "energy": 0.36,
+          "emphasis": "muted"
         },
         {
           "text": "reckon",
           "time": 165.12,
           "endTime": 165.48,
-          "energy": 0.06
+          "energy": 0.06,
+          "emphasis": "muted"
         },
         {
           "text": ".\"",

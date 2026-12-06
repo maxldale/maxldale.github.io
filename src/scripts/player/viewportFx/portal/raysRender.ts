@@ -18,7 +18,7 @@ export function drawEdgeTyndallRays(
   tyndallVisibility: number,
   reducedMotion: boolean,
 ): void {
-  if (!raySheet?.complete || !scratchCanvas || !scratchCtx) return;
+  if (!raySheet?.ready || !scratchCanvas || !scratchCtx) return;
   if (edgeLight.intensity <= 0.01 || tyndallVisibility <= 0.01) return;
 
   const scratchSize = scratchCanvas.width;

@@ -5,6 +5,7 @@ import LyricsFlow from './player/LyricsFlow.astro';
 import PlayerTransport from './player/PlayerTransport.astro';
 import SyncStatusBar from './player/SyncStatusBar.astro';
 import VideoViewport from './player/VideoViewport.astro';
+import ViewportFxLayers from './player/ViewportFxLayers.astro';
 
 interface Props {
   youtubeId: string;
@@ -21,17 +22,8 @@ interface Props {
 }
 
 const {
-  youtubeId,
-  title,
-  artist,
-  year,
-  lyrics,
-  audio,
-  theaterManifestUrl,
-  repeatable = false,
-  loopStart,
-  loopEnd,
-  loopFadeSec,
+  youtubeId, title, artist, year, lyrics, audio, theaterManifestUrl,
+  repeatable = false, loopStart, loopEnd, loopFadeSec,
 } = Astro.props;
 const hasTimestamps = hasLyricsTimestamps(lyrics);
 const serializedAudio = audio ? JSON.stringify(audio) : null;
@@ -81,32 +73,7 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
     <slot name="above-lyrics" />
     <LyricsFlow title={title} artist={artist} lyrics={lyrics} />
   </div>
-  <div
-    data-viewport-fx-backdrop
-    class="viewport-fx-backdrop pointer-events-none fixed inset-0 z-10"
-    aria-hidden="true"
-  ></div>
-  <div
-    data-viewport-fx-dialogue
-    class="viewport-fx-dialogue pointer-events-none fixed inset-0 z-30"
-    aria-hidden="true"
-  ></div>
-  <div
-    data-viewport-fx-overlay
-    class="viewport-fx-overlay pointer-events-none fixed inset-0 z-40"
-    aria-hidden="true"
-  >
-    <canvas
-      data-viewport-fx-rays
-      class="viewport-fx-rays"
-      aria-hidden="true"
-    ></canvas>
-    <canvas
-      data-viewport-fx-smoke
-      class="viewport-fx-smoke"
-      aria-hidden="true"
-    ></canvas>
-  </div>
+  <ViewportFxLayers />
 </div>
 
 <script>

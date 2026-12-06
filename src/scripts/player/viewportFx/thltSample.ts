@@ -1,38 +1,17 @@
 import { clamp01 } from './math';
-import type { PortalEdgeLight, PortalEdgeLightMap, PortalEdgeName, RgbTriplet } from './portalLightingFx';
+import type { PortalEdgeLight, PortalEdgeLightMap, PortalEdgeName } from './portal/types';
 import type { TheaterEdgeStopMap, TheaterLegibilityGuard, ThltBinaryTrack } from './theaterTypes';
-import { boostChromaInto, resolveCutAlpha, sampleLampRangeInto } from './thltLamp';
+import {
+  boostChromaInto,
+  createThltSampleScratch,
+  resolveCutAlpha,
+  sampleLampRangeInto,
+  type ThltSampleScratch,
+} from './thltLamp';
+
+export { createThltSampleScratch, type ThltSampleScratch } from './thltLamp';
 
 const EDGES: readonly PortalEdgeName[] = ['top', 'right', 'bottom', 'left'];
-
-export interface ThltSampleScratch {
-  edges: Record<PortalEdgeName, PortalEdgeLight>;
-  rgbEndPool: Record<PortalEdgeName, RgbTriplet>;
-  result: Partial<PortalEdgeLightMap>;
-  lampA: [number, number, number];
-  lampB: [number, number, number];
-}
-
-export function createThltSampleScratch(): ThltSampleScratch {
-  return {
-    edges: {
-      top: { rgb: [255, 255, 255], intensity: 0, reachScale: 0.92 },
-      right: { rgb: [255, 255, 255], intensity: 0, reachScale: 0.92 },
-      bottom: { rgb: [255, 255, 255], intensity: 0, reachScale: 0.92 },
-      left: { rgb: [255, 255, 255], intensity: 0, reachScale: 0.92 },
-    },
-    rgbEndPool: {
-      top: [255, 255, 255],
-      right: [255, 255, 255],
-      bottom: [255, 255, 255],
-      left: [255, 255, 255],
-    },
-    result: {},
-    lampA: [0, 0, 0],
-    lampB: [0, 0, 0],
-  };
-}
-
 const DEFAULT_SCRATCH = createThltSampleScratch();
 
 function buildEdgeLightInto(
@@ -99,21 +78,10 @@ export function sampleThltEdgeLights(
   for (const edge of EDGES) {
     const cap = edge === cappedEdge ? guard.rightEdgeSpillCap : 0.78;
     const sampled = buildEdgeLightInto(
-      scratch,
-      edge,
-      track.data,
-      o0,
-      o1,
-      alpha,
-      edgeMapping[edge]?.indices ?? [],
-      cap,
+      scratch, edge, track.data, o0, o1, alpha, edgeMapping[edge]?.indices ?? [], cap,
     );
-    if (sampled) {
-      result[edge] = sampled;
-      anyLit = true;
-    } else {
-      result[edge] = undefined;
-    }
+    result[edge] = sampled ?? undefined;
+    if (sampled) anyLit = true;
   }
   return anyLit ? result : null;
 }
