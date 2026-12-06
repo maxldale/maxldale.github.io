@@ -61,7 +61,8 @@ export interface StanzaPair {
 
 export type LyricEmphasis = 'strong' | 'muted';
 export type LyricCueFx = 'recoil' | 'swell';
-export type ViewportFx = 'itsThePolice';
+export const VIEWPORT_FX_NAMES = ['itsThePolice', 'smoke', 'gunSmoke', 'tunnelVision'] as const;
+export type ViewportFx = (typeof VIEWPORT_FX_NAMES)[number];
 
 export interface LyricWord {
   time?: number;
@@ -82,7 +83,7 @@ export interface LyricLine {
   speaker?: string;
   overlap?: boolean;
   note?: string;
-  viewportFx?: ViewportFx;
+  viewportFx?: ViewportFx | ViewportFx[];
   time: number;
   endTime?: number;
   text?: string;

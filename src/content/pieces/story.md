@@ -15,4 +15,5 @@ youtubeId: XSAGLJckRWM
 videoUrl: https://www.youtube.com/watch?v=XSAGLJckRWM
 contentWarning: "Contains graphic depictions of an armed gas station robbery and gun violence."
 lyricsRef: story
+theaterBundle: v1
 ---

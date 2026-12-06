@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SyncedLyricsPlayer from '../SyncedLyricsPlayer.astro';
-import PieceHeader from './PieceHeader.astro';
+import VideoPrimerAside from './VideoPrimerAside.astro';
 import type { LyricLine, LyricsAudioProfile, PieceMeta } from '../../types';
-import { extractYouTubeId } from '../../utils';
+import { extractYouTubeId, formatIsoDate, formatPieceDate } from '../../utils';
 
 interface Props extends PieceMeta {
   videoUrl?: string;
   youtubeId?: string;
   artist?: string;
+  year?: string;
   contentWarning?: string;
   lyrics?: LyricLine[];
   audio?: LyricsAudioProfile;
+  theaterManifestUrl?: string;
   hasBody?: boolean;
 }
 
@@ -19,66 +21,73 @@ const {
   videoUrl,
   youtubeId,
   artist,
+  year,
   contentWarning,
   lyrics = [],
   audio,
+  theaterManifestUrl,
   hasBody = Astro.slots.has('default'),
   ...meta
 } = Astro.props;
 
 const resolvedYoutubeId = youtubeId ?? extractYouTubeId(videoUrl);
 const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
+const tags = meta.tags ?? [];
+const isoDate = formatIsoDate(meta.date);
+const displayDate = formatPieceDate(meta.date, meta.month);
+const backHref = meta.backHref ?? '/pieces/';
+const backLabel = meta.backLabel ?? 'Pieces';
 ---
 
 <BaseLayout
   title={pageTitle}
   showSectionLink={true}
-  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-10 pb-16 sm:px-10 sm:pt-16"
+  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-5 pb-16 sm:px-10 sm:pt-7"
 >
   <article>
-    <PieceHeader
-      format="video"
-      centered={true}
-      headerClass="mx-auto max-w-5xl border-b border-zinc-700 pb-8"
-      titleClass="mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl"
-      descriptionClass="mx-auto mt-4 text-base text-zinc-300 sm:text-lg lg:whitespace-nowrap"
-      {...meta}
-    >
-      {artist && (
-        <span slot="title-extra" class="mt-1 block text-xl font-normal text-zinc-400 sm:text-2xl">
-          {artist}
-        </span>
-      )}
-      {contentWarning && (
-        <div
-          role="note"
-          class="mx-auto mt-5 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs leading-relaxed text-amber-200/90"
-        >
-          <strong class="font-semibold text-amber-300">Content Warning:</strong> {contentWarning}
-        </div>
-      )}
-    </PieceHeader>
+    <nav aria-label="Breadcrumb" class="mb-4">
+      <a
+        href={backHref}
+        class="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition hover:text-zinc-200"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{backLabel}</span>
+      </a>
+    </nav>
 
     {resolvedYoutubeId ? (
-      <div class="mt-10">
-        <SyncedLyricsPlayer
-          youtubeId={resolvedYoutubeId}
-          title={meta.title}
-          artist={artist ?? ''}
-          lyrics={lyrics}
-          audio={audio}
-        />
-      </div>
+      <SyncedLyricsPlayer
+        youtubeId={resolvedYoutubeId}
+        title={meta.title}
+        artist={artist ?? ''}
+        year={year}
+        lyrics={lyrics}
+        audio={audio}
+        theaterManifestUrl={theaterManifestUrl}
+      >
+        <VideoPrimerAside
+          slot="above-lyrics"
+          tags={tags}
+          description={meta.description}
+          hasBody={hasBody}
+          contentWarning={contentWarning}
+          artist={artist}
+          year={year}
+          videoUrl={videoUrl}
+          isoDate={isoDate}
+          displayDate={displayDate}
+        >
+          <slot />
+        </VideoPrimerAside>
+      </SyncedLyricsPlayer>
     ) : videoUrl ? (
-      <div class="mt-10 max-w-4xl overflow-hidden rounded-xl border border-zinc-800 bg-black">
-        <video src={videoUrl} controls class="aspect-video w-full" />
+      <div class="max-w-4xl">
+        <div class="overflow-hidden rounded-xl border border-zinc-800 bg-black">
+          <video src={videoUrl} controls class="aspect-video w-full" />
+        </div>
+        <h1 class="mt-4 font-serif text-2xl font-semibold text-zinc-100">{meta.title}</h1>
+        {meta.description && <p class="mt-2 font-serif text-base text-zinc-300">{meta.description}</p>}
       </div>
     ) : null}
-
-    {hasBody && (
-      <div class="essay-body mt-10 max-w-3xl font-serif text-lg leading-relaxed text-zinc-200 sm:text-xl">
-        <slot />
-      </div>
-    )}
   </article>
 </BaseLayout>

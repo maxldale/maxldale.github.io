@@ -385,6 +385,7 @@
       ]
     },
     {
+      "viewportFx": "smoke",
       "time": 43.76,
       "endTime": 49.44,
       "text": "Eric's in the backseat rolling a spliff. If we get pulled over then we're all getting nicked, but—",
@@ -1095,6 +1096,7 @@
       ]
     },
     {
+      "viewportFx": "smoke",
       "time": 76.39,
       "endTime": 81.83,
       "text": "Didn't have a motive 'til these girls just text us. Now we're backing shots and sparking cigarettes up.",
@@ -1340,6 +1342,7 @@
       ]
     },
     {
+      "viewportFx": "smoke",
       "time": 87.31,
       "endTime": 93.06,
       "text": "Whoever's got the aux better pass it to me, in a car full of smoke and we just seen the police, but—",
@@ -1644,6 +1647,7 @@
       ]
     },
     {
+      "viewportFx": "smoke",
       "time": 98.26,
       "endTime": 102.59,
       "text": "Crying inside but we're all gonna laugh 'cos none of us will ever learn.",
@@ -1977,6 +1981,7 @@
     },
     {
       "section": "Refrain",
+      "viewportFx": "itsThePolice",
       "time": 115.75,
       "endTime": 125.85,
       "text": "Oh well, oh well. Just another story to tell. Just another story to tell when the morning comes.",
@@ -2364,6 +2369,7 @@
     },
     {
       "speaker": "Passenger",
+      "viewportFx": "itsThePolice",
       "time": 138.84,
       "endTime": 141.6,
       "text": "\"Slow the fuck down bruv, you're doing 90 in a 50.\"",
@@ -3081,6 +3087,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 160.21,
       "endTime": 162.8,
       "text": "I'm staring at a lot of narcotics and a weapon.",
@@ -3568,6 +3575,7 @@
     },
     {
       "speaker": "Driver",
+      "viewportFx": "itsThePolice",
       "time": 174.4,
       "endTime": 179.36,
       "text": "\"How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man.\"",
@@ -4436,6 +4444,7 @@
     },
     {
       "section": "Outro",
+      "viewportFx": "smoke",
       "time": 203.06,
       "endTime": 212.97,
       "text": "Oh well, oh well. Just another story to tell. Just another story to tell when the morning comes.",

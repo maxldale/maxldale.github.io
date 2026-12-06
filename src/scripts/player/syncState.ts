@@ -1,45 +1,30 @@
+import { resolveActiveLines, syncLinePhases } from './syncActiveLines';
 import { clearLineCueFx, updateCueFxWord } from './syncCueFx';
 import { deactivateLine, syncLineBeatPulse } from './syncDom';
 import { updateGroupVisuals, updateWordVisuals } from './syncEnvelope';
 import { indexLyrics } from './syncIndex';
-import { getGroupTailSec } from './syncTiming';
 import type { SyncHighlighter } from './syncTypes';
-import { createViewportFxController } from './syncViewportFx';
+import { createViewportFxController, type ViewportFxTargets } from './syncViewportFx';
 
 export type { SyncHighlighter } from './syncTypes';
 
 export function createSyncHighlighter(
   lineEls: HTMLElement[],
   wordEls: HTMLElement[],
-  viewportFxOverlay: HTMLElement | null = null,
+  viewportFxTargets: ViewportFxTargets = {
+    backdropEl: null,
+    overlayEl: null,
+    videoContainer: null,
+    videoIrisEl: null,
+  },
 ): SyncHighlighter {
   const { lines, globalGroups } = indexLyrics(lineEls, wordEls);
-  const viewportFx = createViewportFxController(viewportFxOverlay);
+  const viewportFx = createViewportFxController(viewportFxTargets, lines);
   let primaryLineIdx = -1;
   const activeLines = new Set<number>();
 
   const update = (currentTime: number, beatPulse = 0) => {
-    const nextLines = new Set<number>();
-    let latestStartedIdx = -1;
-    let latestNonAccentStartedIdx = -1;
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      if (currentTime >= line.start) {
-        latestStartedIdx = i;
-        if (!line.isAccent) latestNonAccentStartedIdx = i;
-        const liveUntil = line.releaseEnd ?? line.end;
-        if (liveUntil !== undefined && currentTime < liveUntil) nextLines.add(i);
-      }
-      for (const grp of line.groupEls) {
-        const gw = globalGroups.get(grp.groupId);
-        if (gw && currentTime >= gw.start && currentTime < gw.end + getGroupTailSec(gw)) {
-          nextLines.add(i);
-        }
-      }
-    }
-
-    if (nextLines.size === 0 && latestStartedIdx >= 0) nextLines.add(latestStartedIdx);
+    const { nextLines, primaryIdx } = resolveActiveLines(lines, globalGroups, currentTime);
 
     for (const prevIdx of activeLines) {
       if (!nextLines.has(prevIdx)) {
@@ -63,19 +48,9 @@ export function createSyncHighlighter(
       }
     }
 
-    const nextPrimaryIdx =
-      latestNonAccentStartedIdx >= 0 ? latestNonAccentStartedIdx : nextLines.size > 0 ? Math.max(...nextLines) : -1;
-    const lineChanged = nextPrimaryIdx !== primaryLineIdx;
-    primaryLineIdx = nextPrimaryIdx;
-
-    for (const line of lines) {
-      const nextPhase = line.end !== undefined && currentTime >= line.end ? 'solidified' : '';
-      if (line.lastPhase !== nextPhase) {
-        if (nextPhase) line.el.dataset.phase = nextPhase;
-        else line.el.removeAttribute('data-phase');
-        line.lastPhase = nextPhase;
-      }
-    }
+    const lineChanged = primaryIdx !== primaryLineIdx;
+    primaryLineIdx = primaryIdx;
+    syncLinePhases(lines, currentTime);
 
     const pulseStr = beatPulse > 0.005 ? beatPulse.toFixed(2) : '';
     for (const lineIdx of nextLines) {

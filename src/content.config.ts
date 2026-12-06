@@ -1,6 +1,9 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { VIEWPORT_FX_NAMES } from './types';
+
+const viewportFxSchema = z.enum(VIEWPORT_FX_NAMES);
 
 const stanzaPairSchema = z.object({
   original: z.array(z.string()),
@@ -26,7 +29,7 @@ const lyricLineSchema = z.object({
   speaker: z.string().optional(),
   overlap: z.boolean().optional(),
   note: z.string().optional(),
-  viewportFx: z.enum(['itsThePolice']).optional(),
+  viewportFx: z.union([viewportFxSchema, z.array(viewportFxSchema)]).optional(),
   time: z.number(),
   endTime: z.number().optional(),
   text: z.string().optional(),
@@ -76,6 +79,7 @@ const pieces = defineCollection({
     contentWarning: z.string().optional(),
     lyricsRef: reference('lyrics').optional(),
     lyrics: z.array(lyricLineSchema).optional(),
+    theaterBundle: z.string().optional(),
   }),
 });
 

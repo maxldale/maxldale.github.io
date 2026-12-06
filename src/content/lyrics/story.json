@@ -5601,6 +5601,7 @@
       ]
     },
     {
+      "viewportFx": "gunSmoke",
       "time": 184.1,
       "endTime": 185.0,
       "text": "[Shot, shot]",
@@ -5620,6 +5621,7 @@
     },
     {
       "section": "Part 5: The Reveal",
+      "viewportFx": "tunnelVision",
       "time": 185.0,
       "endTime": 186.07,
       "text": "Can't see out my eyes.",
@@ -5670,6 +5672,7 @@
       ]
     },
     {
+      "viewportFx": "gunSmoke",
       "time": 186.1,
       "endTime": 187.0,
       "text": "[Shot]",
@@ -6703,6 +6706,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 213.39,
       "endTime": 215.91,
       "text": "Staring in my eyes, I know he knows I know, embarrassed, he—",
@@ -6810,6 +6814,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 216.01,
       "endTime": 217.09,
       "text": "Stands above me and says,",
@@ -6853,6 +6858,7 @@
     },
     {
       "speaker": "Accomplice",
+      "viewportFx": "tunnelVision",
       "time": 217.09,
       "endTime": 219.03,
       "text": "\"Sorry, Erin, but I don't have a choice.\"",
@@ -6938,6 +6944,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 219.03,
       "endTime": 220.91,
       "text": "He holds the barrel up to my head, I scream,",
@@ -7017,6 +7024,7 @@
     },
     {
       "speaker": "Erin",
+      "viewportFx": "tunnelVision",
       "time": 220.91,
       "endTime": 221.91,
       "text": "\"You can't be serious!\"",
@@ -7065,6 +7073,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 221.91,
       "endTime": 222.89,
       "text": "He shakes his head and says,",
@@ -7114,6 +7123,7 @@
     },
     {
       "speaker": "Accomplice",
+      "viewportFx": "tunnelVision",
       "time": 222.93,
       "endTime": 223.37,
       "text": "\"I'm sorry,\"",
@@ -7147,6 +7157,7 @@
       ]
     },
     {
+      "viewportFx": "tunnelVision",
       "time": 223.39,
       "endTime": 223.95,
       "text": "then the gun—",
@@ -7181,6 +7192,7 @@
       ]
     },
     {
+      "viewportFx": "gunSmoke",
       "time": 224.1,
       "endTime": 236.9,
       "text": "[Gunshot]",
@@ -7195,6 +7207,7 @@
       ]
     },
     {
+      "viewportFx": "gunSmoke",
       "time": 237.0,
       "endTime": 244.5,
       "text": "[Muffled shots]",

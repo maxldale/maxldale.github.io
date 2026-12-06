@@ -10,11 +10,13 @@ interface Props {
   youtubeId: string;
   title: string;
   artist: string;
+  year?: string;
   lyrics: LyricLine[];
   audio?: LyricsAudioProfile;
+  theaterManifestUrl?: string;
 }
 
-const { youtubeId, title, artist, lyrics, audio } = Astro.props;
+const { youtubeId, title, artist, year, lyrics, audio, theaterManifestUrl } = Astro.props;
 const hasTimestamps = hasLyricsTimestamps(lyrics);
 const serializedAudio = audio ? JSON.stringify(audio) : null;
 ---
@@ -24,6 +26,7 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   data-synced-player
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
+  data-theater-manifest={theaterManifestUrl}
 >
   {serializedAudio && (
     <script
@@ -40,17 +43,43 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
       style="top: 16px;"
     >
       <VideoViewport youtubeId={youtubeId} title={title} artist={artist} />
-      <PlayerTransport />
-      <SyncStatusBar hasTimestamps={hasTimestamps} />
+      <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
+        <SyncStatusBar
+          title={title}
+          artist={artist}
+          year={year}
+          hasTimestamps={hasTimestamps}
+        />
+        <PlayerTransport />
+      </div>
     </div>
   </div>
 
-  <LyricsFlow title={title} artist={artist} lyrics={lyrics} />
+  <div class="relative z-[15] lg:col-span-5">
+    <slot name="above-lyrics" />
+    <LyricsFlow title={title} artist={artist} lyrics={lyrics} />
+  </div>
+  <div
+    data-viewport-fx-backdrop
+    class="viewport-fx-backdrop pointer-events-none fixed inset-0 z-10"
+    aria-hidden="true"
+  ></div>
   <div
     data-viewport-fx-overlay
     class="viewport-fx-overlay pointer-events-none fixed inset-0 z-40"
     aria-hidden="true"
-  ></div>
+  >
+    <canvas
+      data-viewport-fx-rays
+      class="viewport-fx-rays"
+      aria-hidden="true"
+    ></canvas>
+    <canvas
+      data-viewport-fx-smoke
+      class="viewport-fx-smoke"
+      aria-hidden="true"
+    ></canvas>
+  </div>
 </div>
 
 <script>

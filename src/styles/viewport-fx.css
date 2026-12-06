@@ -1,15 +1,22 @@
 @layer components {
-  /* Whole-viewport "itsThePolice" peripheral glow: atmospheric red/blue edge sweep */
+  /* Whole-viewport atmospheric FX layer: police edge sweep (::before) + procedural smoke canvas */
   .viewport-fx-overlay {
     --its-the-police-level: 0;
     --its-the-police-red: 0;
     --its-the-police-blue: 0;
+    overflow: hidden;
+  }
+
+  .viewport-fx-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     opacity: 0;
     transition: opacity 420ms ease-out;
     will-change: opacity;
   }
 
-  .viewport-fx-overlay[data-viewport-fx='itsThePolice'] {
+  .viewport-fx-overlay[data-viewport-fx='itsThePolice']::before {
     opacity: var(--its-the-police-level);
     background:
       radial-gradient(
@@ -29,12 +36,121 @@
       inset -18px 0 64px -22px rgba(59, 130, 246, calc(0.34 * var(--its-the-police-blue)));
   }
 
+  .viewport-fx-rays {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity 260ms ease-out;
+    will-change: opacity;
+  }
+
+  .viewport-fx-rays[data-rays-active='true'] {
+    opacity: 1;
+  }
+
+  .viewport-fx-smoke {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 320ms ease-out;
+    will-change: opacity;
+  }
+
+  .viewport-fx-smoke[data-smoke-active='true'] {
+    opacity: 1;
+  }
+
+  /* Physically-feathered per-edge bezel reflections & room spill around the video screen */
+  [data-video-container][data-portal-lit='true'] {
+    --portal-top-rgb: 255 255 255;
+    --portal-top-alpha: 0;
+    --portal-right-rgb: 255 255 255;
+    --portal-right-alpha: 0;
+    --portal-bottom-rgb: 255 255 255;
+    --portal-bottom-alpha: 0;
+    --portal-left-rgb: 255 255 255;
+    --portal-left-alpha: 0;
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.74),
+      /* Tight inverse-square bezel rim glow per edge */
+      0 -6px 22px -6px rgb(var(--portal-top-rgb) / calc(0.46 * var(--portal-top-alpha))),
+      6px 0 22px -6px rgb(var(--portal-right-rgb) / calc(0.46 * var(--portal-right-alpha))),
+      0 6px 20px -8px rgb(var(--portal-bottom-rgb) / calc(0.32 * var(--portal-bottom-alpha))),
+      -6px 0 22px -6px rgb(var(--portal-left-rgb) / calc(0.46 * var(--portal-left-alpha))),
+      /* Wider soft room-wall spill per edge */
+      0 -16px 52px -12px rgb(var(--portal-top-rgb) / calc(0.28 * var(--portal-top-alpha))),
+      16px 0 52px -12px rgb(var(--portal-right-rgb) / calc(0.26 * var(--portal-right-alpha))),
+      0 14px 44px -14px rgb(var(--portal-bottom-rgb) / calc(0.18 * var(--portal-bottom-alpha))),
+      -16px 0 52px -12px rgb(var(--portal-left-rgb) / calc(0.28 * var(--portal-left-alpha))),
+      /* Inner specular rim catch along the physical screen border */
+      inset 0 2px 14px -3px rgb(var(--portal-top-rgb) / calc(0.42 * var(--portal-top-alpha))),
+      inset -2px 0 14px -3px rgb(var(--portal-right-rgb) / calc(0.42 * var(--portal-right-alpha))),
+      inset 0 -2px 12px -4px rgb(var(--portal-bottom-rgb) / calc(0.28 * var(--portal-bottom-alpha))),
+      inset 2px 0 14px -3px rgb(var(--portal-left-rgb) / calc(0.42 * var(--portal-left-alpha)));
+  }
+
+  /* Tunnel vision backdrop (z-10, behind lyrics at z-15): centers on video viewport without dimming text */
+  .viewport-fx-backdrop {
+    --tunnel-level: 0;
+    --tunnel-tightness: 0.5;
+    --tunnel-cx: 35vw;
+    --tunnel-cy: 42vh;
+    --tunnel-rx: 32vw;
+    --tunnel-ry: 32vh;
+    opacity: 0;
+    transition: opacity 380ms ease-out;
+    will-change: opacity;
+  }
+
+  .viewport-fx-backdrop[data-tunnel-active='true'] {
+    opacity: var(--tunnel-level);
+    background: radial-gradient(
+      ellipse var(--tunnel-rx) var(--tunnel-ry) at var(--tunnel-cx) var(--tunnel-cy),
+      transparent 0%,
+      rgba(0, 0, 0, calc(0.18 + var(--tunnel-tightness) * 0.24)) 58%,
+      rgba(0, 0, 0, calc(0.62 + var(--tunnel-tightness) * 0.28)) 100%
+    );
+  }
+
+  /* Video-frame corner iris: narrows directly inside the video bezel, never overlapping lyrics */
+  .viewport-fx-video-iris {
+    --tunnel-level: 0;
+    --tunnel-tightness: 0.5;
+    opacity: 0;
+    transition: opacity 340ms ease-out;
+    will-change: opacity;
+  }
+
+  .viewport-fx-video-iris[data-tunnel-active='true'] {
+    opacity: var(--tunnel-level);
+    background: radial-gradient(
+      ellipse calc(68% - var(--tunnel-tightness) * 18%) calc(68% - var(--tunnel-tightness) * 18%) at 50% 50%,
+      transparent 35%,
+      rgba(0, 0, 0, calc(0.28 + var(--tunnel-tightness) * 0.3)) 76%,
+      rgba(0, 0, 0, calc(0.62 + var(--tunnel-tightness) * 0.28)) 100%
+    );
+    box-shadow: inset 0 0 calc(32px + var(--tunnel-tightness) * 38px) rgba(0, 0, 0, 0.72);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .viewport-fx-overlay[data-viewport-fx='itsThePolice'] {
+    .viewport-fx-overlay[data-viewport-fx='itsThePolice']::before {
       background:
         radial-gradient(ellipse 36% 80% at 0% 50%, rgba(220, 38, 38, 0.14) 0%, transparent 100%),
         radial-gradient(ellipse 36% 80% at 100% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 100%);
       box-shadow: none;
+    }
+
+    .viewport-fx-rays[data-rays-active='true'] {
+      opacity: 0.72;
+    }
+
+    .viewport-fx-smoke {
+      filter: blur(10px);
     }
   }
 }

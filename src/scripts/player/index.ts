@@ -8,6 +8,7 @@ import { createSyncHighlighter } from './syncState';
 import { createTransportController } from './transport';
 import type { YTNamespace, YTPlayer } from './types';
 import { whenYouTubeApiReady } from './youtubeApi';
+import { createYouTubePlayerInstance } from './youtubeMount';
 
 function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
   if (root.dataset.initialized === 'true') return;
@@ -15,7 +16,13 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
 
   const els = queryPlayerElements(root);
   const geometry = createGeometryController(els);
-  const highlighter = createSyncHighlighter(els.lineEls, els.wordEls, els.viewportFxOverlay);
+  const highlighter = createSyncHighlighter(els.lineEls, els.wordEls, {
+    backdropEl: els.viewportFxBackdrop,
+    overlayEl: els.viewportFxOverlay,
+    videoContainer: els.videoContainer,
+    videoIrisEl: els.videoIris,
+    theaterManifestUrl: els.theaterManifestUrl,
+  });
   const clock = createSmoothClock();
   const ambient = createAmbientGlowController(els.ambientGlow, els.videoContainer, els.syncDot, els.audioProfile);
   let player: YTPlayer | undefined;
@@ -65,26 +72,14 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     getPlayer: () => player, clock, ambient, transport, onHighlight: updateHighlight,
   });
 
-  player = new yt.Player(`yt-player-${els.videoId}`, {
-    events: {
-      onReady: () => {
-        transport.setDuration(player?.getDuration?.() ?? 0);
-        transport.syncVolume();
-        geometry.recalculate();
-      },
-      onStateChange: (event) => {
-        const nextPlaying = event.data === yt.PlayerState.PLAYING;
-        transport.setPlayingUI(nextPlaying);
-        transport.setDuration(player?.getDuration?.() ?? 0);
-        const nowMs = performance.now();
-        if (nextPlaying) {
-          loop.start(nowMs);
-          if (interactions.isAutoScroll()) scrollToActiveLine();
-        } else {
-          loop.pause(nowMs);
-        }
-      },
-    },
+  player = createYouTubePlayerInstance({
+    videoId: els.videoId,
+    yt,
+    transport,
+    geometry,
+    loop,
+    interactions,
+    scrollToActiveLine,
   });
 
   window.addEventListener('pagehide', loop.stop, { once: true });

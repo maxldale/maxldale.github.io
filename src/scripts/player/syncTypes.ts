@@ -1,3 +1,5 @@
+import type { ViewportFx } from '../../types';
+
 export interface SyncHighlighter {
   update: (currentTime: number, beatPulse?: number) => { primaryLineIdx: number; lineChanged: boolean };
   getPrimaryLineIndex: () => number;
@@ -49,7 +51,7 @@ export interface IndexedLine {
   end: number | undefined;
   releaseEnd: number | undefined;
   isAccent: boolean;
-  viewportFx: 'itsThePolice' | undefined;
+  viewportFx: ViewportFx[];
   words: IndexedWord[];
   groupEls: IndexedGroupEl[];
   lastBeatPulse: string;

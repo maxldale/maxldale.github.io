@@ -37,6 +37,10 @@ const lyricsEntry =
     : undefined;
 const resolvedLyrics = lyricsEntry?.data.lines ?? data.lyrics ?? [];
 const resolvedAudio = lyricsEntry?.data.audio;
+const theaterManifestUrl =
+  data.format === 'video' && data.theaterBundle
+    ? `/theater/${entry.id}/${data.theaterBundle}/manifest.json`
+    : undefined;
 ---
 
 {data.format === 'essay' && (
@@ -69,9 +73,11 @@ const resolvedAudio = lyricsEntry?.data.audio;
     videoUrl={data.videoUrl}
     youtubeId={data.youtubeId}
     artist={data.artist}
+    year={data.year}
     contentWarning={data.contentWarning}
     lyrics={resolvedLyrics}
     audio={resolvedAudio}
+    theaterManifestUrl={theaterManifestUrl}
   >
     {Content && <Content />}
   </VideoShell>

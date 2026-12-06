@@ -1,0 +1,88 @@
+---
+interface Props {
+  tags: string[];
+  description?: string;
+  hasBody?: boolean;
+  contentWarning?: string;
+  artist?: string;
+  year?: string;
+  videoUrl?: string;
+  isoDate: string;
+  displayDate: string;
+}
+
+const {
+  tags,
+  description,
+  hasBody = false,
+  contentWarning,
+  artist,
+  year,
+  videoUrl,
+  isoDate,
+  displayDate,
+} = Astro.props;
+---
+
+<aside
+  aria-label="About this presentation"
+  class="mb-4 border-b border-zinc-800/80 px-3 pb-3.5"
+>
+  {tags.length > 0 && (
+    <ul
+      aria-label="Tags"
+      class="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-medium tracking-[0.12em] uppercase text-zinc-500"
+    >
+      {tags.map((tag, i) => (
+        <li class="inline-flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true" class="text-zinc-700">·</span>}
+          <span>{tag}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {description && (
+    <p class="font-serif text-[15px] leading-snug text-zinc-300/95">
+      {description}
+    </p>
+  )}
+
+  {hasBody && (
+    <div class="essay-body mt-2 font-serif text-sm leading-relaxed text-zinc-300/90">
+      <slot />
+    </div>
+  )}
+
+  {contentWarning && (
+    <p
+      role="note"
+      class="mt-2.5 border-l-2 border-amber-400/50 pl-2.5 text-[11px] leading-snug text-amber-200/80"
+    >
+      <strong class="font-medium text-amber-300/90">Content warning:</strong> {contentWarning}
+    </p>
+  )}
+
+  <p class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-snug text-zinc-500">
+    {artist && (
+      <span>
+        Video &amp; audio © {artist}{year && ` (${year})`}
+      </span>
+    )}
+    {videoUrl && (
+      <>
+        <span aria-hidden="true" class="text-zinc-700">·</span>
+        <a
+          href={videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-zinc-400 underline decoration-zinc-700 underline-offset-2 transition hover:text-zinc-200"
+        >
+          YouTube
+        </a>
+      </>
+    )}
+    <span aria-hidden="true" class="text-zinc-700">·</span>
+    <time datetime={isoDate}>{displayDate}</time>
+  </p>
+</aside>

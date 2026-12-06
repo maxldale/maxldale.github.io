@@ -39,10 +39,13 @@ export interface PlayerElements {
   root: HTMLElement;
   videoId: string;
   hasTimestamps: boolean;
+  theaterManifestUrl: string | undefined;
   stickyWrapper: HTMLElement | null;
   ambientGlow: HTMLElement | null;
+  viewportFxBackdrop: HTMLElement | null;
   viewportFxOverlay: HTMLElement | null;
   videoContainer: HTMLElement | null;
+  videoIris: HTMLElement | null;
   lyricsContainer: HTMLElement | null;
   audioProfile: LyricsAudioProfile | undefined;
   lineEls: HTMLElement[];

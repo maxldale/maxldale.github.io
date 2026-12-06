@@ -1,75 +1,56 @@
-import { clamp01 } from './audioMath';
 import type { IndexedLine } from './syncTypes';
+import { createPoliceFxLayer } from './viewportFx/policeFx';
+import { createPortalLightingFxLayer } from './viewportFx/portalLightingFx';
+import { createSmokeFxLayer } from './viewportFx/smokeFx';
+import { loadTheaterBundle } from './viewportFx/theaterBundle';
+import type { TheaterBundleRuntime } from './viewportFx/theaterTypes';
+import { createTunnelVisionFxLayer } from './viewportFx/tunnelVisionFx';
+import type { ViewportFxLayer, ViewportFxTargets, ViewportLightState } from './viewportFx/types';
 
 export interface ViewportFxController {
   update: (lines: IndexedLine[], activeIndices: Set<number>, currentTime: number) => void;
   reset: () => void;
 }
 
-const POLICE_CYCLE_HZ = 1.15;
-const ATTACK_SEC = 0.45;
-const RELEASE_SEC = 0.65;
+export type { ViewportFxTargets } from './viewportFx/types';
 
-function lineItsThePoliceIntensity(line: IndexedLine, currentTime: number): number {
-  if (line.viewportFx !== 'itsThePolice') return 0;
-  const end = line.end ?? line.start + 4;
-  const relEnd = line.releaseEnd ?? end + RELEASE_SEC;
-  if (currentTime < line.start || currentTime > relEnd) return 0;
+export function createViewportFxController(
+  targets: ViewportFxTargets,
+  lines: IndexedLine[],
+): ViewportFxController {
+  let runtimeBundle: TheaterBundleRuntime | null = null;
+  const smokeLayer = createSmokeFxLayer(targets, lines);
+  const layers: ViewportFxLayer[] = [
+    createPoliceFxLayer(targets),
+    createTunnelVisionFxLayer(targets, lines),
+    smokeLayer,
+    createPortalLightingFxLayer(targets, {
+      sampleEdgeLights: (frame) => runtimeBundle?.sampleEdgeLights(frame.currentTime) ?? null,
+    }),
+  ];
 
-  const hasSwell = line.words.some((w) => w.fx === 'swell');
-  if (hasSwell) {
-    const u = clamp01((currentTime - line.start) / Math.max(0.5, end - line.start));
-    const swell = Math.pow(u, 1.85);
-    if (currentTime <= end) return swell;
-    const tailU = clamp01((currentTime - end) / Math.max(0.2, relEnd - end));
-    return swell * 0.5 * (1 + Math.cos(Math.PI * tailU));
-  }
-
-  if (currentTime <= end) {
-    return clamp01((currentTime - line.start) / ATTACK_SEC);
-  }
-  const tailU = clamp01((currentTime - end) / Math.max(0.2, relEnd - end));
-  return 0.5 * (1 + Math.cos(Math.PI * tailU));
-}
-
-export function createViewportFxController(overlayEl: HTMLElement | null): ViewportFxController {
-  let lastKey = '';
-
-  const apply = (level: number, redSide: number, blueSide: number) => {
-    if (!overlayEl) return;
-    const active = level > 0.008;
-    const key = active ? `${level.toFixed(2)}|${redSide.toFixed(2)}|${blueSide.toFixed(2)}` : 'off';
-    if (key === lastKey) return;
-    lastKey = key;
-
-    if (!active) {
-      overlayEl.removeAttribute('data-viewport-fx');
-      overlayEl.style.removeProperty('--its-the-police-level');
-      overlayEl.style.removeProperty('--its-the-police-red');
-      overlayEl.style.removeProperty('--its-the-police-blue');
-      return;
+  loadTheaterBundle(targets.theaterManifestUrl, (bundle) => {
+    runtimeBundle = bundle;
+    if (bundle.smokeTracks.length > 0) {
+      smokeLayer.setCustomTracks(bundle.smokeTracks);
     }
+  });
 
-    overlayEl.dataset.viewportFx = 'itsThePolice';
-    overlayEl.style.setProperty('--its-the-police-level', level.toFixed(2));
-    overlayEl.style.setProperty('--its-the-police-red', redSide.toFixed(2));
-    overlayEl.style.setProperty('--its-the-police-blue', blueSide.toFixed(2));
+  return {
+    update: (allLines, activeIndices, currentTime) => {
+      const light: ViewportLightState = {
+        policeLevel: 0,
+        policeRed: 0,
+        policeBlue: 0,
+        muzzleFlash: 0,
+        tunnelLevel: 0,
+        smokeDensity: 0,
+      };
+      const frame = { lines: allLines, activeIndices, currentTime, light };
+      for (const layer of layers) layer.update(frame);
+    },
+    reset: () => {
+      for (const layer of layers) layer.reset();
+    },
   };
-
-  const update = (lines: IndexedLine[], activeIndices: Set<number>, currentTime: number) => {
-    let level = 0;
-    for (const idx of activeIndices) {
-      level = Math.max(level, lineItsThePoliceIntensity(lines[idx], currentTime));
-    }
-    if (level <= 0.008) {
-      apply(0, 0, 0);
-      return;
-    }
-    const wave = Math.sin(currentTime * Math.PI * 2 * POLICE_CYCLE_HZ);
-    const redSide = 0.25 + 0.75 * Math.max(0, wave);
-    const blueSide = 0.25 + 0.75 * Math.max(0, -wave);
-    apply(level, redSide, blueSide);
-  };
-
-  return { update, reset: () => apply(0, 0, 0) };
 }

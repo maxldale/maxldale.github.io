@@ -1,3 +1,4 @@
+import { VIEWPORT_FX_NAMES, type ViewportFx } from '../../types';
 import { getGroupTailSec, getWordTailSec } from './syncTiming';
 import {
   ACCENT_MIN_HOLD_SEC,
@@ -39,7 +40,10 @@ export function indexLyrics(
       lastState: '', lastGlow: '', lastProgress: '',
     }));
 
-    const viewportFx = el.dataset.viewportFx === 'itsThePolice' ? 'itsThePolice' : undefined;
+    const validFx = new Set<string>(VIEWPORT_FX_NAMES);
+    const viewportFx: ViewportFx[] = (el.dataset.viewportFx ?? '')
+      .split(/\s+/)
+      .filter((tok): tok is ViewportFx => validFx.has(tok));
     return {
       el, sectionIdx: Number(el.dataset.sectionIndex ?? 0), start: lineStart, end: lineEnd,
       releaseEnd: lineEnd, isAccent, viewportFx, words, groupEls, lastBeatPulse: '', lastPhase: '',

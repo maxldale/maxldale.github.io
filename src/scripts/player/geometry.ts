@@ -1,3 +1,4 @@
+import { computeDesktopLayout, DESKTOP_BREAKPOINT, MIN_STICKY_TOP } from './geometryMath';
 import type { PlayerElements } from './types';
 
 export interface GeometryController {
@@ -6,11 +7,12 @@ export interface GeometryController {
   isProgrammaticScroll: () => boolean;
 }
 
-const DESKTOP_BREAKPOINT = 1024;
-const MIN_STICKY_TOP = 80;
-
 export function createGeometryController(els: PlayerElements): GeometryController {
-  const { stickyWrapper, videoContainer, lyricsContainer, lineEls } = els;
+  const { root, stickyWrapper, videoContainer, lyricsContainer, lineEls } = els;
+  const firstAnchorLine =
+    lineEls.find(
+      (el) => el.querySelector('[data-lyric-word]:not([data-word-type="non-verbal"])') !== null,
+    ) ?? lineEls[0];
 
   let currentStickyTop = MIN_STICKY_TOP;
   let lastGeomKey = '';
@@ -18,7 +20,7 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
   let programmaticTimer: number | undefined;
 
   const recalculate = (force = false) => {
-    if (!stickyWrapper || !videoContainer || !lyricsContainer || lineEls.length === 0) return;
+    if (!stickyWrapper || !videoContainer || !lyricsContainer || !firstAnchorLine) return;
 
     if (window.innerWidth < DESKTOP_BREAKPOINT) {
       stickyWrapper.style.top = '0px';
@@ -28,30 +30,33 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
       return;
     }
 
+    const rootRect = root.getBoundingClientRect();
     const iframeRect = videoContainer.getBoundingClientRect();
     const wrapperRect = stickyWrapper.getBoundingClientRect();
-    const geomKey = `${window.innerWidth}x${window.innerHeight}:${Math.round(iframeRect.height)}:${Math.round(wrapperRect.height)}`;
+    const lyricsRect = lyricsContainer.getBoundingClientRect();
+    const primerOffset = Math.round(lyricsRect.top - rootRect.top);
+    const geomKey = `${window.innerWidth}x${window.innerHeight}:${Math.round(iframeRect.height)}:${Math.round(wrapperRect.height)}:${primerOffset}`;
     if (!force && geomKey === lastGeomKey) return;
     lastGeomKey = geomKey;
 
-    currentStickyTop = Math.max(MIN_STICKY_TOP, Math.round((window.innerHeight - iframeRect.height) / 2));
-    stickyWrapper.style.top = `${currentStickyTop}px`;
-
-    // Scroll-invariant natural offsets prevent scroll jumps when recalculating padding
     const computed = getComputedStyle(lyricsContainer);
-    const curPadTop = parseFloat(computed.paddingTop) || 0;
-    const curPadBottom = parseFloat(computed.paddingBottom) || 0;
-    const lyricsRect = lyricsContainer.getBoundingClientRect();
-    const firstRect = lineEls[0].getBoundingClientRect();
-    const lastRect = lineEls[lineEls.length - 1].getBoundingClientRect();
+    const layout = computeDesktopLayout({
+      rootRect,
+      iframeRect,
+      wrapperRect,
+      lyricsRect,
+      firstRect: firstAnchorLine.getBoundingClientRect(),
+      lastRect: lineEls[lineEls.length - 1].getBoundingClientRect(),
+      curPadTop: parseFloat(computed.paddingTop) || 0,
+      curPadBottom: parseFloat(computed.paddingBottom) || 0,
+      scrollY: window.scrollY,
+      innerHeight: window.innerHeight,
+    });
 
-    const iframeCenterFromWrapperTop = iframeRect.top - wrapperRect.top + iframeRect.height / 2;
-    const firstCenterUnpadded = firstRect.top - lyricsRect.top - curPadTop + firstRect.height / 2;
-    const spaceBelowIframeCenter = wrapperRect.height - iframeCenterFromWrapperTop;
-    const lastCenterToBottomUnpadded = lyricsRect.bottom - curPadBottom - (lastRect.top + lastRect.height / 2);
-
-    lyricsContainer.style.paddingTop = `${Math.max(0, Math.round(iframeCenterFromWrapperTop - firstCenterUnpadded))}px`;
-    lyricsContainer.style.paddingBottom = `${Math.max(0, Math.round(spaceBelowIframeCenter - lastCenterToBottomUnpadded))}px`;
+    currentStickyTop = layout.stickyTop;
+    stickyWrapper.style.top = `${layout.stickyTop}px`;
+    lyricsContainer.style.paddingTop = `${layout.paddingTop}px`;
+    lyricsContainer.style.paddingBottom = `${layout.paddingBottom}px`;
   };
 
   const scrollToLine = (targetLine?: HTMLElement) => {
@@ -60,7 +65,6 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
     const isDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
     const lineRect = targetLine.getBoundingClientRect();
     const lineCenterDocY = window.scrollY + lineRect.top + lineRect.height / 2;
-
     const iframeRect = videoContainer.getBoundingClientRect();
     const targetViewportY = isDesktop
       ? currentStickyTop + iframeRect.height / 2
@@ -85,10 +89,9 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
   const resizeObserver = new ResizeObserver(() => recalculate());
   if (stickyWrapper) resizeObserver.observe(stickyWrapper);
   if (videoContainer) resizeObserver.observe(videoContainer);
+  if (lyricsContainer?.previousElementSibling) {
+    resizeObserver.observe(lyricsContainer.previousElementSibling);
+  }
 
-  return {
-    recalculate,
-    scrollToLine,
-    isProgrammaticScroll: () => programmaticScroll,
-  };
+  return { recalculate, scrollToLine, isProgrammaticScroll: () => programmaticScroll };
 }
