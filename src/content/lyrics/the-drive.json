@@ -30,19 +30,19 @@
           "text": "We're",
           "time": 27.53,
           "endTime": 27.78,
-          "energy": 0.4
+          "energy": 0.34
         },
         {
           "text": "all",
-          "time": 27.78,
-          "endTime": 28.2,
-          "energy": 0.42
+          "time": 27.86,
+          "endTime": 28.02,
+          "energy": 0.58
         },
         {
           "text": "jack",
-          "time": 28.2,
-          "endTime": 28.44,
-          "energy": 0.44
+          "time": 28.14,
+          "endTime": 28.36,
+          "energy": 0.62
         },
         {
           "text": ",",
@@ -51,33 +51,33 @@
         },
         {
           "text": "the",
-          "time": 28.44,
+          "time": 28.39,
           "endTime": 28.52,
-          "energy": 0.74
+          "energy": 0.71
         },
         {
           "text": "lads",
           "time": 28.59,
           "endTime": 28.86,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "with",
           "time": 28.89,
           "endTime": 29.06,
-          "energy": 0.2
+          "energy": 0.14
         },
         {
           "text": "bad",
           "time": 29.1,
           "endTime": 29.34,
-          "energy": 0.88
+          "energy": 0.86
         },
         {
           "text": "habits",
           "time": 29.4,
           "endTime": 29.92,
-          "energy": 0.41
+          "energy": 0.36
         },
         {
           "text": ".",
@@ -88,13 +88,13 @@
           "text": "Backing",
           "time": 30.07,
           "endTime": 30.46,
-          "energy": 0.46
+          "energy": 0.41
         },
         {
           "text": "jack",
           "time": 30.5,
           "endTime": 30.72,
-          "energy": 0.76
+          "energy": 0.73
         },
         {
           "text": ",",
@@ -105,37 +105,37 @@
           "text": "stacking",
           "time": 30.75,
           "endTime": 31.16,
-          "energy": 0.24
+          "energy": 0.18
         },
         {
           "text": "fag",
-          "time": 31.16,
-          "endTime": 31.5,
-          "energy": 0.42
+          "time": 31.18,
+          "endTime": 31.44,
+          "energy": 0.63
         },
         {
           "text": "packets",
-          "time": 31.5,
+          "time": 31.45,
           "endTime": 31.84,
-          "energy": 0.37
+          "energy": 0.32
         },
         {
           "text": "in",
           "time": 31.84,
           "endTime": 31.98,
-          "energy": 0.69
+          "energy": 0.65
         },
         {
           "text": "our",
           "time": 32.0,
           "endTime": 32.14,
-          "energy": 0.53
+          "energy": 0.49
         },
         {
           "text": "jackets",
           "time": 32.14,
           "endTime": 32.62,
-          "energy": 0.22
+          "energy": 0.16
         },
         {
           "text": ".",
@@ -153,61 +153,61 @@
           "text": "Drinks",
           "time": 32.83,
           "endTime": 33.15,
-          "energy": 0.31
+          "energy": 0.25
         },
         {
           "text": "come",
           "time": 33.15,
           "endTime": 33.39,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "in",
           "time": 33.39,
           "endTime": 33.47,
-          "energy": 0.68
+          "energy": 0.65
         },
         {
           "text": "pints",
           "time": 33.5,
           "endTime": 33.87,
-          "energy": 0.37
+          "energy": 0.31
         },
         {
           "text": "and",
           "time": 33.89,
           "endTime": 34.05,
-          "energy": 0.47
+          "energy": 0.42
         },
         {
           "text": "the",
           "time": 34.05,
           "endTime": 34.15,
-          "energy": 0.42
+          "energy": 0.36
         },
         {
           "text": "drugs",
           "time": 34.18,
           "endTime": 34.49,
-          "energy": 0.39
+          "energy": 0.33
         },
         {
           "text": "come",
           "time": 34.5,
           "endTime": 34.73,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "in",
           "time": 34.73,
           "endTime": 34.81,
-          "energy": 0.79
+          "energy": 0.77
         },
         {
           "text": "packets",
           "time": 34.85,
           "endTime": 35.35,
-          "energy": 0.23
+          "energy": 0.16
         },
         {
           "text": ".",
@@ -218,43 +218,43 @@
           "text": "Spilling",
           "time": 35.51,
           "endTime": 35.93,
-          "energy": 0.41
+          "energy": 0.35
         },
         {
           "text": "cheap",
           "time": 35.93,
           "endTime": 36.21,
-          "energy": 0.36
+          "energy": 0.3
         },
         {
           "text": "liquor",
-          "time": 36.21,
+          "time": 36.26,
           "endTime": 36.71,
-          "energy": 0.37
+          "energy": 0.38
         },
         {
           "text": "on",
           "time": 36.71,
           "endTime": 36.83,
-          "energy": 0.53
+          "energy": 0.49
         },
         {
           "text": "our",
           "time": 36.83,
           "endTime": 36.93,
-          "energy": 0.75
+          "energy": 0.72
         },
         {
           "text": "Reebok",
           "time": 36.99,
           "endTime": 37.53,
-          "energy": 0.57
+          "energy": 0.53
         },
         {
           "text": "Classics",
           "time": 37.57,
           "endTime": 38.25,
-          "energy": 0.21,
+          "energy": 0.14,
           "linger": 0.28
         },
         {
@@ -267,49 +267,49 @@
     {
       "time": 38.65,
       "endTime": 43.33,
-      "text": "Giving boys that we don't like lip. In a four seater car but we've squeezed in six.",
+      "text": "Giving boys that we don't like lip. In a 4 seater car but we've squeezed in 6.",
       "words": [
         {
           "text": "Giving",
           "time": 38.65,
           "endTime": 38.97,
-          "energy": 0.8
+          "energy": 0.77
         },
         {
           "text": "boys",
           "time": 38.99,
-          "endTime": 39.33,
-          "energy": 0.56
+          "endTime": 39.29,
+          "energy": 0.6
         },
         {
           "text": "that",
-          "time": 39.33,
+          "time": 39.29,
           "endTime": 39.45,
-          "energy": 0.9
+          "energy": 0.87
         },
         {
           "text": "we",
           "time": 39.46,
           "endTime": 39.61,
-          "energy": 0.45
+          "energy": 0.4
         },
         {
           "text": "don't",
           "time": 39.7,
           "endTime": 39.97,
-          "energy": 0.82
+          "energy": 0.79
         },
         {
           "text": "like",
           "time": 39.97,
           "endTime": 40.29,
-          "energy": 0.84
+          "energy": 0.82
         },
         {
           "text": "lip",
           "time": 40.38,
           "endTime": 40.61,
-          "energy": 0.39
+          "energy": 0.34
         },
         {
           "text": ".",
@@ -320,61 +320,62 @@
           "text": "In",
           "time": 40.73,
           "endTime": 40.91,
-          "energy": 0.47
+          "energy": 0.41
         },
         {
           "text": "a",
           "time": 40.91,
-          "endTime": 41.03,
-          "energy": 0.06
+          "endTime": 41.05,
+          "energy": 0.0
         },
         {
-          "text": "four",
-          "time": 41.03,
+          "text": "4",
+          "time": 41.05,
           "endTime": 41.25,
-          "energy": 0.57
+          "energy": 0.53
         },
         {
           "text": "seater",
           "time": 41.32,
           "endTime": 41.71,
-          "energy": 0.43
+          "energy": 0.38
         },
         {
           "text": "car",
           "time": 41.71,
           "endTime": 41.99,
-          "energy": 0.7
+          "energy": 0.66
         },
         {
           "text": "but",
           "time": 42.02,
           "endTime": 42.17,
-          "energy": 0.56
+          "energy": 0.51
         },
         {
           "text": "we've",
           "time": 42.18,
           "endTime": 42.37,
-          "energy": 0.27
+          "energy": 0.2
         },
         {
           "text": "squeezed",
           "time": 42.37,
           "endTime": 42.77,
-          "energy": 0.08
+          "energy": 0.0
         },
         {
           "text": "in",
           "time": 42.83,
           "endTime": 42.97,
-          "energy": 0.85
+          "energy": 0.82
         },
         {
-          "text": "six",
+          "text": "6",
           "time": 43.05,
           "endTime": 43.33,
-          "energy": 0.1
+          "energy": 0.02,
+          "linger": 0.35
         },
         {
           "text": ".",
@@ -384,52 +385,51 @@
       ]
     },
     {
-      "time": 43.46,
+      "time": 43.76,
       "endTime": 49.42,
       "text": "Eric's in the backseat rolling a spliff. If we get pulled over then we're all getting nicked, but—",
       "words": [
         {
           "text": "Eric's",
-          "time": 43.46,
-          "endTime": 44.23,
-          "energy": 0.37,
-          "linger": 0.32
+          "time": 43.76,
+          "endTime": 44.16,
+          "energy": 0.48
         },
         {
           "text": "in",
-          "time": 44.23,
-          "endTime": 44.35,
-          "energy": 0.63
+          "time": 44.16,
+          "endTime": 44.27,
+          "energy": 0.89
         },
         {
           "text": "the",
-          "time": 44.35,
+          "time": 44.27,
           "endTime": 44.41,
-          "energy": 0.75
+          "energy": 0.72
         },
         {
           "text": "backseat",
           "time": 44.47,
           "endTime": 45.06,
-          "energy": 0.44
+          "energy": 0.39
         },
         {
           "text": "rolling",
           "time": 45.16,
           "endTime": 45.6,
-          "energy": 0.78
+          "energy": 0.75
         },
         {
           "text": "a",
-          "time": 45.62,
+          "time": 45.6,
           "endTime": 45.8,
-          "energy": 0.11
+          "energy": 0.25
         },
         {
           "text": "spliff",
           "time": 45.8,
           "endTime": 46.12,
-          "energy": 0.34
+          "energy": 0.28
         },
         {
           "text": ".",
@@ -440,61 +440,61 @@
           "text": "If",
           "time": 46.14,
           "endTime": 46.3,
-          "energy": 0.29
+          "energy": 0.23
         },
         {
           "text": "we",
           "time": 46.3,
           "endTime": 46.44,
-          "energy": 0.42
+          "energy": 0.37
         },
         {
           "text": "get",
           "time": 46.52,
           "endTime": 46.74,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "pulled",
           "time": 46.83,
           "endTime": 47.22,
-          "energy": 0.42
+          "energy": 0.37
         },
         {
           "text": "over",
           "time": 47.23,
           "endTime": 47.48,
-          "energy": 0.55
+          "energy": 0.51
         },
         {
           "text": "then",
           "time": 47.48,
           "endTime": 47.66,
-          "energy": 0.7
+          "energy": 0.67
         },
         {
           "text": "we're",
           "time": 47.67,
           "endTime": 47.88,
-          "energy": 0.53
+          "energy": 0.49
         },
         {
           "text": "all",
           "time": 47.88,
-          "endTime": 48.12,
-          "energy": 0.86
+          "endTime": 48.2,
+          "energy": 0.66
         },
         {
           "text": "getting",
-          "time": 48.12,
+          "time": 48.2,
           "endTime": 48.54,
-          "energy": 0.56
+          "energy": 0.67
         },
         {
           "text": "nicked",
-          "time": 48.54,
-          "endTime": 48.9,
-          "energy": 0.36
+          "time": 48.58,
+          "endTime": 48.86,
+          "energy": 0.1
         },
         {
           "text": ",",
@@ -503,9 +503,9 @@
         },
         {
           "text": "but",
-          "time": 48.9,
+          "time": 48.86,
           "endTime": 49.42,
-          "energy": 0.64
+          "energy": 0.6
         },
         {
           "text": "—",
@@ -517,56 +517,64 @@
     {
       "section": "Chorus",
       "time": 49.42,
-      "endTime": 54.69,
+      "endTime": 54.48,
       "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
       "words": [
         {
           "text": "The",
           "time": 49.42,
           "endTime": 49.48,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g1"
         },
         {
           "text": "blue",
           "time": 49.5,
           "endTime": 49.8,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g1"
         },
         {
           "text": "lights",
           "time": 49.8,
           "endTime": 50.2,
-          "energy": 0.93
+          "energy": 0.91,
+          "group": "g1"
         },
         {
           "text": "just",
           "time": 50.22,
           "endTime": 50.48,
-          "energy": 0.71
+          "energy": 0.68,
+          "group": "g1"
         },
         {
           "text": "drove",
           "time": 50.48,
           "endTime": 50.82,
-          "energy": 0.9
+          "energy": 0.88,
+          "group": "g1"
         },
         {
           "text": "straight",
           "time": 50.84,
           "endTime": 51.2,
-          "energy": 0.85
+          "energy": 0.82,
+          "group": "g1"
         },
         {
           "text": "past",
           "time": 51.21,
           "endTime": 51.58,
-          "energy": 0.87
+          "energy": 0.84,
+          "group": "g1"
         },
         {
           "text": "us",
           "time": 51.61,
           "endTime": 51.94,
-          "energy": 0.84
+          "energy": 0.82,
+          "group": "g1"
         },
         {
           "text": ",",
@@ -577,56 +585,64 @@
           "text": "turn",
           "time": 51.94,
           "endTime": 52.26,
-          "energy": 0.98
+          "energy": 0.97,
+          "group": "g1"
         },
         {
           "text": "up",
           "time": 52.29,
-          "endTime": 52.48,
-          "energy": 0.57
+          "endTime": 52.44,
+          "energy": 0.65,
+          "group": "g1"
         },
         {
           "text": "the",
-          "time": 52.48,
+          "time": 52.44,
           "endTime": 52.56,
-          "energy": 1.0
+          "energy": 0.98,
+          "group": "g1"
         },
         {
           "text": "tunes",
           "time": 52.58,
-          "endTime": 53.06,
-          "energy": 0.78
+          "endTime": 52.96,
+          "energy": 0.7,
+          "group": "g1"
         },
         {
           "text": "and",
-          "time": 53.06,
+          "time": 53.0,
           "endTime": 53.14,
-          "energy": 0.92
+          "energy": 0.9,
+          "group": "g1"
         },
         {
           "text": "move",
           "time": 53.14,
           "endTime": 53.42,
-          "energy": 0.45
+          "energy": 0.4,
+          "group": "g1"
         },
         {
           "text": "the",
           "time": 53.43,
           "endTime": 53.58,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g1"
         },
         {
           "text": "car",
           "time": 53.63,
-          "endTime": 54.03,
-          "energy": 0.82
+          "endTime": 53.86,
+          "energy": 1.0,
+          "group": "g1"
         },
         {
           "text": "faster",
-          "time": 54.03,
-          "endTime": 54.69,
-          "energy": 0.56,
-          "linger": 0.29
+          "time": 53.95,
+          "endTime": 54.48,
+          "energy": 0.68,
+          "group": "g1"
         },
         {
           "text": ".",
@@ -636,93 +652,107 @@
       ]
     },
     {
-      "time": 54.69,
+      "time": 54.62,
       "endTime": 58.95,
       "text": "Crying inside but we're all gonna laugh 'cos none of us will ever learn.",
       "words": [
         {
           "text": "Crying",
-          "time": 54.69,
+          "time": 54.62,
           "endTime": 55.09,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g2"
         },
         {
           "text": "inside",
           "time": 55.13,
           "endTime": 55.63,
-          "energy": 0.75
+          "energy": 0.72,
+          "group": "g2"
         },
         {
           "text": "but",
           "time": 55.65,
-          "endTime": 55.87,
-          "energy": 0.96
+          "endTime": 55.81,
+          "energy": 1.0,
+          "group": "g2"
         },
         {
           "text": "we're",
-          "time": 55.87,
+          "time": 55.81,
           "endTime": 56.05,
-          "energy": 0.91
+          "energy": 0.89,
+          "group": "g2"
         },
         {
           "text": "all",
           "time": 56.1,
           "endTime": 56.35,
-          "energy": 0.71
+          "energy": 0.67,
+          "group": "g2"
         },
         {
           "text": "gonna",
           "time": 56.35,
           "endTime": 56.63,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g2"
         },
         {
           "text": "laugh",
-          "time": 56.63,
-          "endTime": 57.07,
-          "energy": 0.77
+          "time": 56.66,
+          "endTime": 57.01,
+          "energy": 0.84,
+          "group": "g2"
         },
         {
           "text": "'cos",
-          "time": 57.07,
-          "endTime": 57.43,
-          "energy": 0.47
+          "time": 57.01,
+          "endTime": 57.29,
+          "energy": 0.56,
+          "group": "g2"
         },
         {
           "text": "none",
-          "time": 57.43,
+          "time": 57.39,
           "endTime": 57.59,
-          "energy": 0.98
+          "energy": 0.97,
+          "group": "g2"
         },
         {
           "text": "of",
           "time": 57.61,
           "endTime": 57.79,
-          "energy": 0.79
+          "energy": 0.76,
+          "group": "g2"
         },
         {
           "text": "us",
           "time": 57.79,
           "endTime": 57.91,
-          "energy": 0.33
+          "energy": 0.27,
+          "group": "g2"
         },
         {
           "text": "will",
           "time": 57.92,
           "endTime": 58.13,
-          "energy": 0.69
+          "energy": 0.65,
+          "group": "g2"
         },
         {
           "text": "ever",
           "time": 58.17,
           "endTime": 58.41,
-          "energy": 0.71
+          "energy": 0.67,
+          "group": "g2"
         },
         {
           "text": "learn",
           "time": 58.48,
           "endTime": 58.95,
-          "energy": 0.85,
+          "energy": 0.82,
+          "group": "g2",
           "linger": 0.44
         },
         {
@@ -741,37 +771,37 @@
           "text": "Everybody",
           "time": 60.49,
           "endTime": 61.11,
-          "energy": 0.86
+          "energy": 0.84
         },
         {
           "text": "is",
           "time": 61.15,
           "endTime": 61.29,
-          "energy": 0.54
+          "energy": 0.49
         },
         {
           "text": "a",
-          "time": 61.33,
+          "time": 61.29,
           "endTime": 61.51,
-          "energy": 0.6
+          "energy": 0.77
         },
         {
           "text": "back",
           "time": 61.51,
           "endTime": 61.73,
-          "energy": 0.89
+          "energy": 0.87
         },
         {
           "text": "seat",
           "time": 61.75,
           "endTime": 62.05,
-          "energy": 0.61
+          "energy": 0.57
         },
         {
           "text": "preacher",
           "time": 62.11,
           "endTime": 62.65,
-          "energy": 0.72
+          "energy": 0.69
         },
         {
           "text": ".",
@@ -780,39 +810,39 @@
         },
         {
           "text": "P's",
-          "time": 62.65,
-          "endTime": 63.07,
-          "energy": 0.58
+          "time": 62.69,
+          "endTime": 62.93,
+          "energy": 0.81
         },
         {
           "text": "and",
-          "time": 63.07,
+          "time": 63.01,
           "endTime": 63.15,
-          "energy": 0.72
+          "energy": 0.69
         },
         {
           "text": "Q's",
           "time": 63.15,
           "endTime": 63.47,
-          "energy": 0.56
+          "energy": 0.51
         },
         {
           "text": "plays",
           "time": 63.51,
           "endTime": 63.81,
-          "energy": 0.9
+          "energy": 0.88
         },
         {
           "text": "through",
-          "time": 63.81,
+          "time": 63.86,
           "endTime": 64.06,
-          "energy": 0.68
+          "energy": 0.89
         },
         {
           "text": "a",
           "time": 64.06,
           "endTime": 64.23,
-          "energy": 0.79
+          "energy": 0.76
         },
         {
           "text": "blown",
@@ -824,13 +854,13 @@
           "text": "out",
           "time": 64.67,
           "endTime": 64.79,
-          "energy": 0.46
+          "energy": 0.41
         },
         {
           "text": "speaker",
           "time": 64.79,
           "endTime": 65.42,
-          "energy": 0.58
+          "energy": 0.54
         },
         {
           "text": ".",
@@ -848,50 +878,50 @@
           "text": "Sipping",
           "time": 65.52,
           "endTime": 65.94,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "on",
           "time": 65.95,
           "endTime": 66.13,
-          "energy": 0.94
+          "energy": 0.92
         },
         {
           "text": "a",
           "time": 66.13,
           "endTime": 66.3,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "bottle",
           "time": 66.3,
           "endTime": 66.61,
-          "energy": 0.92
+          "energy": 0.9
         },
         {
           "text": "of",
           "time": 66.61,
           "endTime": 66.78,
-          "energy": 0.84
+          "energy": 0.81
         },
         {
           "text": "the",
           "time": 66.78,
           "endTime": 66.88,
-          "energy": 0.81
+          "energy": 0.79
         },
         {
           "text": "cheapest",
           "time": 66.89,
           "endTime": 67.46,
-          "energy": 0.57
+          "energy": 0.53
         },
         {
           "text": "tequila",
           "time": 67.46,
-          "endTime": 68.64,
-          "energy": 0.6,
-          "linger": 0.48
+          "endTime": 68.12,
+          "energy": 0.89,
+          "linger": 0.36
         },
         {
           "text": ",",
@@ -900,21 +930,21 @@
         },
         {
           "text": "can",
-          "time": 68.64,
+          "time": 68.59,
           "endTime": 68.78,
-          "energy": 0.98
+          "energy": 0.96
         },
         {
           "text": "you",
-          "time": 68.78,
+          "time": 68.82,
           "endTime": 69.02,
-          "energy": 0.63
+          "energy": 0.48
         },
         {
           "text": "take",
           "time": 69.02,
           "endTime": 69.3,
-          "energy": 0.75
+          "energy": 0.72
         },
         {
           "text": "the",
@@ -926,13 +956,14 @@
           "text": "next",
           "time": 69.45,
           "endTime": 69.82,
-          "energy": 0.52
+          "energy": 0.48
         },
         {
           "text": "turn",
           "time": 69.86,
           "endTime": 70.42,
-          "energy": 0.73
+          "energy": 0.69,
+          "linger": 0.4
         },
         {
           "text": "?",
@@ -943,27 +974,27 @@
     },
     {
       "section": "Verse 2",
-      "time": 70.64,
+      "time": 71.14,
       "endTime": 76.39,
       "text": "We're all jack, the lads we're all reckless. Couldn't care less if the olders respect us.",
       "words": [
         {
           "text": "We're",
-          "time": 70.64,
-          "endTime": 71.27,
-          "energy": 0.0
+          "time": 71.14,
+          "endTime": 71.42,
+          "energy": 0.38
         },
         {
           "text": "all",
-          "time": 71.27,
+          "time": 71.42,
           "endTime": 71.7,
-          "energy": 0.6
+          "energy": 0.51
         },
         {
           "text": "jack",
           "time": 71.7,
           "endTime": 71.96,
-          "energy": 0.75
+          "energy": 0.72
         },
         {
           "text": ",",
@@ -974,31 +1005,31 @@
           "text": "the",
           "time": 72.02,
           "endTime": 72.14,
-          "energy": 0.88
+          "energy": 0.86
         },
         {
           "text": "lads",
           "time": 72.26,
           "endTime": 72.54,
-          "energy": 0.41
+          "energy": 0.36
         },
         {
           "text": "we're",
           "time": 72.54,
           "endTime": 72.8,
-          "energy": 0.45
+          "energy": 0.39
         },
         {
           "text": "all",
           "time": 72.86,
           "endTime": 73.04,
-          "energy": 0.32
+          "energy": 0.26
         },
         {
           "text": "reckless",
           "time": 73.08,
           "endTime": 73.64,
-          "energy": 0.39
+          "energy": 0.34
         },
         {
           "text": ".",
@@ -1009,49 +1040,49 @@
           "text": "Couldn't",
           "time": 73.7,
           "endTime": 74.08,
-          "energy": 0.2
+          "energy": 0.13
         },
         {
           "text": "care",
           "time": 74.08,
           "endTime": 74.38,
-          "energy": 0.65
+          "energy": 0.61
         },
         {
           "text": "less",
           "time": 74.4,
           "endTime": 74.7,
-          "energy": 0.41
+          "energy": 0.35
         },
         {
           "text": "if",
           "time": 74.74,
           "endTime": 74.88,
-          "energy": 0.52
+          "energy": 0.48
         },
         {
           "text": "the",
           "time": 74.96,
           "endTime": 75.14,
-          "energy": 0.71
+          "energy": 0.67
         },
         {
           "text": "olders",
           "time": 75.2,
           "endTime": 75.56,
-          "energy": 0.42
+          "energy": 0.36
         },
         {
           "text": "respect",
           "time": 75.6,
           "endTime": 76.12,
-          "energy": 0.28
+          "energy": 0.21
         },
         {
           "text": "us",
           "time": 76.2,
           "endTime": 76.39,
-          "energy": 0.13
+          "energy": 0.06
         },
         {
           "text": ".",
@@ -1062,68 +1093,68 @@
     },
     {
       "time": 76.39,
-      "endTime": 82.29,
+      "endTime": 81.77,
       "text": "Didn't have a motive 'til these girls just text us. Now we're backing shots and sparking cigarettes up.",
       "words": [
         {
           "text": "Didn't",
           "time": 76.39,
           "endTime": 76.89,
-          "energy": 0.12
+          "energy": 0.05
         },
         {
           "text": "have",
           "time": 76.89,
           "endTime": 77.03,
-          "energy": 0.53
+          "energy": 0.48
         },
         {
           "text": "a",
           "time": 77.03,
-          "endTime": 77.19,
+          "endTime": 77.17,
           "energy": 0.81
         },
         {
           "text": "motive",
-          "time": 77.19,
+          "time": 77.17,
           "endTime": 77.49,
-          "energy": 0.48
+          "energy": 0.44
         },
         {
           "text": "'til",
           "time": 77.49,
-          "endTime": 77.73,
-          "energy": 0.03
+          "endTime": 77.65,
+          "energy": 0.2
         },
         {
           "text": "these",
-          "time": 77.73,
-          "endTime": 78.03,
-          "energy": 0.33
+          "time": 77.67,
+          "endTime": 77.94,
+          "energy": 0.1
         },
         {
           "text": "girls",
-          "time": 78.03,
-          "endTime": 78.3,
-          "energy": 0.37
+          "time": 77.94,
+          "endTime": 78.23,
+          "energy": 0.41
         },
         {
           "text": "just",
-          "time": 78.3,
-          "endTime": 78.62,
-          "energy": 0.21
+          "time": 78.23,
+          "endTime": 78.47,
+          "energy": 0.39
         },
         {
           "text": "text",
-          "time": 78.62,
-          "endTime": 78.94,
+          "time": 78.49,
+          "endTime": 78.77,
           "energy": 0.0
         },
         {
           "text": "us",
-          "time": 78.94,
-          "endTime": 79.23,
-          "energy": 0.25
+          "time": 78.95,
+          "endTime": 79.07,
+          "energy": 0.27
         },
         {
           "text": ".",
@@ -1132,52 +1163,52 @@
         },
         {
           "text": "Now",
-          "time": 79.23,
+          "time": 79.18,
           "endTime": 79.35,
-          "energy": 0.74
+          "energy": 0.71
         },
         {
           "text": "we're",
           "time": 79.35,
           "endTime": 79.55,
-          "energy": 0.51
+          "energy": 0.46
         },
         {
           "text": "backing",
           "time": 79.55,
           "endTime": 79.89,
-          "energy": 0.38
+          "energy": 0.33
         },
         {
           "text": "shots",
           "time": 79.89,
           "endTime": 80.21,
-          "energy": 0.17
+          "energy": 0.1
         },
         {
           "text": "and",
           "time": 80.23,
           "endTime": 80.37,
-          "energy": 0.49
+          "energy": 0.44
         },
         {
           "text": "sparking",
           "time": 80.37,
           "endTime": 80.89,
-          "energy": 0.33
+          "energy": 0.27
         },
         {
           "text": "cigarettes",
           "time": 80.89,
           "endTime": 81.55,
-          "energy": 0.33
+          "energy": 0.27
         },
         {
           "text": "up",
-          "time": 81.6,
-          "endTime": 82.29,
-          "energy": 0.0,
-          "linger": 0.28
+          "time": 81.65,
+          "endTime": 81.77,
+          "energy": 0.12,
+          "linger": 0.35
         },
         {
           "text": ".",
@@ -1187,51 +1218,51 @@
       ]
     },
     {
-      "time": 82.29,
-      "endTime": 87.33,
-      "text": "Giving boys that we don't like grief. Six people in a car that has got four seats.",
+      "time": 82.21,
+      "endTime": 87.01,
+      "text": "Giving boys that we don't like grief. 6 people in a car that has got 4 seats.",
       "words": [
         {
           "text": "Giving",
-          "time": 82.29,
+          "time": 82.21,
           "endTime": 82.63,
-          "energy": 0.56
+          "energy": 0.48
         },
         {
           "text": "boys",
           "time": 82.64,
           "endTime": 82.93,
-          "energy": 0.63
+          "energy": 0.59
         },
         {
           "text": "that",
           "time": 82.93,
           "endTime": 83.09,
-          "energy": 0.73
+          "energy": 0.69
         },
         {
           "text": "we",
           "time": 83.1,
           "endTime": 83.25,
-          "energy": 0.68
+          "energy": 0.64
         },
         {
           "text": "don't",
           "time": 83.31,
           "endTime": 83.57,
-          "energy": 0.89
+          "energy": 0.87
         },
         {
           "text": "like",
           "time": 83.6,
           "endTime": 83.91,
-          "energy": 0.73
+          "energy": 0.7
         },
         {
           "text": "grief",
-          "time": 83.91,
-          "endTime": 84.35,
-          "energy": 0.51
+          "time": 83.95,
+          "endTime": 84.25,
+          "energy": 0.62
         },
         {
           "text": ".",
@@ -1239,22 +1270,22 @@
           "spaceBefore": false
         },
         {
-          "text": "Six",
-          "time": 84.35,
+          "text": "6",
+          "time": 84.29,
           "endTime": 84.53,
-          "energy": 0.09
+          "energy": 0.01
         },
         {
           "text": "people",
           "time": 84.64,
           "endTime": 84.99,
-          "energy": 0.44
+          "energy": 0.38
         },
         {
           "text": "in",
           "time": 85.05,
           "endTime": 85.23,
-          "energy": 0.51
+          "energy": 0.46
         },
         {
           "text": "a",
@@ -1266,38 +1297,37 @@
           "text": "car",
           "time": 85.37,
           "endTime": 85.63,
-          "energy": 0.62
+          "energy": 0.58
         },
         {
           "text": "that",
           "time": 85.69,
           "endTime": 85.87,
-          "energy": 0.76
+          "energy": 0.73
         },
         {
           "text": "has",
           "time": 85.87,
           "endTime": 86.05,
-          "energy": 0.35
+          "energy": 0.29
         },
         {
           "text": "got",
           "time": 86.11,
           "endTime": 86.29,
-          "energy": 0.71
+          "energy": 0.67
         },
         {
-          "text": "four",
+          "text": "4",
           "time": 86.34,
           "endTime": 86.61,
-          "energy": 0.51
+          "energy": 0.46
         },
         {
           "text": "seats",
-          "time": 86.61,
-          "endTime": 87.33,
-          "energy": 0.0,
-          "linger": 0.3
+          "time": 86.66,
+          "endTime": 87.01,
+          "energy": 0.0
         },
         {
           "text": ".",
@@ -1307,63 +1337,63 @@
       ]
     },
     {
-      "time": 87.33,
+      "time": 87.31,
       "endTime": 93.06,
       "text": "Whoever's got the aux better pass it to me, in a car full of smoke and we just seen the police, but—",
       "words": [
         {
           "text": "Whoever's",
-          "time": 87.33,
+          "time": 87.31,
           "endTime": 87.75,
-          "energy": 0.45
+          "energy": 0.39
         },
         {
           "text": "got",
           "time": 87.75,
           "endTime": 87.94,
-          "energy": 0.38
+          "energy": 0.32
         },
         {
           "text": "the",
           "time": 87.94,
           "endTime": 88.08,
-          "energy": 0.62
+          "energy": 0.57
         },
         {
           "text": "aux",
           "time": 88.08,
           "endTime": 88.35,
-          "energy": 0.41
+          "energy": 0.35
         },
         {
           "text": "better",
           "time": 88.35,
           "endTime": 88.8,
-          "energy": 0.42
+          "energy": 0.37
         },
         {
           "text": "pass",
           "time": 88.8,
           "endTime": 89.06,
-          "energy": 0.66
+          "energy": 0.63
         },
         {
           "text": "it",
           "time": 89.06,
           "endTime": 89.22,
-          "energy": 0.03
+          "energy": 0.0
         },
         {
           "text": "to",
           "time": 89.22,
           "endTime": 89.54,
-          "energy": 0.44
+          "energy": 0.39
         },
         {
           "text": "me",
           "time": 89.54,
           "endTime": 89.88,
-          "energy": 0.33
+          "energy": 0.27
         },
         {
           "text": ",",
@@ -1374,73 +1404,85 @@
           "text": "in",
           "time": 89.88,
           "endTime": 90.0,
-          "energy": 0.54
+          "energy": 0.5,
+          "group": "g3"
         },
         {
           "text": "a",
           "time": 90.0,
-          "endTime": 90.14,
-          "energy": 0.0
+          "endTime": 90.16,
+          "energy": 0.0,
+          "group": "g3"
         },
         {
           "text": "car",
-          "time": 90.14,
+          "time": 90.16,
           "endTime": 90.34,
-          "energy": 0.92
+          "energy": 0.9,
+          "group": "g3"
         },
         {
           "text": "full",
           "time": 90.4,
           "endTime": 90.64,
-          "energy": 0.49
+          "energy": 0.44,
+          "group": "g3"
         },
         {
           "text": "of",
           "time": 90.64,
           "endTime": 90.76,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g3"
         },
         {
           "text": "smoke",
           "time": 90.76,
           "endTime": 91.14,
-          "energy": 0.36
+          "energy": 0.3,
+          "group": "g3"
         },
         {
           "text": "and",
           "time": 91.14,
           "endTime": 91.3,
-          "energy": 0.39
+          "energy": 0.33,
+          "group": "g3"
         },
         {
           "text": "we",
           "time": 91.3,
           "endTime": 91.48,
-          "energy": 0.13
+          "energy": 0.06,
+          "group": "g3"
         },
         {
           "text": "just",
           "time": 91.48,
           "endTime": 91.68,
-          "energy": 0.37
+          "energy": 0.31,
+          "group": "g3"
         },
         {
           "text": "seen",
           "time": 91.68,
           "endTime": 91.94,
-          "energy": 0.49
+          "energy": 0.44,
+          "group": "g3"
         },
         {
           "text": "the",
           "time": 91.96,
           "endTime": 92.1,
-          "energy": 0.52
+          "energy": 0.48,
+          "group": "g3"
         },
         {
           "text": "police",
           "time": 92.11,
           "endTime": 92.44,
-          "energy": 0.49
+          "energy": 0.44,
+          "group": "g3"
         },
         {
           "text": ",",
@@ -1451,7 +1493,7 @@
           "text": "but",
           "time": 92.48,
           "endTime": 93.06,
-          "energy": 0.26
+          "energy": 0.2
         },
         {
           "text": "—",
@@ -1463,56 +1505,64 @@
     {
       "section": "Chorus",
       "time": 93.06,
-      "endTime": 98.33,
+      "endTime": 98.12,
       "text": "The blue lights just drove straight past us, turn up the tunes and move the car faster.",
       "words": [
         {
           "text": "The",
           "time": 93.06,
           "endTime": 93.12,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g4"
         },
         {
           "text": "blue",
           "time": 93.18,
           "endTime": 93.44,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g4"
         },
         {
           "text": "lights",
           "time": 93.44,
           "endTime": 93.82,
-          "energy": 0.93
+          "energy": 0.91,
+          "group": "g4"
         },
         {
           "text": "just",
           "time": 93.85,
           "endTime": 94.12,
-          "energy": 0.76
+          "energy": 0.72,
+          "group": "g4"
         },
         {
           "text": "drove",
           "time": 94.16,
           "endTime": 94.46,
-          "energy": 0.98
+          "energy": 0.96,
+          "group": "g4"
         },
         {
           "text": "straight",
           "time": 94.47,
           "endTime": 94.84,
-          "energy": 0.85
+          "energy": 0.82,
+          "group": "g4"
         },
         {
           "text": "past",
           "time": 94.85,
           "endTime": 95.22,
-          "energy": 0.86
+          "energy": 0.83,
+          "group": "g4"
         },
         {
           "text": "us",
           "time": 95.35,
           "endTime": 95.48,
-          "energy": 0.46
+          "energy": 0.41,
+          "group": "g4"
         },
         {
           "text": ",",
@@ -1521,58 +1571,66 @@
         },
         {
           "text": "turn",
-          "time": 95.48,
-          "endTime": 95.87,
-          "energy": 0.92
+          "time": 95.53,
+          "endTime": 95.88,
+          "energy": 1.0,
+          "group": "g4"
         },
         {
           "text": "up",
-          "time": 95.87,
+          "time": 95.92,
           "endTime": 96.12,
-          "energy": 0.63
+          "energy": 0.59,
+          "group": "g4"
         },
         {
           "text": "the",
           "time": 96.12,
           "endTime": 96.2,
-          "energy": 0.98
+          "energy": 0.96,
+          "group": "g4"
         },
         {
           "text": "tunes",
           "time": 96.21,
           "endTime": 96.6,
-          "energy": 0.73
+          "energy": 0.7,
+          "group": "g4"
         },
         {
           "text": "and",
           "time": 96.64,
           "endTime": 96.78,
-          "energy": 0.87
+          "energy": 0.85,
+          "group": "g4"
         },
         {
           "text": "move",
           "time": 96.78,
           "endTime": 97.06,
-          "energy": 0.43
+          "energy": 0.38,
+          "group": "g4"
         },
         {
           "text": "the",
           "time": 97.07,
           "endTime": 97.22,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g4"
         },
         {
           "text": "car",
-          "time": 97.27,
-          "endTime": 97.67,
-          "energy": 0.82
+          "time": 97.23,
+          "endTime": 97.5,
+          "energy": 0.99,
+          "group": "g4"
         },
         {
           "text": "faster",
-          "time": 97.67,
-          "endTime": 98.33,
-          "energy": 0.57,
-          "linger": 0.29
+          "time": 97.59,
+          "endTime": 98.12,
+          "energy": 0.69,
+          "group": "g4"
         },
         {
           "text": ".",
@@ -1582,93 +1640,107 @@
       ]
     },
     {
-      "time": 98.33,
+      "time": 98.27,
       "endTime": 102.59,
       "text": "Crying inside but we're all gonna laugh 'cos none of us will ever learn.",
       "words": [
         {
           "text": "Crying",
-          "time": 98.33,
+          "time": 98.27,
           "endTime": 98.7,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g5"
         },
         {
           "text": "inside",
           "time": 98.76,
           "endTime": 99.27,
-          "energy": 0.76
+          "energy": 0.73,
+          "group": "g5"
         },
         {
           "text": "but",
           "time": 99.28,
           "endTime": 99.45,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g5"
         },
         {
           "text": "we're",
           "time": 99.48,
           "endTime": 99.69,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g5"
         },
         {
           "text": "all",
           "time": 99.69,
           "endTime": 99.99,
-          "energy": 0.8
+          "energy": 0.77,
+          "group": "g5"
         },
         {
           "text": "gonna",
           "time": 99.99,
           "endTime": 100.27,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g5"
         },
         {
           "text": "laugh",
-          "time": 100.27,
+          "time": 100.32,
           "endTime": 100.67,
-          "energy": 0.8
+          "energy": 0.76,
+          "group": "g5"
         },
         {
           "text": "'cos",
           "time": 100.67,
           "endTime": 100.93,
-          "energy": 0.66
+          "energy": 0.62,
+          "group": "g5"
         },
         {
           "text": "none",
           "time": 101.04,
           "endTime": 101.23,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g5"
         },
         {
           "text": "of",
           "time": 101.23,
           "endTime": 101.35,
-          "energy": 0.36
+          "energy": 0.3,
+          "group": "g5"
         },
         {
           "text": "us",
           "time": 101.41,
           "endTime": 101.53,
-          "energy": 0.26
+          "energy": 0.2,
+          "group": "g5"
         },
         {
           "text": "will",
           "time": 101.56,
           "endTime": 101.77,
-          "energy": 0.75
+          "energy": 0.72,
+          "group": "g5"
         },
         {
           "text": "ever",
           "time": 101.81,
           "endTime": 102.05,
-          "energy": 0.72
+          "energy": 0.69,
+          "group": "g5"
         },
         {
           "text": "learn",
           "time": 102.11,
           "endTime": 102.59,
-          "energy": 0.86,
+          "energy": 0.83,
+          "group": "g5",
           "linger": 0.44
         },
         {
@@ -1687,37 +1759,37 @@
           "text": "Everybody",
           "time": 104.13,
           "endTime": 104.75,
-          "energy": 0.89
+          "energy": 0.87
         },
         {
           "text": "is",
           "time": 104.78,
           "endTime": 104.93,
-          "energy": 0.55
+          "energy": 0.5
         },
         {
           "text": "a",
-          "time": 104.97,
+          "time": 104.93,
           "endTime": 105.15,
-          "energy": 0.64
+          "energy": 0.81
         },
         {
           "text": "back",
           "time": 105.15,
           "endTime": 105.37,
-          "energy": 0.86
+          "energy": 0.84
         },
         {
           "text": "seat",
           "time": 105.37,
           "endTime": 105.69,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "preacher",
           "time": 105.75,
           "endTime": 106.29,
-          "energy": 0.73
+          "energy": 0.7
         },
         {
           "text": ".",
@@ -1726,39 +1798,39 @@
         },
         {
           "text": "P's",
-          "time": 106.29,
-          "endTime": 106.71,
-          "energy": 0.6
+          "time": 106.33,
+          "endTime": 106.57,
+          "energy": 0.82
         },
         {
           "text": "and",
-          "time": 106.71,
+          "time": 106.65,
           "endTime": 106.79,
-          "energy": 0.7
+          "energy": 0.66
         },
         {
           "text": "Q's",
           "time": 106.79,
           "endTime": 107.11,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "plays",
           "time": 107.12,
           "endTime": 107.45,
-          "energy": 0.88
+          "energy": 0.85
         },
         {
           "text": "through",
-          "time": 107.45,
-          "endTime": 107.75,
-          "energy": 0.77
+          "time": 107.5,
+          "endTime": 107.7,
+          "energy": 0.87
         },
         {
           "text": "a",
-          "time": 107.75,
+          "time": 107.7,
           "endTime": 107.87,
-          "energy": 0.55
+          "energy": 0.74
         },
         {
           "text": "blown",
@@ -1770,13 +1842,13 @@
           "text": "out",
           "time": 108.17,
           "endTime": 108.49,
-          "energy": 0.87
+          "energy": 0.85
         },
         {
           "text": "speaker",
           "time": 108.49,
           "endTime": 109.05,
-          "energy": 0.6
+          "energy": 0.55
         },
         {
           "text": ".",
@@ -1787,57 +1859,56 @@
     },
     {
       "time": 109.16,
-      "endTime": 115.84,
+      "endTime": 114.12,
       "text": "Sipping on a bottle of the cheapest tequila, oh shit the police have returned.",
       "words": [
         {
           "text": "Sipping",
           "time": 109.16,
           "endTime": 109.58,
-          "energy": 0.8
+          "energy": 0.77
         },
         {
           "text": "on",
           "time": 109.58,
           "endTime": 109.69,
-          "energy": 0.78
+          "energy": 0.75
         },
         {
           "text": "a",
           "time": 109.75,
-          "endTime": 109.9,
-          "energy": 0.53
+          "endTime": 109.89,
+          "energy": 0.52
         },
         {
           "text": "bottle",
-          "time": 109.9,
-          "endTime": 110.29,
-          "energy": 0.93
+          "time": 109.89,
+          "endTime": 110.19,
+          "energy": 0.86
         },
         {
           "text": "of",
-          "time": 110.29,
+          "time": 110.23,
           "endTime": 110.42,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "the",
           "time": 110.42,
           "endTime": 110.52,
-          "energy": 0.82
+          "energy": 0.79
         },
         {
           "text": "cheapest",
           "time": 110.52,
           "endTime": 111.08,
-          "energy": 0.58
+          "energy": 0.54
         },
         {
           "text": "tequila",
           "time": 111.08,
-          "endTime": 111.88,
-          "energy": 0.81,
-          "linger": 0.33
+          "endTime": 111.74,
+          "energy": 0.89
         },
         {
           "text": ",",
@@ -1846,19 +1917,19 @@
         },
         {
           "text": "oh",
-          "time": 111.88,
-          "endTime": 112.18,
-          "energy": 0.88,
+          "time": 111.94,
+          "endTime": 112.1,
+          "energy": 0.86,
           "emphasis": "strong",
-          "group": "g1"
+          "group": "g6"
         },
         {
           "text": "shit",
-          "time": 112.18,
+          "time": 112.13,
           "endTime": 112.4,
-          "energy": 0.77,
+          "energy": 0.74,
           "emphasis": "strong",
-          "group": "g1"
+          "group": "g6"
         },
         {
           "text": "the",
@@ -1866,32 +1937,32 @@
           "endTime": 112.56,
           "energy": 1.0,
           "emphasis": "strong",
-          "group": "g1"
+          "group": "g6"
         },
         {
           "text": "police",
           "time": 112.59,
           "endTime": 112.94,
-          "energy": 0.67,
+          "energy": 0.63,
           "emphasis": "strong",
-          "group": "g1"
+          "group": "g6"
         },
         {
           "text": "have",
           "time": 112.94,
-          "endTime": 113.52,
-          "energy": 0.69,
+          "endTime": 113.22,
+          "energy": 0.79,
           "emphasis": "strong",
-          "group": "g1"
+          "group": "g6"
         },
         {
           "text": "returned",
-          "time": 113.52,
-          "endTime": 115.84,
-          "energy": 0.26,
+          "time": 113.22,
+          "endTime": 114.12,
+          "energy": 0.72,
           "emphasis": "strong",
-          "group": "g1",
-          "linger": 0.55
+          "group": "g6",
+          "linger": 0.39
         },
         {
           "text": ".",
@@ -1902,24 +1973,24 @@
     },
     {
       "section": "Refrain",
-      "time": 115.84,
+      "time": 115.75,
       "endTime": 125.63,
       "text": "Oh well, oh well. Just another story to tell. Just another story to tell when the morning comes.",
       "words": [
         {
           "text": "Oh",
-          "time": 115.84,
+          "time": 115.75,
           "endTime": 115.92,
-          "energy": 0.7,
-          "group": "g2",
+          "energy": 0.81,
+          "group": "g7",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 115.94,
           "endTime": 116.54,
-          "energy": 0.85,
-          "group": "g2",
+          "energy": 0.83,
+          "group": "g7",
           "linger": 0.55
         },
         {
@@ -1931,16 +2002,16 @@
           "text": "oh",
           "time": 117.14,
           "endTime": 117.32,
-          "energy": 0.59,
-          "group": "g2",
+          "energy": 0.55,
+          "group": "g7",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 117.32,
           "endTime": 118.04,
-          "energy": 0.76,
-          "group": "g2",
+          "energy": 0.73,
+          "group": "g7",
           "linger": 0.55
         },
         {
@@ -1953,35 +2024,35 @@
           "time": 119.32,
           "endTime": 119.6,
           "energy": 0.0,
-          "group": "g3"
+          "group": "g8"
         },
         {
           "text": "another",
           "time": 119.6,
-          "endTime": 120.06,
-          "energy": 0.51,
-          "group": "g3"
+          "endTime": 120.0,
+          "energy": 0.52,
+          "group": "g8"
         },
         {
           "text": "story",
-          "time": 120.06,
+          "time": 120.0,
           "endTime": 120.47,
-          "energy": 0.59,
-          "group": "g3"
+          "energy": 0.55,
+          "group": "g8"
         },
         {
           "text": "to",
           "time": 120.53,
           "endTime": 120.69,
           "energy": 0.0,
-          "group": "g3"
+          "group": "g8"
         },
         {
           "text": "tell",
           "time": 120.69,
           "endTime": 121.19,
-          "energy": 0.64,
-          "group": "g3",
+          "energy": 0.6,
+          "group": "g8",
           "linger": 0.43
         },
         {
@@ -1993,58 +2064,67 @@
           "text": "Just",
           "time": 122.09,
           "endTime": 122.35,
-          "energy": 0.29
+          "energy": 0.23,
+          "group": "g9"
         },
         {
           "text": "another",
           "time": 122.35,
-          "endTime": 122.81,
-          "energy": 0.47
+          "endTime": 122.75,
+          "energy": 0.48,
+          "group": "g9"
         },
         {
           "text": "story",
-          "time": 122.81,
+          "time": 122.75,
           "endTime": 123.21,
-          "energy": 0.55
+          "energy": 0.51,
+          "group": "g9"
         },
         {
           "text": "to",
           "time": 123.29,
           "endTime": 123.43,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g9"
         },
         {
           "text": "tell",
           "time": 123.48,
           "endTime": 123.81,
-          "energy": 0.54
+          "energy": 0.5,
+          "group": "g9"
         },
         {
           "text": "when",
           "time": 123.81,
           "endTime": 123.97,
-          "energy": 0.5,
+          "energy": 0.45,
+          "group": "g9",
           "linger": 0.55
         },
         {
           "text": "the",
           "time": 123.97,
           "endTime": 124.11,
-          "energy": 0.47,
+          "energy": 0.42,
+          "group": "g9",
           "linger": 0.55
         },
         {
           "text": "morning",
           "time": 124.16,
           "endTime": 124.93,
-          "energy": 0.59,
+          "energy": 0.55,
+          "group": "g9",
           "linger": 0.55
         },
         {
           "text": "comes",
           "time": 125.04,
           "endTime": 125.63,
-          "energy": 0.37,
+          "energy": 0.31,
+          "group": "g9",
           "linger": 0.55
         },
         {
@@ -2063,16 +2143,16 @@
           "text": "Oh",
           "time": 126.69,
           "endTime": 126.85,
-          "energy": 0.74,
-          "group": "g4",
+          "energy": 0.71,
+          "group": "g10",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 126.9,
           "endTime": 127.37,
-          "energy": 0.76,
-          "group": "g4",
+          "energy": 0.72,
+          "group": "g10",
           "linger": 0.55
         },
         {
@@ -2082,18 +2162,18 @@
         },
         {
           "text": "oh",
-          "time": 127.58,
-          "endTime": 128.25,
+          "time": 128.03,
+          "endTime": 128.19,
           "energy": 0.42,
-          "group": "g4",
+          "group": "g10",
           "linger": 0.55
         },
         {
           "text": "well",
-          "time": 128.25,
+          "time": 128.19,
           "endTime": 128.99,
-          "energy": 0.76,
-          "group": "g4",
+          "energy": 0.73,
+          "group": "g10",
           "linger": 0.55
         },
         {
@@ -2105,36 +2185,36 @@
           "text": "Just",
           "time": 130.23,
           "endTime": 130.53,
-          "energy": 0.12,
-          "group": "g5"
+          "energy": 0.05,
+          "group": "g11"
         },
         {
           "text": "another",
           "time": 130.53,
-          "endTime": 131.0,
-          "energy": 0.46,
-          "group": "g5"
+          "endTime": 130.94,
+          "energy": 0.47,
+          "group": "g11"
         },
         {
           "text": "story",
-          "time": 131.0,
+          "time": 130.94,
           "endTime": 131.41,
-          "energy": 0.59,
-          "group": "g5"
+          "energy": 0.55,
+          "group": "g11"
         },
         {
           "text": "to",
           "time": 131.47,
           "endTime": 131.59,
-          "energy": 0.22,
-          "group": "g5"
+          "energy": 0.15,
+          "group": "g11"
         },
         {
           "text": "tell",
           "time": 131.6,
           "endTime": 132.08,
-          "energy": 0.64,
-          "group": "g5",
+          "energy": 0.61,
+          "group": "g11",
           "linger": 0.44
         },
         {
@@ -2146,51 +2226,59 @@
           "text": "Just",
           "time": 133.03,
           "endTime": 133.26,
-          "energy": 0.1
+          "energy": 0.02,
+          "group": "g12"
         },
         {
           "text": "another",
-          "time": 133.26,
-          "endTime": 133.72,
-          "energy": 0.41
+          "time": 133.28,
+          "endTime": 133.66,
+          "energy": 0.41,
+          "group": "g12"
         },
         {
           "text": "story",
-          "time": 133.72,
+          "time": 133.66,
           "endTime": 134.16,
-          "energy": 0.47
+          "energy": 0.42,
+          "group": "g12"
         },
         {
           "text": "to",
           "time": 134.19,
           "endTime": 134.34,
-          "energy": 0.08
+          "energy": 0.01,
+          "group": "g12"
         },
         {
           "text": "tell",
           "time": 134.34,
           "endTime": 134.76,
-          "energy": 0.65
+          "energy": 0.61,
+          "group": "g12"
         },
         {
           "text": "in",
           "time": 134.76,
           "endTime": 134.92,
-          "energy": 0.32,
+          "energy": 0.25,
+          "group": "g12",
           "linger": 0.55
         },
         {
           "text": "the",
           "time": 134.92,
           "endTime": 135.06,
-          "energy": 0.41,
+          "energy": 0.36,
+          "group": "g12",
           "linger": 0.55
         },
         {
           "text": "morning",
           "time": 135.08,
           "endTime": 135.78,
-          "energy": 0.63,
+          "energy": 0.59,
+          "group": "g12",
           "linger": 0.55
         },
         {
@@ -2203,56 +2291,56 @@
     {
       "section": "Verse 3",
       "time": 136.2,
-      "endTime": 138.9,
+      "endTime": 138.84,
       "text": "Now my mate that's driving starts moving shifty. I said,",
       "words": [
         {
           "text": "Now",
           "time": 136.2,
           "endTime": 136.36,
-          "energy": 0.89
+          "energy": 0.87
         },
         {
           "text": "my",
           "time": 136.37,
           "endTime": 136.55,
-          "energy": 0.72
+          "energy": 0.68
         },
         {
           "text": "mate",
           "time": 136.55,
-          "endTime": 136.71,
-          "energy": 0.44
+          "endTime": 136.68,
+          "energy": 0.47
         },
         {
           "text": "that's",
-          "time": 136.71,
+          "time": 136.68,
           "endTime": 136.84,
-          "energy": 0.33
+          "energy": 0.27
         },
         {
           "text": "driving",
           "time": 136.84,
           "endTime": 137.16,
-          "energy": 0.57
+          "energy": 0.52
         },
         {
           "text": "starts",
           "time": 137.16,
           "endTime": 137.56,
-          "energy": 0.3
+          "energy": 0.24
         },
         {
           "text": "moving",
           "time": 137.56,
           "endTime": 137.86,
-          "energy": 0.54
+          "energy": 0.5
         },
         {
           "text": "shifty",
           "time": 137.86,
           "endTime": 138.24,
-          "energy": 0.18
+          "energy": 0.11
         },
         {
           "text": ".",
@@ -2261,15 +2349,15 @@
         },
         {
           "text": "I",
-          "time": 138.5,
-          "endTime": 138.68,
-          "energy": 0.38
+          "time": 138.36,
+          "endTime": 138.7,
+          "energy": 0.0
         },
         {
           "text": "said",
-          "time": 138.68,
-          "endTime": 138.9,
-          "energy": 0.11
+          "time": 138.7,
+          "endTime": 138.84,
+          "energy": 0.22
         },
         {
           "text": ",",
@@ -2280,9 +2368,9 @@
     },
     {
       "speaker": "Passenger",
-      "time": 138.9,
+      "time": 138.84,
       "endTime": 141.6,
-      "text": "\"Slow the fuck down bruv, you're doing ninety in a fifty.\"",
+      "text": "\"Slow the fuck down bruv, you're doing 90 in a 50.\"",
       "words": [
         {
           "text": "\"",
@@ -2291,43 +2379,43 @@
         {
           "text": "Slow",
           "spaceBefore": false,
-          "time": 138.9,
+          "time": 138.84,
           "endTime": 139.06,
-          "energy": 0.54,
+          "energy": 0.46,
           "emphasis": "strong",
-          "group": "g6"
+          "group": "g13"
         },
         {
           "text": "the",
           "time": 139.06,
-          "endTime": 139.41,
-          "energy": 0.1,
+          "endTime": 139.34,
+          "energy": 0.12,
           "emphasis": "strong",
-          "group": "g6"
+          "group": "g13"
         },
         {
           "text": "fuck",
-          "time": 139.41,
-          "endTime": 139.62,
-          "energy": 0.0,
+          "time": 139.34,
+          "endTime": 139.52,
+          "energy": 0.07,
           "emphasis": "strong",
-          "group": "g6"
+          "group": "g13"
         },
         {
           "text": "down",
-          "time": 139.62,
+          "time": 139.59,
           "endTime": 139.84,
-          "energy": 0.82,
+          "energy": 0.79,
           "emphasis": "strong",
-          "group": "g6"
+          "group": "g13"
         },
         {
           "text": "bruv",
           "time": 139.87,
           "endTime": 140.12,
-          "energy": 0.57,
+          "energy": 0.53,
           "emphasis": "strong",
-          "group": "g6"
+          "group": "g13"
         },
         {
           "text": ",",
@@ -2338,37 +2426,43 @@
           "text": "you're",
           "time": 140.12,
           "endTime": 140.28,
-          "energy": 0.53
+          "energy": 0.48,
+          "group": "g13"
         },
         {
           "text": "doing",
           "time": 140.28,
           "endTime": 140.58,
-          "energy": 0.54
+          "energy": 0.49,
+          "group": "g13"
         },
         {
-          "text": "ninety",
+          "text": "90",
           "time": 140.62,
           "endTime": 140.92,
-          "energy": 0.62
+          "energy": 0.58,
+          "group": "g13"
         },
         {
           "text": "in",
           "time": 140.98,
           "endTime": 141.16,
-          "energy": 0.69
+          "energy": 0.66,
+          "group": "g13"
         },
         {
           "text": "a",
           "time": 141.16,
           "endTime": 141.28,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g13"
         },
         {
-          "text": "fifty",
+          "text": "50",
           "time": 141.28,
           "endTime": 141.6,
-          "energy": 0.15
+          "energy": 0.08,
+          "group": "g13"
         },
         {
           "text": ".\"",
@@ -2392,13 +2486,13 @@
           "spaceBefore": false,
           "time": 141.88,
           "endTime": 142.02,
-          "energy": 0.51
+          "energy": 0.46
         },
         {
           "text": "what",
           "time": 142.06,
           "endTime": 142.24,
-          "energy": 0.64
+          "energy": 0.6
         },
         {
           "text": "if",
@@ -2410,31 +2504,31 @@
           "text": "they",
           "time": 142.38,
           "endTime": 142.58,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "wanna",
           "time": 142.62,
           "endTime": 142.9,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "pull",
           "time": 142.92,
           "endTime": 143.16,
-          "energy": 0.64
+          "energy": 0.6
         },
         {
           "text": "us",
           "time": 143.16,
           "endTime": 143.32,
-          "energy": 0.05
+          "energy": 0.0
         },
         {
           "text": "over",
           "time": 143.38,
           "endTime": 143.7,
-          "energy": 0.55
+          "energy": 0.5
         },
         {
           "text": "?",
@@ -2445,61 +2539,61 @@
           "text": "You",
           "time": 143.88,
           "endTime": 144.06,
-          "energy": 0.02
+          "energy": 0.0
         },
         {
           "text": "haven't",
           "time": 144.06,
           "endTime": 144.36,
-          "energy": 0.71
+          "energy": 0.67
         },
         {
           "text": "had",
           "time": 144.36,
           "endTime": 144.52,
-          "energy": 0.67
+          "energy": 0.64
         },
         {
           "text": "a",
           "time": 144.52,
-          "endTime": 144.7,
-          "energy": 0.4
+          "endTime": 144.74,
+          "energy": 0.46
         },
         {
           "text": "smoke",
-          "time": 144.7,
+          "time": 144.74,
           "endTime": 145.08,
-          "energy": 0.33
+          "energy": 0.28
         },
         {
           "text": "and",
           "time": 145.08,
           "endTime": 145.26,
-          "energy": 0.76
+          "energy": 0.73
         },
         {
           "text": "you're",
           "time": 145.26,
           "endTime": 145.36,
-          "energy": 0.59
+          "energy": 0.54
         },
         {
           "text": "stone",
           "time": 145.36,
           "endTime": 145.66,
-          "energy": 0.5
+          "energy": 0.45
         },
         {
           "text": "cold",
           "time": 145.66,
           "endTime": 145.94,
-          "energy": 0.57
+          "energy": 0.52
         },
         {
           "text": "sober",
           "time": 145.98,
           "endTime": 146.34,
-          "energy": 0.68
+          "energy": 0.64
         },
         {
           "text": ".\"",
@@ -2510,20 +2604,20 @@
     },
     {
       "time": 146.34,
-      "endTime": 146.79,
+      "endTime": 146.74,
       "text": "He said,",
       "words": [
         {
           "text": "He",
           "time": 146.34,
           "endTime": 146.48,
-          "energy": 0.58
+          "energy": 0.53
         },
         {
           "text": "said",
-          "time": 146.48,
-          "endTime": 146.79,
-          "energy": 0.56
+          "time": 146.51,
+          "endTime": 146.74,
+          "energy": 0.65
         },
         {
           "text": ",",
@@ -2534,7 +2628,7 @@
     },
     {
       "speaker": "Driver",
-      "time": 146.79,
+      "time": 146.74,
       "endTime": 152.15,
       "text": "\"Mate, shut the fuck up! Are you dumb boss, look inside my glove box, this is where the fun stops.\"",
       "words": [
@@ -2545,11 +2639,11 @@
         {
           "text": "Mate",
           "spaceBefore": false,
-          "time": 146.79,
-          "endTime": 147.07,
-          "energy": 0.42,
+          "time": 146.74,
+          "endTime": 146.95,
+          "energy": 0.45,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g14"
         },
         {
           "text": ",",
@@ -2558,35 +2652,36 @@
         },
         {
           "text": "shut",
-          "time": 147.07,
+          "time": 146.95,
           "endTime": 147.25,
-          "energy": 0.54,
+          "energy": 0.4,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g14"
         },
         {
           "text": "the",
           "time": 147.25,
-          "endTime": 147.58,
-          "energy": 0.13,
+          "endTime": 147.54,
+          "energy": 0.1,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g14"
         },
         {
           "text": "fuck",
-          "time": 147.58,
-          "endTime": 147.9,
+          "time": 147.54,
+          "endTime": 147.74,
           "energy": 0.59,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g14"
         },
         {
           "text": "up",
-          "time": 147.9,
+          "time": 147.85,
           "endTime": 147.98,
           "energy": 0.0,
           "emphasis": "strong",
-          "group": "g7"
+          "group": "g14",
+          "linger": 0.35
         },
         {
           "text": "!",
@@ -2595,27 +2690,27 @@
         },
         {
           "text": "Are",
-          "time": 148.12,
-          "endTime": 148.47,
-          "energy": 0.1
+          "time": 148.41,
+          "endTime": 148.6,
+          "energy": 0.44
         },
         {
           "text": "you",
-          "time": 148.47,
-          "endTime": 148.78,
-          "energy": 0.31
+          "time": 148.6,
+          "endTime": 148.72,
+          "energy": 0.3
         },
         {
           "text": "dumb",
           "time": 148.78,
-          "endTime": 149.06,
-          "energy": 0.39
+          "endTime": 149.0,
+          "energy": 0.5
         },
         {
           "text": "boss",
-          "time": 149.06,
+          "time": 149.03,
           "endTime": 149.26,
-          "energy": 0.39
+          "energy": 0.34
         },
         {
           "text": ",",
@@ -2624,33 +2719,33 @@
         },
         {
           "text": "look",
-          "time": 149.26,
+          "time": 149.34,
           "endTime": 149.64,
-          "energy": 0.21
+          "energy": 0.24
         },
         {
           "text": "inside",
           "time": 149.64,
           "endTime": 150.06,
-          "energy": 0.36
+          "energy": 0.3
         },
         {
           "text": "my",
           "time": 150.06,
-          "endTime": 150.31,
-          "energy": 0.44
+          "endTime": 150.22,
+          "energy": 0.41
         },
         {
           "text": "glove",
-          "time": 150.31,
-          "endTime": 150.56,
-          "energy": 0.0
+          "time": 150.22,
+          "endTime": 150.5,
+          "energy": 0.1
         },
         {
           "text": "box",
-          "time": 150.56,
-          "endTime": 150.87,
-          "energy": 0.0
+          "time": 150.5,
+          "endTime": 150.68,
+          "energy": 0.08
         },
         {
           "text": ",",
@@ -2659,45 +2754,45 @@
         },
         {
           "text": "this",
-          "time": 150.87,
+          "time": 150.76,
           "endTime": 151.06,
-          "energy": 0.11,
-          "group": "g8"
+          "energy": 0.0,
+          "group": "g15"
         },
         {
           "text": "is",
           "time": 151.06,
           "endTime": 151.15,
           "energy": 0.0,
-          "group": "g8"
+          "group": "g15"
         },
         {
           "text": "where",
           "time": 151.15,
           "endTime": 151.37,
-          "energy": 0.32,
-          "group": "g8"
+          "energy": 0.26,
+          "group": "g15"
         },
         {
           "text": "the",
           "time": 151.37,
-          "endTime": 151.64,
-          "energy": 0.22,
-          "group": "g8"
+          "endTime": 151.44,
+          "energy": 0.52,
+          "group": "g15"
         },
         {
           "text": "fun",
-          "time": 151.64,
-          "endTime": 151.84,
-          "energy": 0.3,
-          "group": "g8"
+          "time": 151.49,
+          "endTime": 151.71,
+          "energy": 0.34,
+          "group": "g15"
         },
         {
           "text": "stops",
-          "time": 151.84,
+          "time": 151.78,
           "endTime": 152.15,
           "energy": 0.0,
-          "group": "g8"
+          "group": "g15"
         },
         {
           "text": ".\"",
@@ -2708,26 +2803,26 @@
     },
     {
       "time": 152.26,
-      "endTime": 154.94,
+      "endTime": 154.79,
       "text": "I look inside, I can't believe it really, I'm shocked.",
       "words": [
         {
           "text": "I",
           "time": 152.26,
           "endTime": 152.59,
-          "energy": 0.74
+          "energy": 0.71
         },
         {
           "text": "look",
           "time": 152.59,
           "endTime": 152.69,
-          "energy": 0.36
+          "energy": 0.31
         },
         {
           "text": "inside",
           "time": 152.69,
           "endTime": 153.09,
-          "energy": 0.61
+          "energy": 0.57
         },
         {
           "text": ",",
@@ -2738,31 +2833,31 @@
           "text": "I",
           "time": 153.09,
           "endTime": 153.25,
-          "energy": 0.26
+          "energy": 0.46
         },
         {
           "text": "can't",
           "time": 153.25,
           "endTime": 153.43,
-          "energy": 0.68
+          "energy": 0.64
         },
         {
           "text": "believe",
           "time": 153.43,
           "endTime": 153.75,
-          "energy": 0.53
+          "energy": 0.48
         },
         {
           "text": "it",
           "time": 153.75,
           "endTime": 153.87,
-          "energy": 0.77
+          "energy": 0.74
         },
         {
           "text": "really",
           "time": 153.89,
           "endTime": 154.16,
-          "energy": 0.66
+          "energy": 0.62
         },
         {
           "text": ",",
@@ -2773,13 +2868,13 @@
           "text": "I'm",
           "time": 154.18,
           "endTime": 154.38,
-          "energy": 0.79
+          "energy": 0.76
         },
         {
           "text": "shocked",
-          "time": 154.38,
-          "endTime": 154.94,
-          "energy": 0.18
+          "time": 154.44,
+          "endTime": 154.79,
+          "energy": 0.2
         },
         {
           "text": ".",
@@ -2790,7 +2885,7 @@
     },
     {
       "speaker": "Passenger",
-      "time": 154.94,
+      "time": 154.87,
       "endTime": 157.51,
       "text": "\"Tell me why the fuck you got this, fella I'm lost.\"",
       "words": [
@@ -2801,51 +2896,59 @@
         {
           "text": "Tell",
           "spaceBefore": false,
-          "time": 154.94,
+          "time": 154.87,
           "endTime": 155.21,
-          "energy": 0.43
+          "energy": 0.35,
+          "group": "g16"
         },
         {
           "text": "me",
           "time": 155.21,
           "endTime": 155.27,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g16"
         },
         {
           "text": "why",
           "time": 155.28,
           "endTime": 155.41,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g16"
         },
         {
           "text": "the",
           "time": 155.44,
           "endTime": 155.57,
-          "energy": 1.0
+          "energy": 0.98,
+          "group": "g16"
         },
         {
           "text": "fuck",
-          "time": 155.57,
-          "endTime": 155.97,
-          "energy": 0.23
+          "time": 155.65,
+          "endTime": 155.91,
+          "energy": 0.44,
+          "group": "g16"
         },
         {
           "text": "you",
-          "time": 155.97,
+          "time": 155.91,
           "endTime": 156.07,
-          "energy": 0.73
+          "energy": 0.56,
+          "group": "g16"
         },
         {
           "text": "got",
           "time": 156.1,
           "endTime": 156.31,
-          "energy": 0.73
+          "energy": 0.69,
+          "group": "g16"
         },
         {
           "text": "this",
           "time": 156.32,
           "endTime": 156.53,
-          "energy": 0.58
+          "energy": 0.54,
+          "group": "g16"
         },
         {
           "text": ",",
@@ -2856,19 +2959,22 @@
           "text": "fella",
           "time": 156.63,
           "endTime": 156.91,
-          "energy": 0.93
+          "energy": 0.91,
+          "group": "g16"
         },
         {
           "text": "I'm",
           "time": 157.01,
           "endTime": 157.15,
-          "energy": 0.94
+          "energy": 0.92,
+          "group": "g16"
         },
         {
           "text": "lost",
           "time": 157.15,
           "endTime": 157.51,
-          "energy": 0.59
+          "energy": 0.55,
+          "group": "g16"
         },
         {
           "text": ".\"",
@@ -2886,13 +2992,13 @@
           "text": "He",
           "time": 157.69,
           "endTime": 157.81,
-          "energy": 0.9
+          "energy": 0.88
         },
         {
           "text": "said",
           "time": 157.83,
           "endTime": 158.05,
-          "energy": 0.55
+          "energy": 0.51
         },
         {
           "text": ",",
@@ -2904,7 +3010,7 @@
     {
       "speaker": "Driver",
       "time": 158.05,
-      "endTime": 160.25,
+      "endTime": 160.05,
       "text": "\"Will you just stop talking for a second.\"",
       "words": [
         {
@@ -2916,49 +3022,49 @@
           "spaceBefore": false,
           "time": 158.05,
           "endTime": 158.23,
-          "energy": 0.31
+          "energy": 0.24
         },
         {
           "text": "you",
           "time": 158.23,
           "endTime": 158.31,
-          "energy": 0.31
+          "energy": 0.25
         },
         {
           "text": "just",
-          "time": 158.31,
+          "time": 158.32,
           "endTime": 158.69,
-          "energy": 0.14
+          "energy": 0.1
         },
         {
           "text": "stop",
           "time": 158.69,
           "endTime": 158.93,
-          "energy": 0.17
+          "energy": 0.1
         },
         {
           "text": "talking",
           "time": 158.94,
-          "endTime": 159.42,
-          "energy": 0.14
+          "endTime": 159.41,
+          "energy": 0.08
         },
         {
           "text": "for",
-          "time": 159.42,
-          "endTime": 159.62,
+          "time": 159.41,
+          "endTime": 159.53,
           "energy": 0.41
         },
         {
           "text": "a",
-          "time": 159.62,
-          "endTime": 159.76,
+          "time": 159.56,
+          "endTime": 159.71,
           "energy": 0.0
         },
         {
           "text": "second",
-          "time": 159.76,
-          "endTime": 160.25,
-          "energy": 0.33
+          "time": 159.71,
+          "endTime": 160.05,
+          "energy": 0.24
         },
         {
           "text": ".\"",
@@ -2968,70 +3074,80 @@
       ]
     },
     {
-      "time": 160.25,
+      "time": 160.2,
       "endTime": 162.81,
       "text": "I'm staring at a lot of narcotics and a weapon.",
       "words": [
         {
           "text": "I'm",
-          "time": 160.25,
+          "time": 160.2,
           "endTime": 160.35,
-          "energy": 0.96
+          "energy": 0.94,
+          "group": "g17"
         },
         {
           "text": "staring",
           "time": 160.38,
           "endTime": 160.81,
-          "energy": 0.7
+          "energy": 0.66,
+          "group": "g17"
         },
         {
           "text": "at",
-          "time": 160.81,
+          "time": 160.86,
           "endTime": 161.0,
-          "energy": 0.87
+          "energy": 0.81,
+          "group": "g17"
         },
         {
           "text": "a",
           "time": 161.0,
           "endTime": 161.11,
-          "energy": 0.67
+          "energy": 0.63,
+          "group": "g17"
         },
         {
           "text": "lot",
           "time": 161.11,
           "endTime": 161.25,
-          "energy": 1.0
+          "energy": 1.0,
+          "group": "g17"
         },
         {
           "text": "of",
           "time": 161.27,
-          "endTime": 161.5,
-          "energy": 0.6
+          "endTime": 161.49,
+          "energy": 0.54,
+          "group": "g17"
         },
         {
           "text": "narcotics",
-          "time": 161.5,
-          "endTime": 162.23,
-          "energy": 0.6,
-          "linger": 0.32
+          "time": 161.49,
+          "endTime": 162.13,
+          "energy": 0.53,
+          "group": "g17",
+          "linger": 0.28
         },
         {
           "text": "and",
-          "time": 162.23,
+          "time": 162.17,
           "endTime": 162.29,
-          "energy": 0.4
+          "energy": 0.35,
+          "group": "g17"
         },
         {
           "text": "a",
           "time": 162.29,
-          "endTime": 162.47,
-          "energy": 0.68
+          "endTime": 162.49,
+          "energy": 0.73,
+          "group": "g17"
         },
         {
           "text": "weapon",
-          "time": 162.47,
+          "time": 162.49,
           "endTime": 162.81,
-          "energy": 0.56
+          "energy": 0.52,
+          "group": "g17"
         },
         {
           "text": ".",
@@ -3042,8 +3158,8 @@
     },
     {
       "speaker": "Driver",
-      "time": 162.86,
-      "endTime": 168.89,
+      "time": 163.09,
+      "endTime": 168.38,
       "text": "\"Left or right boys please tell me what you reckon. The jakes are getting closer and I don't know where I'm heading.\"",
       "words": [
         {
@@ -3053,63 +3169,63 @@
         {
           "text": "Left",
           "spaceBefore": false,
-          "time": 162.86,
-          "endTime": 163.22,
-          "energy": 0.24
+          "time": 163.09,
+          "endTime": 163.33,
+          "energy": 0.14
         },
         {
           "text": "or",
-          "time": 163.22,
-          "endTime": 163.43,
-          "energy": 0.18
+          "time": 163.33,
+          "endTime": 163.47,
+          "energy": 0.31
         },
         {
           "text": "right",
-          "time": 163.43,
-          "endTime": 163.71,
-          "energy": 0.46
+          "time": 163.49,
+          "endTime": 163.77,
+          "energy": 0.47
         },
         {
           "text": "boys",
-          "time": 163.71,
+          "time": 163.79,
           "endTime": 164.11,
-          "energy": 0.3
+          "energy": 0.37
         },
         {
           "text": "please",
-          "time": 164.11,
-          "endTime": 164.33,
-          "energy": 0.01
+          "time": 164.13,
+          "endTime": 164.52,
+          "energy": 0.0
         },
         {
           "text": "tell",
-          "time": 164.33,
+          "time": 164.52,
           "endTime": 164.67,
-          "energy": 0.07
+          "energy": 0.24
         },
         {
           "text": "me",
           "time": 164.67,
           "endTime": 164.73,
-          "energy": 0.37
+          "energy": 0.32
         },
         {
           "text": "what",
-          "time": 164.73,
-          "endTime": 164.99,
-          "energy": 0.29
+          "time": 164.74,
+          "endTime": 164.95,
+          "energy": 0.36
         },
         {
           "text": "you",
-          "time": 164.99,
+          "time": 164.95,
           "endTime": 165.09,
-          "energy": 0.4
+          "energy": 0.35
         },
         {
           "text": "reckon",
           "time": 165.12,
-          "endTime": 165.63,
-          "energy": 0.08
+          "endTime": 165.47,
+          "energy": 0.13
         },
         {
           "text": ".",
@@ -3118,75 +3234,87 @@
         },
         {
           "text": "The",
-          "time": 165.63,
-          "endTime": 165.73,
-          "energy": 0.0
+          "time": 165.67,
+          "endTime": 165.79,
+          "energy": 0.62,
+          "group": "g18"
         },
         {
           "text": "jakes",
-          "time": 165.73,
-          "endTime": 166.16,
-          "energy": 0.24
+          "time": 165.82,
+          "endTime": 166.05,
+          "energy": 0.09,
+          "group": "g18"
         },
         {
           "text": "are",
-          "time": 166.16,
-          "endTime": 166.36,
-          "energy": 0.33
+          "time": 166.05,
+          "endTime": 166.26,
+          "energy": 0.24,
+          "group": "g18"
         },
         {
           "text": "getting",
-          "time": 166.36,
-          "endTime": 166.78,
-          "energy": 0.07
+          "time": 166.26,
+          "endTime": 166.58,
+          "energy": 0.11,
+          "group": "g18"
         },
         {
           "text": "closer",
-          "time": 166.78,
-          "endTime": 167.23,
-          "energy": 0.31
+          "time": 166.58,
+          "endTime": 166.97,
+          "energy": 0.25,
+          "group": "g18"
         },
         {
           "text": "and",
-          "time": 167.23,
-          "endTime": 167.4,
-          "energy": 0.37
+          "time": 166.97,
+          "endTime": 167.03,
+          "energy": 0.29,
+          "group": "g18"
         },
         {
           "text": "I",
-          "time": 167.4,
-          "endTime": 167.62,
-          "energy": 0.5
+          "time": 167.03,
+          "endTime": 167.23,
+          "energy": 0.0,
+          "group": "g18"
         },
         {
           "text": "don't",
-          "time": 167.62,
-          "endTime": 167.83,
-          "energy": 0.33
+          "time": 167.23,
+          "endTime": 167.4,
+          "energy": 0.31,
+          "group": "g18"
         },
         {
           "text": "know",
-          "time": 167.83,
-          "endTime": 167.97,
-          "energy": 0.37
+          "time": 167.4,
+          "endTime": 167.62,
+          "energy": 0.45,
+          "group": "g18"
         },
         {
           "text": "where",
-          "time": 167.97,
-          "endTime": 168.24,
-          "energy": 0.45
+          "time": 167.62,
+          "endTime": 167.74,
+          "energy": 0.35,
+          "group": "g18"
         },
         {
           "text": "I'm",
-          "time": 168.24,
-          "endTime": 168.45,
-          "energy": 0.68
+          "time": 167.74,
+          "endTime": 167.97,
+          "energy": 0.26,
+          "group": "g18"
         },
         {
           "text": "heading",
-          "time": 168.45,
-          "endTime": 168.89,
-          "energy": 0.59
+          "time": 167.97,
+          "endTime": 168.38,
+          "energy": 0.57,
+          "group": "g18"
         },
         {
           "text": ".\"",
@@ -3196,21 +3324,21 @@
       ]
     },
     {
-      "time": 168.89,
-      "endTime": 169.33,
+      "time": 168.38,
+      "endTime": 168.67,
       "text": "I said,",
       "words": [
         {
           "text": "I",
-          "time": 168.89,
-          "endTime": 168.99,
-          "energy": 0.0
+          "time": 168.38,
+          "endTime": 168.45,
+          "energy": 0.07
         },
         {
           "text": "said",
-          "time": 168.99,
-          "endTime": 169.33,
-          "energy": 0.35
+          "time": 168.45,
+          "endTime": 168.67,
+          "energy": 0.18
         },
         {
           "text": ",",
@@ -3221,8 +3349,8 @@
     },
     {
       "speaker": "Passenger",
-      "time": 169.33,
-      "endTime": 170.09,
+      "time": 168.67,
+      "endTime": 169.65,
       "text": "\"Bruv please talk.\"",
       "words": [
         {
@@ -3232,24 +3360,24 @@
         {
           "text": "Bruv",
           "spaceBefore": false,
-          "time": 169.33,
-          "endTime": 169.57,
-          "energy": 0.54,
-          "group": "g9"
+          "time": 168.67,
+          "endTime": 168.89,
+          "energy": 0.89,
+          "group": "g19"
         },
         {
           "text": "please",
-          "time": 169.57,
-          "endTime": 169.77,
-          "energy": 0.4,
-          "group": "g9"
+          "time": 168.89,
+          "endTime": 169.17,
+          "energy": 0.42,
+          "group": "g19"
         },
         {
           "text": "talk",
-          "time": 169.77,
-          "endTime": 170.09,
-          "energy": 0.38,
-          "group": "g9"
+          "time": 169.17,
+          "endTime": 169.65,
+          "energy": 0.41,
+          "group": "g19"
         },
         {
           "text": ".\"",
@@ -3260,9 +3388,9 @@
     },
     {
       "speaker": "Driver",
-      "time": 170.09,
-      "endTime": 174.54,
-      "text": "\"I don't know where to start fam. How d'you think I went and bought a car and—\"",
+      "time": 169.65,
+      "endTime": 173.89,
+      "text": "\"I don't know where to start fam. How d'you think I went and bought a car and—",
       "words": [
         {
           "text": "\"",
@@ -3271,45 +3399,46 @@
         {
           "text": "I",
           "spaceBefore": false,
-          "time": 170.09,
-          "endTime": 170.29,
-          "energy": 0.61
+          "time": 169.65,
+          "endTime": 169.85,
+          "energy": 0.48
         },
         {
           "text": "don't",
-          "time": 170.29,
-          "endTime": 170.56,
-          "energy": 0.16
+          "time": 169.85,
+          "endTime": 169.97,
+          "energy": 0.0
         },
         {
           "text": "know",
-          "time": 170.56,
-          "endTime": 170.72,
-          "energy": 0.0
+          "time": 169.97,
+          "endTime": 170.21,
+          "energy": 0.46
         },
         {
           "text": "where",
-          "time": 170.72,
-          "endTime": 170.94,
-          "energy": 0.52
+          "time": 170.21,
+          "endTime": 170.45,
+          "energy": 0.2
         },
         {
           "text": "to",
-          "time": 170.94,
-          "endTime": 171.14,
-          "energy": 0.49
+          "time": 170.45,
+          "endTime": 170.63,
+          "energy": 0.0
         },
         {
           "text": "start",
-          "time": 171.14,
-          "endTime": 171.44,
-          "energy": 0.0
+          "time": 170.63,
+          "endTime": 170.95,
+          "energy": 0.28
         },
         {
           "text": "fam",
-          "time": 171.44,
-          "endTime": 171.9,
-          "energy": 0.0
+          "time": 170.97,
+          "endTime": 171.17,
+          "energy": 0.7,
+          "linger": 0.42
         },
         {
           "text": ".",
@@ -3318,140 +3447,149 @@
         },
         {
           "text": "How",
-          "time": 171.9,
-          "endTime": 172.18,
-          "energy": 0.22
+          "time": 171.98,
+          "endTime": 172.09,
+          "energy": 0.67,
+          "group": "g20"
         },
         {
           "text": "d'you",
-          "time": 172.18,
-          "endTime": 172.33,
-          "energy": 0.0
+          "time": 172.12,
+          "endTime": 172.25,
+          "energy": 0.17,
+          "group": "g20"
         },
         {
           "text": "think",
-          "time": 172.33,
+          "time": 172.27,
           "endTime": 172.47,
-          "energy": 0.15
+          "energy": 0.08,
+          "group": "g20"
         },
         {
           "text": "I",
-          "time": 172.49,
-          "endTime": 172.67,
-          "energy": 0.34
+          "time": 172.47,
+          "endTime": 172.65,
+          "energy": 0.34,
+          "group": "g20"
         },
         {
           "text": "went",
-          "time": 172.67,
-          "endTime": 172.87,
-          "energy": 0.22
+          "time": 172.65,
+          "endTime": 172.81,
+          "energy": 0.07,
+          "group": "g20"
         },
         {
           "text": "and",
-          "time": 172.87,
-          "endTime": 173.09,
-          "energy": 0.23
+          "time": 172.81,
+          "endTime": 172.98,
+          "energy": 0.13,
+          "group": "g20"
         },
         {
           "text": "bought",
-          "time": 173.09,
-          "endTime": 173.4,
-          "energy": 0.14
+          "time": 172.98,
+          "endTime": 173.22,
+          "energy": 0.23,
+          "group": "g20"
         },
         {
           "text": "a",
-          "time": 173.4,
-          "endTime": 173.7,
-          "energy": 0.54
+          "time": 173.22,
+          "endTime": 173.39,
+          "energy": 0.0,
+          "group": "g20"
         },
         {
           "text": "car",
-          "time": 173.7,
-          "endTime": 173.96,
-          "energy": 0.42
+          "time": 173.39,
+          "endTime": 173.67,
+          "energy": 0.5,
+          "group": "g20"
         },
         {
           "text": "and",
-          "time": 173.96,
-          "endTime": 174.54,
-          "energy": 0.0
+          "time": 173.73,
+          "endTime": 173.89,
+          "energy": 0.38,
+          "group": "g20",
+          "linger": 0.41
         },
         {
           "text": "—",
-          "type": "punctuation",
-          "spaceBefore": false
-        },
-        {
-          "text": "\"",
           "type": "punctuation",
           "spaceBefore": false
         }
       ]
     },
     {
-      "speaker": "Driver",
-      "time": 174.54,
-      "endTime": 179.69,
-      "text": "\"How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man.\"",
+      "time": 174.67,
+      "endTime": 179.35,
+      "text": "How d'you think I went and bought a yard? Look, I wanted to be top boy, wanted to be hard man.\"",
       "words": [
         {
-          "text": "\"",
-          "type": "punctuation"
-        },
-        {
           "text": "How",
-          "spaceBefore": false,
-          "time": 174.54,
-          "endTime": 174.78,
-          "energy": 0.31
+          "time": 174.67,
+          "endTime": 174.81,
+          "energy": 0.57,
+          "group": "g20"
         },
         {
           "text": "d'you",
-          "time": 174.78,
-          "endTime": 175.07,
-          "energy": 0.24
+          "time": 174.84,
+          "endTime": 174.99,
+          "energy": 0.43,
+          "group": "g20"
         },
         {
           "text": "think",
-          "time": 175.07,
+          "time": 175.05,
           "endTime": 175.21,
-          "energy": 0.4
+          "energy": 0.35,
+          "group": "g20"
         },
         {
           "text": "I",
           "time": 175.21,
-          "endTime": 175.39,
-          "energy": 0.47
+          "endTime": 175.41,
+          "energy": 0.36,
+          "group": "g20"
         },
         {
           "text": "went",
-          "time": 175.39,
+          "time": 175.41,
           "endTime": 175.58,
-          "energy": 0.23
+          "energy": 0.16,
+          "group": "g20"
         },
         {
           "text": "and",
           "time": 175.58,
-          "endTime": 175.71,
-          "energy": 0.4
+          "endTime": 175.83,
+          "energy": 0.28,
+          "group": "g20"
         },
         {
           "text": "bought",
-          "time": 175.71,
+          "time": 175.83,
           "endTime": 175.91,
-          "energy": 0.4
+          "energy": 0.5,
+          "group": "g20"
         },
         {
           "text": "a",
           "time": 175.91,
           "endTime": 176.09,
-          "energy": 0.26
+          "energy": 0.2,
+          "group": "g20"
         },
         {
           "text": "yard",
           "time": 176.09,
-          "endTime": 176.25,
-          "energy": 0.49
+          "endTime": 176.42,
+          "energy": 0.27,
+          "group": "g20"
         },
         {
           "text": "?",
@@ -3460,9 +3598,9 @@
         },
         {
           "text": "Look",
-          "time": 176.25,
-          "endTime": 176.6,
-          "energy": 0.24
+          "time": 176.42,
+          "endTime": 176.68,
+          "energy": 0.43
         },
         {
           "text": ",",
@@ -3471,39 +3609,45 @@
         },
         {
           "text": "I",
-          "time": 176.6,
+          "time": 176.68,
           "endTime": 176.84,
-          "energy": 0.39
+          "energy": 0.03,
+          "group": "g21"
         },
         {
           "text": "wanted",
           "time": 176.84,
           "endTime": 177.13,
-          "energy": 0.16
+          "energy": 0.09,
+          "group": "g21"
         },
         {
           "text": "to",
           "time": 177.13,
           "endTime": 177.25,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g21"
         },
         {
           "text": "be",
           "time": 177.25,
           "endTime": 177.37,
-          "energy": 0.41
+          "energy": 0.35,
+          "group": "g21"
         },
         {
           "text": "top",
-          "time": 177.37,
-          "endTime": 177.69,
-          "energy": 0.18
+          "time": 177.42,
+          "endTime": 177.85,
+          "energy": 0.07,
+          "group": "g21"
         },
         {
           "text": "boy",
-          "time": 177.69,
-          "endTime": 177.95,
-          "energy": 0.17
+          "time": 177.85,
+          "endTime": 178.15,
+          "energy": 0.39,
+          "group": "g21"
         },
         {
           "text": ",",
@@ -3512,33 +3656,38 @@
         },
         {
           "text": "wanted",
-          "time": 177.95,
-          "endTime": 178.43,
-          "energy": 0.35
+          "time": 178.15,
+          "endTime": 178.47,
+          "energy": 0.16,
+          "group": "g21"
         },
         {
           "text": "to",
-          "time": 178.43,
+          "time": 178.47,
           "endTime": 178.65,
-          "energy": 0.11
+          "energy": 0.23,
+          "group": "g21"
         },
         {
           "text": "be",
           "time": 178.65,
           "endTime": 178.75,
-          "energy": 0.62
+          "energy": 0.58,
+          "group": "g21"
         },
         {
           "text": "hard",
           "time": 178.75,
           "endTime": 179.17,
-          "energy": 0.57
+          "energy": 0.53,
+          "group": "g21"
         },
         {
           "text": "man",
           "time": 179.17,
-          "endTime": 179.69,
-          "energy": 0.51
+          "endTime": 179.35,
+          "energy": 0.49,
+          "group": "g21"
         },
         {
           "text": ".\"",
@@ -3548,21 +3697,21 @@
       ]
     },
     {
-      "time": 179.69,
-      "endTime": 180.21,
+      "time": 179.53,
+      "endTime": 180.09,
       "text": "I said,",
       "words": [
         {
           "text": "I",
-          "time": 179.69,
-          "endTime": 179.81,
-          "energy": 1.0
+          "time": 179.53,
+          "endTime": 179.89,
+          "energy": 0.75
         },
         {
           "text": "said",
-          "time": 179.81,
-          "endTime": 180.21,
-          "energy": 0.78
+          "time": 179.89,
+          "endTime": 180.09,
+          "energy": 1.0
         },
         {
           "text": ",",
@@ -3573,8 +3722,8 @@
     },
     {
       "speaker": "Passenger",
-      "time": 180.21,
-      "endTime": 184.64,
+      "time": 180.16,
+      "endTime": 184.53,
       "text": "\"None of us have ever been about that. So why d'you think doing this would get you extra clout?\"",
       "words": [
         {
@@ -3584,51 +3733,59 @@
         {
           "text": "None",
           "spaceBefore": false,
-          "time": 180.21,
+          "time": 180.16,
           "endTime": 180.37,
-          "energy": 1.0
+          "energy": 0.98,
+          "group": "g22"
         },
         {
           "text": "of",
           "time": 180.37,
           "endTime": 180.49,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g22"
         },
         {
           "text": "us",
           "time": 180.53,
           "endTime": 180.67,
-          "energy": 0.0
+          "energy": 0.0,
+          "group": "g22"
         },
         {
           "text": "have",
           "time": 180.67,
-          "endTime": 180.86,
-          "energy": 0.74
+          "endTime": 180.99,
+          "energy": 0.65,
+          "group": "g22"
         },
         {
           "text": "ever",
-          "time": 180.86,
-          "endTime": 181.25,
-          "energy": 0.53
+          "time": 180.99,
+          "endTime": 181.19,
+          "energy": 0.49,
+          "group": "g22"
         },
         {
           "text": "been",
-          "time": 181.25,
-          "endTime": 181.43,
-          "energy": 0.97
+          "time": 181.19,
+          "endTime": 181.33,
+          "energy": 0.95,
+          "group": "g22"
         },
         {
           "text": "about",
-          "time": 181.43,
+          "time": 181.37,
           "endTime": 181.77,
-          "energy": 0.87
+          "energy": 0.84,
+          "group": "g22"
         },
         {
           "text": "that",
           "time": 181.77,
           "endTime": 181.97,
-          "energy": 0.48
+          "energy": 0.43,
+          "group": "g22"
         },
         {
           "text": ".",
@@ -3639,67 +3796,67 @@
           "text": "So",
           "time": 182.01,
           "endTime": 182.17,
-          "energy": 0.9
+          "energy": 0.88
         },
         {
           "text": "why",
           "time": 182.17,
           "endTime": 182.37,
-          "energy": 0.73
+          "energy": 0.7
         },
         {
           "text": "d'you",
           "time": 182.37,
           "endTime": 182.53,
-          "energy": 0.71
+          "energy": 0.68
         },
         {
           "text": "think",
           "time": 182.55,
           "endTime": 182.79,
-          "energy": 0.67
+          "energy": 0.64
         },
         {
           "text": "doing",
           "time": 182.87,
           "endTime": 183.19,
-          "energy": 0.91
+          "energy": 0.89
         },
         {
           "text": "this",
           "time": 183.19,
-          "endTime": 183.41,
-          "energy": 0.12
+          "endTime": 183.37,
+          "energy": 0.16
         },
         {
           "text": "would",
-          "time": 183.41,
+          "time": 183.39,
           "endTime": 183.55,
-          "energy": 0.46
+          "energy": 0.41
         },
         {
           "text": "get",
           "time": 183.55,
           "endTime": 183.71,
-          "energy": 0.38
+          "energy": 0.32
         },
         {
           "text": "you",
           "time": 183.73,
           "endTime": 183.85,
-          "energy": 0.73
+          "energy": 0.7
         },
         {
           "text": "extra",
           "time": 183.85,
-          "endTime": 184.34,
-          "energy": 0.44
+          "endTime": 184.27,
+          "energy": 0.29
         },
         {
           "text": "clout",
-          "time": 184.34,
-          "endTime": 184.64,
-          "energy": 0.87
+          "time": 184.27,
+          "endTime": 184.53,
+          "energy": 1.0
         },
         {
           "text": "?\"",
@@ -3709,21 +3866,21 @@
       ]
     },
     {
-      "time": 184.64,
-      "endTime": 185.04,
+      "time": 184.58,
+      "endTime": 184.97,
       "text": "He said,",
       "words": [
         {
           "text": "He",
-          "time": 184.64,
-          "endTime": 184.84,
-          "energy": 0.45
+          "time": 184.58,
+          "endTime": 184.75,
+          "energy": 0.44
         },
         {
           "text": "said",
-          "time": 184.84,
-          "endTime": 185.04,
-          "energy": 0.66
+          "time": 184.78,
+          "endTime": 184.97,
+          "energy": 0.6
         },
         {
           "text": ",",
@@ -3734,8 +3891,8 @@
     },
     {
       "speaker": "Driver",
-      "time": 185.04,
-      "endTime": 190.78,
+      "time": 184.98,
+      "endTime": 189.94,
       "text": "\"Shut the fuck up in the back you're too loud. And I don't need a lecture from you lot right now.\"",
       "words": [
         {
@@ -3745,83 +3902,83 @@
         {
           "text": "Shut",
           "spaceBefore": false,
-          "time": 185.04,
-          "endTime": 185.18,
-          "energy": 0.23,
+          "time": 184.98,
+          "endTime": 185.12,
+          "energy": 0.42,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "the",
-          "time": 185.18,
-          "endTime": 185.46,
-          "energy": 0.32,
+          "time": 185.12,
+          "endTime": 185.24,
+          "energy": 0.99,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "fuck",
-          "time": 185.46,
-          "endTime": 185.76,
-          "energy": 0.58,
+          "time": 185.34,
+          "endTime": 185.62,
+          "energy": 0.41,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "up",
-          "time": 185.76,
-          "endTime": 186.03,
-          "energy": 0.52,
+          "time": 185.7,
+          "endTime": 185.85,
+          "energy": 0.61,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "in",
-          "time": 186.03,
-          "endTime": 186.16,
-          "energy": 0.51,
+          "time": 185.96,
+          "endTime": 186.07,
+          "energy": 0.54,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "the",
-          "time": 186.16,
+          "time": 186.07,
           "endTime": 186.33,
-          "energy": 0.34,
+          "energy": 0.36,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "back",
           "time": 186.33,
-          "endTime": 186.64,
-          "energy": 0.58,
+          "endTime": 186.56,
+          "energy": 0.32,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "you're",
-          "time": 186.64,
+          "time": 186.56,
           "endTime": 186.83,
-          "energy": 0.29,
+          "energy": 0.52,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "too",
           "time": 186.83,
-          "endTime": 187.1,
-          "energy": 0.71,
+          "endTime": 187.01,
+          "energy": 0.64,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": "loud",
-          "time": 187.1,
-          "endTime": 187.57,
-          "energy": 0.5,
+          "time": 187.01,
+          "endTime": 187.44,
+          "energy": 0.56,
           "emphasis": "strong",
-          "group": "g10"
+          "group": "g23"
         },
         {
           "text": ".",
@@ -3830,69 +3987,70 @@
         },
         {
           "text": "And",
-          "time": 187.57,
-          "endTime": 187.77,
-          "energy": 0.64
+          "time": 187.44,
+          "endTime": 187.69,
+          "energy": 0.4
         },
         {
           "text": "I",
-          "time": 187.77,
-          "endTime": 188.01,
-          "energy": 0.54
-        },
-        {
-          "text": "don't",
-          "time": 188.01,
-          "endTime": 188.26,
+          "time": 187.69,
+          "endTime": 187.85,
           "energy": 0.63
         },
         {
+          "text": "don't",
+          "time": 187.85,
+          "endTime": 188.01,
+          "energy": 0.48
+        },
+        {
           "text": "need",
-          "time": 188.26,
-          "endTime": 188.41,
-          "energy": 0.51
+          "time": 188.01,
+          "endTime": 188.28,
+          "energy": 0.6
         },
         {
           "text": "a",
-          "time": 188.41,
-          "endTime": 188.62,
-          "energy": 0.24
+          "time": 188.28,
+          "endTime": 188.4,
+          "energy": 0.44
         },
         {
           "text": "lecture",
-          "time": 188.62,
-          "endTime": 189.17,
-          "energy": 0.39
+          "time": 188.4,
+          "endTime": 188.8,
+          "energy": 0.15
         },
         {
           "text": "from",
-          "time": 189.17,
-          "endTime": 189.47,
-          "energy": 0.47
+          "time": 188.8,
+          "endTime": 188.94,
+          "energy": 0.54
         },
         {
           "text": "you",
-          "time": 189.47,
-          "endTime": 189.72,
+          "time": 189.02,
+          "endTime": 189.16,
           "energy": 0.39
         },
         {
           "text": "lot",
-          "time": 189.72,
-          "endTime": 189.99,
-          "energy": 0.65
+          "time": 189.21,
+          "endTime": 189.42,
+          "energy": 0.57
         },
         {
           "text": "right",
-          "time": 189.99,
-          "endTime": 190.2,
-          "energy": 0.0
+          "time": 189.42,
+          "endTime": 189.74,
+          "energy": 0.33
         },
         {
           "text": "now",
-          "time": 190.2,
-          "endTime": 190.78,
-          "energy": 0.15
+          "time": 189.74,
+          "endTime": 189.94,
+          "energy": 0.68,
+          "linger": 0.42
         },
         {
           "text": ".\"",
@@ -3902,13 +4060,13 @@
       ]
     },
     {
-      "time": 190.78,
+      "time": 190.75,
       "endTime": 196.08,
-      "text": "Now my boy's driving manic swinging left and right. Doing eighty-five but the police are out of sight.",
+      "text": "Now my boy's driving manic swinging left and right. Doing 85 but the police are out of sight.",
       "words": [
         {
           "text": "Now",
-          "time": 190.78,
+          "time": 190.75,
           "endTime": 190.9,
           "energy": 1.0
         },
@@ -3922,43 +4080,43 @@
           "text": "boy's",
           "time": 191.11,
           "endTime": 191.38,
-          "energy": 0.92
+          "energy": 0.9
         },
         {
           "text": "driving",
-          "time": 191.39,
-          "endTime": 191.78,
-          "energy": 0.76
+          "time": 191.38,
+          "endTime": 191.74,
+          "energy": 0.69
         },
         {
           "text": "manic",
-          "time": 191.78,
+          "time": 191.74,
           "endTime": 192.02,
-          "energy": 0.6
+          "energy": 0.57
         },
         {
           "text": "swinging",
           "time": 192.06,
           "endTime": 192.44,
-          "energy": 0.6
+          "energy": 0.56
         },
         {
           "text": "left",
           "time": 192.44,
           "endTime": 192.68,
-          "energy": 0.58
+          "energy": 0.54
         },
         {
           "text": "and",
           "time": 192.7,
           "endTime": 192.88,
-          "energy": 0.93
+          "energy": 0.91
         },
         {
           "text": "right",
           "time": 192.9,
-          "endTime": 193.54,
-          "energy": 0.54
+          "endTime": 193.16,
+          "energy": 0.93
         },
         {
           "text": ".",
@@ -3967,58 +4125,58 @@
         },
         {
           "text": "Doing",
-          "time": 193.54,
+          "time": 193.49,
           "endTime": 193.78,
-          "energy": 0.86
+          "energy": 0.84
         },
         {
-          "text": "eighty-five",
+          "text": "85",
           "time": 193.78,
-          "endTime": 194.53,
+          "endTime": 194.48,
           "energy": 0.72,
-          "linger": 0.33
+          "linger": 0.31
         },
         {
           "text": "but",
-          "time": 194.53,
-          "endTime": 194.68,
-          "energy": 0.9
+          "time": 194.48,
+          "endTime": 194.62,
+          "energy": 1.0
         },
         {
           "text": "the",
-          "time": 194.68,
+          "time": 194.62,
           "endTime": 194.76,
-          "energy": 0.9
+          "energy": 0.86
         },
         {
           "text": "police",
           "time": 194.76,
           "endTime": 195.06,
-          "energy": 0.53
+          "energy": 0.48
         },
         {
           "text": "are",
           "time": 195.06,
-          "endTime": 195.34,
-          "energy": 0.89
+          "endTime": 195.38,
+          "energy": 0.92
         },
         {
           "text": "out",
-          "time": 195.34,
-          "endTime": 195.54,
-          "energy": 1.0
+          "time": 195.38,
+          "endTime": 195.5,
+          "energy": 0.86
         },
         {
           "text": "of",
-          "time": 195.54,
+          "time": 195.5,
           "endTime": 195.8,
-          "energy": 0.35
+          "energy": 0.29
         },
         {
           "text": "sight",
           "time": 195.8,
           "endTime": 196.08,
-          "energy": 0.7
+          "energy": 0.66
         },
         {
           "text": ".",
@@ -4035,20 +4193,20 @@
         {
           "text": "He",
           "time": 196.08,
-          "endTime": 196.22,
-          "energy": 0.41
+          "endTime": 196.14,
+          "energy": 0.8
         },
         {
           "text": "pulls",
-          "time": 196.22,
+          "time": 196.16,
           "endTime": 196.54,
-          "energy": 0.58
+          "energy": 0.54
         },
         {
           "text": "over",
           "time": 196.66,
           "endTime": 196.92,
-          "energy": 0.77,
+          "energy": 0.74,
           "linger": 0.35
         },
         {
@@ -4066,7 +4224,7 @@
           "text": "hearts",
           "time": 197.5,
           "endTime": 197.76,
-          "energy": 0.81
+          "energy": 0.78
         },
         {
           "text": "are",
@@ -4078,7 +4236,7 @@
           "text": "heavier",
           "time": 197.88,
           "endTime": 198.3,
-          "energy": 0.65
+          "energy": 0.61
         },
         {
           "text": ",",
@@ -4089,19 +4247,19 @@
           "text": "now",
           "time": 198.36,
           "endTime": 198.6,
-          "energy": 1.0
+          "energy": 0.99
         },
         {
           "text": "he",
           "time": 198.68,
           "endTime": 198.86,
-          "energy": 0.48
+          "energy": 0.43
         },
         {
           "text": "turns",
           "time": 198.86,
           "endTime": 199.16,
-          "energy": 0.61
+          "energy": 0.57
         },
         {
           "text": "round",
@@ -4118,7 +4276,7 @@
           "text": "says",
           "time": 199.58,
           "endTime": 199.88,
-          "energy": 0.67
+          "energy": 0.64
         },
         {
           "text": ":",
@@ -4141,10 +4299,10 @@
           "text": "Heh",
           "spaceBefore": false,
           "time": 199.88,
-          "endTime": 200.25,
-          "energy": 0.08,
+          "endTime": 199.96,
+          "energy": 0.34,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
@@ -4154,47 +4312,47 @@
         },
         {
           "text": "what",
-          "time": 200.25,
-          "endTime": 200.49,
-          "energy": 0.0,
+          "time": 200.37,
+          "endTime": 200.54,
+          "energy": 0.25,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
           "text": "were",
-          "time": 200.49,
-          "endTime": 200.66,
-          "energy": 0.41,
+          "time": 200.6,
+          "endTime": 200.72,
+          "energy": 0.4,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
           "text": "you",
-          "time": 200.66,
+          "time": 200.72,
           "endTime": 200.84,
-          "energy": 0.25,
+          "energy": 0.0,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
           "text": "worried",
           "time": 200.84,
           "endTime": 201.14,
-          "energy": 0.36,
+          "energy": 0.31,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
           "text": "about",
           "time": 201.14,
           "endTime": 201.58,
-          "energy": 0.16,
+          "energy": 0.09,
           "emphasis": "muted",
-          "group": "g11",
+          "group": "g24",
           "linger": 0.9
         },
         {
@@ -4214,16 +4372,16 @@
           "text": "Oh",
           "time": 203.06,
           "endTime": 203.22,
-          "energy": 0.87,
-          "group": "g12",
+          "energy": 0.84,
+          "group": "g25",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 203.22,
           "endTime": 203.82,
-          "energy": 0.93,
-          "group": "g12",
+          "energy": 0.91,
+          "group": "g25",
           "linger": 0.55
         },
         {
@@ -4235,16 +4393,16 @@
           "text": "oh",
           "time": 204.43,
           "endTime": 204.56,
-          "energy": 0.85,
-          "group": "g12",
+          "energy": 0.83,
+          "group": "g25",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 204.56,
           "endTime": 205.34,
-          "energy": 0.85,
-          "group": "g12",
+          "energy": 0.83,
+          "group": "g25",
           "linger": 0.55
         },
         {
@@ -4256,36 +4414,36 @@
           "text": "Just",
           "time": 206.6,
           "endTime": 206.88,
-          "energy": 0.2,
-          "group": "g13"
+          "energy": 0.13,
+          "group": "g26"
         },
         {
           "text": "another",
           "time": 206.88,
           "endTime": 207.28,
-          "energy": 0.58,
-          "group": "g13"
+          "energy": 0.53,
+          "group": "g26"
         },
         {
           "text": "story",
           "time": 207.28,
           "endTime": 207.76,
-          "energy": 0.62,
-          "group": "g13"
+          "energy": 0.58,
+          "group": "g26"
         },
         {
           "text": "to",
           "time": 207.8,
           "endTime": 207.94,
-          "energy": 0.12,
-          "group": "g13"
+          "energy": 0.05,
+          "group": "g26"
         },
         {
           "text": "tell",
           "time": 207.96,
           "endTime": 208.43,
-          "energy": 0.77,
-          "group": "g13",
+          "energy": 0.74,
+          "group": "g26",
           "linger": 0.44
         },
         {
@@ -4297,58 +4455,67 @@
           "text": "Just",
           "time": 209.38,
           "endTime": 209.6,
-          "energy": 0.38
+          "energy": 0.32,
+          "group": "g27"
         },
         {
           "text": "another",
           "time": 209.6,
           "endTime": 210.03,
-          "energy": 0.61
+          "energy": 0.57,
+          "group": "g27"
         },
         {
           "text": "story",
           "time": 210.03,
           "endTime": 210.49,
-          "energy": 0.68
+          "energy": 0.65,
+          "group": "g27"
         },
         {
           "text": "to",
           "time": 210.59,
           "endTime": 210.71,
-          "energy": 0.06
+          "energy": 0.0,
+          "group": "g27"
         },
         {
           "text": "tell",
           "time": 210.71,
           "endTime": 211.07,
-          "energy": 0.54
+          "energy": 0.49,
+          "group": "g27"
         },
         {
           "text": "when",
           "time": 211.1,
           "endTime": 211.25,
-          "energy": 0.45,
+          "energy": 0.4,
+          "group": "g27",
           "linger": 0.55
         },
         {
           "text": "the",
           "time": 211.26,
           "endTime": 211.44,
-          "energy": 0.51,
+          "energy": 0.46,
+          "group": "g27",
           "linger": 0.55
         },
         {
           "text": "morning",
           "time": 211.44,
           "endTime": 212.19,
-          "energy": 0.62,
+          "energy": 0.58,
+          "group": "g27",
           "linger": 0.55
         },
         {
           "text": "comes",
           "time": 212.35,
           "endTime": 213.03,
-          "energy": 0.44,
+          "energy": 0.38,
+          "group": "g27",
           "linger": 0.55
         },
         {
@@ -4367,16 +4534,16 @@
           "text": "Oh",
           "time": 213.96,
           "endTime": 214.15,
-          "energy": 0.86,
-          "group": "g14",
+          "energy": 0.84,
+          "group": "g28",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 214.18,
           "endTime": 214.65,
-          "energy": 0.84,
-          "group": "g14",
+          "energy": 0.81,
+          "group": "g28",
           "linger": 0.55
         },
         {
@@ -4388,16 +4555,16 @@
           "text": "oh",
           "time": 215.31,
           "endTime": 215.45,
-          "energy": 0.59,
-          "group": "g14",
+          "energy": 0.54,
+          "group": "g28",
           "linger": 0.55
         },
         {
           "text": "well",
           "time": 215.45,
-          "endTime": 217.57,
-          "energy": 0.31,
-          "group": "g14",
+          "endTime": 216.27,
+          "energy": 0.78,
+          "group": "g28",
           "linger": 0.55
         },
         {
@@ -4407,38 +4574,38 @@
         },
         {
           "text": "Just",
-          "time": 217.57,
+          "time": 217.52,
           "endTime": 217.79,
-          "energy": 0.2,
-          "group": "g15"
+          "energy": 0.13,
+          "group": "g29"
         },
         {
           "text": "another",
           "time": 217.79,
           "endTime": 218.21,
-          "energy": 0.65,
-          "group": "g15"
+          "energy": 0.61,
+          "group": "g29"
         },
         {
           "text": "story",
           "time": 218.21,
           "endTime": 218.69,
-          "energy": 0.59,
-          "group": "g15"
+          "energy": 0.55,
+          "group": "g29"
         },
         {
           "text": "to",
           "time": 218.74,
           "endTime": 218.87,
-          "energy": 0.21,
-          "group": "g15"
+          "energy": 0.14,
+          "group": "g29"
         },
         {
           "text": "tell",
           "time": 218.88,
           "endTime": 219.33,
-          "energy": 0.7,
-          "group": "g15",
+          "energy": 0.66,
+          "group": "g29",
           "linger": 0.43
         },
         {
@@ -4450,51 +4617,59 @@
           "text": "Just",
           "time": 220.23,
           "endTime": 220.53,
-          "energy": 0.19
+          "energy": 0.12,
+          "group": "g30"
         },
         {
           "text": "another",
           "time": 220.55,
           "endTime": 220.93,
-          "energy": 0.5
+          "energy": 0.46,
+          "group": "g30"
         },
         {
           "text": "story",
           "time": 220.93,
           "endTime": 221.44,
-          "energy": 0.62
+          "energy": 0.58,
+          "group": "g30"
         },
         {
           "text": "to",
           "time": 221.49,
           "endTime": 221.62,
-          "energy": 0.04
+          "energy": 0.0,
+          "group": "g30"
         },
         {
           "text": "tell",
           "time": 221.62,
           "endTime": 222.01,
-          "energy": 0.63
+          "energy": 0.59,
+          "group": "g30"
         },
         {
           "text": "in",
           "time": 222.06,
           "endTime": 222.18,
-          "energy": 0.31,
+          "energy": 0.25,
+          "group": "g30",
           "linger": 0.55
         },
         {
           "text": "the",
           "time": 222.18,
           "endTime": 222.31,
-          "energy": 0.54,
+          "energy": 0.49,
+          "group": "g30",
           "linger": 0.55
         },
         {
           "text": "morning",
           "time": 222.35,
           "endTime": 223.06,
-          "energy": 0.52,
+          "energy": 0.47,
+          "group": "g30",
           "linger": 0.55
         },
         {

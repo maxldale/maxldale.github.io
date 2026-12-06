@@ -23,21 +23,60 @@ interface IndexedWord {
   lastProgress: string;
 }
 
+interface IndexedGroupEl {
+  el: HTMLElement;
+  groupId: string;
+  lastState: string;
+  lastGlow: string;
+}
+
 interface IndexedLine {
   el: HTMLElement;
   start: number;
   end: number | undefined;
   words: IndexedWord[];
-  groups: Map<string, GroupWindow>;
+  groupEls: IndexedGroupEl[];
   lastBeatPulse: string;
 }
 
 const DEFAULT_ROLLING_TAIL_SEC = 0.24;
+const GROUP_EXTRA_TAIL_SEC = 0.22;
 const ATTACK_RAMP_SEC = 0.045;
 const FALLBACK_WORD_DURATION_SEC = 0.35;
 
 function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
+}
+
+function clearGroupVisuals(group: IndexedGroupEl): void {
+  if (group.lastState !== '') {
+    group.el.removeAttribute('data-group-state');
+    group.lastState = '';
+  }
+  if (group.lastGlow !== '') {
+    group.el.style.removeProperty('--group-glow');
+    group.lastGlow = '';
+  }
+}
+
+function applyGroupVisuals(group: IndexedGroupEl, state: string, glow: number): void {
+  if (!state) {
+    clearGroupVisuals(group);
+    return;
+  }
+  if (group.lastState !== state) {
+    group.el.dataset.groupState = state;
+    group.lastState = state;
+  }
+  const glowStr = glow > 0.005 ? glow.toFixed(2) : '';
+  if (group.lastGlow !== glowStr) {
+    if (glowStr) {
+      group.el.style.setProperty('--group-glow', glowStr);
+    } else {
+      group.el.style.removeProperty('--group-glow');
+    }
+    group.lastGlow = glowStr;
+  }
 }
 
 function clearWordVisuals(word: IndexedWord): void {
@@ -104,6 +143,8 @@ export function createSyncHighlighter(
     rawWordsByLine.set(lineIdx, list);
   });
 
+  const globalGroups = new Map<string, GroupWindow>();
+
   const lines: IndexedLine[] = lineEls.map((el, lineIdx) => {
     const lineStart = Number(el.dataset.time || 0);
     const lineEnd = el.dataset.endTime !== undefined ? Number(el.dataset.endTime) : undefined;
@@ -127,42 +168,46 @@ export function createSyncHighlighter(
       const rawLinger = wordEl.dataset.linger !== undefined ? Number(wordEl.dataset.linger) : 0;
       const linger = Number.isFinite(rawLinger) && rawLinger > 0 ? rawLinger : 0;
 
+      const groupId = wordEl.dataset.group || undefined;
+      if (groupId) {
+        const existing = globalGroups.get(groupId);
+        if (!existing) {
+          globalGroups.set(groupId, { start, end, linger });
+        } else {
+          existing.start = Math.min(existing.start, start);
+          existing.end = Math.max(existing.end, end);
+          existing.linger = Math.max(existing.linger, linger);
+        }
+      }
+
       return {
         el: wordEl,
         start,
         end,
         energy,
         linger,
-        groupId: wordEl.dataset.group || undefined,
+        groupId,
         lastState: '',
         lastGlow: '',
         lastProgress: '',
       };
     });
 
-    const groups = new Map<string, GroupWindow>();
-    for (const word of words) {
-      if (!word.groupId) continue;
-      const existing = groups.get(word.groupId);
-      if (!existing) {
-        groups.set(word.groupId, {
-          start: word.start,
-          end: word.end,
-          linger: word.linger,
-        });
-      } else {
-        existing.start = Math.min(existing.start, word.start);
-        existing.end = Math.max(existing.end, word.end);
-        existing.linger = Math.max(existing.linger, word.linger);
-      }
-    }
+    const groupEls: IndexedGroupEl[] = Array.from(
+      el.querySelectorAll<HTMLElement>('[data-lyric-group]'),
+    ).map((groupEl) => ({
+      el: groupEl,
+      groupId: groupEl.dataset.lyricGroup ?? '',
+      lastState: '',
+      lastGlow: '',
+    }));
 
     return {
       el,
       start: lineStart,
       end: lineEnd,
       words,
-      groups,
+      groupEls,
       lastBeatPulse: '',
     };
   });
@@ -175,10 +220,20 @@ export function createSyncHighlighter(
     let latestStartedIdx = -1;
 
     for (let i = 0; i < lines.length; i++) {
-      const { start, end } = lines[i];
+      const line = lines[i];
+      const { start, end } = line;
       if (currentTime >= start) {
         latestStartedIdx = i;
         if (end !== undefined && currentTime < end) {
+          nextLines.add(i);
+        }
+      }
+      // Keep every line of an active/lingering multi-line `{...}` complete thought lit together
+      for (const grp of line.groupEls) {
+        const groupWin = globalGroups.get(grp.groupId);
+        if (!groupWin) continue;
+        const groupTail = Math.max(DEFAULT_ROLLING_TAIL_SEC + GROUP_EXTRA_TAIL_SEC, groupWin.linger);
+        if (currentTime >= groupWin.start && currentTime < groupWin.end + groupTail) {
           nextLines.add(i);
         }
       }
@@ -201,6 +256,9 @@ export function createSyncHighlighter(
         for (const word of line.words) {
           clearWordVisuals(word);
         }
+        for (const grp of line.groupEls) {
+          clearGroupVisuals(grp);
+        }
         activeLines.delete(prevIdx);
       }
     }
@@ -221,7 +279,7 @@ export function createSyncHighlighter(
 
     const pulseStr = beatPulse > 0.005 ? beatPulse.toFixed(2) : '';
 
-    // Update progressive sweep + rolling glow + warm spoken trail for active lines
+    // Update progressive sweep + rolling glow + unified complete-thought group ribbons
     for (const lineIdx of nextLines) {
       const line = lines[lineIdx];
 
@@ -234,26 +292,47 @@ export function createSyncHighlighter(
         line.lastBeatPulse = pulseStr;
       }
 
+      for (const grp of line.groupEls) {
+        const groupWin = globalGroups.get(grp.groupId);
+        if (!groupWin) {
+          clearGroupVisuals(grp);
+          continue;
+        }
+        const groupTail = Math.max(DEFAULT_ROLLING_TAIL_SEC + GROUP_EXTRA_TAIL_SEC, groupWin.linger);
+        if (currentTime < groupWin.start) {
+          clearGroupVisuals(grp);
+        } else if (currentTime <= groupWin.end) {
+          const attack = clamp01((currentTime - groupWin.start) / (ATTACK_RAMP_SEC * 1.6));
+          applyGroupVisuals(grp, 'active', 0.45 + 0.55 * attack);
+        } else if (currentTime < groupWin.end + groupTail) {
+          const fadeU = (currentTime - groupWin.end) / groupTail;
+          const glow = Math.pow(1 - clamp01(fadeU), 1.45);
+          applyGroupVisuals(grp, 'lingering', glow);
+        } else {
+          applyGroupVisuals(grp, 'spoken', 0);
+        }
+      }
+
       for (const word of line.words) {
-        const groupWin = word.groupId ? line.groups.get(word.groupId) : undefined;
+        const groupWin = word.groupId ? globalGroups.get(word.groupId) : undefined;
 
         if (groupWin) {
-          const groupTail = Math.max(DEFAULT_ROLLING_TAIL_SEC + 0.08, groupWin.linger);
+          const groupTail = Math.max(DEFAULT_ROLLING_TAIL_SEC + GROUP_EXTRA_TAIL_SEC, groupWin.linger);
           if (currentTime < groupWin.start) {
             applyWordVisuals(word, 'upcoming', 0, 0);
           } else if (currentTime <= groupWin.end) {
             const wordDur = Math.max(0.06, word.end - word.start);
             const wordProg =
               currentTime < word.start
-                ? 0.15
+                ? 0.2
                 : clamp01((currentTime - word.start) / wordDur);
-            const isLeadWord = currentTime >= word.start && currentTime <= word.end + 0.12;
+            const isLeadWord = currentTime >= word.start && currentTime <= word.end + 0.14;
             const attack = clamp01((currentTime - groupWin.start) / ATTACK_RAMP_SEC);
-            const baseGlow = isLeadWord ? 1 : currentTime >= word.end ? 0.72 : 0.42;
-            applyWordVisuals(word, 'active', baseGlow * (0.4 + 0.6 * attack), wordProg);
+            const baseGlow = isLeadWord ? 1 : currentTime >= word.end ? 0.82 : 0.56;
+            applyWordVisuals(word, 'active', baseGlow * (0.45 + 0.55 * attack), wordProg);
           } else if (currentTime < groupWin.end + groupTail) {
             const fadeU = (currentTime - groupWin.end) / groupTail;
-            const glow = Math.pow(1 - clamp01(fadeU), 1.6);
+            const glow = Math.pow(1 - clamp01(fadeU), 1.45);
             applyWordVisuals(word, 'lingering', glow, 1);
           } else {
             applyWordVisuals(word, 'spoken', 0, 1);

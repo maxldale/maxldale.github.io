@@ -1,11 +1,73 @@
 ---
-import type { LyricLine } from '../../types';
+import type { LyricEmphasis, LyricLine, LyricWord } from '../../types';
 import { resolveLineWords } from '../../utils';
 
 interface Props {
   title: string;
   artist: string;
   lyrics: LyricLine[];
+}
+
+interface IndexedWordToken {
+  word: LyricWord;
+  wordIdx: number;
+}
+
+type LineSegment =
+  | { kind: 'single'; item: IndexedWordToken }
+  | {
+      kind: 'group';
+      groupId: string;
+      emphasis?: LyricEmphasis;
+      items: IndexedWordToken[];
+    };
+
+function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
+  const segments: LineSegment[] = [];
+  let i = 0;
+
+  while (i < lineWords.length) {
+    const cur = lineWords[i];
+    if (!cur.group) {
+      segments.push({ kind: 'single', item: { word: cur, wordIdx: i } });
+      i += 1;
+      continue;
+    }
+
+    const groupId = cur.group;
+    const items: IndexedWordToken[] = [];
+    let groupEmphasis: LyricEmphasis | undefined = cur.emphasis;
+
+    // Include contiguous tokens belonging to this group plus internal/trailing punctuation
+    while (i < lineWords.length) {
+      const tok = lineWords[i];
+      if (tok.group === groupId) {
+        items.push({ word: tok, wordIdx: i });
+        if (tok.emphasis === 'strong') groupEmphasis = 'strong';
+        else if (!groupEmphasis && tok.emphasis) groupEmphasis = tok.emphasis;
+        i += 1;
+        continue;
+      }
+      if (tok.type === 'punctuation') {
+        // Pull punctuation into the ribbon if another token in the same group follows,
+        // or if it attaches immediately without a space (e.g. trailing `,`, `!`, `.`, `"`)
+        const nextTok = lineWords[i + 1];
+        const bridgesGroup = nextTok?.group === groupId;
+        const attachedCloser = tok.spaceBefore === false && !/[("“'‘]/.test(tok.text);
+        if (bridgesGroup || attachedCloser) {
+          items.push({ word: tok, wordIdx: i });
+          i += 1;
+          if (!bridgesGroup) break;
+          continue;
+        }
+      }
+      break;
+    }
+
+    segments.push({ kind: 'group', groupId, emphasis: groupEmphasis, items });
+  }
+
+  return segments;
 }
 
 const { title, artist, lyrics } = Astro.props;
@@ -19,6 +81,7 @@ const { title, artist, lyrics } = Astro.props;
   <div data-lyrics-container class="w-full space-y-3">
     {lyrics.map((line, idx) => {
       const lineWords = resolveLineWords(line);
+      const segments = segmentLineWords(lineWords);
 
       return (
         <div>
@@ -44,30 +107,73 @@ const { title, artist, lyrics } = Astro.props;
                 {line.speaker}
               </span>
             )}
-            {lineWords.map((word, wordIdx) => (
-              <>
-                {wordIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
-                {word.type === 'punctuation' ? (
-                  <span class="lyric-punct select-text">{word.text}</span>
-                ) : (
+            {segments.map((seg) => {
+              if (seg.kind === 'single') {
+                const { word, wordIdx } = seg.item;
+                return (
+                  <>
+                    {wordIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
+                    {word.type === 'punctuation' ? (
+                      <span class="lyric-punct select-text">{word.text}</span>
+                    ) : (
+                      <span
+                        data-lyric-word
+                        data-line-index={idx}
+                        data-word-index={wordIdx}
+                        data-time={word.time ?? line.time}
+                        data-end-time={word.endTime}
+                        data-energy={word.energy}
+                        data-emphasis={word.emphasis}
+                        data-group={word.group}
+                        data-linger={word.linger}
+                        data-word-type={word.type}
+                        class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
+                      >
+                        {word.text}
+                      </span>
+                    )}
+                  </>
+                );
+              }
+
+              const firstItem = seg.items[0];
+              return (
+                <>
+                  {firstItem.wordIdx > 0 && firstItem.word.spaceBefore !== false ? ' ' : ''}
                   <span
-                    data-lyric-word
+                    class="lyric-group"
+                    data-lyric-group={seg.groupId}
                     data-line-index={idx}
-                    data-word-index={wordIdx}
-                    data-time={word.time ?? line.time}
-                    data-end-time={word.endTime}
-                    data-energy={word.energy}
-                    data-emphasis={word.emphasis}
-                    data-group={word.group}
-                    data-linger={word.linger}
-                    data-word-type={word.type}
-                    class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
+                    data-group-emphasis={seg.emphasis}
                   >
-                    {word.text}
+                    {seg.items.map(({ word, wordIdx }, innerIdx) => (
+                      <>
+                        {innerIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
+                        {word.type === 'punctuation' ? (
+                          <span class="lyric-punct select-text">{word.text}</span>
+                        ) : (
+                          <span
+                            data-lyric-word
+                            data-line-index={idx}
+                            data-word-index={wordIdx}
+                            data-time={word.time ?? line.time}
+                            data-end-time={word.endTime}
+                            data-energy={word.energy}
+                            data-emphasis={word.emphasis}
+                            data-group={word.group}
+                            data-linger={word.linger}
+                            data-word-type={word.type}
+                            class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
+                          >
+                            {word.text}
+                          </span>
+                        )}
+                      </>
+                    ))}
                   </span>
-                )}
-              </>
-            ))}
+                </>
+              );
+            })}
           </div>
         </div>
       );
