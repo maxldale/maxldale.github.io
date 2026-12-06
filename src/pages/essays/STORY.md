@@ -325,7 +325,7 @@ lyrics:
       - { time: 87.35, text: "a" }
       - { time: 87.43, text: "war." }
   - time: 87.79
-    text: "Man, I can't afford to keep buying energy drinks every day. I shut the door then turn around, and as I'm heading towards the counter with my drink I hear, "Hey, open up the drawer!""
+    text: "Man, I can't afford to keep buying energy drinks every day. I shut the door then turn around, and as I'm heading towards the counter with my drink I hear, \"Hey, open up the drawer!\""
     words:
       - { time: 87.79, text: "Man," }
       - { time: 87.97, text: "I" }
@@ -442,9 +442,9 @@ lyrics:
       - { time: 113.29, text: "'em" }
       - { time: 113.47, text: "yelling." }
   - time: 113.81
-    text: ""I want every penny, I want every dime, yeah! Once you finish with the cash, open up the back, throw some cigarettes inside." "Yeah, which ones do you want? Which ones do you want?""
+    text: "\"I want every penny, I want every dime, yeah! Once you finish with the cash, open up the back, throw some cigarettes inside.\" \"Yeah, which ones do you want? Which ones do you want?\""
     words:
-      - { time: 113.81, text: ""I" }
+      - { time: 113.81, text: "\"I" }
       - { time: 113.93, text: "want" }
       - { time: 114.17, text: "every" }
       - { time: 114.43, text: "penny," }
@@ -466,8 +466,8 @@ lyrics:
       - { time: 118.43, text: "throw" }
       - { time: 118.61, text: "some" }
       - { time: 118.79, text: "cigarettes" }
-      - { time: 119.31, text: "inside."" }
-      - { time: 119.79, text: ""Yeah," }
+      - { time: 119.31, text: "inside.\"" }
+      - { time: 119.79, text: "\"Yeah," }
       - { time: 120.13, text: "which" }
       - { time: 120.31, text: "ones" }
       - { time: 120.47, text: "do" }
@@ -477,11 +477,11 @@ lyrics:
       - { time: 121.33, text: "ones" }
       - { time: 121.47, text: "do" }
       - { time: 121.63, text: "you" }
-      - { time: 121.77, text: "want?"" }
+      - { time: 121.77, text: "want?\"" }
   - time: 122.11
-    text: ""I'm not picky, give me any kind—give me all of 'em! Yeah, just toss 'em in. Keep it moving though, I'm running low on time, and I'd advise ya to move a little quicker.""
+    text: "\"I'm not picky, give me any kind—give me all of 'em! Yeah, just toss 'em in. Keep it moving though, I'm running low on time, and I'd advise ya to move a little quicker.\""
     words:
-      - { time: 122.11, text: ""I'm" }
+      - { time: 122.11, text: "\"I'm" }
       - { time: 122.29, text: "not" }
       - { time: 122.43, text: "picky," }
       - { time: 122.77, text: "give" }
@@ -514,11 +514,11 @@ lyrics:
       - { time: 129.11, text: "move" }
       - { time: 129.33, text: "a" }
       - { time: 129.47, text: "little" }
-      - { time: 129.75, text: "quicker."" }
+      - { time: 129.75, text: "quicker.\"" }
   - time: 130.09
-    text: ""Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture. What, you don't believe me? I'm just playin' with ya—well, no I'm not (no I'm not).""
+    text: "\"Trust me, I don't wanna have to pull the trigger. I've done it before, it's not a pretty picture. What, you don't believe me? I'm just playin' with ya—well, no I'm not (no I'm not).\""
     words:
-      - { time: 130.09, text: ""Trust" }
+      - { time: 130.09, text: "\"Trust" }
       - { time: 130.33, text: "me," }
       - { time: 130.49, text: "I" }
       - { time: 130.61, text: "don't" }
@@ -552,11 +552,11 @@ lyrics:
       - { time: 136.81, text: "not" }
       - { time: 137.07, text: "(no" }
       - { time: 137.31, text: "I'm" }
-      - { time: 137.45, text: "not)."" }
+      - { time: 137.45, text: "not).\"" }
   - time: 137.75
-    text: ""Just do what I say, 'cause if you even think of tryin' to pull a fast one on me, promise you'll be sorry. Oh, my driver's calling, I can't miss my pickup." That's when I did—"
+    text: "\"Just do what I say, 'cause if you even think of tryin' to pull a fast one on me, promise you'll be sorry. Oh, my driver's calling, I can't miss my pickup.\" That's when I did—"
     words:
-      - { time: 137.75, text: ""Just" }
+      - { time: 137.75, text: "\"Just" }
       - { time: 137.95, text: "do" }
       - { time: 138.11, text: "what" }
       - { time: 138.33, text: "I" }
@@ -587,7 +587,7 @@ lyrics:
       - { time: 143.27, text: "can't" }
       - { time: 143.45, text: "miss" }
       - { time: 143.61, text: "my" }
-      - { time: 143.79, text: "pickup."" }
+      - { time: 143.79, text: "pickup.\"" }
       - { time: 144.13, text: "That's" }
       - { time: 144.31, text: "when" }
       - { time: 144.57, text: "I" }
