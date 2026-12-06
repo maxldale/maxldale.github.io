@@ -13,6 +13,10 @@ const lyricWordSchema = z.object({
   text: z.string(),
   type: z.enum(['word', 'punctuation', 'non-verbal']).optional(),
   spaceBefore: z.boolean().optional(),
+  energy: z.number().min(0).max(1).optional(),
+  emphasis: z.enum(['strong', 'muted']).optional(),
+  group: z.string().optional(),
+  linger: z.number().min(0).optional(),
 });
 
 const lyricLineSchema = z.object({
@@ -23,6 +27,13 @@ const lyricLineSchema = z.object({
   endTime: z.number().optional(),
   text: z.string().optional(),
   words: z.array(lyricWordSchema).optional(),
+});
+
+const lyricsAudioProfileSchema = z.object({
+  bpm: z.number().positive().optional(),
+  beats: z.array(z.number().min(0)).optional(),
+  fps: z.number().positive().optional(),
+  spectrum: z.array(z.tuple([z.number(), z.number(), z.number()])).optional(),
 });
 
 const pieces = defineCollection({
@@ -67,6 +78,7 @@ const pieces = defineCollection({
 const lyrics = defineCollection({
   loader: glob({ pattern: ['**/*.json', '!**/*.raw.json'], base: './src/content/lyrics' }),
   schema: z.object({
+    audio: lyricsAudioProfileSchema.optional(),
     lines: z.array(lyricLineSchema),
   }),
 });

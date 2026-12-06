@@ -1,7 +1,10 @@
+import type { LyricsAudioProfile } from '../../types';
+
 export interface YTPlayer {
   getDuration?: () => number;
   getCurrentTime?: () => number;
   getPlayerState?: () => number;
+  getPlaybackRate?: () => number;
   playVideo: () => void;
   pauseVideo: () => void;
   seekTo?: (seconds: number, allowSeekAhead: boolean) => void;
@@ -32,8 +35,10 @@ export interface PlayerElements {
   videoId: string;
   hasTimestamps: boolean;
   stickyWrapper: HTMLElement | null;
+  ambientGlow: HTMLElement | null;
   videoContainer: HTMLElement | null;
   lyricsContainer: HTMLElement | null;
+  audioProfile: LyricsAudioProfile | undefined;
   lineEls: HTMLElement[];
   wordEls: HTMLElement[];
   syncToggle: HTMLButtonElement | null;
@@ -51,14 +56,26 @@ export interface PlayerElements {
   copyTimeBtn: HTMLButtonElement | null;
 }
 
+function parseAudioProfile(root: HTMLElement): LyricsAudioProfile | undefined {
+  const scriptEl = root.querySelector<HTMLScriptElement>('script[data-audio-profile]');
+  if (!scriptEl?.textContent) return undefined;
+  try {
+    return JSON.parse(scriptEl.textContent) as LyricsAudioProfile;
+  } catch {
+    return undefined;
+  }
+}
+
 export function queryPlayerElements(root: HTMLElement): PlayerElements {
   return {
     root,
     videoId: root.dataset.youtubeId ?? '',
     hasTimestamps: root.dataset.hasTimestamps === 'true',
     stickyWrapper: root.querySelector<HTMLElement>('[data-sticky-wrapper]'),
+    ambientGlow: root.querySelector<HTMLElement>('[data-ambient-glow]'),
     videoContainer: root.querySelector<HTMLElement>('[data-video-container]'),
     lyricsContainer: root.querySelector<HTMLElement>('[data-lyrics-container]'),
+    audioProfile: parseAudioProfile(root),
     lineEls: Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-line]')),
     wordEls: Array.from(root.querySelectorAll<HTMLElement>('[data-lyric-word]')),
     syncToggle: root.querySelector<HTMLButtonElement>('[data-sync-toggle]'),

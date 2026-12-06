@@ -63,12 +63,18 @@ export interface StanzaPair {
   variant: string[];
 }
 
+export type LyricEmphasis = 'strong' | 'muted';
+
 export interface LyricWord {
   time?: number;
   endTime?: number;
   text: string;
   type?: 'word' | 'punctuation' | 'non-verbal';
   spaceBefore?: boolean;
+  energy?: number;
+  emphasis?: LyricEmphasis;
+  group?: string;
+  linger?: number;
 }
 
 export interface LyricLine {
@@ -79,4 +85,12 @@ export interface LyricLine {
   endTime?: number;
   text?: string;
   words?: LyricWord[];
+}
+
+export interface LyricsAudioProfile {
+  bpm?: number;
+  beats?: number[];
+  fps?: number;
+  /** Compact [bass, mid, high] amplitude envelope (0..100) sampled at `fps`. */
+  spectrum?: [number, number, number][];
 }

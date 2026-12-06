@@ -11,22 +11,34 @@ const { youtubeId, title, artist } = Astro.props;
 const embedUrl = buildYouTubeEmbedUrl(youtubeId);
 ---
 
-<div
-  id={`video-container-${youtubeId}`}
-  data-video-container
-  class="relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl"
->
-  <iframe
-    id={`yt-player-${youtubeId}`}
-    src={embedUrl}
-    title={`${title} — ${artist}`}
-    class="h-full w-full border-0 pointer-events-none"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  ></iframe>
-  <button
-    type="button"
-    data-video-overlay
-    aria-label="Play or pause video"
-    class="absolute inset-0 h-full w-full cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70"
-  ></button>
+<div class="relative isolate w-full">
+  <div
+    data-ambient-glow
+    aria-hidden="true"
+    class="ambient-backlight pointer-events-none absolute -inset-4 -z-10 rounded-3xl sm:-inset-6"
+  >
+    <div class="ambient-lobe ambient-lobe--bass"></div>
+    <div class="ambient-lobe ambient-lobe--mid"></div>
+    <div class="ambient-lobe ambient-lobe--high"></div>
+  </div>
+
+  <div
+    id={`video-container-${youtubeId}`}
+    data-video-container
+    class="ambient-video-frame relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800/90 bg-black shadow-2xl"
+  >
+    <iframe
+      id={`yt-player-${youtubeId}`}
+      src={embedUrl}
+      title={`${title} — ${artist}`}
+      class="h-full w-full border-0 pointer-events-none"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    ></iframe>
+    <button
+      type="button"
+      data-video-overlay
+      aria-label="Play or pause video"
+      class="absolute inset-0 h-full w-full cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70"
+    ></button>
+  </div>
 </div>

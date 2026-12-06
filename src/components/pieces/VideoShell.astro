@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SyncedLyricsPlayer from '../SyncedLyricsPlayer.astro';
 import PieceHeader from './PieceHeader.astro';
-import type { LyricLine, PieceMeta } from '../../types';
+import type { LyricLine, LyricsAudioProfile, PieceMeta } from '../../types';
 import { extractYouTubeId } from '../../utils';
 
 interface Props extends PieceMeta {
@@ -11,6 +11,7 @@ interface Props extends PieceMeta {
   artist?: string;
   contentWarning?: string;
   lyrics?: LyricLine[];
+  audio?: LyricsAudioProfile;
   hasBody?: boolean;
 }
 
@@ -20,6 +21,7 @@ const {
   artist,
   contentWarning,
   lyrics = [],
+  audio,
   hasBody = Astro.slots.has('default'),
   ...meta
 } = Astro.props;
@@ -62,6 +64,7 @@ const pageTitle = artist ? `${meta.title} — ${artist}` : meta.title;
           title={meta.title}
           artist={artist ?? ''}
           lyrics={lyrics}
+          audio={audio}
         />
       </div>
     ) : videoUrl ? (

@@ -35,8 +35,8 @@ const { title, artist, lyrics } = Astro.props;
             data-time={line.time}
             data-end-time={line.endTime}
             class:list={[
-              'w-full cursor-pointer rounded-lg px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-150 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
-              line.overlap && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-sky-400/50 pl-3',
+              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-200 hover:bg-zinc-800/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+              line.overlap && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',
             ]}
           >
             {line.speaker && (
@@ -48,7 +48,7 @@ const { title, artist, lyrics } = Astro.props;
               <>
                 {wordIdx > 0 && word.spaceBefore !== false ? ' ' : ''}
                 {word.type === 'punctuation' ? (
-                  <span class="select-text">{word.text}</span>
+                  <span class="lyric-punct select-text">{word.text}</span>
                 ) : (
                   <span
                     data-lyric-word
@@ -56,7 +56,12 @@ const { title, artist, lyrics } = Astro.props;
                     data-word-index={wordIdx}
                     data-time={word.time ?? line.time}
                     data-end-time={word.endTime}
-                    class="rounded px-0.5 transition-colors duration-100 hover:text-amber-200"
+                    data-energy={word.energy}
+                    data-emphasis={word.emphasis}
+                    data-group={word.group}
+                    data-linger={word.linger}
+                    data-word-type={word.type}
+                    class="lyric-word rounded-sm px-0.5 hover:text-amber-200"
                   >
                     {word.text}
                   </span>

@@ -1,10 +1,13 @@
+import { createAmbientGlowController } from './ambientGlow';
+import { createSmoothClock } from './clock';
 import { createGeometryController } from './geometry';
 import { createSyncHighlighter } from './syncState';
 import { createTransportController } from './transport';
 import { queryPlayerElements, type YTNamespace, type YTPlayer } from './types';
 import { whenYouTubeApiReady } from './youtubeApi';
 
-const POLL_INTERVAL_MS = 40;
+const IDLE_DECAY_DURATION_MS = 1600;
+const TRANSPORT_SYNC_INTERVAL_MS = 100;
 
 function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
   if (root.dataset.initialized === 'true') return;
@@ -13,9 +16,20 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
   const els = queryPlayerElements(root);
   const geometry = createGeometryController(els);
   const highlighter = createSyncHighlighter(els.lineEls, els.wordEls);
+  const clock = createSmoothClock();
+  const ambient = createAmbientGlowController(
+    els.ambientGlow,
+    els.videoContainer,
+    els.syncDot,
+    els.audioProfile,
+  );
 
   let autoScroll = true;
-  let pollTimer: number | undefined;
+  let isPlaying = false;
+  let rafId: number | undefined;
+  let lastFrameMs = 0;
+  let lastTransportSyncMs = 0;
+  let idleDecayUntilMs = 0;
   let player: YTPlayer | undefined;
 
   const setAutoScroll = (enabled: boolean) => {
@@ -24,8 +38,8 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     els.syncToggle.setAttribute('aria-pressed', String(enabled));
     els.syncLabel.textContent = enabled ? 'Auto-scroll: On' : 'Resume Sync';
     els.syncDot.className = enabled
-      ? 'h-2 w-2 rounded-full bg-emerald-400'
-      : 'h-2 w-2 rounded-full bg-amber-400';
+      ? 'sync-beat-dot h-2 w-2 rounded-full bg-emerald-400'
+      : 'sync-beat-dot h-2 w-2 rounded-full bg-amber-400';
   };
 
   const scrollToActiveLine = () => {
@@ -34,20 +48,70 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     geometry.scrollToLine(els.lineEls[idx >= 0 ? idx : 0]);
   };
 
-  const updateHighlight = (currentTime: number, allowScroll = true) => {
+  const updateHighlight = (currentTime: number, allowScroll = true, beatPulse = 0) => {
     if (!els.hasTimestamps) return;
-    const { lineChanged } = highlighter.update(currentTime);
+    const { lineChanged } = highlighter.update(currentTime, beatPulse);
     if (lineChanged && allowScroll && autoScroll) {
       scrollToActiveLine();
+    }
+  };
+
+  const stopLoop = () => {
+    if (rafId !== undefined) {
+      cancelAnimationFrame(rafId);
+      rafId = undefined;
+    }
+  };
+
+  const tick = (nowMs: number) => {
+    const dtSec = lastFrameMs > 0 ? (nowMs - lastFrameMs) / 1000 : 1 / 60;
+    lastFrameMs = nowMs;
+
+    if (isPlaying) {
+      const smoothTime = clock.sample(player, nowMs);
+      const beatPulse = ambient.update(smoothTime, true, dtSec);
+      updateHighlight(smoothTime, true, beatPulse);
+
+      if (nowMs - lastTransportSyncMs >= TRANSPORT_SYNC_INTERVAL_MS) {
+        transport.syncTime(smoothTime);
+        lastTransportSyncMs = nowMs;
+      }
+
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    // Gently ease ambient glow back to calm resting bias light after pausing
+    if (nowMs < idleDecayUntilMs) {
+      const settledTime = player?.getCurrentTime?.() ?? 0;
+      const beatPulse = ambient.update(settledTime, false, dtSec);
+      updateHighlight(settledTime, false, beatPulse);
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    rafId = undefined;
+  };
+
+  const ensureLoop = () => {
+    if (rafId === undefined) {
+      lastFrameMs = performance.now();
+      rafId = requestAnimationFrame(tick);
     }
   };
 
   const transport = createTransportController(els, {
     getPlayer: () => player,
     yt,
-    onScrubPreview: (seconds) => updateHighlight(seconds, false),
+    onScrubPreview: (seconds) => {
+      clock.seek(seconds, performance.now());
+      const beatPulse = ambient.update(seconds, isPlaying, 1 / 60);
+      updateHighlight(seconds, false, beatPulse);
+    },
     onScrubCommit: (seconds) => {
-      updateHighlight(seconds, false);
+      clock.seek(seconds, performance.now());
+      const beatPulse = ambient.update(seconds, isPlaying, 1 / 60);
+      updateHighlight(seconds, false, beatPulse);
       if (autoScroll) scrollToActiveLine();
     },
     onLayoutChanged: () => geometry.recalculate(),
@@ -73,23 +137,25 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
         geometry.recalculate();
       },
       onStateChange: (event) => {
-        const isPlaying = event.data === yt.PlayerState.PLAYING;
-        transport.setPlayingUI(isPlaying);
+        const nextPlaying = event.data === yt.PlayerState.PLAYING;
+        isPlaying = nextPlaying;
+        transport.setPlayingUI(nextPlaying);
         transport.setDuration(player?.getDuration?.() ?? 0);
 
-        if (isPlaying) {
+        const nowMs = performance.now();
+        if (nextPlaying) {
           const startNow = player?.getCurrentTime?.() ?? 0;
-          updateHighlight(startNow, true);
+          clock.seek(startNow, nowMs);
+          lastTransportSyncMs = 0;
+          const beatPulse = ambient.update(startNow, true, 1 / 60);
+          updateHighlight(startNow, true, beatPulse);
           if (autoScroll) scrollToActiveLine();
-
-          if (pollTimer) clearInterval(pollTimer);
-          pollTimer = window.setInterval(() => {
-            const now = player?.getCurrentTime?.() ?? 0;
-            transport.syncTime(now);
-            updateHighlight(now);
-          }, POLL_INTERVAL_MS);
-        } else if (pollTimer) {
-          clearInterval(pollTimer);
+          ensureLoop();
+        } else {
+          const settled = clock.pause(player, nowMs);
+          transport.syncTime(settled);
+          idleDecayUntilMs = nowMs + IDLE_DECAY_DURATION_MS;
+          ensureLoop();
         }
       },
     },
@@ -98,10 +164,11 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
   const seekToElement = (el: HTMLElement, lineEl: HTMLElement) => {
     if (!els.hasTimestamps || !player?.seekTo) return;
     const time = Number(el.dataset.time || 0);
+    clock.seek(time, performance.now());
     player.seekTo(time, true);
     player.playVideo();
     setAutoScroll(true);
-    updateHighlight(time);
+    updateHighlight(time, false, 0);
     geometry.scrollToLine(lineEl);
   };
 
@@ -122,6 +189,8 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
       }
     });
   });
+
+  window.addEventListener('pagehide', stopLoop, { once: true });
 }
 
 export function initSyncedLyricsPlayers(): void {

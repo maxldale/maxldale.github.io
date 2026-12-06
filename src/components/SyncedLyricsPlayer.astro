@@ -1,5 +1,5 @@
 ---
-import type { LyricLine } from '../types';
+import type { LyricLine, LyricsAudioProfile } from '../types';
 import { hasLyricsTimestamps } from '../utils';
 import LyricsFlow from './player/LyricsFlow.astro';
 import PlayerTransport from './player/PlayerTransport.astro';
@@ -11,10 +11,12 @@ interface Props {
   title: string;
   artist: string;
   lyrics: LyricLine[];
+  audio?: LyricsAudioProfile;
 }
 
-const { youtubeId, title, artist, lyrics } = Astro.props;
+const { youtubeId, title, artist, lyrics, audio } = Astro.props;
 const hasTimestamps = hasLyricsTimestamps(lyrics);
+const serializedAudio = audio ? JSON.stringify(audio) : null;
 ---
 
 <div
@@ -23,6 +25,14 @@ const hasTimestamps = hasLyricsTimestamps(lyrics);
   data-youtube-id={youtubeId}
   data-has-timestamps={String(hasTimestamps)}
 >
+  {serializedAudio && (
+    <script
+      type="application/json"
+      data-audio-profile
+      set:html={serializedAudio}
+    />
+  )}
+
   <div class="lg:col-span-7">
     <div
       data-sticky-wrapper

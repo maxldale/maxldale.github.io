@@ -36,6 +36,7 @@ const lyricsEntry =
     ? await getEntry(data.lyricsRef)
     : undefined;
 const resolvedLyrics = lyricsEntry?.data.lines ?? data.lyrics ?? [];
+const resolvedAudio = lyricsEntry?.data.audio;
 ---
 
 {data.format === 'essay' && (
@@ -70,6 +71,7 @@ const resolvedLyrics = lyricsEntry?.data.lines ?? data.lyrics ?? [];
     artist={data.artist}
     contentWarning={data.contentWarning}
     lyrics={resolvedLyrics}
+    audio={resolvedAudio}
   >
     {Content && <Content />}
   </VideoShell>
