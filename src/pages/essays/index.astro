@@ -7,13 +7,16 @@ type EssayFrontmatter = {
   title: string;
   subtitle: string;
   type?: string; // Optional: defaults to 'Opinion' if omitted
+  unpublished?: boolean; // Optional: true hides the essay from the index
 };
 
 const rawEssays: Array<{ frontmatter: EssayFrontmatter; url: string }> = await Astro.glob('./*.md');
 
 // Sort newest first based on YYYY-MM date string
-const essays = rawEssays.sort((a, b) =>
-  b.frontmatter.date.localeCompare(a.frontmatter.date)
+const essays = rawEssays
+  .filter((essay) => !essay.frontmatter.unpublished)
+  .sort((a, b) =>
+    b.frontmatter.date.localeCompare(a.frontmatter.date)
 );
 ---
 
