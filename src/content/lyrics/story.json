@@ -5619,40 +5619,40 @@
     },
     {
       "time": 224.01,
-      "endTime": 224.01,
+      "endTime": 236.75,
       "text": "[Gunshot]",
       "words": [
         {
           "text": "[Gunshot]",
           "type": "non-verbal",
           "time": 224.01,
-          "endTime": 224.01
+          "endTime": 236.75
         }
       ]
     },
     {
-      "time": 224.01,
-      "endTime": 224.01,
+      "time": 236.75,
+      "endTime": 245.01,
       "text": "[Muffled shots]",
       "words": [
         {
           "text": "[Muffled shots]",
           "type": "non-verbal",
-          "time": 224.01,
-          "endTime": 224.01
+          "time": 236.75,
+          "endTime": 245.01
         }
       ]
     },
     {
-      "time": 224.01,
-      "endTime": 224.01,
+      "time": 245.01,
+      "endTime": 254.16,
       "text": "[Instrumental]",
       "words": [
         {
           "text": "[Instrumental]",
           "type": "non-verbal",
-          "time": 224.01,
-          "endTime": 224.01
+          "time": 245.01,
+          "endTime": 254.16
         }
       ]
     },
