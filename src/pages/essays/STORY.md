@@ -357,11 +357,11 @@ lyrics:
       - { time: 94.45, text: "drink" }
       - { time: 94.71, text: "I" }
       - { time: 94.81, text: "hear," }
-      - { time: 94.97, text: ""Hey," }
+      - { time: 94.97, text: "\"Hey," }
       - { time: 95.25, text: "open" }
       - { time: 95.49, text: "up" }
       - { time: 95.63, text: "the" }
-      - { time: 95.81, text: "drawer!"" }
+      - { time: 95.81, text: "drawer!\"" }
   - section: "Part 3: The Robbery"
     time: 97.09
     text: "Crouching on the floor, peek around the aisle, gun is on the forehead of the man that's behind the counter. Now my heart is poundin' and I'm praying to the Lord I don't die today."
