@@ -71,6 +71,14 @@ function segmentLineWords(lineWords: LyricWord[]): LineSegment[] {
 }
 
 const { title, artist, lyrics } = Astro.props;
+
+let currentSectionIdx = -1;
+const lineSectionIndices = lyrics.map((line) => {
+  if (line.section || currentSectionIdx < 0) {
+    currentSectionIdx += 1;
+  }
+  return currentSectionIdx;
+});
 ---
 
 <div
@@ -97,11 +105,12 @@ const { title, artist, lyrics } = Astro.props;
             tabindex="0"
             data-lyric-line
             data-index={idx}
+            data-section-index={lineSectionIndices[idx]}
             data-time={line.time}
             data-end-time={line.endTime}
             data-accent={isBeatAccent ? 'true' : undefined}
             class:list={[
-              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-200 hover:bg-zinc-800/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
+              'lyric-line w-full cursor-pointer rounded-lg border border-transparent px-3 py-2 text-left font-serif text-lg leading-relaxed text-zinc-400 transition-colors duration-300 hover:bg-zinc-800/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70',
               line.overlap && !isBeatAccent && 'ml-4 w-[calc(100%-1rem)] border-l-2 border-l-sky-400/50 pl-3',
               isBeatAccent && 'ml-4 w-[calc(100%-1rem)]',
             ]}

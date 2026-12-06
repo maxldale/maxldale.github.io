@@ -40,6 +40,7 @@ interface IndexedGroupEl {
 
 interface IndexedLine {
   el: HTMLElement;
+  sectionIdx: number;
   start: number;
   end: number | undefined;
   /** Latest timestamp (including linger/release tail) where any word or group in this line is still decaying. */
@@ -48,6 +49,7 @@ interface IndexedLine {
   words: IndexedWord[];
   groupEls: IndexedGroupEl[];
   lastBeatPulse: string;
+  lastPhase: string;
 }
 
 const DEFAULT_ROLLING_TAIL_SEC = 0.24;
@@ -304,8 +306,11 @@ export function createSyncHighlighter(
       lastProgress: '',
     }));
 
+    const sectionIdx = Number(el.dataset.sectionIndex ?? 0);
+
     return {
       el,
+      sectionIdx,
       start: lineStart,
       end: lineEnd,
       releaseEnd: lineEnd,
@@ -313,6 +318,7 @@ export function createSyncHighlighter(
       words,
       groupEls,
       lastBeatPulse: '',
+      lastPhase: '',
     };
   });
 
@@ -419,6 +425,27 @@ export function createSyncHighlighter(
           : -1;
     const lineChanged = nextPrimaryIdx !== primaryLineIdx;
     primaryLineIdx = nextPrimaryIdx;
+
+    // Keep already-read lines in the active section solidified while unread lines stay in initial state
+    const activeSectionIdx = nextPrimaryIdx >= 0 ? lines[nextPrimaryIdx].sectionIdx : -1;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      let nextPhase = '';
+      if (activeSectionIdx >= 0 && line.sectionIdx === activeSectionIdx) {
+        const lineFinished = line.end !== undefined && currentTime >= line.end;
+        if (lineFinished && !line.isAccent) {
+          nextPhase = 'solidified';
+        }
+      }
+      if (line.lastPhase !== nextPhase) {
+        if (nextPhase) {
+          line.el.dataset.phase = nextPhase;
+        } else {
+          line.el.removeAttribute('data-phase');
+        }
+        line.lastPhase = nextPhase;
+      }
+    }
 
     const pulseStr = beatPulse > 0.005 ? beatPulse.toFixed(2) : '';
 

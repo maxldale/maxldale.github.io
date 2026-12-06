@@ -125,27 +125,49 @@ html {
     --beat-pulse: 0;
   }
 
+  /* Unread text stays at exact initial zinc-400 (zero darkening jump when a line starts) */
   .lyric-line[data-active='true'] {
-    background-color: rgba(39, 39, 42, 0.34);
-    border-left-color: rgba(251, 191, 36, calc(0.26 + var(--beat-pulse, 0) * 0.32));
-    color: var(--color-zinc-500);
+    background-color: rgba(39, 39, 42, 0.22);
+    border-left-color: rgba(251, 191, 36, calc(0.22 + var(--beat-pulse, 0) * 0.26));
+    color: var(--color-zinc-400);
+  }
+
+  /* Already-read lines within the current section stay cleanly solidified until the next section begins */
+  .lyric-line[data-phase='solidified'] {
+    color: var(--color-zinc-200);
   }
 
   /* Line whose own sustain ended while a trailing linger word/group is still decaying */
   .lyric-line[data-active='true'][data-lingering='true'] {
     background-color: transparent;
     border-left-color: transparent;
-    transition: background-color 280ms ease, border-color 280ms ease;
+    transition: background-color 320ms ease, border-color 320ms ease, color 420ms ease;
   }
 
-  /* Non-lingering words on a receding line gently settle back into resting zinc-400 */
-  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='spoken'] {
+  /* Non-lingering words on a receding line stay solidified inside the current section */
+  .lyric-line[data-active='true'][data-lingering='true'][data-phase='solidified'] .lyric-word[data-state='spoken'] {
+    color: var(--color-zinc-200);
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true']:not([data-phase='solidified']) .lyric-word[data-state='spoken'] {
     color: var(--color-zinc-400);
-    transition: color 360ms ease;
+    transition: color 420ms ease;
   }
 
-  /* Lingering words on a receding line dissolve smoothly all the way into resting zinc-400 (no snap at end) */
-  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='lingering'][data-motion='legato'] {
+  /* Lingering words dissolve seamlessly into solidified zinc-200 (same section) or resting zinc-400 (section change) */
+  .lyric-line[data-active='true'][data-lingering='true'][data-phase='solidified'] .lyric-word[data-state='lingering'][data-motion='legato'] {
+    color: color-mix(
+      in srgb,
+      color-mix(
+        in srgb,
+        var(--color-amber-200) calc(var(--word-warmth) * 88%),
+        var(--color-zinc-100)
+      ) calc(var(--word-glow) * 100%),
+      var(--color-zinc-200)
+    );
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true']:not([data-phase='solidified']) .lyric-word[data-state='lingering'][data-motion='legato'] {
     color: color-mix(
       in srgb,
       color-mix(
@@ -157,7 +179,15 @@ html {
     );
   }
 
-  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-state='lingering'][data-motion='staccato'] {
+  .lyric-line[data-active='true'][data-lingering='true'][data-phase='solidified'] .lyric-word[data-state='lingering'][data-motion='staccato'] {
+    color: color-mix(
+      in srgb,
+      var(--color-amber-200) calc(var(--word-glow) * 95%),
+      var(--color-zinc-200)
+    );
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true']:not([data-phase='solidified']) .lyric-word[data-state='lingering'][data-motion='staccato'] {
     color: color-mix(
       in srgb,
       var(--color-amber-200) calc(var(--word-glow) * 95%),
@@ -165,7 +195,15 @@ html {
     );
   }
 
-  .lyric-line[data-active='true'][data-lingering='true'] .lyric-word[data-emphasis='muted'][data-state='lingering'] {
+  .lyric-line[data-active='true'][data-lingering='true'][data-phase='solidified'] .lyric-word[data-emphasis='muted'][data-state='lingering'] {
+    color: color-mix(
+      in srgb,
+      var(--color-sky-200) calc(var(--word-glow) * 90%),
+      var(--color-zinc-200)
+    );
+  }
+
+  .lyric-line[data-active='true'][data-lingering='true']:not([data-phase='solidified']) .lyric-word[data-emphasis='muted'][data-state='lingering'] {
     color: color-mix(
       in srgb,
       var(--color-sky-200) calc(var(--word-glow) * 90%),
@@ -173,17 +211,17 @@ html {
     );
   }
 
-  /* Beat accents (`Yeah!`, `Hey!`) cool continuously back to their resting zinc-500 ink */
+  /* Beat accents (`Yeah!`, `Hey!`) cool continuously back to their resting zinc-400 ink */
   .lyric-line[data-accent='true'] .lyric-word[data-state='lingering'] {
     color: color-mix(
       in srgb,
       var(--color-amber-200) calc(var(--word-glow) * 95%),
-      var(--color-zinc-500)
+      var(--color-zinc-400)
     );
   }
 
   .lyric-line[data-accent='true'] .lyric-word[data-state='spoken'] {
-    color: var(--color-zinc-500);
+    color: var(--color-zinc-400);
     transition: color 260ms ease;
   }
 
@@ -200,7 +238,7 @@ html {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-zinc-500);
+    color: var(--color-zinc-400);
   }
 
   .lyric-line[data-accent='true'][data-active='true'] {
@@ -218,16 +256,16 @@ html {
     display: inline-block;
   }
 
-  /* Spoken ink inside the active line: calm, legible ivory (no background box) */
+  /* Spoken ink inside the active line: cleanly solidified ivory */
   .lyric-line[data-active='true'] .lyric-word[data-state='spoken'] {
     color: color-mix(
       in srgb,
-      var(--color-amber-100) calc(var(--word-warmth) * 38%),
+      var(--color-amber-100) calc(var(--word-warmth) * 30%),
       var(--color-zinc-100)
     );
   }
 
-  /* Legato fluid sweep: --word-progress sweeps 0% -> 124% so start is 100% zinc-500 and end is 100% solid lit (zero blink) */
+  /* Legato fluid sweep: starts at exact initial zinc-400 and solidifies smoothly to bright ivory/amber */
   .lyric-word[data-state='active'][data-motion='legato'] {
     color: transparent;
     -webkit-background-clip: text;
@@ -246,8 +284,8 @@ html {
           var(--color-zinc-100)
         )
         calc(var(--word-progress) - 24%),
-      var(--color-zinc-500) var(--word-progress),
-      var(--color-zinc-500) 100%
+      var(--color-zinc-400) var(--word-progress),
+      var(--color-zinc-400) 100%
     );
   }
 
@@ -358,8 +396,8 @@ html {
       90deg,
       var(--color-sky-200) 0%,
       var(--color-sky-200) calc(var(--word-progress) - 24%),
-      var(--color-zinc-500) var(--word-progress),
-      var(--color-zinc-500) 100%
+      var(--color-zinc-400) var(--word-progress),
+      var(--color-zinc-400) 100%
     );
   }
 
