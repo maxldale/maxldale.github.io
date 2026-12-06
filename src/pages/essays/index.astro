@@ -10,7 +10,14 @@ type EssayFrontmatter = {
   unpublished?: boolean; // Optional: true hides the essay from the index
 };
 
-const rawEssays: Array<{ frontmatter: EssayFrontmatter; url: string }> = await Astro.glob('./*.md');
+type EssayModule = {
+  frontmatter: EssayFrontmatter;
+  url: string;
+};
+
+const rawEssays = Object.values(
+  import.meta.glob<EssayModule>('./*.md', { eager: true })
+);
 
 // Sort newest first based on YYYY-MM date string
 const essays = rawEssays
