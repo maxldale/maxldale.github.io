@@ -216,7 +216,6 @@ html {
     --word-punch: 0;
     position: relative;
     display: inline-block;
-    transition: color 140ms ease;
   }
 
   /* Spoken ink inside the active line: calm, legible ivory (no background box) */
@@ -228,7 +227,7 @@ html {
     );
   }
 
-  /* Legato fluid sweep: luminous ink glides smoothly across the letterforms */
+  /* Legato fluid sweep: --word-progress sweeps 0% -> 124% so start is 100% zinc-500 and end is 100% solid lit (zero blink) */
   .lyric-word[data-state='active'][data-motion='legato'] {
     color: transparent;
     -webkit-background-clip: text;
@@ -243,27 +242,27 @@ html {
         0%,
       color-mix(
           in srgb,
-          var(--color-amber-100) calc(var(--word-warmth) * 95%),
-          #ffffff
+          var(--color-amber-100) calc(var(--word-warmth) * 90%),
+          var(--color-zinc-100)
         )
-        var(--word-progress),
-      var(--color-zinc-500) calc(var(--word-progress) + 28%),
+        calc(var(--word-progress) - 24%),
+      var(--color-zinc-500) var(--word-progress),
       var(--color-zinc-500) 100%
     );
   }
 
-  /* Lingering after legato sweep: gentle settle back to crisp spoken ink */
+  /* Lingering after legato sweep: matches solid end-state of active sweep and settles smoothly */
   .lyric-word[data-state='lingering'][data-motion='legato'] {
     color: color-mix(
       in srgb,
-      var(--color-amber-200) calc(var(--word-glow) * var(--word-warmth) * 88%),
+      var(--color-amber-200) calc(var(--word-glow) * var(--word-warmth) * 85%),
       var(--color-zinc-100)
     );
     text-shadow: 0 0 calc(10px * var(--word-warmth))
-      rgba(251, 191, 36, calc(var(--word-glow) * var(--word-warmth) * 0.28));
+      rgba(251, 191, 36, calc(var(--word-glow) * var(--word-warmth) * 0.24));
   }
 
-  /* Staccato hit (intense/loud/strong/accents): crisp onset strike + micro-lift, zero mushy sweep */
+  /* Staccato hit (explicit **strong** & beat accents): crisp onset strike + subtle micro-lift */
   .lyric-word[data-state='active'][data-motion='staccato'],
   .lyric-word[data-state='lingering'][data-motion='staccato'] {
     color: color-mix(
@@ -271,9 +270,9 @@ html {
       var(--color-amber-200) calc(var(--word-glow) * 92%),
       var(--color-zinc-100)
     );
-    transform: translateY(calc(var(--word-punch) * -1.5px));
-    text-shadow: 0 0 calc(8px + var(--word-punch) * 10px)
-      rgba(251, 191, 36, calc(var(--word-glow) * (0.28 + var(--word-punch) * 0.34)));
+    transform: translateY(calc(var(--word-punch) * -0.75px));
+    text-shadow: 0 0 calc(6px + var(--word-punch) * 8px)
+      rgba(251, 191, 36, calc(var(--word-glow) * (0.24 + var(--word-punch) * 0.28)));
   }
 
   /* Complete-thought phrase sweep (`{...}`): ZERO box — one continuous hairline progress trace + cohesive warmth */
@@ -358,8 +357,8 @@ html {
     background-image: linear-gradient(
       90deg,
       var(--color-sky-200) 0%,
-      var(--color-sky-100) var(--word-progress),
-      var(--color-zinc-500) calc(var(--word-progress) + 30%),
+      var(--color-sky-200) calc(var(--word-progress) - 24%),
+      var(--color-zinc-500) var(--word-progress),
       var(--color-zinc-500) 100%
     );
   }

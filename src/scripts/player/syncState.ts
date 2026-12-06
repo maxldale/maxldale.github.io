@@ -54,7 +54,6 @@ const DEFAULT_ROLLING_TAIL_SEC = 0.24;
 const GROUP_EXTRA_TAIL_SEC = 0.24;
 const ACCENT_MIN_HOLD_SEC = 0.44;
 const STACCATO_PUNCH_SEC = 0.16;
-const STACCATO_ENERGY_THRESHOLD = 0.86;
 const WARMTH_ENERGY_THRESHOLD = 0.72;
 const LEGATO_ATTACK_SEC = 0.055;
 const MUTED_ATTACK_SEC = 0.11;
@@ -165,7 +164,10 @@ function applyWordVisuals(
     word.lastGlow = glowStr;
   }
 
-  const progressStr = state === 'active' || state === 'lingering' ? `${Math.round(progress * 100)}%` : '';
+  const progressStr =
+    state === 'active' || state === 'lingering'
+      ? `${Math.round(clamp01(progress) * 124)}%`
+      : '';
   if (word.lastProgress !== progressStr) {
     if (progressStr) {
       word.el.style.setProperty('--word-progress', progressStr);
@@ -243,10 +245,9 @@ export function createSyncHighlighter(
       }
       wordEl.style.setProperty('--word-warmth', warmth.toFixed(2));
 
-      // Intense shouts, strong emphasis, and beat accents snap staccato; narration & muted flow legato
+      // Reserve staccato strikes for explicit **strong** emphasis and beat accents so narration flows smoothly
       const motion: WordMotion =
-        emphasis !== 'muted' &&
-        (emphasis === 'strong' || isAccent || energy >= STACCATO_ENERGY_THRESHOLD)
+        emphasis !== 'muted' && (emphasis === 'strong' || isAccent)
           ? 'staccato'
           : 'legato';
 
