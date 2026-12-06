@@ -394,32 +394,28 @@
           "time": 30.91,
           "endTime": 31.05,
           "energy": 0.38,
-          "group": "g1",
-          "linger": 1.8
+          "group": "g1"
         },
         {
           "text": "might",
           "time": 31.07,
           "endTime": 31.27,
           "energy": 0.39,
-          "group": "g1",
-          "linger": 1.8
+          "group": "g1"
         },
         {
           "text": "be",
           "time": 31.27,
           "endTime": 31.43,
           "energy": 0.57,
-          "group": "g1",
-          "linger": 1.8
+          "group": "g1"
         },
         {
           "text": "a",
           "time": 31.43,
           "endTime": 31.53,
           "energy": 0.23,
-          "group": "g1",
-          "linger": 1.8
+          "group": "g1"
         },
         {
           "text": "bad",
@@ -427,7 +423,7 @@
           "endTime": 31.87,
           "energy": 0.42,
           "group": "g1",
-          "linger": 1.8
+          "linger": 0.9
         },
         {
           "text": "day",
@@ -435,7 +431,7 @@
           "endTime": 32.17,
           "energy": 0.44,
           "group": "g1",
-          "linger": 1.8
+          "linger": 0.9
         },
         {
           "text": ".",
@@ -2357,8 +2353,7 @@
           "endTime": 95.08,
           "energy": 0.87,
           "emphasis": "strong",
-          "group": "g2",
-          "linger": 2.0
+          "group": "g2"
         },
         {
           "text": ",",
@@ -2370,27 +2365,22 @@
           "time": 95.14,
           "endTime": 95.4,
           "energy": 0.63,
-          "emphasis": "strong",
-          "group": "g2",
-          "linger": 2.0
+          "group": "g2"
         },
         {
           "text": "up",
           "time": 95.46,
           "endTime": 95.58,
           "energy": 0.0,
-          "emphasis": "strong",
-          "group": "g2",
-          "linger": 2.0
+          "group": "g2"
         },
         {
           "text": "the",
           "time": 95.58,
           "endTime": 95.7,
           "energy": 0.74,
-          "emphasis": "strong",
           "group": "g2",
-          "linger": 2.0
+          "linger": 0.44
         },
         {
           "text": "drawer",
@@ -2399,7 +2389,7 @@
           "energy": 0.54,
           "emphasis": "strong",
           "group": "g2",
-          "linger": 2.0
+          "linger": 1.4
         },
         {
           "text": "!\"",
@@ -2980,7 +2970,6 @@
           "time": 113.77,
           "endTime": 113.95,
           "energy": 0.84,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -2988,7 +2977,6 @@
           "time": 113.95,
           "endTime": 114.09,
           "energy": 0.85,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -2996,7 +2984,6 @@
           "time": 114.09,
           "endTime": 114.33,
           "energy": 0.68,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -3017,7 +3004,6 @@
           "time": 114.69,
           "endTime": 114.93,
           "energy": 0.81,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -3025,7 +3011,6 @@
           "time": 114.93,
           "endTime": 115.07,
           "energy": 0.83,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -3033,7 +3018,6 @@
           "time": 115.09,
           "endTime": 115.33,
           "energy": 0.69,
-          "emphasis": "strong",
           "group": "g4"
         },
         {
@@ -3355,7 +3339,6 @@
           "time": 123.72,
           "endTime": 123.93,
           "energy": 0.8,
-          "emphasis": "strong",
           "group": "g5"
         },
         {
@@ -3363,7 +3346,6 @@
           "time": 123.93,
           "endTime": 124.05,
           "energy": 0.81,
-          "emphasis": "strong",
           "group": "g5"
         },
         {
@@ -3379,7 +3361,6 @@
           "time": 124.31,
           "endTime": 124.49,
           "energy": 0.4,
-          "emphasis": "strong",
           "group": "g5"
         },
         {
@@ -3387,7 +3368,6 @@
           "time": 124.49,
           "endTime": 124.61,
           "energy": 0.74,
-          "emphasis": "strong",
           "group": "g5"
         },
         {
@@ -3497,7 +3477,6 @@
           "time": 126.77,
           "endTime": 127.09,
           "energy": 0.82,
-          "emphasis": "strong",
           "group": "g6"
         },
         {
@@ -3513,7 +3492,6 @@
           "time": 127.27,
           "endTime": 127.39,
           "energy": 0.64,
-          "emphasis": "strong",
           "group": "g6"
         },
         {
@@ -3852,7 +3830,6 @@
           "time": 136.08,
           "endTime": 136.38,
           "energy": 0.75,
-          "emphasis": "strong",
           "group": "g8"
         },
         {
@@ -3873,7 +3850,6 @@
           "time": 136.61,
           "endTime": 136.76,
           "energy": 0.49,
-          "emphasis": "strong",
           "group": "g8"
         },
         {
@@ -4304,8 +4280,7 @@
           "endTime": 148.2,
           "energy": 0.52,
           "emphasis": "muted",
-          "group": "g10",
-          "linger": 2.0
+          "group": "g10"
         },
         {
           "text": "got",
@@ -4313,8 +4288,7 @@
           "endTime": 148.4,
           "energy": 0.4,
           "emphasis": "muted",
-          "group": "g10",
-          "linger": 2.0
+          "group": "g10"
         },
         {
           "text": "quiet",
@@ -4323,7 +4297,7 @@
           "energy": 0.48,
           "emphasis": "muted",
           "group": "g10",
-          "linger": 2.0
+          "linger": 0.9
         },
         {
           "text": ".",
@@ -4750,7 +4724,6 @@
           "time": 160.06,
           "endTime": 160.25,
           "energy": 0.59,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -4758,7 +4731,6 @@
           "time": 160.25,
           "endTime": 160.35,
           "energy": 0.57,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -4779,7 +4751,6 @@
           "time": 160.74,
           "endTime": 160.93,
           "energy": 0.68,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -4787,7 +4758,6 @@
           "time": 160.93,
           "endTime": 161.01,
           "energy": 0.61,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -4808,7 +4778,6 @@
           "time": 161.4,
           "endTime": 161.59,
           "energy": 0.69,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -4816,7 +4785,6 @@
           "time": 161.59,
           "endTime": 161.69,
           "energy": 0.48,
-          "emphasis": "strong",
           "group": "g13"
         },
         {
@@ -5209,7 +5177,6 @@
           "time": 172.35,
           "endTime": 172.45,
           "energy": 0.85,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5225,7 +5192,6 @@
           "time": 172.67,
           "endTime": 172.85,
           "energy": 0.97,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5233,7 +5199,6 @@
           "time": 172.85,
           "endTime": 172.95,
           "energy": 0.88,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5241,7 +5206,6 @@
           "time": 172.95,
           "endTime": 173.17,
           "energy": 0.77,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5254,7 +5218,6 @@
           "time": 173.17,
           "endTime": 173.51,
           "energy": 0.93,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5262,7 +5225,6 @@
           "time": 173.51,
           "endTime": 173.61,
           "energy": 1.0,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5270,7 +5232,6 @@
           "time": 173.61,
           "endTime": 173.77,
           "energy": 0.87,
-          "emphasis": "strong",
           "group": "g15"
         },
         {
@@ -5452,7 +5413,6 @@
           "time": 178.82,
           "endTime": 178.92,
           "energy": 1.0,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5468,7 +5428,6 @@
           "time": 179.3,
           "endTime": 179.42,
           "energy": 0.35,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5484,7 +5443,6 @@
           "time": 179.78,
           "endTime": 179.94,
           "energy": 0.91,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5492,7 +5450,6 @@
           "time": 179.96,
           "endTime": 180.18,
           "energy": 0.54,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5500,7 +5457,6 @@
           "time": 180.22,
           "endTime": 180.34,
           "energy": 0.76,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5508,7 +5464,6 @@
           "time": 180.38,
           "endTime": 180.64,
           "energy": 0.68,
-          "emphasis": "strong",
           "group": "g16"
         },
         {
@@ -5611,32 +5566,30 @@
           "time": 183.1,
           "endTime": 183.42,
           "energy": 0.9,
-          "group": "g17",
-          "linger": 2.2
+          "group": "g17"
         },
         {
           "text": "start",
           "time": 183.42,
           "endTime": 183.62,
           "energy": 0.95,
-          "group": "g17",
-          "linger": 2.2
+          "group": "g17"
         },
         {
           "text": "to",
           "time": 183.62,
           "endTime": 183.74,
           "energy": 0.87,
-          "group": "g17",
-          "linger": 2.2
+          "group": "g17"
         },
         {
           "text": "fly",
           "time": 183.77,
           "endTime": 183.98,
           "energy": 1.0,
+          "emphasis": "strong",
           "group": "g17",
-          "linger": 2.2
+          "linger": 1.2
         },
         {
           "text": ".",
@@ -5670,8 +5623,7 @@
           "endTime": 185.3,
           "energy": 0.7,
           "emphasis": "strong",
-          "group": "g18",
-          "linger": 1.8
+          "group": "g18"
         },
         {
           "text": "see",
@@ -5679,35 +5631,29 @@
           "endTime": 185.44,
           "energy": 0.97,
           "emphasis": "strong",
-          "group": "g18",
-          "linger": 1.8
+          "group": "g18"
         },
         {
           "text": "out",
           "time": 185.46,
           "endTime": 185.6,
           "energy": 0.86,
-          "emphasis": "strong",
-          "group": "g18",
-          "linger": 1.8
+          "group": "g18"
         },
         {
           "text": "my",
           "time": 185.6,
           "endTime": 185.74,
           "energy": 1.0,
-          "emphasis": "strong",
-          "group": "g18",
-          "linger": 1.8
+          "group": "g18"
         },
         {
           "text": "eyes",
           "time": 185.86,
           "endTime": 186.04,
           "energy": 0.76,
-          "emphasis": "strong",
           "group": "g18",
-          "linger": 1.8
+          "linger": 1.1
         },
         {
           "text": ".",
@@ -5905,7 +5851,6 @@
           "time": 192.94,
           "endTime": 193.3,
           "energy": 0.71,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5913,7 +5858,6 @@
           "time": 193.3,
           "endTime": 193.46,
           "energy": 0.98,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5934,7 +5878,6 @@
           "time": 193.73,
           "endTime": 193.88,
           "energy": 0.91,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5942,7 +5885,6 @@
           "time": 193.89,
           "endTime": 194.02,
           "energy": 0.92,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5950,7 +5892,6 @@
           "time": 194.06,
           "endTime": 194.22,
           "energy": 0.9,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5958,7 +5899,6 @@
           "time": 194.23,
           "endTime": 194.34,
           "energy": 1.0,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5979,7 +5919,6 @@
           "time": 194.68,
           "endTime": 194.94,
           "energy": 0.8,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -5987,7 +5926,6 @@
           "time": 194.94,
           "endTime": 195.07,
           "energy": 0.74,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -6003,7 +5941,6 @@
           "time": 195.24,
           "endTime": 195.36,
           "energy": 1.0,
-          "emphasis": "strong",
           "group": "g19"
         },
         {
@@ -6169,6 +6106,7 @@
           "time": 199.46,
           "endTime": 199.68,
           "energy": 1.0,
+          "emphasis": "strong",
           "group": "g20"
         },
         {
@@ -6222,7 +6160,6 @@
           "time": 200.28,
           "endTime": 200.4,
           "energy": 0.71,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6230,7 +6167,6 @@
           "time": 200.48,
           "endTime": 200.6,
           "energy": 0.92,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6238,7 +6174,6 @@
           "time": 200.6,
           "endTime": 200.76,
           "energy": 0.63,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6267,7 +6202,6 @@
           "time": 201.31,
           "endTime": 201.44,
           "energy": 0.8,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6275,7 +6209,6 @@
           "time": 201.45,
           "endTime": 201.62,
           "energy": 1.0,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6283,7 +6216,6 @@
           "time": 201.62,
           "endTime": 201.78,
           "energy": 0.6,
-          "emphasis": "strong",
           "group": "g21"
         },
         {
@@ -6464,7 +6396,8 @@
           "text": "shoulder",
           "time": 205.45,
           "endTime": 205.75,
-          "energy": 0.98
+          "energy": 0.98,
+          "emphasis": "strong"
         },
         {
           "text": ".",
@@ -6695,48 +6628,42 @@
           "time": 211.93,
           "endTime": 212.03,
           "energy": 0.94,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "same",
           "time": 212.04,
           "endTime": 212.29,
           "energy": 0.55,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "one",
           "time": 212.34,
           "endTime": 212.47,
           "energy": 0.88,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "he",
           "time": 212.47,
           "endTime": 212.63,
           "energy": 0.85,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "had",
           "time": 212.63,
           "endTime": 212.75,
           "energy": 0.86,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "on",
           "time": 212.81,
           "endTime": 212.99,
           "energy": 0.86,
-          "group": "g22",
-          "linger": 2.8
+          "group": "g22"
         },
         {
           "text": "this",
@@ -6744,7 +6671,7 @@
           "endTime": 213.05,
           "energy": 0.49,
           "group": "g22",
-          "linger": 2.8
+          "linger": 0.9
         },
         {
           "text": "morning",
@@ -6752,7 +6679,7 @@
           "endTime": 213.41,
           "energy": 0.95,
           "group": "g22",
-          "linger": 2.8
+          "linger": 0.9
         },
         {
           "text": ".",
@@ -6829,7 +6756,7 @@
           "endTime": 215.11,
           "energy": 0.96,
           "group": "g23",
-          "linger": 2.4
+          "linger": 0.9
         },
         {
           "text": "know",
@@ -6837,7 +6764,7 @@
           "endTime": 215.23,
           "energy": 1.0,
           "group": "g23",
-          "linger": 2.4
+          "linger": 0.9
         },
         {
           "text": ",",
@@ -6926,8 +6853,7 @@
           "time": 217.09,
           "endTime": 217.39,
           "energy": 0.97,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": ",",
@@ -6939,8 +6865,8 @@
           "time": 217.41,
           "endTime": 217.73,
           "energy": 1.0,
-          "group": "g24",
-          "linger": 2.6
+          "emphasis": "strong",
+          "group": "g24"
         },
         {
           "text": ",",
@@ -6952,40 +6878,35 @@
           "time": 217.74,
           "endTime": 217.91,
           "energy": 1.0,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": "I",
           "time": 217.96,
           "endTime": 218.29,
           "energy": 0.91,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": "don't",
           "time": 218.29,
           "endTime": 218.45,
           "energy": 1.0,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": "have",
           "time": 218.45,
           "endTime": 218.61,
           "energy": 0.9,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": "a",
           "time": 218.61,
           "endTime": 218.73,
           "energy": 0.68,
-          "group": "g24",
-          "linger": 2.6
+          "group": "g24"
         },
         {
           "text": "choice",
@@ -6993,7 +6914,7 @@
           "endTime": 218.93,
           "energy": 0.8,
           "group": "g24",
-          "linger": 2.6
+          "linger": 0.9
         },
         {
           "text": ".\"",
@@ -7029,7 +6950,8 @@
           "text": "barrel",
           "time": 219.39,
           "endTime": 219.75,
-          "energy": 1.0
+          "energy": 1.0,
+          "emphasis": "strong"
         },
         {
           "text": "up",
@@ -7095,9 +7017,7 @@
           "time": 220.89,
           "endTime": 221.03,
           "energy": 0.85,
-          "emphasis": "strong",
-          "group": "g25",
-          "linger": 2.4
+          "group": "g25"
         },
         {
           "text": "can't",
@@ -7105,17 +7025,14 @@
           "endTime": 221.25,
           "energy": 0.86,
           "emphasis": "strong",
-          "group": "g25",
-          "linger": 2.4
+          "group": "g25"
         },
         {
           "text": "be",
           "time": 221.25,
           "endTime": 221.37,
           "energy": 1.0,
-          "emphasis": "strong",
-          "group": "g25",
-          "linger": 2.4
+          "group": "g25"
         },
         {
           "text": "serious",
@@ -7124,7 +7041,7 @@
           "energy": 0.98,
           "emphasis": "strong",
           "group": "g25",
-          "linger": 2.4
+          "linger": 0.9
         },
         {
           "text": "!\"",
@@ -7198,15 +7115,16 @@
           "endTime": 223.11,
           "energy": 0.61,
           "group": "g26",
-          "linger": 4.5
+          "linger": 0.9
         },
         {
           "text": "sorry",
           "time": 223.11,
           "endTime": 223.37,
           "energy": 1.0,
+          "emphasis": "strong",
           "group": "g26",
-          "linger": 4.5
+          "linger": 1.0
         },
         {
           "text": ",\"",
@@ -7225,16 +7143,14 @@
           "time": 223.39,
           "endTime": 223.57,
           "energy": 0.99,
-          "group": "g27",
-          "linger": 3.5
+          "group": "g27"
         },
         {
           "text": "the",
           "time": 223.57,
           "endTime": 223.69,
           "energy": 0.91,
-          "group": "g27",
-          "linger": 3.5
+          "group": "g27"
         },
         {
           "text": "gun",
@@ -8060,32 +7976,28 @@
           "time": 276.31,
           "endTime": 276.45,
           "energy": 0.21,
-          "group": "g28",
-          "linger": 1.8
+          "group": "g28"
         },
         {
           "text": "they",
           "time": 276.47,
           "endTime": 276.61,
           "energy": 0.51,
-          "group": "g28",
-          "linger": 1.8
+          "group": "g28"
         },
         {
           "text": "don't",
           "time": 276.61,
           "endTime": 276.81,
           "energy": 0.26,
-          "group": "g28",
-          "linger": 1.8
+          "group": "g28"
         },
         {
           "text": "look",
           "time": 276.81,
           "endTime": 276.97,
           "energy": 0.28,
-          "group": "g28",
-          "linger": 1.8
+          "group": "g28"
         },
         {
           "text": "so",
@@ -8093,7 +8005,7 @@
           "endTime": 277.19,
           "energy": 0.1,
           "group": "g28",
-          "linger": 1.8
+          "linger": 1.0
         },
         {
           "text": "good",
@@ -8101,7 +8013,7 @@
           "endTime": 277.37,
           "energy": 0.3,
           "group": "g28",
-          "linger": 1.8
+          "linger": 1.0
         },
         {
           "text": ".\"",
@@ -8174,7 +8086,7 @@
           "energy": 0.2,
           "emphasis": "muted",
           "group": "g29",
-          "linger": 3.2
+          "linger": 0.9
         },
         {
           "text": ",",
@@ -8188,7 +8100,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g29",
-          "linger": 3.2
+          "linger": 0.9
         },
         {
           "text": "think",
@@ -8197,7 +8109,7 @@
           "energy": 0.09,
           "emphasis": "muted",
           "group": "g29",
-          "linger": 3.2
+          "linger": 0.9
         },
         {
           "text": "they're",
@@ -8206,7 +8118,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g29",
-          "linger": 3.2
+          "linger": 0.9
         },
         {
           "text": "dead",
@@ -8215,7 +8127,7 @@
           "energy": 0.12,
           "emphasis": "muted",
           "group": "g29",
-          "linger": 3.2
+          "linger": 1.6
         },
         {
           "text": ".\"",
@@ -8334,7 +8246,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g30",
-          "linger": 3.0
+          "linger": 0.8
         },
         {
           "text": "going",
@@ -8343,7 +8255,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g30",
-          "linger": 3.0
+          "linger": 0.8
         },
         {
           "text": "to",
@@ -8352,7 +8264,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g30",
-          "linger": 3.0
+          "linger": 0.8
         },
         {
           "text": "be",
@@ -8361,7 +8273,7 @@
           "energy": 0.0,
           "emphasis": "muted",
           "group": "g30",
-          "linger": 3.0
+          "linger": 0.8
         },
         {
           "text": "alright",
