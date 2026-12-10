@@ -6,7 +6,7 @@ import SideBySideShell from '../../components/pieces/SideBySideShell.astro';
 import VideoShell from '../../components/pieces/VideoShell.astro';
 
 export async function getStaticPaths() {
-  const pieces = await getCollection('pieces');
+  const pieces = await getCollection('pieces', ({ data }) => !data.unpublished);
   return pieces.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
