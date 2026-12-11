@@ -67,15 +67,14 @@ const creditEntity = rightsHolder ?? artist;
     </p>
   )}
 
-  <p class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-snug text-zinc-500">
+  <div class="mt-2.5 space-y-1 text-[11px] leading-snug text-zinc-500">
     {creditEntity && (
-      <span>
+      <p>
         Video &amp; audio © {creditEntity}{year && ` (${year})`}
-      </span>
+      </p>
     )}
-    {videoUrl && (
-      <>
-        <span aria-hidden="true" class="text-zinc-700">·</span>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+      {videoUrl ? (
         <a
           href={videoUrl}
           target="_blank"
@@ -84,9 +83,8 @@ const creditEntity = rightsHolder ?? artist;
         >
           YouTube
         </a>
-      </>
-    )}
-    <span aria-hidden="true" class="text-zinc-700">·</span>
-    <time datetime={isoDate}>{displayDate}</time>
-  </p>
+      ) : <span />}
+      <time datetime={isoDate} class="shrink-0 whitespace-nowrap">{displayDate}</time>
+    </div>
+  </div>
 </aside>

@@ -1,4 +1,5 @@
 import { computeDesktopLayout, DESKTOP_BREAKPOINT, MIN_STICKY_TOP } from './geometryMath';
+import { measurePageChrome, syncWrapperWidthCap } from './geometryDom';
 import { createLayoutSnapshotTracker, type LayoutSnapshot } from './geometrySnapshot';
 import type { PlayerElements } from './types';
 
@@ -15,11 +16,9 @@ export interface GeometryController {
 
 export function createGeometryController(els: PlayerElements): GeometryController {
   const { root, stickyWrapper, videoContainer, lyricsContainer, lineEls } = els;
-  const firstAnchorLine =
-    lineEls.find((el) => el.querySelector('[data-lyric-word]:not([data-word-type="non-verbal"])') !== null) ?? lineEls[0];
-
+  const firstAnchorLine = lineEls[0];
   const snapshots = createLayoutSnapshotTracker(videoContainer, lyricsContainer);
-  let currentStickyTop = MIN_STICKY_TOP;
+  let targetVideoCenterY = MIN_STICKY_TOP + 180;
   let lastGeomKey = '';
   let programmaticScroll = false;
   let programmaticTimer: number | undefined;
@@ -31,16 +30,23 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
     if (!stickyWrapper || !videoContainer || !lyricsContainer || !firstAnchorLine) return;
     if (window.innerWidth < DESKTOP_BREAKPOINT) {
       stickyWrapper.style.top = '0px';
+      stickyWrapper.style.maxWidth = '';
+      stickyWrapper.style.marginInline = '';
       lyricsContainer.style.paddingTop = '16px';
       lyricsContainer.style.paddingBottom = '32px';
       lastGeomKey = 'mobile';
       return;
     }
 
+    const { headerBottom, footerHeight } = measurePageChrome();
+    const preRoot = root.getBoundingClientRect();
+    const spaceBelowRoot = Math.max(0, document.documentElement.scrollHeight - (window.scrollY + preRoot.bottom));
+    syncWrapperWidthCap(stickyWrapper, videoContainer, headerBottom, footerHeight, spaceBelowRoot);
+
     const [rootRect, iframeRect, wrapperRect, lyricsRect] = [
       root, videoContainer, stickyWrapper, lyricsContainer,
     ].map((el) => el.getBoundingClientRect());
-    const geomKey = `${window.innerWidth}x${window.innerHeight}:${Math.round(iframeRect.height)}:${Math.round(wrapperRect.height)}:${Math.round(lyricsRect.top - rootRect.top)}`;
+    const geomKey = `${window.innerWidth}x${window.innerHeight}:${Math.round(headerBottom)}:${Math.round(iframeRect.height)}:${Math.round(wrapperRect.height)}:${Math.round(lyricsRect.top - rootRect.top)}`;
     if (!force && geomKey === lastGeomKey) return;
     lastGeomKey = geomKey;
 
@@ -49,12 +55,10 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
       rootRect, iframeRect, wrapperRect, lyricsRect,
       firstRect: firstAnchorLine.getBoundingClientRect(),
       lastRect: lineEls[lineEls.length - 1].getBoundingClientRect(),
-      curPadTop: parseFloat(computed.paddingTop) || 0,
-      curPadBottom: parseFloat(computed.paddingBottom) || 0,
-      scrollY: window.scrollY,
-      innerHeight: window.innerHeight,
+      curPadTop: parseFloat(computed.paddingTop) || 0, curPadBottom: parseFloat(computed.paddingBottom) || 0,
+      scrollY: window.scrollY, innerHeight: window.innerHeight, headerBottom, footerHeight, spaceBelowRoot,
     });
-    currentStickyTop = layout.stickyTop;
+    targetVideoCenterY = layout.videoCenterViewportY;
     stickyWrapper.style.top = `${layout.stickyTop}px`;
     lyricsContainer.style.paddingTop = `${layout.paddingTop}px`;
     lyricsContainer.style.paddingBottom = `${layout.paddingBottom}px`;
@@ -66,8 +70,7 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
     const lineRect = targetLine.getBoundingClientRect();
     const iframeRect = videoContainer.getBoundingClientRect();
     const targetViewportY = window.innerWidth >= DESKTOP_BREAKPOINT
-      ? currentStickyTop + iframeRect.height / 2
-      : iframeRect.bottom + (window.innerHeight - iframeRect.bottom) / 2;
+      ? targetVideoCenterY : iframeRect.bottom + (window.innerHeight - iframeRect.bottom) / 2;
     const targetScrollY = Math.max(0, window.scrollY + lineRect.top + lineRect.height / 2 - targetViewportY);
     if (Math.abs(targetScrollY - window.scrollY) < 4) return;
     programmaticScroll = true;
@@ -78,18 +81,17 @@ export function createGeometryController(els: PlayerElements): GeometryControlle
 
   recalculate(true);
   snapshots.observeLayout([stickyWrapper, videoContainer, lyricsContainer, lyricsContainer?.previousElementSibling], recalculate);
-
-  const destroy = () => {
-    if (destroyed) return;
-    destroyed = true;
-    if (programmaticTimer !== undefined) { window.clearTimeout(programmaticTimer); programmaticTimer = undefined; }
-    snapshots.destroy();
-  };
-
+  const onResize = () => recalculate(true);
+  window.addEventListener('resize', onResize, { passive: true });
   return {
-    recalculate, scrollToLine, destroy,
-    isProgrammaticScroll: () => programmaticScroll,
-    getLayoutSnapshot: snapshots.getLayoutSnapshot,
-    onViewportShift: snapshots.onViewportShift,
+    recalculate, scrollToLine, isProgrammaticScroll: () => programmaticScroll,
+    getLayoutSnapshot: snapshots.getLayoutSnapshot, onViewportShift: snapshots.onViewportShift,
+    destroy: () => {
+      if (destroyed) return;
+      destroyed = true;
+      window.removeEventListener('resize', onResize);
+      if (programmaticTimer !== undefined) { window.clearTimeout(programmaticTimer); programmaticTimer = undefined; }
+      snapshots.destroy();
+    },
   };
 }
