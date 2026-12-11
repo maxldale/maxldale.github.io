@@ -1,13 +1,30 @@
 ---
 import { buildYouTubeEmbedUrl } from '../../utils';
+import PlaybillCurtain from './PlaybillCurtain.astro';
 
 interface Props {
   youtubeId: string;
   title: string;
   artist: string;
+  year?: string;
+  tags?: string[];
+  description?: string;
+  contentWarning?: string;
+  rightsHolder?: string;
+  videoUrl?: string;
 }
 
-const { youtubeId, title, artist } = Astro.props;
+const {
+  youtubeId,
+  title,
+  artist,
+  year,
+  tags,
+  description,
+  contentWarning,
+  rightsHolder,
+  videoUrl,
+} = Astro.props;
 const embedUrl = buildYouTubeEmbedUrl(youtubeId);
 ---
 
@@ -25,7 +42,7 @@ const embedUrl = buildYouTubeEmbedUrl(youtubeId);
   <div
     id={`video-container-${youtubeId}`}
     data-video-container
-    class="ambient-video-frame relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800/90 bg-black shadow-2xl"
+    class="ambient-video-frame relative aspect-video w-full overflow-hidden rounded-xl border border-[#26262c] bg-black shadow-2xl"
   >
     <iframe
       id={`yt-player-${youtubeId}`}
@@ -50,30 +67,15 @@ const embedUrl = buildYouTubeEmbedUrl(youtubeId);
       aria-label="Play or pause video"
       class="absolute inset-0 h-full w-full cursor-pointer bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70"
     ></button>
-    <div
-      data-video-curtain
-      data-state="ready"
-      class="group/curtain absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-2.5 bg-zinc-950/95 opacity-100 backdrop-blur-sm transition-opacity duration-200 data-[state=playing]:pointer-events-none data-[state=playing]:opacity-0 data-[state=playing]:delay-300 data-[state=playing]:duration-300"
-      role="button"
-      tabindex="0"
-      aria-label={`Play ${title}`}
-    >
-      <p class="px-6 text-center font-serif text-lg font-semibold tracking-tight text-zinc-100 sm:text-2xl">
-        {title}
-      </p>
-      {artist && <p class="text-xs text-zinc-400">{artist}</p>}
-      <span
-        data-curtain-action
-        class="mt-2 inline-flex items-center gap-2 rounded-full border border-zinc-700/90 bg-zinc-900/95 px-4 py-1.5 text-xs font-medium text-zinc-100 transition group-hover/curtain:border-amber-300/60 group-hover/curtain:text-amber-200"
-      >
-        <svg data-curtain-icon-play class="h-3.5 w-3.5 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-        <svg data-curtain-icon-replay class="hidden h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
-        </svg>
-        <span data-curtain-label>Play</span>
-      </span>
-    </div>
+    <PlaybillCurtain
+      title={title}
+      artist={artist}
+      year={year}
+      tags={tags}
+      description={description}
+      contentWarning={contentWarning}
+      rightsHolder={rightsHolder}
+      videoUrl={videoUrl}
+    />
   </div>
 </div>

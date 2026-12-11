@@ -1,0 +1,103 @@
+---
+interface Props {
+  title: string;
+  artist?: string;
+  year?: string;
+  tags?: string[];
+  description?: string;
+  contentWarning?: string;
+  rightsHolder?: string;
+  videoUrl?: string;
+}
+
+const {
+  title,
+  artist,
+  year,
+  tags = [],
+  description,
+  contentWarning,
+  rightsHolder,
+  videoUrl,
+} = Astro.props;
+
+const creditEntity = rightsHolder ?? artist;
+---
+
+<div
+  data-video-curtain
+  data-state="ready"
+  class="group/curtain absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-between bg-[#0c0c0f]/95 px-6 py-4 text-center opacity-100 backdrop-blur-sm transition-opacity duration-200 data-[state=playing]:pointer-events-none data-[state=playing]:opacity-0 data-[state=playing]:delay-300 data-[state=playing]:duration-300 sm:px-10 sm:py-6"
+  style="background-image: radial-gradient(ellipse 68% 58% at 50% 45%, rgba(217, 155, 78, 0.08), transparent 72%);"
+  role="button"
+  tabindex="0"
+  aria-label={`Play ${title}`}
+>
+  <div class="hidden min-h-4 items-center justify-center sm:flex">
+    {tags.length > 0 && (
+      <ul
+        aria-label="Themes"
+        class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#d99b4e]/80"
+      >
+        {tags.map((tag, i) => (
+          <li class="inline-flex items-center gap-3">
+            {i > 0 && <span aria-hidden="true" class="h-1 w-1 rounded-full bg-[#767068]/50"></span>}
+            <span>{tag}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <div class="my-auto flex flex-col items-center">
+    <p class="font-serif text-xl font-medium tracking-tight text-[#efece6] sm:text-3xl">
+      {title}
+    </p>
+    {artist && (
+      <p class="mt-1 text-xs text-[#a6a098] sm:text-sm">
+        {artist}{year && <span class="text-[#767068]"> · {year}</span>}
+      </p>
+    )}
+    {description && (
+      <p class="mt-3 hidden max-w-[44ch] font-serif text-sm leading-relaxed text-[#efece6]/78 sm:block sm:text-[15px]">
+        {description}
+      </p>
+    )}
+    {contentWarning && (
+      <p
+        role="note"
+        class="mt-3 max-w-[46ch] rounded-lg border border-amber-400/25 bg-amber-950/35 px-3 py-1 text-[10px] leading-snug text-amber-200/85 sm:text-[11px]"
+      >
+        <strong class="font-medium text-amber-300/95">Content note:</strong> {contentWarning}
+      </p>
+    )}
+    <span
+      data-curtain-action
+      class="mt-4 inline-flex items-center gap-2 rounded-full border border-[#d99b4e]/45 bg-[#16161a]/95 px-5 py-1.5 text-xs font-medium text-[#efece6] shadow-sm transition duration-150 group-hover/curtain:border-[#d99b4e] group-hover/curtain:bg-[#1b1b21] group-hover/curtain:text-[#e8b36b]"
+    >
+      <svg data-curtain-icon-play class="h-3.5 w-3.5 translate-x-0.5 fill-current text-[#d99b4e]" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg data-curtain-icon-replay class="hidden h-3.5 w-3.5 fill-current text-[#d99b4e]" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
+      </svg>
+      <span data-curtain-label>Play</span>
+    </span>
+  </div>
+
+  <div class="hidden min-h-4 w-full items-baseline justify-between gap-4 border-t border-white/[0.06] pt-2.5 text-[10px] text-[#767068] sm:flex">
+    <span class="truncate text-left">
+      {creditEntity ? `Video & audio © ${creditEntity}${year ? ` (${year})` : ''}` : ''}
+    </span>
+    {videoUrl && (
+      <a
+        href={videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 text-[#a6a098] underline decoration-[#767068]/60 underline-offset-2 transition hover:text-[#e8b36b] hover:decoration-[#e8b36b]"
+      >
+        YouTube
+      </a>
+    )}
+  </div>
+</div>

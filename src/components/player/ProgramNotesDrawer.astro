@@ -1,0 +1,76 @@
+---
+interface Props {
+  tags?: string[];
+  description?: string;
+  contentWarning?: string;
+  artist?: string;
+  rightsHolder?: string;
+  year?: string;
+  videoUrl?: string;
+  isoDate?: string;
+  displayDate?: string;
+}
+
+const {
+  tags = [],
+  description,
+  contentWarning,
+  artist,
+  rightsHolder,
+  year,
+  videoUrl,
+  isoDate,
+  displayDate,
+} = Astro.props;
+
+const creditEntity = rightsHolder ?? artist;
+---
+
+<div
+  data-program-notes
+  hidden
+  class="border-t border-[#26262c] bg-[#121216]/95 px-4 py-3.5 text-left"
+>
+  {tags.length > 0 && (
+    <ul class="mb-2 flex flex-wrap items-center gap-1.5" aria-label="Themes">
+      {tags.map((tag) => (
+        <li class="rounded-full border border-[#26262c] bg-[#101012] px-2.5 py-0.5 font-mono text-[10px] text-[#a6a098]">
+          {tag}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {description && (
+    <p class="font-serif text-sm leading-relaxed text-[#efece6]/85">
+      {description}
+    </p>
+  )}
+
+  {contentWarning && (
+    <p role="note" class="mt-2 border-l-2 border-amber-400/50 pl-2.5 text-[11px] leading-snug text-amber-200/85">
+      <strong class="font-medium text-amber-300/95">Content note:</strong> {contentWarning}
+    </p>
+  )}
+
+  <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[11px] text-[#767068]">
+    {creditEntity && (
+      <span>Video &amp; audio © {creditEntity}{year && ` (${year})`}</span>
+    )}
+    <div class="flex items-center gap-3">
+      {videoUrl && (
+        <a
+          href={videoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#a6a098] underline decoration-[#767068]/60 underline-offset-2 transition hover:text-[#e8b36b]"
+        >
+          YouTube
+        </a>
+      )}
+      {displayDate && (
+        <time datetime={isoDate} class="whitespace-nowrap">{displayDate}</time>
+      )}
+    </div>
+  </div>
+</div>

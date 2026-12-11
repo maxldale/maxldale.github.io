@@ -1,15 +1,16 @@
 ---
 interface Props {
   showSectionLink?: boolean;
+  containerClass?: string;
 }
 
-const { showSectionLink = false } = Astro.props;
+const { showSectionLink = false, containerClass } = Astro.props;
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
 const isPiecesRoute = pathname === '/pieces' || pathname.startsWith('/pieces/');
 const isPiecesIndex = pathname === '/pieces' || pathname === '/pieces/';
 const homePrefix = isHome ? '' : '/';
-const navContainerClass = isHome || isPiecesIndex ? 'max-w-4xl' : 'max-w-6xl';
+const navContainerClass = containerClass ?? (isHome || isPiecesIndex ? 'max-w-4xl' : 'max-w-3xl');
 const navLinkClass =
   'text-sm text-[#a6a098] transition-colors duration-150 hover:text-[#efece6] decoration-[#d99b4e] decoration-[1.5px] underline-offset-[6px] focus-visible:outline-none focus-visible:text-[#e8b36b]';
 ---

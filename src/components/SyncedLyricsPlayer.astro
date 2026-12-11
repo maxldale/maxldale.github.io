@@ -12,6 +12,13 @@ interface Props {
   title: string;
   artist: string;
   year?: string;
+  tags?: string[];
+  description?: string;
+  contentWarning?: string;
+  rightsHolder?: string;
+  videoUrl?: string;
+  isoDate?: string;
+  displayDate?: string;
   lyrics: LyricLine[];
   audio?: LyricsAudioProfile;
   theaterManifestUrl?: string;
@@ -22,7 +29,8 @@ interface Props {
 }
 
 const {
-  youtubeId, title, artist, year, lyrics, audio, theaterManifestUrl,
+  youtubeId, title, artist, year, tags, description, contentWarning, rightsHolder,
+  videoUrl, isoDate, displayDate, lyrics, audio, theaterManifestUrl,
   repeatable = false, loopStart, loopEnd, loopFadeSec,
 } = Astro.props;
 const hasTimestamps = hasLyricsTimestamps(lyrics);
@@ -51,27 +59,44 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   <div class="lg:col-span-7">
     <div
       data-sticky-wrapper
-      class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
+      class="sticky z-20 flex flex-col gap-3 bg-[#101012]/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
       style="top: calc(var(--header-height) + 0.75rem);"
     >
-      <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
+      <div class="overflow-hidden rounded-xl border border-[#26262c] bg-[#16161a]/90 shadow-lg">
         <SyncStatusBar
           title={title}
           artist={artist}
           year={year}
           hasTimestamps={hasTimestamps}
+          tags={tags}
+          description={description}
+          contentWarning={contentWarning}
+          rightsHolder={rightsHolder}
+          videoUrl={videoUrl}
+          isoDate={isoDate}
+          displayDate={displayDate}
         />
       </div>
-      <VideoViewport youtubeId={youtubeId} title={title} artist={artist} />
-      <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
+      <VideoViewport
+        youtubeId={youtubeId}
+        title={title}
+        artist={artist}
+        year={year}
+        tags={tags}
+        description={description}
+        contentWarning={contentWarning}
+        rightsHolder={rightsHolder}
+        videoUrl={videoUrl}
+      />
+      <div class="overflow-hidden rounded-xl border border-[#26262c] bg-[#16161a]/90 shadow-lg">
         <PlayerTransport repeatable={repeatable} />
       </div>
     </div>
   </div>
 
   <div class="relative z-[15] lg:col-span-5">
-    <slot name="above-lyrics" />
     <LyricsFlow title={title} artist={artist} lyrics={lyrics} />
+    <slot name="below-lyrics" />
   </div>
   <ViewportFxLayers />
 </div>

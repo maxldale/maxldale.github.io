@@ -4,11 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { LyricLine, PieceMeta } from '../../types';
 import { extractYouTubeId, formatIsoDate, formatPieceDate } from '../../utils';
 import SyncedLyricsPlayer from '../SyncedLyricsPlayer.astro';
-import VideoPrimerAside from './VideoPrimerAside.astro';
 
 type SharedPlayerProps = Omit<
   ComponentProps<typeof SyncedLyricsPlayer>,
-  'youtubeId' | 'title' | 'artist' | 'lyrics'
+  'youtubeId' | 'title' | 'artist' | 'lyrics' | 'tags' | 'description' | 'isoDate' | 'displayDate'
 >;
 
 interface Props extends PieceMeta, SharedPlayerProps {
@@ -25,50 +24,43 @@ const {
   videoUrl, youtubeId, artist, rightsHolder, contentWarning,
   lyrics = [], hasBody = Astro.slots.has('default'),
   title, date, description, tags = [], category: _category, month,
-  backHref = '/pieces/', backLabel = 'Pieces',
+  backHref: _backHref, backLabel: _backLabel,
   ...playerExtras
 } = Astro.props;
 
 const resolvedYoutubeId = youtubeId ?? extractYouTubeId(videoUrl);
 const pageTitle = artist ? `${title} — ${artist}` : title;
-const primerProps = {
-  tags, description, hasBody, contentWarning, artist, rightsHolder,
-  year: playerExtras.year, videoUrl,
-  isoDate: formatIsoDate(date),
-  displayDate: formatPieceDate(date, month),
-};
+const isoDate = formatIsoDate(date);
+const displayDate = formatPieceDate(date, month);
 ---
 
 <BaseLayout
   title={pageTitle}
   showSectionLink={true}
-  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-5 pb-6 sm:px-10 sm:pt-7"
+  headerContainerClass="max-w-7xl"
+  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-4 pb-6 sm:px-10 sm:pt-6"
 >
   <article>
-    <nav aria-label="Breadcrumb" class="mb-5 flex items-center justify-between gap-4">
-      <a
-        href={backHref}
-        class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase text-[#767068] transition-colors duration-150 hover:text-[#e8b36b]"
-      >
-        <span aria-hidden="true">←</span>
-        <span>{backLabel}</span>
-      </a>
-      <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#767068]/70">
-        Screening Room
-      </span>
-    </nav>
-
     {resolvedYoutubeId ? (
       <SyncedLyricsPlayer
         youtubeId={resolvedYoutubeId}
         title={title}
         artist={artist ?? ''}
+        tags={tags}
+        description={description}
+        contentWarning={contentWarning}
+        rightsHolder={rightsHolder}
+        videoUrl={videoUrl}
+        isoDate={isoDate}
+        displayDate={displayDate}
         lyrics={lyrics}
         {...playerExtras}
       >
-        <VideoPrimerAside slot="above-lyrics" {...primerProps}>
-          <slot />
-        </VideoPrimerAside>
+        {hasBody && (
+          <div slot="below-lyrics" class="essay-body mt-8 border-t border-white/[0.06] pt-6 font-serif text-sm leading-relaxed text-[#a6a098]">
+            <slot />
+          </div>
+        )}
       </SyncedLyricsPlayer>
     ) : videoUrl ? (
       <div class="max-w-4xl">
@@ -81,4 +73,3 @@ const primerProps = {
     ) : null}
   </article>
 </BaseLayout>
-

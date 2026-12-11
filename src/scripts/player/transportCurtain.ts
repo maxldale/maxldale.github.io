@@ -32,7 +32,8 @@ export function createCurtainController(deps: CurtainControllerDeps): CurtainCon
     }
   };
 
-  const handleClick = () => {
+  const handleClick = (event?: MouseEvent) => {
+    if (event?.target instanceof Element && event.target.closest('a')) return;
     const player = deps.getPlayer();
     if (!player) return;
     if (state === 'ended') {
@@ -47,6 +48,7 @@ export function createCurtainController(deps: CurtainControllerDeps): CurtainCon
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.target instanceof Element && event.target.closest('a')) return;
     if (event.key === 'Enter' || event.code === 'Space') {
       event.preventDefault();
       handleClick();

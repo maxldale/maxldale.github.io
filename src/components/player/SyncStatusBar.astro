@@ -1,37 +1,60 @@
 ---
+import ProgramNotesDrawer from './ProgramNotesDrawer.astro';
+
 interface Props {
   title: string;
   artist?: string;
   year?: string;
   hasTimestamps: boolean;
+  tags?: string[];
+  description?: string;
+  contentWarning?: string;
+  rightsHolder?: string;
+  videoUrl?: string;
+  isoDate?: string;
+  displayDate?: string;
 }
 
-const { title, artist, year, hasTimestamps } = Astro.props;
+const {
+  title, artist, year, hasTimestamps,
+  tags = [], description, contentWarning, rightsHolder, videoUrl, isoDate, displayDate,
+} = Astro.props;
 const isDev = import.meta.env.DEV;
+const hasProgramNotes = Boolean(description || tags.length > 0 || contentWarning || rightsHolder || artist || videoUrl);
 ---
 
 <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
   <div class="min-w-0 flex items-baseline gap-2.5">
-    <h1 class="truncate font-serif text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl">
+    <h1 class="truncate font-serif text-lg font-medium tracking-tight text-[#efece6] sm:text-xl">
       {title}
     </h1>
     {artist && (
-      <span class="truncate text-sm text-zinc-400">
-        {artist}{year && <span class="text-zinc-500"> · {year}</span>}
+      <span class="truncate text-sm text-[#a6a098]">
+        {artist}{year && <span class="text-[#767068]"> · {year}</span>}
       </span>
     )}
   </div>
 
-  <div class="flex shrink-0 items-center gap-3 text-xs text-zinc-500">
-    <span class="hidden sm:inline">
+  <div class="flex shrink-0 items-center gap-2.5 text-xs text-[#767068]">
+    <span class="hidden xl:inline">
       {hasTimestamps ? 'Click any word to jump' : 'Scroll alongside video'}
     </span>
+    {hasProgramNotes && (
+      <button
+        type="button"
+        data-notes-toggle
+        aria-expanded="false"
+        class="inline-flex items-center gap-1 rounded-full border border-[#26262c] bg-[#101012]/80 px-2.5 py-1 text-[11px] font-medium text-[#a6a098] transition hover:border-[#d99b4e]/45 hover:text-[#efece6]"
+      >
+        <span>Notes</span>
+      </button>
+    )}
     {hasTimestamps && (
       <button
         type="button"
         data-sync-toggle
         aria-pressed="true"
-        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700/80 bg-zinc-950/70 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition hover:border-zinc-500"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#26262c] bg-[#101012]/80 px-2.5 py-1 text-[11px] font-medium text-[#efece6] transition hover:border-[#d99b4e]/45"
       >
         <span class="sync-beat-dot h-1.5 w-1.5 rounded-full bg-emerald-400" data-sync-dot></span>
         <span data-sync-label>Auto-scroll: On</span>
@@ -40,6 +63,12 @@ const isDev = import.meta.env.DEV;
   </div>
 </div>
 
+{hasProgramNotes && (
+  <ProgramNotesDrawer
+    {...{ tags, description, contentWarning, artist, rightsHolder, year, videoUrl, isoDate, displayDate }}
+  />
+)}
+
 {isDev && (
   <div
     data-timecode-hud
@@ -47,31 +76,30 @@ const isDev = import.meta.env.DEV;
   >
     <div class="flex items-center gap-2">
       <span class="text-zinc-400">Dev Time:</span>
-      <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">
-        0.00s
-      </span>
+      <span data-exact-time class="text-sm font-semibold text-amber-300 tabular-nums">0.00s</span>
       <span class="text-zinc-500">(Ctrl+M)</span>
     </div>
     <div class="flex items-center gap-1.5">
       <div class="flex items-center overflow-hidden rounded border border-zinc-700 bg-zinc-800/80" role="group" aria-label="Playback speed">
         {[0.25, 0.5, 1].map((rate) => (
-          <button
-            type="button"
-            data-rate-btn={rate}
-            aria-pressed={rate === 0.25 ? 'true' : 'false'}
-            class="px-1.5 py-0.5 text-[11px] text-zinc-300 transition hover:bg-zinc-700 aria-pressed:bg-amber-400/20 aria-pressed:text-amber-200"
-          >
-            {rate}x
-          </button>
+          <button type="button" data-rate-btn={rate} aria-pressed={rate === 0.25 ? 'true' : 'false'} class="px-1.5 py-0.5 text-[11px] text-zinc-300 transition hover:bg-zinc-700 aria-pressed:bg-amber-400/20 aria-pressed:text-amber-200">{rate}x</button>
         ))}
       </div>
-      <button
-        type="button"
-        data-copy-time
-        class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700"
-      >
-        Copy @time
-      </button>
+      <button type="button" data-copy-time class="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-zinc-200 transition hover:bg-zinc-700">Copy @time</button>
     </div>
   </div>
 )}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-notes-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const drawer = btn.closest('[data-sticky-wrapper]')?.querySelector<HTMLElement>('[data-program-notes]');
+      if (!drawer) return;
+      const open = Boolean(drawer.hidden);
+      drawer.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.classList.toggle('border-[#d99b4e]/55', open);
+      btn.classList.toggle('text-[#e8b36b]', open);
+    });
+  });
+</script>

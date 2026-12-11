@@ -8,6 +8,7 @@ interface Props {
   showSectionLink?: boolean;
   noindex?: boolean;
   mainClass?: string;
+  headerContainerClass?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   showSectionLink = true,
   noindex = true,
   mainClass = 'mx-auto w-full max-w-3xl flex-1 px-6 pt-12 pb-20 sm:px-10 sm:pt-16',
+  headerContainerClass,
 } = Astro.props;
 ---
 
@@ -35,7 +37,7 @@ const {
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col bg-[#101012] font-sans text-[#efece6] antialiased">
-    <SiteHeader showSectionLink={showSectionLink} />
+    <SiteHeader showSectionLink={showSectionLink} containerClass={headerContainerClass} />
     <main class={mainClass}>
       <slot />
     </main>
