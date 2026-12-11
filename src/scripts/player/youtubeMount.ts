@@ -14,10 +14,21 @@ export interface YouTubeMountDeps {
   scrollToActiveLine: () => void;
 }
 
+const BUFFER_STALL_NUDGE_MS = 4000;
+
 export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
   const { videoId, yt, transport, geometry, loop, interactions, scrollToActiveLine } = deps;
   let player: YTPlayer | undefined;
   let unloadedCaptionsOnPlay = false;
+  let stallTimer: number | undefined;
+  let nudgedOnce = false;
+
+  const clearStallTimer = () => {
+    if (stallTimer !== undefined) {
+      window.clearTimeout(stallTimer);
+      stallTimer = undefined;
+    }
+  };
 
   const disableCaptions = () => {
     player?.unloadModule?.('captions');
@@ -25,12 +36,6 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
   };
 
   const iframe = document.getElementById(`yt-player-${videoId}`);
-  if (iframe instanceof HTMLIFrameElement && window.location.origin.startsWith('http')) {
-    const src = iframe.getAttribute('src') ?? '';
-    if (src && !src.includes('origin=')) {
-      iframe.setAttribute('src', `${src}&origin=${encodeURIComponent(window.location.origin)}`);
-    }
-  }
 
   player = new yt.Player(`yt-player-${videoId}`, {
     host: 'https://www.youtube-nocookie.com',
@@ -45,6 +50,7 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
         disableCaptions();
       },
       onError: () => {
+        clearStallTimer();
         transport.setPlayingUI(false);
         transport.setCurtainState('ready');
         const errEl = iframe?.closest('[data-video-container]')?.querySelector<HTMLElement>('[data-curtain-error]');
@@ -52,7 +58,10 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
       },
       onStateChange: (event) => {
         const endedCode = yt.PlayerState.ENDED ?? 0;
-        const pausedCode = 2;
+        const pausedCode = yt.PlayerState.PAUSED ?? 2;
+        const bufferingCode = yt.PlayerState.BUFFERING ?? 3;
+        clearStallTimer();
+
         if (event.data === endedCode) {
           if (transport.handleEnded()) return;
           transport.setPlayingUI(false);
@@ -60,11 +69,24 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
           loop.pause(performance.now());
           return;
         }
+        if (event.data === bufferingCode) {
+          loop.pause(performance.now());
+          if (!nudgedOnce) {
+            stallTimer = window.setTimeout(() => {
+              if (player?.getPlayerState?.() === bufferingCode) {
+                nudgedOnce = true;
+                player.playVideo();
+              }
+            }, BUFFER_STALL_NUDGE_MS);
+          }
+          return;
+        }
         const nextPlaying = event.data === yt.PlayerState.PLAYING;
         transport.setPlayingUI(nextPlaying);
         transport.setDuration(player?.getDuration?.() ?? 0);
         const nowMs = performance.now();
         if (nextPlaying) {
+          nudgedOnce = false;
           if (!unloadedCaptionsOnPlay) {
             unloadedCaptionsOnPlay = true;
             disableCaptions();

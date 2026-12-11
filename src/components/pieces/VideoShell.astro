@@ -40,6 +40,10 @@ const displayDate = formatPieceDate(date, month);
   headerContainerClass="max-w-7xl"
   mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-4 pb-6 sm:px-10 sm:pt-6"
 >
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+  </Fragment>
   <article>
     {resolvedYoutubeId ? (
       <SyncedLyricsPlayer

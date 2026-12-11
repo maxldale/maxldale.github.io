@@ -3,6 +3,7 @@ import type { LyricsAudioProfile } from '../../types';
 export interface YTPlayer {
   getDuration?: () => number;
   getCurrentTime?: () => number;
+  getVideoLoadedFraction?: () => number;
   getPlayerState?: () => number;
   getPlaybackRate?: () => number;
   playVideo: () => void;
@@ -37,6 +38,8 @@ export interface YTNamespace {
   PlayerState: {
     ENDED?: number;
     PLAYING: number;
+    PAUSED?: number;
+    BUFFERING?: number;
   };
 }
 
