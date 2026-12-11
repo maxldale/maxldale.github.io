@@ -13,46 +13,54 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
 ---
 
 <section aria-label="Side-by-side poem comparison" class="font-serif">
-  {/* Column Headers */}
-  <div class="hidden lg:grid lg:grid-cols-2 lg:gap-8 border-b border-zinc-800 pb-4 mb-8 sticky top-0 bg-zinc-900/95 backdrop-blur-xs z-10 pt-2">
+  {/* Sticky Column Headers docked cleanly below SiteHeader */}
+  <div class="sticky top-[var(--header-height)] z-10 mb-9 hidden border-b border-[#26262c] bg-[#101012]/92 pt-4 pb-4 backdrop-blur-md lg:grid lg:grid-cols-2 lg:gap-10">
     <div>
-      <h2 class="text-xl font-bold text-zinc-300">{originalTitle}</h2>
-      <p class="font-sans text-xs uppercase tracking-wider text-zinc-500 mt-1">{originalAuthor}</p>
+      <h2 class="text-xl font-medium tracking-tight text-[#a6a098]">{originalTitle}</h2>
+      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[#767068]">
+        {originalAuthor}
+      </p>
     </div>
-    <div>
-      <h2 class="text-xl font-bold text-zinc-100">{variantTitle}</h2>
-      <p class="font-sans text-xs uppercase tracking-wider text-zinc-400 mt-1">Maxl Dale Variant</p>
+    <div class="lg:pl-8">
+      <h2 class="text-xl font-medium tracking-tight text-[#efece6]">{variantTitle}</h2>
+      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[#d99b4e]/90">
+        Maxl Dale Variant
+      </p>
     </div>
   </div>
 
   {/* Stanza Rows */}
-  <div class="space-y-10 lg:space-y-12">
+  <div class="space-y-11 lg:space-y-14">
     {stanzas.map((stanza: StanzaPair, stanzaIdx: number) => (
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 border-b border-zinc-800/60 pb-10 lg:border-none lg:pb-0">
+      <div class="grid grid-cols-1 gap-6 border-b border-[#26262c]/70 pb-10 lg:grid-cols-2 lg:gap-10 lg:border-none lg:pb-0">
         {/* Left Column: Original */}
         <div>
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
-              <h2 class="text-lg font-bold text-zinc-300">{originalTitle}</h2>
-              <p class="font-sans text-xs uppercase tracking-wider text-zinc-500">{originalAuthor}</p>
+              <h2 class="text-lg font-medium text-[#a6a098]">{originalTitle}</h2>
+              <p class="font-mono text-[11px] tracking-wider uppercase text-[#767068]">
+                {originalAuthor}
+              </p>
             </div>
           )}
-          <div class="space-y-1.5 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <div class="space-y-1.5 text-[1.0625rem] leading-[1.74] text-[#a6a098]/85 sm:text-[1.15rem]">
             {stanza.original.map((line: string) => (
               <p set:html={formatInlineMarkdown(line)} />
             ))}
           </div>
         </div>
 
-        {/* Right Column: Your Variant */}
-        <div class="border-l-2 border-zinc-800 pl-4 lg:border-l lg:border-zinc-800/80 lg:pl-6">
+        {/* Right Column: Maxl Dale Variant */}
+        <div class="border-l border-[#d99b4e]/35 pl-4 lg:border-[#26262c] lg:pl-8">
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
-              <h2 class="text-lg font-bold text-zinc-100">{variantTitle}</h2>
-              <p class="font-sans text-xs uppercase tracking-wider text-zinc-400">Maxl Dale Variant</p>
+              <h2 class="text-lg font-medium text-[#efece6]">{variantTitle}</h2>
+              <p class="font-mono text-[11px] tracking-wider uppercase text-[#d99b4e]/90">
+                Maxl Dale Variant
+              </p>
             </div>
           )}
-          <div class="space-y-1.5 text-base leading-relaxed sm:text-lg">
+          <div class="space-y-1.5 text-[1.0625rem] leading-[1.74] sm:text-[1.15rem]">
             {stanza.variant.map((line: string, lineIdx: number) => {
               const origLine = stanza.original[lineIdx] ?? '';
               const isIdentical = normalizePoemLine(line) === normalizePoemLine(origLine);
@@ -60,8 +68,8 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
                 <p
                   class={
                     isIdentical
-                      ? 'text-zinc-500 transition-colors duration-150 hover:text-zinc-300'
-                      : 'text-zinc-100'
+                      ? 'text-[#767068] transition-colors duration-150 hover:text-[#a6a098]'
+                      : 'text-[#efece6]'
                   }
                   set:html={formatInlineMarkdown(line)}
                 />
@@ -73,3 +81,4 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
     ))}
   </div>
 </section>
+

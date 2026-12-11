@@ -2,28 +2,56 @@
 import type { ProjectInfo } from '../types';
 import Badge from './Badge.astro';
 
+interface Props extends ProjectInfo {
+  featured?: boolean;
+  spanClass?: string;
+}
+
 const {
   id,
   title,
   synopsis,
-  badgeProps = []
-} = Astro.props as ProjectInfo;
+  badgeProps = [],
+  featured = false,
+  spanClass = '',
+} = Astro.props as Props;
 ---
 
 <div
   data-modal-trigger={id}
   role="button"
   tabindex="0"
-  class="group relative flex flex-col justify-between text-left w-full h-full p-4 border border-zinc-700 rounded-xl bg-zinc-800 hover:shadow-xl hover:border-zinc-500 transition duration-200 ease-in-out min-h-[14rem] cursor-pointer"
+  class:list={[
+    'group relative flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border p-6 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70',
+    featured
+      ? 'min-h-[10.5rem] border-[#26262c] border-l-2 border-l-[#d99b4e]/70 bg-[#16161a] hover:-translate-y-0.5 hover:border-[#d99b4e]/45 hover:bg-[#1b1b21]'
+      : 'min-h-[12.5rem] border-[#26262c] bg-[#16161a] hover:-translate-y-0.5 hover:border-[#d99b4e]/40 hover:bg-[#1b1b21]',
+    spanClass,
+  ]}
 >
   <div>
-    <div class="flex flex-col min-h-[3.5rem] mb-2">
-      <h3 class="text-lg font-semibold line-clamp-2 group-hover:underline">{title}</h3>
+    <div class="flex items-baseline justify-between gap-4">
+      <h3 class="font-serif text-xl font-medium tracking-tight text-[#efece6] transition-colors duration-150 group-hover:text-[#e8b36b] sm:text-2xl">
+        {title}
+      </h3>
+      <span
+        aria-hidden="true"
+        class="shrink-0 font-mono text-xs text-[#767068] transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#d99b4e]"
+      >
+        →
+      </span>
     </div>
-    <p class="text-slate-400 text-sm line-clamp-2">{synopsis}</p>
+    <p class="mt-2 text-sm leading-relaxed text-[#a6a098] sm:text-[15px]">
+      {synopsis}
+    </p>
   </div>
 
-  <div class="mt-auto flex flex-wrap gap-2">
-    {badgeProps.map((b) => <Badge {...b} />)}
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap gap-1.5">
+      {badgeProps.map((b) => <Badge {...b} />)}
+    </div>
+    <span class="font-mono text-[11px] tracking-wider uppercase text-[#767068] transition-colors duration-150 group-hover:text-[#a6a098]">
+      Details
+    </span>
   </div>
 </div>

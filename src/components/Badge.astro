@@ -1,24 +1,25 @@
 ---
-import type { BadgeProps } from "../types";
-import { hasIcon } from "../utils";
+import type { BadgeProps } from '../types';
+import { hasIcon } from '../utils';
 
 const {
   label,
   iconProps = undefined,
-  customClasses = "bg-zinc-700 text-white",
 } = Astro.props as BadgeProps;
 ---
 
 <span
-  class={`inline-flex items-center justify-center gap-1 text-xs h-10 px-3 rounded-full border border-zinc-700 ${customClasses}`}
+  class="inline-flex h-7 items-center gap-1.5 rounded-full border border-[#26262c] bg-[#101012] px-2.5 text-[11px] font-medium text-[#a6a098]"
 >
-  {hasIcon(iconProps) ? (
-    <img
-      src={iconProps.icon}
-      alt={`${label} icon`}
-      class={`w-8 h-8 ${iconProps.iconCustomClasses}`}
-    />
-  ) : (
-    <span class="leading-none">{label}</span>
+  {hasIcon(iconProps) && (
+    <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#efece6] p-[2px]">
+      <img
+        src={iconProps.icon}
+        alt=""
+        aria-hidden="true"
+        class="h-full w-full object-contain"
+      />
+    </span>
   )}
+  <span class="leading-none">{label}</span>
 </span>

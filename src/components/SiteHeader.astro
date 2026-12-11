@@ -1,79 +1,90 @@
 ---
 interface Props {
-    showSectionLink?: boolean;
+  showSectionLink?: boolean;
 }
 
 const { showSectionLink = false } = Astro.props;
-const isHome = Astro.url.pathname === "/";
-const homePrefix = isHome ? "" : "/";
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isPiecesRoute = pathname === '/pieces' || pathname.startsWith('/pieces/');
+const isPiecesIndex = pathname === '/pieces' || pathname === '/pieces/';
+const homePrefix = isHome ? '' : '/';
+const navLinkClass =
+  'text-sm text-[#a6a098] transition-colors duration-150 hover:text-[#efece6] decoration-[#d99b4e] decoration-[1.5px] underline-offset-[6px] focus-visible:outline-none focus-visible:text-[#e8b36b]';
 ---
 
-<header class="sticky top-0 z-50 w-full bg-zinc-900 px-6 py-4 text-sm text-white shadow-md">
-    <nav
-        aria-label="Main navigation"
-        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2"
-    >
-        <a href="/" class="text-xl font-bold">
-            maxldale
+<header class="sticky top-0 z-50 flex h-[var(--header-height)] w-full items-center border-b border-white/[0.06] bg-[#101012]/85 px-6 text-sm text-[#efece6] backdrop-blur-md sm:px-10">
+  <nav aria-label="Main navigation" class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+    <div class="flex items-center">
+      <a
+        href="/"
+        class="font-serif text-[1.28rem] font-medium tracking-tight text-[#efece6] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:outline-none focus-visible:text-[#e8b36b]"
+      >
+        maxldale
+      </a>
+      {isHome && (
+        <Fragment>
+          <button
+            type="button"
+            class="ml-0.5 inline-flex h-5 w-3 cursor-default items-center justify-center text-base leading-none text-[#767068]/35 transition-colors duration-300 hover:text-[#d99b4e]/85"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            ·
+          </button>
+          <script is:inline>
+            const target = document.currentScript?.previousElementSibling;
+            if (target instanceof HTMLButtonElement) {
+              target.addEventListener('click', () => {
+                window.location.assign(atob('L3BpZWNlcy8='));
+              });
+            }
+          </script>
+        </Fragment>
+      )}
+    </div>
+
+    {isPiecesRoute ? (
+      <div class="flex items-center gap-4 sm:gap-6">
+        {isPiecesIndex ? (
+          <span aria-current="page" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#efece6]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]" aria-hidden="true"></span>
+            <span>Pieces</span>
+          </span>
+        ) : (
+          <a
+            href="/pieces/"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-[#d99b4e] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:outline-none focus-visible:underline"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Pieces</span>
+          </a>
+        )}
+        <span aria-hidden="true" class="h-3.5 w-px bg-[#26262c]"></span>
+        <a href="/" class={navLinkClass}>Home</a>
+      </div>
+    ) : (
+      <div class="flex items-center gap-6 sm:gap-7">
+        {!isHome && showSectionLink && (
+          <a href="/pieces/" class={navLinkClass}>Pieces</a>
+        )}
+        <a href={homePrefix + '#about'} data-nav-target={isHome ? 'about' : undefined} class={navLinkClass}>
+          About
         </a>
-
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {(isHome || showSectionLink) && (
-                <Fragment>
-                    {isHome ? (
-                        <button
-                            type="button"
-                            class="h-5 w-11 cursor-default"
-                            tabindex="-1"
-                            aria-hidden="true"
-                        ></button>
-                    ) : (
-                        <a class="hover:underline" hidden></a>
-                    )}
-                    <script is:inline>
-                        const target = document.currentScript?.previousElementSibling;
-                        const destination = () => atob("L3BpZWNlcy8=");
-
-                        if (target instanceof HTMLAnchorElement) {
-                            target.href = destination();
-                            target.textContent = atob("UGllY2Vz");
-                            target.hidden = false;
-                        } else if (target instanceof HTMLButtonElement) {
-                            target.addEventListener("click", () => {
-                                window.location.assign(destination());
-                            });
-                        }
-                    </script>
-                </Fragment>
-            )}
-
-            <a
-                href={homePrefix + "#about"}
-                data-nav-target={isHome ? "about" : undefined}
-                class="hover:underline"
-            >
-                About
-            </a>
-            <a
-                href={homePrefix + "#projects"}
-                data-nav-target={isHome ? "projects" : undefined}
-                class="hover:underline"
-            >
-                Projects
-            </a>
-            <a
-                href={homePrefix + "#contact"}
-                data-nav-target={isHome ? "contact" : undefined}
-                class="hover:underline"
-            >
-                Contact
-            </a>
-        </div>
-    </nav>
+        <a href={homePrefix + '#projects'} data-nav-target={isHome ? 'projects' : undefined} class={navLinkClass}>
+          Projects
+        </a>
+        <a href={homePrefix + '#contact'} data-nav-target={isHome ? 'contact' : undefined} class={navLinkClass}>
+          Contact
+        </a>
+      </div>
+    )}
+  </nav>
 </header>
 
 <script>
-    import { initNavHighlight } from '../scripts/home/navHighlight';
+  import { initNavHighlight } from '../scripts/home/navHighlight';
 
-    initNavHighlight();
+  initNavHighlight();
 </script>
+

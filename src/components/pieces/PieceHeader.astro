@@ -20,9 +20,9 @@ const {
   month,
   backHref = '/pieces/',
   backLabel = 'Pieces',
-  headerClass = 'border-b border-zinc-700 pb-8',
-  titleClass = 'mt-3 font-serif text-4xl font-bold tracking-tight sm:text-6xl',
-  descriptionClass = 'mt-4 text-lg text-zinc-300 sm:text-xl',
+  headerClass = 'border-b border-[#26262c] pb-8',
+  titleClass = 'mt-3 font-serif text-3xl font-medium tracking-tight leading-[1.12] text-[#efece6] sm:text-5xl',
+  descriptionClass = 'mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-[#a6a098] sm:text-xl',
   centered = false,
 } = Astro.props;
 
@@ -32,21 +32,42 @@ const formatLabel = PIECE_FORMAT_LABELS[format];
 ---
 
 <header class:list={[headerClass, centered && 'text-center']}>
-  <a href={backHref} class="text-sm text-zinc-300 underline underline-offset-4">
-    {backLabel}
+  <a
+    href={backHref}
+    class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[#767068] transition-colors duration-150 hover:text-[#e8b36b]"
+  >
+    <span aria-hidden="true">←</span>
+    <span>{backLabel}</span>
   </a>
-  <p class="mt-8 text-sm text-zinc-400">
-    {formatLabel}{category && ` · ${category}`} · <time datetime={isoDate}>{displayDate}</time>
+
+  <p
+    class:list={[
+      'mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tracking-wider uppercase text-[#767068]',
+      centered && 'justify-center',
+    ]}
+  >
+    <span class="text-[#d99b4e]">{formatLabel}</span>
+    {category && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>{category}</span>
+      </>
+    )}
+    <span aria-hidden="true">·</span>
+    <time datetime={isoDate}>{displayDate}</time>
   </p>
+
   <h1 class={titleClass}>
     {title}
     <slot name="title-extra" />
   </h1>
-  <p class={descriptionClass}>{description}</p>
+
+  <p class:list={[descriptionClass, centered && 'mx-auto']}>{description}</p>
+
   {tags.length > 0 && (
     <ul class:list={['mt-5 flex flex-wrap gap-2', centered && 'justify-center']} aria-label="Tags">
       {tags.map((tag) => (
-        <li class="rounded-full border border-zinc-700 bg-zinc-800/80 px-3 py-1 text-xs font-medium text-zinc-300">
+        <li class="rounded-full border border-[#26262c] bg-[#16161a] px-3 py-1 font-mono text-[11px] text-[#a6a098]">
           {tag}
         </li>
       ))}
@@ -54,3 +75,4 @@ const formatLabel = PIECE_FORMAT_LABELS[format];
   )}
   <slot />
 </header>
+

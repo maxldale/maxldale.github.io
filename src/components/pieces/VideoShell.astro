@@ -42,17 +42,20 @@ const primerProps = {
 <BaseLayout
   title={pageTitle}
   showSectionLink={true}
-  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-5 pb-16 sm:px-10 sm:pt-7"
+  mainClass="mx-auto w-full max-w-7xl flex-1 px-6 pt-5 pb-20 sm:px-10 sm:pt-7"
 >
   <article>
-    <nav aria-label="Breadcrumb" class="mb-4">
+    <nav aria-label="Breadcrumb" class="mb-5 flex items-center justify-between gap-4">
       <a
         href={backHref}
-        class="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition hover:text-zinc-200"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase text-[#767068] transition-colors duration-150 hover:text-[#e8b36b]"
       >
         <span aria-hidden="true">←</span>
         <span>{backLabel}</span>
       </a>
+      <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#767068]/70">
+        Screening Room
+      </span>
     </nav>
 
     {resolvedYoutubeId ? (
@@ -69,12 +72,13 @@ const primerProps = {
       </SyncedLyricsPlayer>
     ) : videoUrl ? (
       <div class="max-w-4xl">
-        <div class="overflow-hidden rounded-xl border border-zinc-800 bg-black">
+        <div class="overflow-hidden rounded-xl border border-[#26262c] bg-[#0a0a0c]">
           <video src={videoUrl} controls class="aspect-video w-full" />
         </div>
-        <h1 class="mt-4 font-serif text-2xl font-semibold text-zinc-100">{title}</h1>
-        {description && <p class="mt-2 font-serif text-base text-zinc-300">{description}</p>}
+        <h1 class="mt-5 font-serif text-2xl font-medium text-[#efece6]">{title}</h1>
+        {description && <p class="mt-2 font-serif text-base text-[#a6a098]">{description}</p>}
       </div>
     ) : null}
   </article>
 </BaseLayout>
+

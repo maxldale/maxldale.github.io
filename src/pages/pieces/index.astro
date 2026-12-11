@@ -1,40 +1,107 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { PieceFormat } from '../../types';
 import { formatIsoDate, formatPieceDate, PIECE_FORMAT_LABELS } from '../../utils';
 
 const pieces = (await getCollection('pieces', ({ data }) => !data.unpublished)).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
+
+const GROUPS: { format: PieceFormat; heading: string; gridClass: string }[] = [
+  { format: 'essay', heading: 'Essays', gridClass: 'grid grid-cols-1 gap-4' },
+  { format: 'side-by-side', heading: 'Side-by-Side Poems', gridClass: 'grid grid-cols-1 gap-4 md:grid-cols-2' },
+  { format: 'video', heading: 'Theater & Video Pieces', gridClass: 'grid grid-cols-1 gap-4 md:grid-cols-2' },
+];
+
+const sections = GROUPS.map((group) => ({
+  ...group,
+  items: pieces.filter((entry) => entry.data.format === group.format),
+})).filter((section) => section.items.length > 0);
 ---
 
-<BaseLayout title="Pieces" showSectionLink={true}>
-  <h1 class="font-serif text-4xl font-bold tracking-tight sm:text-6xl">Pieces</h1>
-  <ul class="mt-8 divide-y divide-zinc-800 border-y border-zinc-700">
-    {pieces.map((entry) => {
-      const isoDate = formatIsoDate(entry.data.date);
-      const displayDate = formatPieceDate(entry.data.date, entry.data.month);
-      return (
-        <li class="py-6">
-          <div class="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
-            <span>{PIECE_FORMAT_LABELS[entry.data.format]}</span>
-            {entry.data.category && (
-              <>
-                <span>·</span>
-                <span>{entry.data.category}</span>
-              </>
-            )}
-            <span>·</span>
-            <time datetime={isoDate}>{displayDate}</time>
-          </div>
-          <h2 class="mt-2 font-serif text-2xl font-bold">
-            <a href={`/pieces/${entry.id}/`} class="underline underline-offset-4">
-              {entry.data.title}
-            </a>
+<BaseLayout
+  title="Pieces"
+  showSectionLink={true}
+  mainClass="mx-auto w-full max-w-4xl flex-1 px-6 pt-12 pb-24 sm:px-10 sm:pt-16"
+>
+  <header class="border-b border-[#26262c] pb-8">
+    <h1 class="font-serif text-4xl font-medium tracking-tight text-[#efece6] sm:text-5xl">
+      Pieces
+    </h1>
+  </header>
+
+  <div class="mt-12 space-y-14">
+    {sections.map((section) => (
+      <section aria-labelledby={`pieces-group-${section.format}`}>
+        <div class="mb-5 flex items-baseline justify-between gap-4 border-b border-white/[0.06] pb-3">
+          <h2
+            id={`pieces-group-${section.format}`}
+            class="font-mono text-xs font-medium tracking-[0.16em] uppercase text-[#d99b4e]"
+          >
+            {section.heading}
           </h2>
-          <p class="mt-2 text-zinc-300">{entry.data.description}</p>
-        </li>
-      );
-    })}
-  </ul>
+          <span class="font-mono text-[11px] text-[#767068]">
+            {section.items.length}
+          </span>
+        </div>
+
+        <ul class={section.gridClass}>
+          {section.items.map((entry) => {
+            const isoDate = formatIsoDate(entry.data.date);
+            const displayDate = formatPieceDate(entry.data.date, entry.data.month);
+            return (
+              <li>
+                <a
+                  href={`/pieces/${entry.id}/`}
+                  class="group flex h-full flex-col justify-between rounded-xl border border-[#26262c] bg-[#16161a] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d99b4e]/45 hover:bg-[#1b1b21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70 sm:p-6"
+                >
+                  <div>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] tracking-wider uppercase text-[#767068]">
+                      <span class="rounded border border-[#26262c] bg-[#101012] px-2 py-0.5 text-[10px] text-[#a6a098]">
+                        {PIECE_FORMAT_LABELS[entry.data.format]}
+                      </span>
+                      {entry.data.category && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{entry.data.category}</span>
+                        </>
+                      )}
+                      <span aria-hidden="true">·</span>
+                      <time datetime={isoDate}>{displayDate}</time>
+                    </div>
+
+                    <h3 class="mt-3 font-serif text-xl font-medium tracking-tight text-[#efece6] transition-colors duration-150 group-hover:text-[#e8b36b] sm:text-2xl">
+                      {entry.data.title}
+                    </h3>
+
+                    {entry.data.artist && (
+                      <p class="mt-1 font-mono text-xs text-[#767068]">
+                        {entry.data.artist}{entry.data.year && ` · ${entry.data.year}`}
+                      </p>
+                    )}
+
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#a6a098]">
+                      {entry.data.description}
+                    </p>
+                  </div>
+
+                  {entry.data.tags.length > 0 && (
+                    <div class="mt-5 flex flex-wrap gap-1.5">
+                      {entry.data.tags.map((tag) => (
+                        <span class="rounded-full border border-[#26262c] bg-[#101012]/80 px-2.5 py-0.5 font-mono text-[10px] text-[#767068]">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
+

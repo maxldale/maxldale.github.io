@@ -52,7 +52,7 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
     <div
       data-sticky-wrapper
       class="sticky z-20 flex flex-col gap-3 bg-zinc-950/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
-      style="top: 16px;"
+      style="top: calc(var(--header-height) + 0.75rem);"
     >
       <div class="overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/90 shadow-lg">
         <SyncStatusBar

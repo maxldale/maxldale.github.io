@@ -10,6 +10,45 @@
 @import "./viewport-fx-tunnel.css";
 @import "./viewport-fx-dialogue.css";
 
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+:root {
+  --header-height: 3.75rem;
+  --surface-ground: #101012;
+  --surface-band: #131317;
+  --surface-card: #16161a;
+  --surface-card-hover: #1b1b21;
+  --border-hairline: #26262c;
+  --ink-primary: #efece6;
+  --ink-secondary: #a6a098;
+  --ink-muted: #767068;
+  --accent-amber: #d99b4e;
+  --accent-amber-hover: #e8b36b;
+}
+
 html {
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  background-color: var(--surface-ground);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+::selection {
+  background-color: rgba(217, 155, 78, 0.28);
+  color: var(--ink-primary);
 }

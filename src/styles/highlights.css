@@ -1,66 +1,94 @@
 @layer components {
   #highlight-action {
     position: fixed;
-    z-index: 10;
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
-    max-width: calc(100% - 1rem);
-    background: #27272a;
-    border: 1px solid #a1a1aa;
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.8rem;
+    max-width: calc(100% - 1.5rem);
+    background: rgba(22, 22, 26, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 155, 78, 0.42);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.95rem;
     text-align: center;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
   }
 
   @media (pointer: coarse) {
     #highlight-action {
-      top: max(1rem, env(safe-area-inset-top));
+      top: calc(var(--header-height) + max(0.75rem, env(safe-area-inset-top)));
       bottom: auto;
     }
   }
 
-  #essay-highlights button {
-    text-decoration: underline;
+  #highlight-action button {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-amber-hover);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 140ms ease;
+  }
+
+  #highlight-action button:hover,
+  #highlight-action button:focus-visible {
+    color: var(--ink-primary);
   }
 
   #essay-highlights li {
-    margin-top: 0.4rem;
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  #essay-highlights li button {
+    color: var(--ink-secondary);
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 155, 78, 0.35);
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    transition: color 140ms ease;
+  }
+
+  #essay-highlights li button:hover,
+  #essay-highlights li button:focus-visible {
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-mine) {
-    background: #a16207;
-    color: #fff;
+    background: #8a5610;
+    color: #efece6;
   }
 
   ::highlight(resonated-1) {
-    background: #302650;
-    color: #fff;
+    background: #2f2547;
+    color: #efece6;
   }
 
   ::highlight(resonated-2) {
-    background: #483575;
-    color: #fff;
+    background: #46346e;
+    color: #efece6;
   }
 
   ::highlight(resonated-3) {
-    background: #60449a;
-    color: #fff;
+    background: #5e4494;
+    color: #efece6;
   }
 
   ::highlight(resonated-4) {
-    background: #7652b3;
-    color: #fff;
+    background: #7553b0;
+    color: #efece6;
   }
 
   ::highlight(resonated-passage) {
     background: #5b21b6;
-    color: #fff;
+    color: #efece6;
   }
 
   ::highlight(resonated-my-passage) {
-    background: #fbbf24;
-    color: #211504;
+    background: #d99b4e;
+    color: #101012;
   }
 }

@@ -1,54 +1,92 @@
 ---
-const url = "https://gyizmvamwloosotwtyxt.supabase.co";
-const publishableKey = "sb_publishable_TsGpykW_YXxWxpkMiKMuAQ_GiArBWZX";
-const siteKey = "0x4AAAAAAGZh1HktSNegevw4";
+const url = 'https://gyizmvamwloosotwtyxt.supabase.co';
+const publishableKey = 'sb_publishable_TsGpykW_YXxWxpkMiKMuAQ_GiArBWZX';
+const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
 ---
 
-<p id="highlight-reading-cue" class="mt-6 text-sm text-zinc-400" hidden>
-  Select text to highlight a passage.
+<p
+  id="highlight-reading-cue"
+  class="mt-6 flex items-center gap-2 font-mono text-[11px] tracking-wide text-[#767068]"
+  hidden
+>
+  <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]/75"></span>
+  <span>Select text to highlight a passage.</span>
 </p>
+
 <section
   id="essay-highlights"
-  class="my-6 text-sm text-zinc-300"
+  class="my-7 max-w-[64ch] text-sm text-[#a6a098]"
   data-url={url}
   data-publishable-key={publishableKey}
   data-site-key={siteKey}
   hidden
 >
-  <p id="highlight-intro" class="mb-2 text-zinc-400" hidden>
-    Saved passages count toward the shared highlights. Reader names are never
-    shown.
-  </p>
-  <label>
-    <input type="checkbox" id="show-reader-highlights" /> Show reader highlights
-  </label>
-  <p id="highlight-status" role="status"></p>
-  <details id="highlight-counts" hidden>
-    <summary>Highlighted passages</summary>
-    <ul></ul>
+  <details class="group rounded-xl border border-[#26262c] bg-[#16161a]/80 px-4 py-3">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-[#a6a098] transition-colors hover:text-[#efece6] [&::-webkit-details-marker]:hidden">
+      <span class="inline-flex items-center gap-2">
+        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]"></span>
+        <span class="font-mono tracking-wider uppercase text-[11px]">Reader Highlights</span>
+      </span>
+      <svg
+        class="h-3.5 w-3.5 text-[#767068] transition-transform duration-150 group-open:rotate-180"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+      </svg>
+    </summary>
+
+    <div class="mt-3 space-y-3 border-t border-[#26262c] pt-3">
+      <p id="highlight-intro" class="text-xs leading-relaxed text-[#767068]" hidden>
+        Saved passages count toward the shared highlights. Reader names are never shown.
+      </p>
+
+      <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#efece6]/90">
+        <input
+          type="checkbox"
+          id="show-reader-highlights"
+          class="h-3.5 w-3.5 cursor-pointer rounded border-[#383842] bg-[#101012] accent-[#d99b4e]"
+        />
+        <span>Show reader highlights</span>
+      </label>
+
+      <p id="highlight-status" role="status" class="text-xs text-[#d99b4e] empty:hidden"></p>
+
+      <details
+        id="highlight-counts"
+        class="rounded-lg border border-[#26262c]/80 bg-[#101012]/60 px-3 py-2 text-xs"
+        hidden
+      >
+        <summary class="cursor-pointer font-medium text-[#efece6]/90">Highlighted passages</summary>
+        <ul class="mt-2 space-y-1.5 pl-1"></ul>
+      </details>
+
+      <details
+        id="my-highlights"
+        class="rounded-lg border border-[#26262c]/80 bg-[#101012]/60 px-3 py-2 text-xs"
+        hidden
+      >
+        <summary class="cursor-pointer font-medium text-[#efece6]/90">My highlights</summary>
+        <ul class="mt-2 space-y-1.5 pl-1"></ul>
+      </details>
+    </div>
   </details>
-  <details id="my-highlights" hidden>
-    <summary>My highlights</summary>
-    <ul></ul>
-  </details>
+
   <aside id="highlight-action" hidden>
     <button type="button">This resonated</button>
     <div id="highlight-challenge"></div>
-    <p id="highlight-save-error" role="status"></p>
+    <p id="highlight-save-error" role="status" class="mt-1 text-xs text-[#e8b36b] empty:hidden"></p>
   </aside>
 </section>
 
-<script
-  is:inline
-  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-></script>
-<script
-  is:inline
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-  defer
-></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 <script>
   import { initEssayHighlights } from '../scripts/highlights';
 
   void initEssayHighlights();
 </script>
+

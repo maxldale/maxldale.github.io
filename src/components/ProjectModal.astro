@@ -1,32 +1,50 @@
 ---
-import type { ProjectInfo } from "../types";
+import type { ProjectInfo } from '../types';
 
 const {
   id,
   title,
   description,
   actionText,
-  actionUrl
+  actionUrl,
 } = Astro.props as ProjectInfo;
 ---
 
-<div id={`modal-${id}`} class="modal fixed inset-0 hidden bg-black bg-opacity-80 z-50 items-center justify-center">
-  <div class="bg-zinc-900 text-white max-w-lg w-full p-6 rounded-lg shadow-xl relative">
+<div
+  id={`modal-${id}`}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`modal-title-${id}`}
+  class="modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+>
+  <div class="relative w-full max-w-lg rounded-2xl border border-[#2c2c34] bg-[#16161a] p-7 text-[#efece6] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] sm:p-8">
     <button
-      class="absolute top-2 right-3 text-xl text-slate-400 hover:text-white"
+      type="button"
+      aria-label="Close project details"
+      class="absolute top-4 right-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#767068] transition-colors duration-150 hover:bg-white/[0.06] hover:text-[#efece6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]"
       data-modal-close
-    >✕</button>
-    <h3 class="text-2xl font-bold mb-4">{title}</h3>
-    <p class="text-slate-300 whitespace-pre-line">{description}</p>
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <h3 id={`modal-title-${id}`} class="pr-8 font-serif text-2xl font-medium tracking-tight text-[#efece6] sm:text-3xl">
+      {title}
+    </h3>
+    <p class="mt-4 font-serif text-[1.0625rem] leading-[1.72] whitespace-pre-line text-[#a6a098]">
+      {description}
+    </p>
 
     {actionText && actionUrl && (
       <a
         href={actionUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-block mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded transition"
+        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#d99b4e] px-5 py-2.5 text-sm font-semibold text-[#101012] transition-colors duration-150 hover:bg-[#e8b36b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8b36b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161a]"
       >
-        {actionText}
+        <span>{actionText}</span>
+        <span aria-hidden="true">↗</span>
       </a>
     )}
   </div>

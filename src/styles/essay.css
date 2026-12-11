@@ -1,37 +1,74 @@
 @layer components {
+  .essay-body {
+    max-width: 64ch;
+    color: rgba(239, 236, 230, 0.9);
+    font-optical-sizing: auto;
+    text-wrap: pretty;
+  }
+
   .essay-body a {
-    color: var(--color-sky-300);
+    color: var(--accent-amber);
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.14em;
-    transition: color 140ms ease;
+    text-decoration-color: rgba(217, 155, 78, 0.45);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
   .essay-body a:visited {
-    color: var(--color-sky-300);
+    color: var(--accent-amber);
   }
 
   .essay-body a:hover,
   .essay-body a:focus-visible {
-    color: var(--color-sky-200);
+    color: var(--accent-amber-hover);
+    text-decoration-color: var(--accent-amber-hover);
   }
 
   .essay-body p + p {
-    margin-top: 1em;
+    margin-top: 1.2em;
+  }
+
+  .essay-body strong {
+    color: var(--ink-primary);
+    font-weight: 600;
   }
 
   .essay-body h2 {
-    margin-block: 1.8em 0.55em;
-    font-size: 1.4em;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--color-zinc-100);
+    margin-block: 2.1em 0.65em;
+    font-size: 1.45em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.22;
+    color: var(--ink-primary);
+  }
+
+  .essay-body h3 {
+    margin-block: 1.6em 0.5em;
+    font-size: 1.18em;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink-primary);
+  }
+
+  .essay-body blockquote {
+    margin-block: 1.5em;
+    padding-left: 1.15em;
+    border-left: 2px solid rgba(217, 155, 78, 0.45);
+    color: var(--ink-secondary);
+    font-style: italic;
+  }
+
+  .essay-body hr {
+    margin-block: 2.25em;
+    border: 0;
+    border-top: 1px solid var(--border-hairline);
   }
 
   .essay-body ol,
   .essay-body ul {
-    margin-top: 1em;
-    padding-left: 1.4em;
+    margin-top: 1.1em;
+    padding-left: 1.45em;
   }
 
   .essay-body ol {
@@ -43,10 +80,10 @@
   }
 
   .essay-body li + li {
-    margin-top: 0.45em;
+    margin-top: 0.5em;
   }
 
   .essay-body li::marker {
-    color: var(--color-zinc-300);
+    color: rgba(217, 155, 78, 0.7);
   }
 }
