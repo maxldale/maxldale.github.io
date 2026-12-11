@@ -81,7 +81,7 @@ export function createViewportFxController(
     cancelBundleFetch = loadTheaterBundle(targets.theaterManifestUrl, (bundle) => {
       if (destroyed) return;
       runtimeBundle = bundle;
-      if (bundle.smokeTracks.length > 0) smokeLayer.setCustomTracks(bundle.smokeTracks);
+      if (bundle.manifest.smokeFx) smokeLayer.setCustomTracks(bundle.smokeTracks);
       if (bundle.dialogueFx?.cues) dialogueLayer.setCues(bundle.dialogueFx.cues);
       governor.setBaseTier(bundle.tier);
       scheduleAssetPrewarm(bundle);

@@ -17,6 +17,18 @@ export interface FetchTheaterBundleOptions {
   override?: TheaterTierOverride;
 }
 
+function selectCorroboratedSmokeTracks(manifest: TheaterManifest) {
+  const tracks = manifest.smokeFx?.tracks ?? [];
+  const cues = manifest.smokeFx?.cues;
+  if (!cues || cues.length === 0) return tracks;
+  const uncorroboratedIds = new Set(
+    cues
+      .filter((c) => c.kind !== 'gunSmoke' && c.provenance?.source === 'lyric')
+      .map((c) => c.id),
+  );
+  return tracks.filter((t) => !t.id || !uncorroboratedIds.has(t.id));
+}
+
 export async function fetchTheaterBundle(
   manifestUrl: string,
   options: FetchTheaterBundleOptions = {},
@@ -59,7 +71,7 @@ export async function fetchTheaterBundle(
       tier: override && override !== 'auto' ? override : (loadedTier ?? selectedTier),
       manifest,
       videoMeta: manifest.video,
-      smokeTracks: manifest.smokeFx?.tracks ?? [],
+      smokeTracks: selectCorroboratedSmokeTracks(manifest),
       rayBursts: manifest.portalLighting.rayBursts ?? [],
       dialogueFx: manifest.dialogueFx,
       sampleEdgeLights: (currentTime, isStackedMobile = false) =>

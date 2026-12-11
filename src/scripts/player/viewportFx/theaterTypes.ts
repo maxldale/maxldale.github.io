@@ -48,12 +48,7 @@ export interface TheaterRayBurst {
   spreadDeg?: number;
 }
 
-export interface TheaterVideoCropBox {
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-}
+export interface TheaterVideoCropBox { top?: number; bottom?: number; left?: number; right?: number; }
 
 export interface TheaterVideoMeta {
   width?: number;
@@ -80,6 +75,7 @@ export interface TheaterManifest {
     rayBursts?: TheaterRayBurst[];
   };
   smokeFx?: {
+    cues?: Array<{ id: string; kind?: string; provenance?: { source?: string; confidence?: number } }>;
     tracks?: SmokeCueTrack[];
   };
   dialogueFx?: TheaterDialogueFxManifest;
