@@ -25,10 +25,12 @@ export interface YTNamespace {
   Player: new (
     elementId: string,
     config: {
+      host?: string;
       events: {
         onReady?: () => void;
         onStateChange?: (event: YTStateChangeEvent) => void;
         onApiChange?: () => void;
+        onError?: (event: YTStateChangeEvent) => void;
       };
     },
   ) => YTPlayer;

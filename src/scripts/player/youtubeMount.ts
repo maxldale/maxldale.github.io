@@ -24,7 +24,16 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
     player?.unloadModule?.('cc');
   };
 
+  const iframe = document.getElementById(`yt-player-${videoId}`);
+  if (iframe instanceof HTMLIFrameElement && window.location.origin.startsWith('http')) {
+    const src = iframe.getAttribute('src') ?? '';
+    if (src && !src.includes('origin=')) {
+      iframe.setAttribute('src', `${src}&origin=${encodeURIComponent(window.location.origin)}`);
+    }
+  }
+
   player = new yt.Player(`yt-player-${videoId}`, {
+    host: 'https://www.youtube-nocookie.com',
     events: {
       onReady: () => {
         disableCaptions();
@@ -34,6 +43,12 @@ export function createYouTubePlayerInstance(deps: YouTubeMountDeps): YTPlayer {
       },
       onApiChange: () => {
         disableCaptions();
+      },
+      onError: () => {
+        transport.setPlayingUI(false);
+        transport.setCurtainState('ready');
+        const errEl = iframe?.closest('[data-video-container]')?.querySelector<HTMLElement>('[data-curtain-error]');
+        if (errEl) errEl.hidden = false;
       },
       onStateChange: (event) => {
         const endedCode = yt.PlayerState.ENDED ?? 0;
