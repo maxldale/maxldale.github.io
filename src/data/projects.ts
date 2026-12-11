@@ -34,7 +34,7 @@ const rawProjects: RawProjectInfo[] = [
     title: 'NewsVis',
     synopsis: 'News article aggregator',
     description:
-      'A Java desktop app my hackathon team built to collect and analyze news articles. I worked on data cleaning and relevance scoring with TF-IDF. We placed fourth overall.',
+      'A Java desktop app our hackathon team built to collect and analyze news articles. I worked on data cleaning and relevance scoring with TF-IDF. We placed fourth overall.',
     badgeProps: [javaBadge],
     actionText: undefined,
     actionUrl: undefined,
