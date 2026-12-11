@@ -1,9 +1,14 @@
 import type { LayoutSnapshot } from '../geometry';
 import type { IndexedLine } from '../syncTypes';
-import type { TheaterTierName } from './theaterTypes';
-import type { ViewportFxFrame, ViewportLightState } from './types';
+import { computeActiveVideoRect } from './canvasUtils';
+import type { TheaterTierName, TheaterVideoMeta } from './theaterTypes';
+import type { LayoutRect, ViewportFxFrame, ViewportLightState } from './types';
 
 export const EMPTY_ACTIVE_INDICES = new Set<number>();
+
+export function createActiveRectScratch(): LayoutRect {
+  return { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
+}
 
 export function isStackedMobileLayout(frame: ViewportFxFrame): boolean {
   if (frame.viewportWidth < 1024) return true;
@@ -55,6 +60,7 @@ export function createFrameScratch(
     currentTime: 0,
     light,
     videoRect: null,
+    activeVideoRect: null,
     lyricsRect: null,
     viewportWidth: fallback.viewportWidth,
     viewportHeight: fallback.viewportHeight,
@@ -72,11 +78,14 @@ export function populateFrameScratch(
   layout: LayoutSnapshot,
   qualityTier: TheaterTierName,
   reducedMotion: boolean,
+  videoMeta?: TheaterVideoMeta | null,
+  activeRectScratch?: LayoutRect,
 ): void {
   frame.lines = lines;
   frame.activeIndices = activeIndices;
   frame.currentTime = currentTime;
   frame.videoRect = layout.videoRect;
+  frame.activeVideoRect = computeActiveVideoRect(layout.videoRect, videoMeta, activeRectScratch);
   frame.lyricsRect = layout.lyricsRect;
   frame.viewportWidth = layout.viewportWidth;
   frame.viewportHeight = layout.viewportHeight;

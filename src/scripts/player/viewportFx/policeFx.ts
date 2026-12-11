@@ -1,6 +1,12 @@
 import { clamp01 } from './math';
 import type { IndexedLine } from '../syncTypes';
+import { hasActivePoliceStrobeBurst } from './portal/rayBursts';
+import type { TheaterRayBurst } from './theaterTypes';
 import type { ViewportFxFrame, ViewportFxLayer, ViewportFxTargets } from './types';
+
+export interface PoliceFxOptions {
+  getRayBursts?: () => readonly TheaterRayBurst[];
+}
 
 const POLICE_CYCLE_HZ = 1.15;
 const ATTACK_SEC = 0.45;
@@ -28,7 +34,10 @@ function lineItsThePoliceIntensity(line: IndexedLine, currentTime: number): numb
   return 0.5 * (1 + Math.cos(Math.PI * tailU));
 }
 
-export function createPoliceFxLayer(targets: ViewportFxTargets): ViewportFxLayer {
+export function createPoliceFxLayer(
+  targets: ViewportFxTargets,
+  options: PoliceFxOptions = {},
+): ViewportFxLayer {
   const { overlayEl } = targets;
   let lastKey = '';
 
@@ -54,15 +63,28 @@ export function createPoliceFxLayer(targets: ViewportFxTargets): ViewportFxLayer
   };
 
   const update = ({ lines, activeIndices, currentTime, light }: ViewportFxFrame) => {
+    // Suppress fallback 1.15 Hz siren whenever a video/bundle policeStrobe rayBurst covers `t`
+    if (hasActivePoliceStrobeBurst(options.getRayBursts?.(), currentTime)) {
+      apply(0, 0, 0);
+      return;
+    }
+
     let level = 0;
+    let cueStart = currentTime;
     for (const idx of activeIndices) {
-      level = Math.max(level, lineItsThePoliceIntensity(lines[idx], currentTime));
+      const line = lines[idx];
+      const lineLevel = lineItsThePoliceIntensity(line, currentTime);
+      if (lineLevel > level) {
+        level = lineLevel;
+        cueStart = line.start;
+      }
     }
     if (level <= 0.008) {
       apply(0, 0, 0);
       return;
     }
-    const wave = Math.sin(currentTime * Math.PI * 2 * POLICE_CYCLE_HZ);
+    const elapsed = Math.max(0, currentTime - cueStart);
+    const wave = Math.sin(elapsed * Math.PI * 2 * POLICE_CYCLE_HZ);
     const redSide = 0.25 + 0.75 * Math.max(0, wave);
     const blueSide = 0.25 + 0.75 * Math.max(0, -wave);
     light.policeLevel = level;

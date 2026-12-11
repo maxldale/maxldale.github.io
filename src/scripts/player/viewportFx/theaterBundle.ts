@@ -58,6 +58,7 @@ export async function fetchTheaterBundle(
     return {
       tier: override && override !== 'auto' ? override : (loadedTier ?? selectedTier),
       manifest,
+      videoMeta: manifest.video,
       smokeTracks: manifest.smokeFx?.tracks ?? [],
       rayBursts: manifest.portalLighting.rayBursts ?? [],
       dialogueFx: manifest.dialogueFx,

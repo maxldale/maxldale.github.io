@@ -27,6 +27,25 @@ const EVAL_SCRATCH: BurstEvalScratch = {
   rayGain: 0.85,
 };
 
+export function hasActivePoliceStrobeBurst(
+  rayBursts: readonly TheaterRayBurst[] | undefined,
+  currentTime: number,
+): boolean {
+  if (!rayBursts || rayBursts.length === 0) return false;
+  for (let i = 0; i < rayBursts.length; i++) {
+    const burst = rayBursts[i];
+    if (
+      burst.kind === 'policeStrobe' &&
+      burst.intensity > 0.008 &&
+      currentTime >= burst.start &&
+      currentTime <= burst.end
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Samples active manifest `rayBursts` at `currentTime`, injecting edge light onto `map`
  * and returning a directional `burstRayBoost` (0..1) so dramatic bursts cast Tyndall shafts

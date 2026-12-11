@@ -1,7 +1,11 @@
-import { mountTierControls, type DevHudFxQualityHandle } from './devHudTier';
+import {
+  mountTierControls,
+  type DevHudClockOffsetHandle,
+  type DevHudFxQualityHandle,
+} from './devHudTier';
 import type { PlayerElements, YTPlayer } from './types';
 
-export type { DevHudFxQualityHandle };
+export type { DevHudClockOffsetHandle, DevHudFxQualityHandle };
 
 export interface DevHudController {
   syncTime: (seconds: number) => void;
@@ -14,6 +18,7 @@ export function createDevHudController(
   getPlayer: () => YTPlayer | undefined,
   onLayoutChanged: () => void,
   fxQuality?: DevHudFxQualityHandle,
+  clockOffset?: DevHudClockOffsetHandle,
 ): DevHudController {
   const { timecodeHud, exactTimeEl, copyTimeBtn, rateBtns } = els;
   let hudVisible = false;
@@ -32,7 +37,7 @@ export function createDevHudController(
     if (hudVisible && exactTimeEl) exactTimeEl.textContent = `${lastExactTimeStr}s`;
   };
 
-  const tierControls = import.meta.env.DEV ? mountTierControls(timecodeHud, fxQuality) : null;
+  const tierControls = import.meta.env.DEV ? mountTierControls(timecodeHud, fxQuality, clockOffset) : null;
   if (tierControls) cleanups.push(tierControls.destroy);
 
   const toggleHud = () => {

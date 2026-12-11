@@ -41,6 +41,7 @@ export interface SmokeCueTrack {
 
 export interface SmokeFxLayer extends ViewportFxLayer {
   setCustomTracks: (tracks: SmokeCueTrack[]) => void;
+  prewarm: (qualityTier: TheaterTierName, reducedMotion: boolean) => void;
 }
 
 export interface SmokeTierTuning {

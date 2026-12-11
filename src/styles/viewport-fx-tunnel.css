@@ -8,7 +8,6 @@
     --tunnel-rx: 32vw;
     --tunnel-ry: 32vh;
     opacity: 0;
-    transition: opacity 380ms ease-out;
     will-change: opacity;
   }
 
@@ -22,19 +21,22 @@
     );
   }
 
-  /* Video-frame corner iris: narrows directly inside the video bezel, never overlapping lyrics */
+  /* Video-frame corner iris: narrows directly inside the active video rect, never overlapping lyrics */
   .viewport-fx-video-iris {
     --tunnel-level: 0;
     --tunnel-tightness: 0.5;
+    --tunnel-iris-cx: 50%;
+    --tunnel-iris-cy: 50%;
+    --tunnel-iris-rx: 68%;
+    --tunnel-iris-ry: 68%;
     opacity: 0;
-    transition: opacity 340ms ease-out;
     will-change: opacity;
   }
 
   .viewport-fx-video-iris[data-tunnel-active='true'] {
     opacity: var(--tunnel-level);
     background: radial-gradient(
-      ellipse calc(68% - var(--tunnel-tightness) * 18%) calc(68% - var(--tunnel-tightness) * 18%) at 50% 50%,
+      ellipse calc(var(--tunnel-iris-rx) - var(--tunnel-tightness) * 18%) calc(var(--tunnel-iris-ry) - var(--tunnel-tightness) * 18%) at var(--tunnel-iris-cx) var(--tunnel-iris-cy),
       transparent 35%,
       rgba(0, 0, 0, calc(0.28 + var(--tunnel-tightness) * 0.3)) 76%,
       rgba(0, 0, 0, calc(0.62 + var(--tunnel-tightness) * 0.28)) 100%

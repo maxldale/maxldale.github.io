@@ -77,8 +77,9 @@ export function createPlaybackLoop(deps: PlaybackLoopDeps): PlaybackLoop {
 
   const start = (nowMs: number) => {
     playing = true;
-    const startNow = deps.getPlayer()?.getCurrentTime?.() ?? 0;
-    deps.clock.seek(startNow, nowMs);
+    const pendingTarget = deps.clock.getPendingSeekTarget();
+    const startNow = pendingTarget ?? (deps.getPlayer()?.getCurrentTime?.() ?? 0);
+    if (pendingTarget === null) deps.clock.seek(startNow, nowMs, false);
     lastTransportSyncMs = 0;
     const beatPulse = deps.ambient.update(startNow, true, 1 / 60);
     deps.onHighlight(startNow, true, beatPulse);

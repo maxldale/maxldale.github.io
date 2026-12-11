@@ -1,4 +1,8 @@
-import { createDevHudController, type DevHudFxQualityHandle } from './devHud';
+import {
+  createDevHudController,
+  type DevHudClockOffsetHandle,
+  type DevHudFxQualityHandle,
+} from './devHud';
 import { createLoopController } from './loopControl';
 import { createCurtainController, type CurtainState } from './transportCurtain';
 import { bindTransportKeys } from './transportKeys';
@@ -16,6 +20,7 @@ export interface TransportCallbacks {
   onLoopWrap: (startSec: number) => void;
   onLayoutChanged: () => void;
   fxQuality?: DevHudFxQualityHandle;
+  clockOffset?: DevHudClockOffsetHandle;
 }
 
 export interface TransportController {
@@ -40,7 +45,7 @@ export function createTransportController(
     els, getPlayer: callbacks.getPlayer, volume, onWrapToStart: callbacks.onLoopWrap,
   });
   const devHud = createDevHudController(
-    els, callbacks.getPlayer, callbacks.onLayoutChanged, callbacks.fxQuality,
+    els, callbacks.getPlayer, callbacks.onLayoutChanged, callbacks.fxQuality, callbacks.clockOffset,
   );
   const curtain = createCurtainController({
     els, getPlayer: callbacks.getPlayer,

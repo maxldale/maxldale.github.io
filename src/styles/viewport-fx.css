@@ -12,7 +12,6 @@
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 420ms ease-out;
     will-change: opacity;
   }
 
@@ -38,11 +37,6 @@
 
   .viewport-fx-rays {
     mix-blend-mode: screen;
-    transition: opacity 260ms ease-out;
-  }
-
-  .viewport-fx-smoke {
-    transition: opacity 320ms ease-out;
   }
 
   .viewport-fx-rays[data-rays-active='true'],

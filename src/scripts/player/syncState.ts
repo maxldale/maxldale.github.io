@@ -44,10 +44,11 @@ export function createSyncHighlighter(
         line.el.setAttribute('aria-current', 'true');
         activeLines.add(nextIdx);
       }
-      if (line.end !== undefined && currentTime >= line.end) {
-        line.el.dataset.lingering = 'true';
-      } else {
-        line.el.removeAttribute('data-lingering');
+      const nextLingering = line.end !== undefined && currentTime >= line.end;
+      if (line.lastLingering !== nextLingering) {
+        if (nextLingering) line.el.dataset.lingering = 'true';
+        else line.el.removeAttribute('data-lingering');
+        line.lastLingering = nextLingering;
       }
     }
 

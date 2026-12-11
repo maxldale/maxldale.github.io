@@ -87,3 +87,13 @@ export function disposeFlipbookSheet(res: FlipbookSheetResource | null): void {
   res.disposed = true;
   closeIfBitmap(res.source);
 }
+
+/** Schedules background flipbook fetch + createImageBitmap decode during browser idle time. */
+export function scheduleIdlePrewarm(task: () => void, timeoutMs = 1500): () => void {
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+    const id = window.requestIdleCallback(() => task(), { timeout: timeoutMs });
+    return () => window.cancelIdleCallback(id);
+  }
+  const timer = globalThis.setTimeout(task, 120);
+  return () => globalThis.clearTimeout(timer);
+}

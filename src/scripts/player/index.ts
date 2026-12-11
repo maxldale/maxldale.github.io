@@ -26,7 +26,8 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
     },
     geometry.getLayoutSnapshot,
   );
-  const clock = createSmoothClock();
+  const initialAudioOffsetMs = Number(root.dataset.audioOffsetMs ?? 0);
+  const clock = createSmoothClock(Number.isFinite(initialAudioOffsetMs) ? initialAudioOffsetMs : 0);
   const ambient = createAmbientGlowController(
     els.ambientGlow, els.videoContainer, els.syncDot, els.audioProfile,
   );
@@ -65,6 +66,14 @@ function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
       getQualityState: highlighter.getQualityState,
       cycleTierOverride: highlighter.cycleTierOverride,
       onQualityChange: highlighter.onQualityChange,
+    },
+    clockOffset: {
+      getOffsetMs: clock.getAudioOffsetMs,
+      setOffsetMs: (ms: number) => {
+        clock.setAudioOffsetMs(ms);
+        root.dataset.audioOffsetMs = String(clock.getAudioOffsetMs());
+        highlighter.repaint();
+      },
     },
   });
   loop = createPlaybackLoop({

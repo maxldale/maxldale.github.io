@@ -18,7 +18,7 @@ export function createSmokeFxLayer(
   const canvas = targets.overlayEl?.querySelector<HTMLCanvasElement>('[data-viewport-fx-smoke]') ?? null;
   const ctx = canvas?.getContext('2d') ?? null;
   if (!canvas || !ctx) {
-    return { update: () => {}, reset: () => {}, setCustomTracks: () => {}, destroy: () => {} };
+    return { update: () => {}, reset: () => {}, setCustomTracks: () => {}, prewarm: () => {}, destroy: () => {} };
   }
 
   let tracks: SmokeCueTrack[] = customTracks && customTracks.length > 0 ? customTracks : indexSmokeCues(lines);
@@ -41,7 +41,8 @@ export function createSmokeFxLayer(
   };
 
   const update = (frame: ViewportFxFrame) => {
-    const { currentTime, light, videoRect, viewportWidth, viewportHeight, dpr, qualityTier, reducedMotion } = frame;
+    const { currentTime, light, activeVideoRect, videoRect, viewportWidth, viewportHeight, dpr, qualityTier, reducedMotion } = frame;
+    const targetRect = activeVideoRect ?? videoRect;
     const { anyLive, muzzleFlash } = probeLiveSmokeTracks(tracks, currentTime);
     light.muzzleFlash = Math.max(light.muzzleFlash, muzzleFlash);
     if (!anyLive) { setInactive(); return; }
@@ -50,7 +51,7 @@ export function createSmokeFxLayer(
     ensureSheetsForTracks(buffers.sheets, tracks, qualityTier, reducedMotion);
 
     const key = buildSmokeCacheKey(
-      currentTime, light, muzzleFlash, buffers.sheets, videoRect, viewportWidth, qualityTier, reducedMotion,
+      currentTime, light, muzzleFlash, buffers.sheets, targetRect, viewportWidth, qualityTier, reducedMotion,
     );
     if (isActive && key === lastKey) {
       light.smokeDensity = Math.max(light.smokeDensity, densityScratch.smokeDensity);
@@ -68,7 +69,7 @@ export function createSmokeFxLayer(
       canvas.height = inVideoBuffer.height = ch;
     }
 
-    getVideoRectInCanvas(videoRect, vw, vh, cw, ch, buffers.rect);
+    getVideoRectInCanvas(targetRect, vw, vh, cw, ch, buffers.rect);
     renderSmokeFrame(buffers, tracks, frame, vw, vh, cw, ch, densityScratch);
     light.smokeDensity = Math.max(light.smokeDensity, densityScratch.smokeDensity);
     light.exhaustDensity = Math.max(light.exhaustDensity, densityScratch.exhaustDensity);
@@ -79,6 +80,9 @@ export function createSmokeFxLayer(
     update,
     reset: setInactive,
     setCustomTracks: (nextTracks: SmokeCueTrack[]) => { tracks = nextTracks; lastKey = ''; },
+    prewarm: (qualityTier, reducedMotion) => {
+      if (tracks.length > 0) ensureSheetsForTracks(buffers.sheets, tracks, qualityTier, reducedMotion);
+    },
     destroy: () => { setInactive(); disposeSmokeSheets(buffers.sheets); },
   };
 }

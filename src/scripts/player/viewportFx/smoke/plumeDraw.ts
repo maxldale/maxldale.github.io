@@ -25,9 +25,10 @@ export function drawPlume(
     rw *
     smoothstep01(u * 2.2);
 
+  const refSpan = p.space === 'inVideo' ? Math.min(rw, rh * (16 / 9)) : rw;
   const px = vx + p.x * rw + p.driftX * rw * Math.pow(u, 0.92) + sway;
   const py = vy + p.y * rh + p.driftY * rh * Math.pow(u, 0.9);
-  const size = (p.startScale + (p.endScale - p.startScale) * Math.pow(u, 0.72)) * rw * sizeScale;
+  const size = (p.startScale + (p.endScale - p.startScale) * Math.pow(u, 0.72)) * refSpan * sizeScale;
   const rot = p.tilt * (1 - u * 0.25) + p.spin * u;
 
   // Normalize 0..15 authoring frame indices onto the active sheet's frame range (16 or 25)

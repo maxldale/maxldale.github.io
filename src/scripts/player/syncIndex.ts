@@ -46,7 +46,9 @@ export function indexLyrics(
       .filter((tok): tok is ViewportFx => validFx.has(tok));
     return {
       el, sectionIdx: Number(el.dataset.sectionIndex ?? 0), start: lineStart, end: lineEnd,
-      releaseEnd: lineEnd, isAccent, viewportFx, words, groupEls, lastBeatPulse: '', lastPhase: '',
+      releaseEnd: lineEnd, isAccent, viewportFx, words, groupEls,
+      lastBeatPulse: '', lastPhase: '', lastLingering: false,
+      lastRecoil: '', lastCrimson: '', lastSwell: '',
     };
   });
 

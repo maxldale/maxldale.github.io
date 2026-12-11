@@ -38,6 +38,7 @@ export interface ViewportFxFrame {
   currentTime: number;
   light: ViewportLightState;
   videoRect: LayoutRect | null;
+  activeVideoRect: LayoutRect | null;
   lyricsRect: LayoutRect | null;
   viewportWidth: number;
   viewportHeight: number;

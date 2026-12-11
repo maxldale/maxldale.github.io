@@ -35,8 +35,8 @@ export function buildSmokeCacheKey(
   const lightSig = `${light.policeLevel.toFixed(2)}|${light.policeRed.toFixed(1)}|${light.policeBlue.toFixed(1)}|${muzzleFlash.toFixed(2)}`;
   const readySig = `${sheets.volume?.ready ? (sheets.volume.hqLoaded ? 2 : 1) : 0}${sheets.wisps?.ready ? (sheets.wisps.hqLoaded ? 2 : 1) : 0}${sheets.gun?.ready ? (sheets.gun.hqLoaded ? 2 : 1) : 0}${sheets.exhaust?.ready ? (sheets.exhaust.hqLoaded ? 2 : 1) : 0}`;
   const rectSig = videoRect
-    ? `${Math.round(videoRect.left)},${Math.round(videoRect.top)},${Math.round(videoRect.width)}`
-    : '0,0,0';
+    ? `${Math.round(videoRect.left)},${Math.round(videoRect.top)},${Math.round(videoRect.width)},${Math.round(videoRect.height)}`
+    : '0,0,0,0';
   return `${Math.round(currentTime * 30)}|${lightSig}|${readySig}|${rectSig}|${viewportWidth}|${qualityTier}|${reduced ? 1 : 0}`;
 }
 

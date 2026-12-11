@@ -22,13 +22,14 @@ export function createDialogueOverlayFxLayer(
     // Zero DOM work when no dialogue cues exist
     if (cues.length === 0 || !container) return;
 
-    const { currentTime, videoRect, qualityTier, reducedMotion } = frame;
+    const { currentTime, activeVideoRect, videoRect, qualityTier, reducedMotion } = frame;
+    const targetRect = activeVideoRect ?? videoRect;
     if (
       qualityTier === 'lite' ||
       reducedMotion ||
-      !videoRect ||
-      videoRect.width <= 10 ||
-      videoRect.height <= 10
+      !targetRect ||
+      targetRect.width <= 10 ||
+      targetRect.height <= 10
     ) {
       clearAll();
       return;
@@ -44,7 +45,7 @@ export function createDialogueOverlayFxLayer(
         nodes = createCueNodes(container, cue);
         activeNodes.set(cue.id, nodes);
       }
-      positionCueNodes(nodes, videoRect, currentTime);
+      positionCueNodes(nodes, targetRect, currentTime);
     }
 
     if (activeNodes.size > activeIdsScratch.size) {

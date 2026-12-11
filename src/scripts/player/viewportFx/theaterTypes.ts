@@ -48,12 +48,28 @@ export interface TheaterRayBurst {
   spreadDeg?: number;
 }
 
+export interface TheaterVideoCropBox {
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+}
+
+export interface TheaterVideoMeta {
+  width?: number;
+  height?: number;
+  nativeFps?: number;
+  cropBox?: TheaterVideoCropBox;
+  shotCount?: number;
+}
+
 export interface TheaterManifest {
   schemaVersion: string;
   bundleVersion: string;
   slug: string;
   youtubeId: string;
   duration: number;
+  video?: TheaterVideoMeta;
   portalLighting: {
     binaryFormat: 'THLT-v1';
     defaultTier: TheaterTierName;
@@ -83,6 +99,7 @@ export interface ThltBinaryTrack {
 export interface TheaterBundleRuntime {
   tier: TheaterTierName;
   manifest: TheaterManifest;
+  videoMeta?: TheaterVideoMeta;
   smokeTracks: SmokeCueTrack[];
   rayBursts: TheaterRayBurst[];
   dialogueFx?: TheaterDialogueFxManifest;

@@ -64,6 +64,10 @@ export interface IndexedLine {
   groupEls: IndexedGroupEl[];
   lastBeatPulse: string;
   lastPhase: string;
+  lastLingering: boolean;
+  lastRecoil: string;
+  lastCrimson: string;
+  lastSwell: string;
 }
 
 export const DEFAULT_ROLLING_TAIL_SEC = 0.28;

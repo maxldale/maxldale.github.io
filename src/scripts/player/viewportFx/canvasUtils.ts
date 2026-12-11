@@ -1,5 +1,7 @@
 import type { LayoutRect } from './types';
 
+export { computeActiveVideoRect } from './activeRect';
+
 export interface CanvasVideoRect {
   vx: number;
   vy: number;

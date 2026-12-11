@@ -1,8 +1,11 @@
+import { computeActiveVideoRect } from '../canvasUtils';
+import type { TheaterVideoMeta } from '../theaterTypes';
 import type { LayoutRect } from '../types';
 import { computeKineticMotionInto, createKineticMotionScratch } from './motion';
 import type { ActiveCueNodes, DialogueFxCue } from './types';
 
 const MOTION_SCRATCH = createKineticMotionScratch();
+const ACTIVE_RECT_SCRATCH: LayoutRect = { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 };
 
 function buildMaskBackground(cue: DialogueFxCue): string {
   const fill = cue.maskFill;
@@ -57,18 +60,26 @@ export function removeCueNodes(nodes: ActiveCueNodes): void {
   nodes.cardEl.remove();
 }
 
-export function positionCueNodes(nodes: ActiveCueNodes, videoRect: LayoutRect, currentTime: number): void {
+export function positionCueNodes(
+  nodes: ActiveCueNodes,
+  videoRect: LayoutRect,
+  currentTime: number,
+  videoMeta?: TheaterVideoMeta | null,
+): void {
   const { cue, maskEl, cardEl } = nodes;
-  const pxLeft = videoRect.left + cue.x * videoRect.width;
-  const pxTop = videoRect.top + cue.y * videoRect.height;
-  const pxW = Math.max(24, cue.w * videoRect.width);
-  const pxH = Math.max(18, cue.h * videoRect.height);
+  const rect = videoMeta
+    ? (computeActiveVideoRect(videoRect, videoMeta, ACTIVE_RECT_SCRATCH) ?? videoRect)
+    : videoRect;
+  const pxLeft = rect.left + cue.x * rect.width;
+  const pxTop = rect.top + cue.y * rect.height;
+  const pxW = Math.max(24, cue.w * rect.width);
+  const pxH = Math.max(18, cue.h * rect.height);
 
   const m = computeKineticMotionInto(
     MOTION_SCRATCH, cue, Math.max(0, currentTime - cue.start),
     Math.max(0, cue.end - currentTime), Math.max(0.15, cue.end - cue.start),
   );
-  const fontPx = Math.max(12, Math.min(34, Math.round(videoRect.width * (cue.breakout ? 0.032 : 0.025))));
+  const fontPx = Math.max(12, Math.min(34, Math.round(rect.width * (cue.breakout ? 0.032 : 0.025))));
   const key = `${Math.round(pxLeft)},${Math.round(pxTop)},${Math.round(pxW)},${Math.round(pxH)}|${m.opacity.toFixed(2)}|${m.scale.toFixed(3)}|${m.tx.toFixed(1)},${m.ty.toFixed(1)}|${m.rx.toFixed(1)},${m.ry.toFixed(1)},${m.rz.toFixed(1)}|${fontPx}`;
   if (key === nodes.lastKey) return;
   nodes.lastKey = key;
@@ -83,7 +94,7 @@ export function positionCueNodes(nodes: ActiveCueNodes, videoRect: LayoutRect, c
 
   cardEl.style.left = `${(pxLeft + pxW * 0.5).toFixed(1)}px`;
   cardEl.style.top = `${(pxTop + pxH * 0.5).toFixed(1)}px`;
-  cardEl.style.maxWidth = `${Math.round(cue.breakout ? Math.max(pxW * 1.45, videoRect.width * 0.72) : Math.max(pxW * 1.12, 160))}px`;
+  cardEl.style.maxWidth = `${Math.round(cue.breakout ? Math.max(pxW * 1.45, rect.width * 0.72) : Math.max(pxW * 1.12, 160))}px`;
   cardEl.style.fontSize = `${fontPx}px`;
   cardEl.style.opacity = m.opacity.toFixed(3);
 

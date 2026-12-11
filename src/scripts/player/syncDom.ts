@@ -85,7 +85,10 @@ export function applyWordVisuals(
 
 export function deactivateLine(line: IndexedLine): void {
   line.el.removeAttribute('data-active');
-  line.el.removeAttribute('data-lingering');
+  if (line.lastLingering) {
+    line.el.removeAttribute('data-lingering');
+    line.lastLingering = false;
+  }
   line.el.removeAttribute('aria-current');
   line.lastBeatPulse = syncCssVar(line.el, '--beat-pulse', line.lastBeatPulse, '');
   for (const word of line.words) clearWordVisuals(word);

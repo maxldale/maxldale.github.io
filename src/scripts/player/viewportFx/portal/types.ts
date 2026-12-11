@@ -1,5 +1,5 @@
 import type { TheaterRayBurst, TheaterTierName } from '../theaterTypes';
-import type { ViewportFxFrame, ViewportLightState } from '../types';
+import type { ViewportFxFrame, ViewportFxLayer, ViewportLightState } from '../types';
 
 export type PortalEdgeName = 'top' | 'right' | 'bottom' | 'left';
 export type RgbTriplet = [number, number, number];
@@ -18,6 +18,10 @@ export type PortalEdgeLightMap = Record<PortalEdgeName, PortalEdgeLight>;
 export interface PortalLightingFxOptions {
   sampleEdgeLights?: (frame: ViewportFxFrame) => Partial<PortalEdgeLightMap> | null | undefined;
   getRayBursts?: () => readonly TheaterRayBurst[];
+}
+
+export interface PortalLightingFxLayer extends ViewportFxLayer {
+  prewarm: (qualityTier: TheaterTierName, reducedMotion: boolean, hasRayDemand: boolean) => void;
 }
 
 export type ViewportLightStateWithEdges = ViewportLightState & {

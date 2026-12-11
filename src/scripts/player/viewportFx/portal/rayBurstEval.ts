@@ -71,7 +71,7 @@ export function evaluateBurstEnvelopeAndMod(
       primaryMod = 0.62;
       secondaryMod = 0.58;
     } else {
-      const wave = Math.sin(currentTime * Math.PI * 2 * burst.modulationHz);
+      const wave = Math.sin(Math.max(0, currentTime - burst.start) * Math.PI * 2 * burst.modulationHz);
       primaryMod = 0.25 + 0.75 * Math.max(0, wave);
       secondaryMod = 0.25 + 0.75 * Math.max(0, -wave);
     }

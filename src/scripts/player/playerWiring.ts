@@ -23,13 +23,13 @@ export interface PlayerWiringDeps {
 export function createPlaybackCallbacks(deps: PlayerWiringDeps) {
   const handleScrub = (seconds: number, commit: boolean) => {
     const isPlaying = deps.getLoop()?.isPlaying() ?? false;
-    deps.clock.seek(seconds, performance.now());
+    deps.clock.seek(seconds, performance.now(), true);
     deps.updateHighlight(seconds, false, deps.ambient.update(seconds, isPlaying, 1 / 60));
     if (commit && deps.getInteractions()?.isAutoScroll()) deps.scrollToActiveLine();
   };
 
   const onLoopWrap = (startSec: number) => {
-    deps.clock.seek(startSec, performance.now());
+    deps.clock.seek(startSec, performance.now(), true);
     deps.updateHighlight(startSec, false, 0);
     if (deps.getInteractions()?.isAutoScroll() && deps.els.lineEls.length > 0) {
       deps.geometry.scrollToLine(deps.els.lineEls[0]);
@@ -42,7 +42,7 @@ export function createPlaybackCallbacks(deps: PlayerWiringDeps) {
     const time = Number(el.dataset.time || 0);
     deps.getTransport()?.cancelLoopTransition();
     deps.getTransport()?.setCurtainState('playing');
-    deps.clock.seek(time, performance.now());
+    deps.clock.seek(time, performance.now(), true);
     player.seekTo(time, true);
     player.playVideo();
     deps.getInteractions()?.setAutoScroll(true);

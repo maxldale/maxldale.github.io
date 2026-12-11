@@ -5,11 +5,11 @@ import { createEmptyEdgeMap, getMaxEdgeIntensity } from './portal/colorMath';
 import { composePortalLightingInto } from './portal/compose';
 import { renderPortalCanvasFrame } from './portal/frameRender';
 import { disposeRaySheet, ensurePortalRayResources, type PortalRayResources } from './portal/raySheet';
-import { type PortalLightingFxOptions, resolvePortalCanvasWidth } from './portal/types';
-import type { ViewportFxFrame, ViewportFxLayer, ViewportFxTargets } from './types';
+import { type PortalLightingFxLayer, type PortalLightingFxOptions, resolvePortalCanvasWidth } from './portal/types';
+import type { ViewportFxFrame, ViewportFxTargets } from './types';
 
 export type {
-  PortalEdgeLight, PortalEdgeLightMap, PortalEdgeName, PortalLightingFxOptions, RgbTriplet,
+  PortalEdgeLight, PortalEdgeLightMap, PortalEdgeName, PortalLightingFxLayer, PortalLightingFxOptions, RgbTriplet,
 } from './portal/types';
 export { composePortalEdgeLights } from './portal/compose';
 
@@ -17,7 +17,7 @@ export { composePortalEdgeLights } from './portal/compose';
 export function createPortalLightingFxLayer(
   targets: ViewportFxTargets,
   options: PortalLightingFxOptions = {},
-): ViewportFxLayer {
+): PortalLightingFxLayer {
   const { overlayEl, videoContainer } = targets;
   const raysCanvas = overlayEl?.querySelector<HTMLCanvasElement>('[data-viewport-fx-rays]') ?? null;
   const ctx = raysCanvas?.getContext('2d') ?? null;
@@ -45,7 +45,8 @@ export function createPortalLightingFxLayer(
   };
 
   const update = (frame: ViewportFxFrame) => {
-    const { currentTime, light, videoRect, lyricsRect, viewportWidth, viewportHeight, qualityTier, reducedMotion } = frame;
+    const { currentTime, light, activeVideoRect, videoRect, lyricsRect, viewportWidth, viewportHeight, qualityTier, reducedMotion } = frame;
+    const targetRect = activeVideoRect ?? videoRect;
     const rayBursts = options.getRayBursts?.();
     const extraEdges = options.sampleEdgeLights?.(frame) ?? null;
     const burstRayBoost = composePortalLightingInto(edgesScratch, frame, reducedMotion, extraEdges, rayBursts);
@@ -67,7 +68,7 @@ export function createPortalLightingFxLayer(
     const vh = Math.max(1, viewportHeight);
     const cw = resolvePortalCanvasWidth(vw, qualityTier);
     const ch = Math.max(1, Math.round((cw * vh) / vw));
-    const rect = getVideoRectInCanvas(videoRect, vw, vh, cw, ch, rectScratch);
+    const rect = getVideoRectInCanvas(targetRect, vw, vh, cw, ch, rectScratch);
     const sheetState = rayResources.sheet?.ready ? (rayResources.sheet.hqLoaded ? 2 : 1) : 0;
     const key = buildPortalCacheKey(edgesScratch, rect, tyndallVisibility, currentTime, sheetState, reducedMotion, qualityTier);
     if (isActive && key === lastKey) return;
@@ -86,6 +87,9 @@ export function createPortalLightingFxLayer(
 
   return {
     update, reset: clear,
+    prewarm: (qualityTier, reducedMotion, hasRayDemand) => {
+      ensurePortalRayResources(rayResources, qualityTier, reducedMotion, raysCanvas !== null, hasRayDemand);
+    },
     destroy: () => { clear(); disposeRaySheet(rayResources.sheet); rayResources.sheet = null; rayResources.scratch = null; },
   };
 }

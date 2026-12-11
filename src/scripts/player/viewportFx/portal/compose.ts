@@ -3,7 +3,7 @@ import type { ViewportFxFrame } from '../types';
 import { createEmptyEdgeMap, resetEdgeMap } from './colorMath';
 import { applyMuzzlePortalLight, applyPolicePortalLight } from './cueContributions';
 import { addEdgeContribution } from './edgeBlend';
-import { applyRayBurstsToEdgeMap } from './rayBursts';
+import { applyRayBurstsToEdgeMap, hasActivePoliceStrobeBurst } from './rayBursts';
 import {
   PORTAL_EDGES,
   type PortalEdgeLightMap,
@@ -39,7 +39,10 @@ export function composePortalLightingInto(
   }
 
   const burstRayBoost = applyRayBurstsToEdgeMap(out, rayBursts, currentTime, reducedMotion);
-  applyPolicePortalLight(out, light, currentTime, reducedMotion);
+  // Suppress fallback 1.15 Hz police portal light whenever a bundle policeStrobe burst covers `t`
+  if (!hasActivePoliceStrobeBurst(rayBursts, currentTime)) {
+    applyPolicePortalLight(out, light, currentTime, reducedMotion);
+  }
   applyMuzzlePortalLight(out, light);
   return burstRayBoost;
 }
