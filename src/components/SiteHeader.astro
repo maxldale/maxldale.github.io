@@ -16,34 +16,12 @@ const navLinkClass =
 
 <header class="sticky top-0 z-50 flex h-[var(--header-height)] w-full items-center border-b border-white/[0.06] bg-[#101012]/85 px-6 text-sm text-[#efece6] backdrop-blur-md sm:px-10">
   <nav aria-label="Main navigation" class={`mx-auto flex w-full ${navContainerClass} items-center justify-between gap-4`}>
-    <div class="flex items-center">
-      <a
-        href="/"
-        class="font-serif text-[1.28rem] font-medium tracking-tight text-[#efece6] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:outline-none focus-visible:text-[#e8b36b]"
-      >
-        maxldale
-      </a>
-      {isHome && (
-        <Fragment>
-          <button
-            type="button"
-            class="ml-0.5 inline-flex h-5 w-3 cursor-default items-center justify-center text-base leading-none text-[#767068]/35 transition-colors duration-300 hover:text-[#d99b4e]/85"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            ·
-          </button>
-          <script is:inline>
-            const target = document.currentScript?.previousElementSibling;
-            if (target instanceof HTMLButtonElement) {
-              target.addEventListener('click', () => {
-                window.location.assign(atob('L3BpZWNlcy8='));
-              });
-            }
-          </script>
-        </Fragment>
-      )}
-    </div>
+    <a
+      href="/"
+      class="font-serif text-[1.28rem] font-medium tracking-tight text-[#efece6] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:outline-none focus-visible:text-[#e8b36b]"
+    >
+      maxldale
+    </a>
 
     {isPiecesRoute ? (
       <div class="flex items-center gap-4 sm:gap-6">
@@ -66,7 +44,26 @@ const navLinkClass =
       </div>
     ) : (
       <div class="flex items-center gap-6 sm:gap-7">
-        {!isHome && showSectionLink && (
+        {isHome ? (
+          <Fragment>
+            <button
+              type="button"
+              class="group inline-flex h-6 w-11 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent transition-all duration-300 hover:border-[#d99b4e]/35 hover:bg-[#d99b4e]/10"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <span class="h-1 w-1 rounded-full bg-[#d99b4e]/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            </button>
+            <script is:inline>
+              const target = document.currentScript?.previousElementSibling;
+              if (target instanceof HTMLButtonElement) {
+                target.addEventListener('click', () => {
+                  window.location.assign(atob('L3BpZWNlcy8='));
+                });
+              }
+            </script>
+          </Fragment>
+        ) : showSectionLink && (
           <a href="/pieces/" class={navLinkClass}>Pieces</a>
         )}
         <a href={homePrefix + '#about'} data-nav-target={isHome ? 'about' : undefined} class={navLinkClass}>
