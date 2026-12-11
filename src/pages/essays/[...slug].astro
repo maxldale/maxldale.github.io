@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import RedirectPage from '../../components/RedirectPage.astro';
+
+export async function getStaticPaths() {
+  const pieces = await getCollection('pieces', ({ data }) => !data.unpublished);
+  return pieces.map((entry) => ({
+    params: { slug: entry.id },
+    props: { to: `/pieces/${entry.id}/` },
+  }));
+}
+
+interface Props {
+  to: string;
+}
+
+const { to } = Astro.props;
+---
+
+<RedirectPage to={to} />

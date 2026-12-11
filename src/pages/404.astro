@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noindex={true}>
+  <Fragment slot="head">
+    <script is:inline>
+      (() => {
+        const path = window.location.pathname;
+        const match = path.match(/^\/essays?(?:\/(.*))?$/i);
+        if (match) {
+          const rest = (match[1] || '').replace(/^\/+/, '').toLowerCase();
+          const target = rest ? `/pieces/${rest.endsWith('/') ? rest : `${rest}/`}` : '/pieces/';
+          window.location.replace(target + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+  </Fragment>
+
+  <section class="py-16">
+    <p class="font-mono text-xs tracking-[0.16em] uppercase text-[#d99b4e]">404</p>
+    <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight text-[#efece6] sm:text-5xl">
+      Page not found
+    </h1>
+    <p class="mt-4 max-w-[52ch] font-serif text-lg leading-relaxed text-[#a6a098]">
+      That link may have moved or no longer exists.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex items-center gap-2 rounded-full border border-[#26262c] bg-[#16161a] px-4 py-2 text-sm text-[#efece6] transition-colors duration-150 hover:border-[#d99b4e]/50 hover:text-[#e8b36b]"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back to Home</span>
+    </a>
+  </section>
+</BaseLayout>
