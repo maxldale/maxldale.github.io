@@ -17,12 +17,12 @@ export interface BurstEvalScratch {
 }
 
 export const BURST_KIND_PROFILES: Record<string, BurstKindProfile> = {
-  lumaFlash: { reachScale: 1.2, rayGain: 0.96, sweepAmp: 0.04 },
-  warmFlash: { reachScale: 1.18, rayGain: 0.94, sweepAmp: 0.05 },
-  chromaticBurst: { reachScale: 1.16, rayGain: 0.92, sweepAmp: 0.07 },
-  muzzleCandidate: { reachScale: 1.22, rayGain: 1.0, sweepAmp: 0.04 },
-  headlightSweep: { reachScale: 1.26, rayGain: 0.95, sweepAmp: 0.22 },
-  policeStrobe: { reachScale: 1.08, rayGain: 0.78, sweepAmp: 0.08 },
+  lumaFlash: { reachScale: 1.2, rayGain: 0.96, sweepAmp: 0.025 },
+  warmFlash: { reachScale: 1.18, rayGain: 0.94, sweepAmp: 0.03 },
+  chromaticBurst: { reachScale: 1.16, rayGain: 0.92, sweepAmp: 0.035 },
+  muzzleCandidate: { reachScale: 1.22, rayGain: 1.0, sweepAmp: 0.02 },
+  headlightSweep: { reachScale: 1.26, rayGain: 0.95, sweepAmp: 0.14 },
+  policeStrobe: { reachScale: 1.04, rayGain: 0.76, sweepAmp: 0.0 },
 };
 
 const DEFAULT_PROFILE: BurstKindProfile = { reachScale: 1.12, rayGain: 0.85, sweepAmp: 0.05 };
@@ -77,17 +77,17 @@ export function evaluateBurstEnvelopeAndMod(
     }
   }
 
-  const baseAngle = typeof burst.angleDeg === 'number' ? ((burst.angleDeg * Math.PI) / 180) * 0.35 : 0;
-  const dynamicSweep = reducedMotion
+  // Keep edge-anchored rays flush with the bezel; only headlight sweeps pan subtly across their edge
+  const dynamicSweep = reducedMotion || profile.sweepAmp <= 0
     ? 0
     : burst.kind === 'headlightSweep'
       ? Math.sin((progress - 0.5) * Math.PI) * profile.sweepAmp
-      : Math.sin(currentTime * 2.6 + index * 1.3) * profile.sweepAmp;
+      : Math.sin(currentTime * 2.2 + index * 1.3) * profile.sweepAmp;
 
   out.baseIntensity = baseIntensity;
   out.primaryMod = primaryMod;
   out.secondaryMod = secondaryMod;
-  out.sweepRad = baseAngle + dynamicSweep;
+  out.sweepRad = dynamicSweep;
   out.reachScale = profile.reachScale;
   out.rayGain = profile.rayGain;
   return true;

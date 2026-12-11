@@ -1,5 +1,5 @@
 @layer components {
-  /* Ambient TV Backlight (Spectrum-Reactive, Smoothed) */
+  /* Ambient TV Backlight: tight frequency-reactive bezel corona + silky wide theater falloff */
   .ambient-backlight {
     --spec-bass: 0.14;
     --spec-mid: 0.1;
@@ -7,7 +7,7 @@
     --beat-pulse: 0;
     --ambient-active: 0.32;
     overflow: visible;
-    opacity: calc(0.28 + var(--ambient-active) * 0.72);
+    opacity: calc(0.24 + var(--ambient-active) * 0.76);
     transition: opacity 500ms ease;
     will-change: opacity;
   }
@@ -15,52 +15,60 @@
   .ambient-lobe {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(44px);
+    filter: blur(62px);
     transform-origin: center;
     will-change: transform, opacity;
   }
 
   .ambient-lobe--bass {
-    inset: 14% 12% -10% 12%;
+    inset: 6% 4% -16% 4%;
     background: radial-gradient(
-      ellipse at 50% 62%,
-      rgba(245, 158, 11, 0.52) 0%,
-      rgba(217, 119, 6, 0.24) 48%,
-      transparent 76%
+      ellipse at 50% 60%,
+      rgba(245, 158, 11, 0.36) 0%,
+      rgba(217, 119, 6, 0.16) 28%,
+      rgba(180, 83, 9, 0.055) 56%,
+      transparent 82%
     );
-    opacity: calc(0.18 + var(--spec-bass) * 0.62 + var(--beat-pulse) * 0.14);
-    transform: scale(calc(0.95 + var(--spec-bass) * 0.12 + var(--beat-pulse) * 0.03));
+    opacity: calc(0.14 + var(--spec-bass) * 0.56 + var(--beat-pulse) * 0.14);
+    transform: scale(calc(0.96 + var(--spec-bass) * 0.1 + var(--beat-pulse) * 0.025));
   }
 
   .ambient-lobe--mid {
-    inset: -6% 24% 10% -6%;
+    inset: -12% 16% 4% -12%;
     background: radial-gradient(
-      ellipse at 32% 44%,
-      rgba(251, 191, 36, 0.34) 0%,
-      rgba(244, 114, 182, 0.14) 52%,
-      transparent 78%
+      ellipse at 34% 46%,
+      rgba(251, 191, 36, 0.24) 0%,
+      rgba(244, 114, 182, 0.09) 32%,
+      rgba(217, 155, 78, 0.03) 60%,
+      transparent 84%
     );
-    opacity: calc(0.12 + var(--spec-mid) * 0.56);
-    transform: scale(calc(0.94 + var(--spec-mid) * 0.11));
+    opacity: calc(0.1 + var(--spec-mid) * 0.48);
+    transform: scale(calc(0.96 + var(--spec-mid) * 0.09));
   }
 
   .ambient-lobe--high {
-    inset: -8% -6% 18% 28%;
+    inset: -14% -12% 12% 20%;
     background: radial-gradient(
-      ellipse at 70% 34%,
-      rgba(125, 211, 252, 0.3) 0%,
-      rgba(99, 102, 241, 0.14) 52%,
-      transparent 78%
+      ellipse at 68% 36%,
+      rgba(125, 211, 252, 0.22) 0%,
+      rgba(99, 102, 241, 0.085) 32%,
+      rgba(125, 211, 252, 0.025) 60%,
+      transparent 84%
     );
-    opacity: calc(0.1 + var(--spec-high) * 0.48);
-    transform: scale(calc(0.94 + var(--spec-high) * 0.1));
+    opacity: calc(0.08 + var(--spec-high) * 0.44);
+    transform: scale(calc(0.96 + var(--spec-high) * 0.08));
   }
 
+  /* Pronounced tight inner corona hugging the video bezel + feathered atmospheric outer spill */
   .ambient-video-frame {
     box-shadow:
-      0 20px 50px -15px rgba(0, 0, 0, 0.85),
-      0 0 calc(26px + var(--spec-bass, 0.1) * 28px)
-        rgba(245, 158, 11, calc(0.05 + var(--spec-bass, 0.1) * 0.13 + var(--beat-pulse, 0) * 0.04));
+      0 22px 54px -16px rgba(0, 0, 0, 0.9),
+      0 0 calc(4px + var(--beat-pulse, 0) * 6px)
+        rgba(232, 179, 107, calc(0.12 + var(--spec-high, 0.08) * 0.26 + var(--beat-pulse, 0) * 0.22)),
+      0 0 calc(14px + var(--spec-bass, 0.14) * 18px + var(--beat-pulse, 0) * 10px)
+        rgba(245, 158, 11, calc(0.14 + var(--spec-bass, 0.14) * 0.34 + var(--beat-pulse, 0) * 0.16)),
+      0 0 calc(42px + var(--spec-mid, 0.1) * 34px)
+        rgba(217, 119, 6, calc(0.04 + var(--spec-mid, 0.1) * 0.11));
   }
 
   .sync-beat-dot {

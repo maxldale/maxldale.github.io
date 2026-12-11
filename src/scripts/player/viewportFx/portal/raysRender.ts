@@ -72,7 +72,8 @@ export function drawEdgeTyndallRays(
 
   c.save();
   c.translate(ax, ay);
-  c.rotate(anim.rot + (reducedMotion ? 0 : (edgeLight.sweepRad ?? 0)));
+  const clampedSweep = reducedMotion ? 0 : Math.max(-0.14, Math.min(0.14, edgeLight.sweepRad ?? 0));
+  c.rotate(anim.rot + clampedSweep);
   c.globalAlpha = rayAlpha;
   c.drawImage(scratchCanvas, -drawW * 0.5, -drawH * PORTAL_RIM_ANCHOR_V, drawW, drawH);
   c.restore();

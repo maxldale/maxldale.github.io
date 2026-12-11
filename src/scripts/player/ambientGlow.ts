@@ -53,6 +53,8 @@ export function createAmbientGlowController(
     }
     if (videoFrameEl) {
       videoFrameEl.style.setProperty('--spec-bass', bStr);
+      videoFrameEl.style.setProperty('--spec-mid', mStr);
+      videoFrameEl.style.setProperty('--spec-high', hStr);
       videoFrameEl.style.setProperty('--beat-pulse', pStr);
     }
     syncDotEl?.style.setProperty('--beat-pulse', pStr);
