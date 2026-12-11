@@ -13,12 +13,12 @@ const gridClass = resolveProjectGridClasses(projects.length);
 ---
 
 <section id="projects" class="bg-[#101012] px-6 py-20 text-[#efece6] sm:px-10 sm:py-24">
-  <div class="mx-auto max-w-4xl">
-    <h2 class="font-serif text-3xl font-medium tracking-tight text-[#efece6] sm:text-4xl">
+  <div class="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-[10rem_1fr] md:items-start md:gap-12">
+    <h2 class="font-serif text-2xl font-medium tracking-tight text-[#efece6] sm:text-[1.75rem] md:leading-[1.25]">
       Projects
     </h2>
 
-    <div class={`mt-8 ${gridClass}`}>
+    <div class={gridClass}>
       {projects.map((project, index) => (
         <ProjectTile
           {...project}
