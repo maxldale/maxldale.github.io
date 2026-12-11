@@ -1,20 +1,45 @@
 ---
 import type { AboutProps } from '../types';
 
-const { paragraphs } = Astro.props as AboutProps;
+const { beats } = Astro.props as AboutProps;
 ---
 
 <section
   id="about"
   class="border-y border-white/[0.06] bg-[#131317] px-6 py-20 text-[#efece6] sm:px-10 sm:py-24"
 >
-  <div class="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-[10rem_1fr] md:items-start md:gap-12">
-    <h2 class="font-serif text-2xl font-medium tracking-tight text-[#efece6] sm:text-[1.75rem] md:leading-[1.25]">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="font-serif text-2xl font-medium tracking-tight text-[#efece6] sm:text-[1.75rem]">
       About Me
     </h2>
-    <div class="space-y-5 font-serif text-[1.125rem] leading-[1.78] text-[#efece6]/85 sm:text-[1.1875rem]">
-      {paragraphs.map((paragraph) => (
-        <p>{paragraph}</p>
+
+    <div class="mt-8 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+      {beats.map((beat) => (
+        <div class="grid grid-cols-1 gap-3 py-7 first:pt-7 last:pb-0 md:grid-cols-[10rem_1fr] md:items-start md:gap-12">
+          <h3 class="font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[#d99b4e]/85 md:pt-1.5">
+            {beat.label}
+          </h3>
+          <div class="space-y-4 font-serif text-[1.125rem] leading-[1.78] text-[#efece6]/85 sm:text-[1.1875rem]">
+            {beat.paragraphs.map((segments) => (
+              <p>
+                {segments.map((segment) =>
+                  typeof segment === 'string' ? (
+                    segment
+                  ) : (
+                    <a
+                      href={segment.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[#efece6] underline decoration-[#d99b4e]/60 decoration-[1.5px] underline-offset-4 transition-colors duration-150 hover:text-[#e8b36b] hover:decoration-[#e8b36b]"
+                    >
+                      {segment.text}
+                    </a>
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </div>

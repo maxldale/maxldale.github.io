@@ -29,8 +29,15 @@ export interface HeroProps {
   hook: string;
 }
 
+export type AboutSegment = string | { text: string; href: string };
+
+export interface AboutBeat {
+  label: string;
+  paragraphs: AboutSegment[][];
+}
+
 export interface AboutProps {
-  paragraphs: string[];
+  beats: AboutBeat[];
 }
 
 export interface ContactProps {
