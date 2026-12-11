@@ -17,3 +17,16 @@ export function formatInlineMarkdown(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
+
+export interface SplitTitle {
+  main: string;
+  parenthetical?: string;
+}
+
+export function splitTrailingParenthetical(title: string): SplitTitle {
+  const match = title.match(/^(.*?)(\s*\([^()]+\))$/);
+  if (!match) return { main: title };
+  const main = match[1].trimEnd();
+  const parenthetical = match[2].trim();
+  return main ? { main, parenthetical } : { main: title };
+}

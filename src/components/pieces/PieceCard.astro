@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import {
+  formatIsoDate,
+  formatPieceDate,
+  PIECE_FORMAT_LABELS,
+  splitTrailingParenthetical,
+} from '../../utils';
+
+interface Props {
+  entry: CollectionEntry<'pieces'>;
+}
+
+const { entry } = Astro.props;
+const isoDate = formatIsoDate(entry.data.date);
+const displayDate = formatPieceDate(entry.data.date, entry.data.month);
+const titleParts = splitTrailingParenthetical(entry.data.title);
+---
+
+<li>
+  <a
+    href={`/pieces/${entry.id}/`}
+    class="group flex h-full flex-col justify-between rounded-xl border border-[#26262c] bg-[#16161a] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d99b4e]/45 hover:bg-[#1b1b21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70 sm:p-6"
+  >
+    <div>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#767068]">
+        <span class="text-[#a6a098]">
+          {entry.data.category ?? PIECE_FORMAT_LABELS[entry.data.format]}
+        </span>
+        <time datetime={isoDate} class="shrink-0 whitespace-nowrap">
+          {displayDate}
+        </time>
+      </div>
+
+      <h3 class="mt-3 font-serif text-xl font-medium tracking-tight leading-[1.22] text-[#efece6] transition-colors duration-150 group-hover:text-[#e8b36b] sm:text-2xl">
+        {titleParts.main}
+        {titleParts.parenthetical && (
+          <>
+            {' '}
+            <span class="inline-block">{titleParts.parenthetical}</span>
+          </>
+        )}
+      </h3>
+
+      {entry.data.artist && (
+        <p class="mt-1 font-mono text-xs text-[#767068]">
+          {entry.data.artist}{entry.data.year && ` · ${entry.data.year}`}
+        </p>
+      )}
+
+      <p class="mt-2.5 text-sm leading-relaxed text-[#a6a098]">
+        {entry.data.description}
+      </p>
+    </div>
+
+    {entry.data.tags.length > 0 && (
+      <div class="mt-5 flex flex-wrap gap-1.5">
+        {entry.data.tags.map((tag) => (
+          <span class="rounded-full border border-[#26262c] bg-[#101012]/80 px-2.5 py-0.5 font-mono text-[10px] text-[#767068]">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </a>
+</li>

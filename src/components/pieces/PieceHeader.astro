@@ -1,6 +1,11 @@
 ---
 import type { PieceFormat, PieceMeta } from '../../types';
-import { formatIsoDate, formatPieceDate, PIECE_FORMAT_LABELS } from '../../utils';
+import {
+  formatIsoDate,
+  formatPieceDate,
+  PIECE_FORMAT_LABELS,
+  splitTrailingParenthetical,
+} from '../../utils';
 
 interface Props extends PieceMeta {
   format: PieceFormat;
@@ -29,6 +34,7 @@ const {
 const isoDate = formatIsoDate(date);
 const displayDate = formatPieceDate(date, month);
 const formatLabel = PIECE_FORMAT_LABELS[format];
+const titleParts = splitTrailingParenthetical(title);
 ---
 
 <header class:list={[headerClass, centered && 'text-center']}>
@@ -42,23 +48,30 @@ const formatLabel = PIECE_FORMAT_LABELS[format];
 
   <p
     class:list={[
-      'mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tracking-wider uppercase text-[#767068]',
-      centered && 'justify-center',
+      'mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs tracking-wider uppercase text-[#767068]',
+      centered ? 'justify-center' : 'justify-between',
     ]}
   >
-    <span class="text-[#d99b4e]">{formatLabel}</span>
-    {category && (
-      <>
-        <span aria-hidden="true">·</span>
-        <span>{category}</span>
-      </>
-    )}
-    <span aria-hidden="true">·</span>
-    <time datetime={isoDate}>{displayDate}</time>
+    <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span class="text-[#d99b4e]">{formatLabel}</span>
+      {category && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{category}</span>
+        </>
+      )}
+    </span>
+    <time datetime={isoDate} class="shrink-0 whitespace-nowrap">{displayDate}</time>
   </p>
 
   <h1 class={titleClass}>
-    {title}
+    {titleParts.main}
+    {titleParts.parenthetical && (
+      <>
+        {' '}
+        <span class="inline-block">{titleParts.parenthetical}</span>
+      </>
+    )}
     <slot name="title-extra" />
   </h1>
 
