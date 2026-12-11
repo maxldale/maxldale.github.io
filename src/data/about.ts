@@ -10,11 +10,9 @@ export const aboutConfig: AboutProps = {
           'After returning to Maryland in 2026, I started ',
           { text: 'aThousandCarets', href: 'https://athousandcarets.com' },
           singleLine`
-            , a software company — you can see what we're building over on the company site. Along the way,
-            I graduated from the MIC's HoCo Fast Track program. It was well run, and access to the mentors
-            alone made it a steal; when you're getting a company off the ground on a tight budget, talking
-            through decisions with people who've done it before goes a long way. I'm still putting what I
-            learned to work, and I'd happily recommend it to anyone starting a business in Howard County.
+            , a software company — you can see what we're building over on the company site. Since
+            graduating from the HoCo Fast Track program, I've become a member at the Maryland Innovation
+            Center (MIC), working with mentors and in-house professional services as the company grows.
           `,
         ],
       ],

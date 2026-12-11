@@ -16,7 +16,7 @@ const { beats } = Astro.props as AboutProps;
     <div class="mt-8 divide-y divide-white/[0.06] border-t border-white/[0.06]">
       {beats.map((beat) => (
         <div class="grid grid-cols-1 gap-3 py-7 first:pt-7 last:pb-0 md:grid-cols-[10rem_1fr] md:items-start md:gap-12">
-          <h3 class="font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[#d99b4e]/85 md:pt-1.5">
+          <h3 class="font-mono text-xs font-semibold tracking-[0.15em] uppercase text-[#e8b36b] sm:text-[13px] md:pt-1">
             {beat.label}
           </h3>
           <div class="space-y-4 font-serif text-[1.125rem] leading-[1.78] text-[#efece6]/85 sm:text-[1.1875rem]">
