@@ -42,6 +42,7 @@ export interface AboutProps {
 
 export interface ContactProps {
   location: string;
+  studioUrl: string;
   publicEmail: string;
   linkedInLink: string;
   gitHubLink: string;

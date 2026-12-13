@@ -3,12 +3,15 @@ import type { ContactProps } from '../types';
 
 const {
   location,
+  studioUrl,
   publicEmail,
   linkedInLink,
   gitHubLink,
   instagramLink,
 } = Astro.props as ContactProps;
 
+const inlineLinkClass =
+  'rounded-xs text-[#efece6] underline decoration-[#d99b4e]/60 decoration-[1.5px] underline-offset-4 transition-colors duration-150 hover:text-[#e8b36b] hover:decoration-[#e8b36b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70';
 const socialPillClass =
   'inline-flex items-center gap-2.5 rounded-full border border-[#26262c] bg-[#16161a] px-4 py-2.5 text-sm text-[#a6a098] transition-all duration-150 hover:border-[#d99b4e]/45 hover:bg-[#1b1b21] hover:text-[#efece6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70';
 ---
@@ -33,8 +36,20 @@ const socialPillClass =
         <strong class="font-medium text-[#efece6]"><i>interdisciplinary</i> efforts</strong>.
       </p>
 
+      <p class="mt-4 text-sm leading-relaxed text-[#a6a098] sm:text-[15px]">
+        This site stays intentionally quiet. Studio updates live at{' '}
+        <a href={studioUrl} target="_blank" rel="noopener noreferrer" class={inlineLinkClass}>
+          athousandcarets.com
+        </a>
+        , and direct inquiries go to{' '}
+        <a href={`mailto:${publicEmail}`} class={inlineLinkClass}>
+          {publicEmail}
+        </a>{' '}
+        (human-read; no automated replies).
+      </p>
+
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href={`mailto:${publicEmail}`} class={socialPillClass} aria-label="Email">
+        <a href={`mailto:${publicEmail}`} class={socialPillClass} aria-label={`Email ${publicEmail}`}>
           <svg class="h-4 w-4 text-[#d99b4e]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3V5zm0 0l9 7 9-7" />
           </svg>
@@ -82,7 +97,7 @@ const socialPillClass =
           <p class="text-sm font-medium text-[#efece6] sm:text-base">
             No marketing emails or mass solicitations, <strong><i>please!</i></strong>
           </p>
-          <p class="mt-1 text-xs leading-relaxed text-[#767068] sm:text-sm">
+          <p class="mt-1 text-xs leading-relaxed text-[#a6a098] sm:text-sm">
             Mutual respect and relevance in outreach are greatly valued and appreciated.
           </p>
         </div>
