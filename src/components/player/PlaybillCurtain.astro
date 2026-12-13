@@ -55,7 +55,7 @@ const creditEntity = rightsHolder ?? artist;
     </p>
     {artist && (
       <p class="mt-1 text-xs text-[#a6a098] sm:text-sm">
-        {artist}{year && <span class="text-[#767068]"> · {year}</span>}
+        {artist}{year && <span class="text-[var(--ink-muted)]"> · {year}</span>}
       </p>
     )}
     {description && (
@@ -88,7 +88,7 @@ const creditEntity = rightsHolder ?? artist;
     </p>
   </div>
 
-  <div class="hidden min-h-4 w-full items-baseline justify-between gap-4 border-t border-white/[0.06] pt-2.5 text-[10px] text-[#767068] sm:flex">
+  <div class="hidden min-h-4 w-full items-baseline justify-between gap-4 border-t border-white/[0.06] pt-2.5 text-[10px] text-[var(--ink-muted)] sm:flex">
     <span class="truncate text-left">
       {creditEntity ? `Video & audio © ${creditEntity}${year ? ` (${year})` : ''}` : ''}
     </span>

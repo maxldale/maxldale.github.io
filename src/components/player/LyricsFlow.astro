@@ -31,7 +31,7 @@ const lineSectionIndices = computeLineSectionIndices(lyrics);
       return (
         <div>
           {line.section && (
-            <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-zinc-500 first:mt-0">
+            <p class="mt-6 mb-3 font-sans text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)] first:mt-0">
               {line.section}
             </p>
           )}
@@ -84,7 +84,7 @@ const lineSectionIndices = computeLineSectionIndices(lyrics);
             )}
           </div>
           {line.note && (
-            <p class="mt-1 px-3 text-right font-sans text-[11px] leading-snug whitespace-pre-line text-zinc-500 italic">
+            <p class="mt-1 px-3 text-right font-sans text-[11px] leading-snug whitespace-pre-line text-[var(--ink-muted)] italic">
               {line.note}
             </p>
           )}

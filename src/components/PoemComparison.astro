@@ -17,7 +17,7 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
   <div class="sticky top-[var(--header-height)] z-10 mb-9 hidden border-b border-[#26262c] bg-[#101012]/92 pt-4 pb-4 backdrop-blur-md lg:grid lg:grid-cols-2 lg:gap-10">
     <div>
       <h2 class="text-xl font-medium tracking-tight text-[#a6a098]">{originalTitle}</h2>
-      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[#767068]">
+      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[var(--ink-muted)]">
         {originalAuthor}
       </p>
     </div>
@@ -38,7 +38,7 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
               <h2 class="text-lg font-medium text-[#a6a098]">{originalTitle}</h2>
-              <p class="font-mono text-[11px] tracking-wider uppercase text-[#767068]">
+              <p class="font-mono text-[11px] tracking-wider uppercase text-[var(--ink-muted)]">
                 {originalAuthor}
               </p>
             </div>
@@ -68,7 +68,7 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
                 <p
                   class={
                     isIdentical
-                      ? 'text-[#767068] transition-colors duration-150 hover:text-[#a6a098]'
+                      ? 'text-[var(--ink-muted)] transition-colors duration-150 hover:text-[#a6a098]'
                       : 'text-[#efece6]'
                   }
                   set:html={formatInlineMarkdown(line)}

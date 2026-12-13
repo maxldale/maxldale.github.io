@@ -40,7 +40,7 @@ const titleParts = splitTrailingParenthetical(title);
 <header class:list={[headerClass, centered && 'text-center']}>
   <a
     href={backHref}
-    class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[#767068] transition-colors duration-150 hover:text-[#e8b36b]"
+    class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[var(--ink-muted)] transition-colors duration-150 hover:text-[#e8b36b]"
   >
     <span aria-hidden="true">←</span>
     <span>{backLabel}</span>
@@ -48,7 +48,7 @@ const titleParts = splitTrailingParenthetical(title);
 
   <p
     class:list={[
-      'mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs tracking-wider uppercase text-[#767068]',
+      'mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs tracking-wider uppercase text-[var(--ink-muted)]',
       centered ? 'justify-center' : 'justify-between',
     ]}
   >

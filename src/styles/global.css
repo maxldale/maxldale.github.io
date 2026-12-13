@@ -18,6 +18,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --header-height: 3.75rem;
   --surface-ground: #101012;
   --surface-band: #131317;
@@ -26,7 +27,7 @@
   --border-hairline: #26262c;
   --ink-primary: #efece6;
   --ink-secondary: #a6a098;
-  --ink-muted: #767068;
+  --ink-muted: #938c84;
   --accent-amber: #d99b4e;
   --accent-amber-hover: #e8b36b;
 }
@@ -62,4 +63,10 @@ p {
 ::selection {
   background-color: rgba(217, 155, 78, 0.28);
   color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
