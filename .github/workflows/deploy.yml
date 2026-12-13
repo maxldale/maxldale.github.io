@@ -1,37 +1,802 @@
-name: Deploy to GitHub Pages
+# Maxl Dale Personal Site (`people/maxldale`) — SHA-Pinned Auto-CI/CD + Auto-Rollback-Halt
+#
+# Governance & Security Invariants (KR-003 + D5-CICD-02 + WD-003):
+#   - GitHub-hosted `ubuntu-latest` ONLY (`maxldale/maxldale.github.io` lives under
+#     personal account `maxldale` outside the `aThousandCarets` org — NEVER attaches
+#     to the private org self-hosted runner).
+#   - Top-level `permissions: {}`; zero `pull_request_target`; every third-party action
+#     pinned to an immutable 40-char commit SHA (`actions/checkout` v6.0.3 +
+#     `actions/setup-node` v6.0.0 on Node 24, zero floating tags).
+#   - Isolated `0700` per-run scratch under `${RUNNER_TEMP}/maxldale/<run_id>` with
+#     `if: always()` cleanup; Cloudflare bearer token streamed solely through `0600`
+#     temp `curl -K` config files (zero secrets in argv or logs).
+#   - Stage 1 (`verify`): Astro check + build + 33 compat-routes + fail-closed public leak scan.
+#   - Stage 2 (`deploy-dev`): gated on `push` to `dev` + `vars.AUTO_CD_ENABLED == 'true'`
+#     (`staging` environment); deploys Cloudflare Pages preview (`--branch dev`) + smoke probe.
+#   - Stage 3 (`deploy-main`): gated on `push` to `main` + `vars.AUTO_CD_ENABLED == 'true'`
+#     (`production` environment); fails closed FIRST if `vars.MAIN_HALTED == 'true'` or an
+#     open `[MAIN_HALTED] maxldale` / `main-halted` issue exists, fails closed if prior
+#     known-good deployment ID lookup fails, deploys prod, probes live endpoint + compat
+#     routes, and on failure auto-rolls back via Pages API and opens a `[MAIN_HALTED] maxldale`
+#     issue so subsequent pushes halt until closed.
+#
+# © 2026 aThousandCarets, LLC. All rights reserved.
+
+name: Maxl Dale Site CI & Auto-CD
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
-    branches: [ main ]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
+    branches:
+      - dev
+      - main
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
+
+concurrency:
+  group: maxldale-cicd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REPO_SLUG: maxldale
+  PAGES_PROJECT: maxldale-site
+  PROD_URL: https://maxldale.com
+  HTML_MARKER: "<title>Home | Maxl Dale</title>"
+  WRANGLER_VERSION: "4.173.1"
 
 jobs:
-  build:
+  verify:
+    name: Stage 1 · Verify Astro Build, Compat & Leak Guard
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Checkout your repository using git
-        uses: actions/checkout@v7
-      - name: Install, build, and upload your site
-        uses: withastro/action@v6
-        with:
-          node-version: 24 # The specific version of Node that should be used to build your site. (optional)
+      - name: Provision isolated 0700 per-run scratch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_CACHE="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}/verify"
+          mkdir -p "${RUN_CACHE}/tmp"
+          chmod 0700 "${RUNNER_TEMP}/${REPO_SLUG}" "${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}" "${RUN_CACHE}"
+          {
+            echo "RUN_CACHE=${RUN_CACHE}"
+            echo "ASTRO_TELEMETRY_DISABLED=1"
+            echo "TMPDIR=${RUN_CACHE}/tmp"
+          } >> "${GITHUB_ENV}"
 
-  deploy:
-    needs: build
+      - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Setup Node.js 24 (SHA-pinned v6.0.0)
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies (lockfile-pinned)
+        run: |
+          set -euo pipefail
+          npm ci
+
+      - name: Run Astro type & template checks
+        run: |
+          set -euo pipefail
+          npm run check
+
+      - name: Build static Astro site
+        run: |
+          set -euo pipefail
+          npm run build
+
+      - name: Verify dist output & compat-routes manifest (33 routes)
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const distDir = path.resolve("dist");
+            const marker = process.env.HTML_MARKER;
+            if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
+              throw new Error("Expected built Astro output directory dist/ missing");
+            }
+            const manifest = JSON.parse(fs.readFileSync("compat-routes.json", "utf8"));
+            const minBytes = Number(manifest.min_bytes ?? 200);
+            const routes = manifest.routes ?? [];
+            if (routes.length === 0) throw new Error("compat-routes.json contains zero routes");
+            for (const route of routes) {
+              const clean = route.replace(/^\/+/, "");
+              const cands = clean === ""
+                ? ["index.html"]
+                : (clean.endsWith("/") ? [`${clean}index.html`] : [clean, `${clean}/index.html`]);
+              let verified = false;
+              for (const rel of cands) {
+                const full = path.join(distDir, rel);
+                if (!fs.existsSync(full)) continue;
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) throw new Error(`Refused symlink for compat route ${route}`);
+                if (!st.isFile()) continue;
+                if (st.size < minBytes) {
+                  throw new Error(`Compat route ${route} too small (${st.size}B < ${minBytes}B)`);
+                }
+                verified = true;
+                break;
+              }
+              if (!verified) throw new Error(`Compat route missing in dist/: ${route}`);
+            }
+            const idx = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
+            if (!idx.includes(marker)) {
+              throw new Error("Expected HTML marker missing from dist/index.html");
+            }
+            console.log(`Verified ${routes.length} compat route(s) and HTML marker in dist/.`);
+          '
+
+      - name: Run fail-closed public leak & hygiene scan (source + dist)
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const skipDirs = new Set([".git", "node_modules", ".astro", ".wrangler"]);
+            const tokenRules = [
+              ["github-fine-pat", /github_pat_[A-Za-z0-9_-]{18,}/],
+              ["github-classic-pat", /ghp_[A-Za-z0-9_-]{18,}/],
+              ["stripe-live-secret", /sk_live_[A-Za-z0-9_-]{12,}/],
+              ["stripe-live-restricted", /rk_live_[A-Za-z0-9_-]{12,}/],
+              ["stripe-webhook-secret", /whsec_[A-Za-z0-9_-]{14,}/],
+              ["aws-access-key", /AKIA[A-Za-z0-9]{16,}/],
+              ["anthropic-key", /sk-ant-[A-Za-z0-9_-]{16,}/],
+              ["openai-key", /sk-proj-[A-Za-z0-9_-]{16,}/],
+              ["pem-private-key", new RegExp("-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}")],
+            ];
+            const isForbiddenEnv = (name) =>
+              name.startsWith(".env") &&
+              !name.endsWith(".example") &&
+              !name.endsWith(".template") &&
+              !name.endsWith(".sample") &&
+              !name.endsWith(".schema");
+
+            let files = 0;
+            const findings = [];
+            function scanDir(dir, strictSymlink) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const name = ent.name;
+                if (skipDirs.has(name)) continue;
+                const full = path.join(dir, name);
+                const rel = path.relative(process.cwd(), full);
+                if (isForbiddenEnv(name)) {
+                  findings.push(`${rel}: forbidden .env file`);
+                  continue;
+                }
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) {
+                  if (strictSymlink) findings.push(`${rel}: symlink forbidden in dist/`);
+                  continue;
+                }
+                if (st.isDirectory()) {
+                  scanDir(full, strictSymlink);
+                } else if (st.isFile()) {
+                  files += 1;
+                  if (st.size > 2 * 1024 * 1024) continue;
+                  const buf = fs.readFileSync(full);
+                  if (buf.includes(0)) continue;
+                  const text = buf.toString("utf8");
+                  const lines = text.split(/\r?\n/);
+                  for (let i = 0; i < lines.length; i += 1) {
+                    const line = lines[i];
+                    for (const [rule, rx] of tokenRules) {
+                      if (rx.test(line)) {
+                        findings.push(`${rel}:${i + 1} [${rule}]`);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            scanDir(process.cwd(), false);
+            scanDir(path.resolve("dist"), true);
+            if (findings.length > 0) {
+              console.error(`Public leak scan FAILED (${findings.length} finding(s)):\n` + findings.slice(0, 10).join("\n"));
+              process.exit(1);
+            }
+            console.log(`Public leak scan PASS (${files} file(s) scanned across source + dist).`);
+          '
+
+      - name: Clean up isolated per-run scratch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_ROOT="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}"
+          RUN_CACHE="${RUN_ROOT}/verify"
+          if [[ -n "${RUN_ID}" && -d "${RUN_CACHE}" ]]; then
+            rm -rf "${RUN_CACHE}"
+            rmdir "${RUN_ROOT}" 2>/dev/null || true
+          fi
+
+  deploy-dev:
+    name: Stage 2 · Deploy Preview (dev) & Smoke Probe
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev' && vars.AUTO_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: staging
+      url: ${{ steps.deploy.outputs.preview_url }}
+    permissions:
+      contents: read
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Provision isolated 0700 per-run scratch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_CACHE="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}/deploy-dev"
+          mkdir -p "${RUN_CACHE}/wrangler-logs" "${RUN_CACHE}/xdg-config" "${RUN_CACHE}/tmp"
+          chmod 0700 "${RUNNER_TEMP}/${REPO_SLUG}" "${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}" "${RUN_CACHE}"
+          {
+            echo "RUN_CACHE=${RUN_CACHE}"
+            echo "ASTRO_TELEMETRY_DISABLED=1"
+            echo "WRANGLER_LOG_PATH=${RUN_CACHE}/wrangler-logs"
+            echo "XDG_CONFIG_HOME=${RUN_CACHE}/xdg-config"
+            echo "WRANGLER_HIDE_BANNER=true"
+            echo "WRANGLER_SEND_METRICS=false"
+            echo "TMPDIR=${RUN_CACHE}/tmp"
+          } >> "${GITHUB_ENV}"
+
+      - name: Verify Cloudflare credentials (fail-closed)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret; failing closed." >&2
+            exit 1
+          fi
+          if [[ ! "${CLOUDFLARE_ACCOUNT_ID}" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::error::Malformed CLOUDFLARE_ACCOUNT_ID format; failing closed." >&2
+            exit 1
+          fi
+
+      - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Setup Node.js 24 (SHA-pinned v6.0.0)
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Build static Astro output
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          if [[ ! -d dist ]]; then
+            echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
+            exit 1
+          fi
+
+      - name: Deploy preview to Cloudflare Pages (branch dev)
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          DEPLOY_LOG="${RUN_CACHE}/wrangler-deploy.log"
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist \
+            --project-name "${PAGES_PROJECT}" \
+            --branch dev \
+            --commit-hash "${GIT_SHA}" \
+            --commit-dirty=true > "${DEPLOY_LOG}" 2>&1 || {
+              echo "::error::Cloudflare Pages preview deploy failed." >&2
+              tail -n 20 "${DEPLOY_LOG}" >&2 || true
+              exit 1
+            }
+          PREVIEW_URL="$(node -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync(process.argv[1], "utf8").replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
+            const m = raw.match(/https:\/\/[a-zA-Z0-9.-]+\.pages\.dev/);
+            process.stdout.write(m ? m[0] : "");
+          ' "${DEPLOY_LOG}")"
+          if [[ -z "${PREVIEW_URL}" ]]; then
+            PREVIEW_URL="https://dev.${PAGES_PROJECT}.pages.dev"
+          fi
+          echo "preview_url=${PREVIEW_URL}" >> "${GITHUB_OUTPUT}"
+          echo "Deployed preview URL: ${PREVIEW_URL}"
+
+      - name: Run bounded post-deploy smoke probe (preview + key compat routes)
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          BODY_FILE="${RUN_CACHE}/probe-body.html"
+          MAX_ATTEMPTS=6
+          DELAY_SECS=5
+          PASSED=0
+          LAST_CODE="000"
+          LAST_BYTES=0
+          for attempt in $(seq 1 "${MAX_ATTEMPTS}"); do
+            HTTP_CODE="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PREVIEW_URL}/" || echo "000")"
+            BODY_BYTES="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
+            LAST_CODE="${HTTP_CODE}"
+            LAST_BYTES="${BODY_BYTES}"
+            if [[ "${HTTP_CODE}" =~ ^5 ]]; then
+              echo "Attempt ${attempt}/${MAX_ATTEMPTS}: server error HTTP ${HTTP_CODE} on ${PREVIEW_URL}/" >&2
+            elif [[ "${HTTP_CODE}" == "200" && "${BODY_BYTES}" -ge 200 ]] && grep -Fq "${HTML_MARKER}" "${BODY_FILE}"; then
+              COMPAT_OK=1
+              for route in /pieces/ /essay/ /essays/; do
+                RC="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PREVIEW_URL}${route}" || echo "000")"
+                RB="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
+                if [[ "${RC}" != "200" || "${RB}" -lt 200 ]]; then
+                  echo "Attempt ${attempt}/${MAX_ATTEMPTS}: compat route ${route} failed (HTTP ${RC}, ${RB}B)" >&2
+                  COMPAT_OK=0
+                  LAST_CODE="${RC}"
+                  break
+                fi
+              done
+              if [[ "${COMPAT_OK}" -eq 1 ]]; then
+                echo "Preview smoke probe PASSED on attempt ${attempt}/${MAX_ATTEMPTS}: HTTP 200 + compat routes verified."
+                PASSED=1
+                break
+              fi
+            else
+              echo "Attempt ${attempt}/${MAX_ATTEMPTS}: HTTP ${HTTP_CODE}, ${BODY_BYTES}B, marker check pending..."
+            fi
+            if [[ "${attempt}" -lt "${MAX_ATTEMPTS}" ]]; then
+              sleep "${DELAY_SECS}"
+            fi
+          done
+          if [[ "${PASSED}" -ne 1 ]]; then
+            echo "::error::Preview smoke probe FAILED on ${PREVIEW_URL}/ after ${MAX_ATTEMPTS} attempts (last HTTP=${LAST_CODE}, bytes=${LAST_BYTES})." >&2
+            exit 1
+          fi
+          {
+            echo "### Preview Deployed (\`${PAGES_PROJECT}\` · \`dev\`)"
+            echo ""
+            echo "- **Commit:** \`${GIT_SHA:0:12}\`"
+            echo "- **Preview URL:** ${PREVIEW_URL}/"
+            echo "- **Smoke Probe:** HTTP 200 · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified · zero 5xx"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Clean up isolated per-run scratch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_ROOT="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}"
+          RUN_CACHE="${RUN_ROOT}/deploy-dev"
+          if [[ -n "${RUN_ID}" && -d "${RUN_CACHE}" ]]; then
+            rm -rf "${RUN_CACHE}"
+            rmdir "${RUN_ROOT}" 2>/dev/null || true
+          fi
+
+  deploy-main:
+    name: Stage 3 · Deploy Prod (main) + Auto-Rollback-Halt
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AUTO_CD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://maxldale.com
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check MAIN_HALTED env & GitHub issue gate FIRST (fail-closed)
+        env:
+          MAIN_HALTED: ${{ vars.MAIN_HALTED }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+        run: |
+          set -euo pipefail
+          if [[ "${MAIN_HALTED}" == "true" ]]; then
+            echo "::error::MAIN_HALTED variable is set to 'true'. Refusing production deploy until Tier 3 operator investigates and clears MAIN_HALTED." >&2
+            {
+              echo "### Production Deploy BLOCKED (\`MAIN_HALTED\`)"
+              echo ""
+              echo "- **Gate:** \`vars.MAIN_HALTED == 'true'\` (\`production\` environment)"
+              echo "- **Action required (Tier 3):** Inspect prior rollback incident, verify live health on ${PROD_URL}/, and clear \`MAIN_HALTED\` in GitHub Environment settings before retrying."
+            } >> "${GITHUB_STEP_SUMMARY}"
+            exit 1
+          fi
+
+          if [[ -z "${GITHUB_TOKEN}" || -z "${GITHUB_REPOSITORY}" ]]; then
+            echo "::error::Missing GITHUB_TOKEN or GITHUB_REPOSITORY for MAIN_HALTED issue gate; failing closed." >&2
+            exit 1
+          fi
+
+          GH_API="${GITHUB_API_URL:-https://api.github.com}"
+          GH_CFG="$(umask 077 && mktemp "${RUNNER_TEMP}/gh-halt-auth.XXXXXX")"
+          ISSUES_ALL="$(umask 077 && mktemp "${RUNNER_TEMP}/gh-halt-all.XXXXXX")"
+          ISSUES_LABELED="$(umask 077 && mktemp "${RUNNER_TEMP}/gh-halt-labeled.XXXXXX")"
+          trap 'rm -f "${GH_CFG}" "${ISSUES_ALL}" "${ISSUES_LABELED}"' EXIT
+          (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${GITHUB_TOKEN}" > "${GH_CFG}")
+
+          if ! curl -sS --fail --connect-timeout 5 --max-time 20 -K "${GH_CFG}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "${GH_API}/repos/${GITHUB_REPOSITORY}/issues?state=open&per_page=100" \
+            -o "${ISSUES_ALL}"; then
+            echo "::error::Failed to query GitHub issues for MAIN_HALTED gate; failing closed." >&2
+            exit 1
+          fi
+
+          if ! curl -sS --fail --connect-timeout 5 --max-time 20 -K "${GH_CFG}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "${GH_API}/repos/${GITHUB_REPOSITORY}/issues?state=open&labels=main-halted&per_page=100" \
+            -o "${ISSUES_LABELED}"; then
+            echo "::error::Failed to query labeled GitHub issues for MAIN_HALTED gate; failing closed." >&2
+            exit 1
+          fi
+
+          HALT_ISSUES="$(node -e '
+            const fs = require("node:fs");
+            const seen = new Set();
+            const matched = [];
+            for (const file of process.argv.slice(1)) {
+              const items = JSON.parse(fs.readFileSync(file, "utf8"));
+              if (!Array.isArray(items)) {
+                throw new Error("Unexpected GitHub issues API response shape");
+              }
+              for (const it of items) {
+                if (!it || it.pull_request) continue;
+                const title = String(it.title || "").trim();
+                const labels = Array.isArray(it.labels)
+                  ? it.labels.map((l) => String(l?.name || "").trim().toLowerCase())
+                  : [];
+                if (title === "[MAIN_HALTED] maxldale" || labels.includes("main-halted")) {
+                  const num = Number(it.number);
+                  if (Number.isInteger(num) && !seen.has(num)) {
+                    seen.add(num);
+                    matched.push(`#${num}`);
+                  }
+                }
+              }
+            }
+            if (matched.length > 0) process.stdout.write(matched.join(", "));
+          ' "${ISSUES_ALL}" "${ISSUES_LABELED}")"
+
+          if [[ -n "${HALT_ISSUES}" ]]; then
+            echo "::error::Open MAIN_HALTED issue(s) detected (${HALT_ISSUES}). Refusing production deploy until closed." >&2
+            {
+              echo "### Production Deploy BLOCKED (\`[MAIN_HALTED] maxldale\`)"
+              echo ""
+              echo "- **Gate:** Open halt issue(s): \`${HALT_ISSUES}\`"
+              echo "- **Action required (Tier 3):** Inspect prior rollback incident, verify live health on ${PROD_URL}/, and close \`${HALT_ISSUES}\` before retrying."
+            } >> "${GITHUB_STEP_SUMMARY}"
+            exit 1
+          fi
+
+      - name: Provision isolated 0700 per-run scratch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_CACHE="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}/deploy-main"
+          mkdir -p "${RUN_CACHE}/wrangler-logs" "${RUN_CACHE}/xdg-config" "${RUN_CACHE}/tmp"
+          chmod 0700 "${RUNNER_TEMP}/${REPO_SLUG}" "${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}" "${RUN_CACHE}"
+          {
+            echo "RUN_CACHE=${RUN_CACHE}"
+            echo "ASTRO_TELEMETRY_DISABLED=1"
+            echo "WRANGLER_LOG_PATH=${RUN_CACHE}/wrangler-logs"
+            echo "XDG_CONFIG_HOME=${RUN_CACHE}/xdg-config"
+            echo "WRANGLER_HIDE_BANNER=true"
+            echo "WRANGLER_SEND_METRICS=false"
+            echo "TMPDIR=${RUN_CACHE}/tmp"
+          } >> "${GITHUB_ENV}"
+
+      - name: Verify Cloudflare credentials (fail-closed)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN}" || -z "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret; failing closed." >&2
+            exit 1
+          fi
+          if [[ ! "${CLOUDFLARE_ACCOUNT_ID}" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::error::Malformed CLOUDFLARE_ACCOUNT_ID format; failing closed." >&2
+            exit 1
+          fi
+
+      - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Setup Node.js 24 (SHA-pinned v6.0.0)
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Build static Astro output
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          if [[ ! -d dist ]]; then
+            echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
+            exit 1
+          fi
+
+      - name: Record previous known-good Pages deployment ID
+        id: prev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          AUTH_CFG="${RUN_CACHE}/cf-auth.cfg"
+          PROJECT_JSON="${RUN_CACHE}/cf-project.json"
+          LIST_JSON="${RUN_CACHE}/cf-list.json"
+          trap 'rm -f "${AUTH_CFG}" "${PROJECT_JSON}" "${LIST_JSON}"' EXIT
+          (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${CLOUDFLARE_API_TOKEN}" > "${AUTH_CFG}")
+          PREV_ID=""
+          if curl -sS --fail --connect-timeout 5 --max-time 20 -K "${AUTH_CFG}" \
+            -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${PAGES_PROJECT}" \
+            -o "${PROJECT_JSON}"; then
+            PREV_ID="$(node -e '
+              const fs = require("node:fs");
+              const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              const id = String(data?.result?.canonical_deployment?.id || data?.result?.latest_deployment?.id || "").trim();
+              if (/^[a-zA-Z0-9_-]{8,64}$/.test(id)) process.stdout.write(id);
+            ' "${PROJECT_JSON}" 2>/dev/null || true)"
+          fi
+          if [[ -z "${PREV_ID}" ]]; then
+            if npx --yes "wrangler@${WRANGLER_VERSION}" pages deployment list \
+              --project-name "${PAGES_PROJECT}" \
+              --environment production \
+              --json > "${LIST_JSON}" 2>/dev/null; then
+              PREV_ID="$(node -e '
+                const fs = require("node:fs");
+                const rows = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+                const arr = Array.isArray(rows) ? rows : (Array.isArray(rows?.result) ? rows.result : []);
+                const first = arr.find((r) => r && (r.Id || r.id));
+                const id = String(first?.Id || first?.id || "").trim();
+                if (/^[a-zA-Z0-9_-]{8,64}$/.test(id)) process.stdout.write(id);
+              ' "${LIST_JSON}" 2>/dev/null || true)"
+            fi
+          fi
+          if [[ -z "${PREV_ID}" || ! "${PREV_ID}" =~ ^[a-zA-Z0-9_-]{8,64}$ ]]; then
+            echo "::error::Could not determine valid prior known-good Pages deployment ID before mutating production; failing closed." >&2
+            exit 1
+          fi
+          echo "prev_deployment_id=${PREV_ID}" >> "${GITHUB_OUTPUT}"
+          echo "Recorded previous known-good Pages deployment ID: ${PREV_ID}"
+
+      - name: Deploy production to Cloudflare Pages (branch main)
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          DEPLOY_LOG="${RUN_CACHE}/wrangler-deploy.log"
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist \
+            --project-name "${PAGES_PROJECT}" \
+            --branch main \
+            --commit-hash "${GIT_SHA}" \
+            --commit-dirty=true > "${DEPLOY_LOG}" 2>&1 || {
+              echo "::error::Cloudflare Pages production deploy failed." >&2
+              tail -n 20 "${DEPLOY_LOG}" >&2 || true
+              exit 1
+            }
+          DEPLOY_URL="$(node -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync(process.argv[1], "utf8").replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
+            const m = raw.match(/https:\/\/[a-zA-Z0-9.-]+\.pages\.dev/);
+            process.stdout.write(m ? m[0] : "");
+          ' "${DEPLOY_LOG}")"
+          echo "deploy_url=${DEPLOY_URL}" >> "${GITHUB_OUTPUT}"
+          echo "Production deploy complete (${DEPLOY_URL:-${PROD_URL}})."
+
+      - name: Bounded live health probe & Auto-Rollback-Halt on failure
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          PREV_DEPLOYMENT_ID: ${{ steps.prev.outputs.prev_deployment_id }}
+          DEPLOY_URL: ${{ steps.deploy.outputs.deploy_url }}
+          GIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          BODY_FILE="${RUN_CACHE}/live-probe.html"
+          AUTH_CFG="${RUN_CACHE}/cf-rollback-auth.cfg"
+          ROLLBACK_JSON="${RUN_CACHE}/cf-rollback.json"
+          GH_AUTH_CFG="${RUN_CACHE}/gh-halt-issue-auth.cfg"
+          ISSUE_PAYLOAD="${RUN_CACHE}/gh-halt-issue-payload.json"
+          ISSUE_PAYLOAD_NOLABEL="${RUN_CACHE}/gh-halt-issue-payload-nolabel.json"
+          ISSUE_RESP="${RUN_CACHE}/gh-halt-issue-resp.json"
+          trap 'rm -f "${AUTH_CFG}" "${ROLLBACK_JSON}" "${GH_AUTH_CFG}" "${ISSUE_PAYLOAD}" "${ISSUE_PAYLOAD_NOLABEL}" "${ISSUE_RESP}"' EXIT
+
+          MAX_ATTEMPTS=6
+          DELAY_SECS=5
+          PASSED=0
+          LAST_CODE="000"
+          LAST_BYTES=0
+          PROBE_REASON="unknown"
+          PROBE_STAGE="unknown"
+
+          for attempt in $(seq 1 "${MAX_ATTEMPTS}"); do
+            HTTP_CODE="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PROD_URL}/" || echo "000")"
+            BODY_BYTES="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
+            LAST_CODE="${HTTP_CODE}"
+            LAST_BYTES="${BODY_BYTES}"
+            if [[ "${HTTP_CODE}" =~ ^5 ]]; then
+              PROBE_STAGE="root_http_5xx"
+              PROBE_REASON="server_error_http_${HTTP_CODE}"
+            elif [[ "${HTTP_CODE}" != "200" ]]; then
+              PROBE_STAGE="root_http_status"
+              PROBE_REASON="unexpected_http_${HTTP_CODE}"
+            elif [[ "${BODY_BYTES}" -lt 200 ]]; then
+              PROBE_STAGE="root_body_size"
+              PROBE_REASON="body_too_small_${BODY_BYTES}B"
+            elif ! grep -Fq "${HTML_MARKER}" "${BODY_FILE}"; then
+              PROBE_STAGE="root_html_marker"
+              PROBE_REASON="missing_expected_html_marker"
+            else
+              COMPAT_OK=1
+              for route in /pieces/ /essay/ /essays/; do
+                RC="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PROD_URL}${route}" || echo "000")"
+                RB="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
+                if [[ "${RC}" =~ ^5 ]]; then
+                  PROBE_STAGE="compat_route:${route}:http_5xx"
+                  PROBE_REASON="compat_${route}_server_error_http_${RC}"
+                  LAST_CODE="${RC}"
+                  COMPAT_OK=0
+                  break
+                elif [[ "${RC}" != "200" || "${RB}" -lt 200 ]]; then
+                  PROBE_STAGE="compat_route:${route}:status_or_size"
+                  PROBE_REASON="compat_${route}_http_${RC}_${RB}B"
+                  LAST_CODE="${RC}"
+                  COMPAT_OK=0
+                  break
+                fi
+              done
+              if [[ "${COMPAT_OK}" -eq 1 ]]; then
+                PASSED=1
+                break
+              fi
+            fi
+            echo "Live probe attempt ${attempt}/${MAX_ATTEMPTS} failed (${PROBE_REASON}); retrying..." >&2
+            if [[ "${attempt}" -lt "${MAX_ATTEMPTS}" ]]; then
+              sleep "${DELAY_SECS}"
+            fi
+          done
+
+          if [[ "${PASSED}" -eq 1 ]]; then
+            echo "Live health probe PASSED on ${PROD_URL}/ (+ compat routes): HTTP 200 (${LAST_BYTES}B, marker verified)."
+            {
+              echo "### Production Deployed & Verified (\`${PAGES_PROJECT}\` · \`main\`)"
+              echo ""
+              echo "- **Commit:** \`${GIT_SHA:0:12}\`"
+              echo "- **Live URL:** ${PROD_URL}/"
+              echo "- **Previous LKG Deployment ID:** \`${PREV_DEPLOYMENT_ID}\`"
+              echo "- **Health Probe:** HTTP 200 · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified · zero 5xx"
+            } >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+
+          echo "::error::Live health probe FAILED on ${PROD_URL}/ (${PROBE_REASON}). Initiating deterministic Auto-Rollback-Halt." >&2
+
+          ROLLBACK_STATUS="skipped_invalid_previous_id"
+          if [[ -n "${PREV_DEPLOYMENT_ID}" && "${PREV_DEPLOYMENT_ID}" =~ ^[a-zA-Z0-9_-]{8,64}$ ]]; then
+            (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${CLOUDFLARE_API_TOKEN}" > "${AUTH_CFG}")
+            if curl -sS --fail --connect-timeout 5 --max-time 20 -K "${AUTH_CFG}" \
+              -X POST \
+              -H "Content-Type: application/json" \
+              --data '{}' \
+              "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${PAGES_PROJECT}/deployments/${PREV_DEPLOYMENT_ID}/rollback" \
+              -o "${ROLLBACK_JSON}"; then
+              RB_OK="$(node -e '
+                const fs = require("node:fs");
+                const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+                process.stdout.write(data?.success === true ? "true" : "false");
+              ' "${ROLLBACK_JSON}" || echo "false")"
+              if [[ "${RB_OK}" == "true" ]]; then
+                ROLLBACK_STATUS="succeeded"
+              else
+                ROLLBACK_STATUS="api_returned_false"
+              fi
+            else
+              ROLLBACK_STATUS="api_request_failed"
+            fi
+          fi
+
+          ISSUE_STATUS="skipped_missing_github_token"
+          if [[ -n "${GITHUB_TOKEN}" && -n "${GITHUB_REPOSITORY}" ]]; then
+            GH_API="${GITHUB_API_URL:-https://api.github.com}"
+            (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${GITHUB_TOKEN}" > "${GH_AUTH_CFG}")
+            export PROBE_STAGE
+            node -e '
+              const fs = require("node:fs");
+              const sanitize = (val, rx, fallback) => {
+                const s = String(val || "").trim();
+                return rx.test(s) ? s : fallback;
+              };
+              const fields = {
+                failed_sha: sanitize(process.env.GIT_SHA, /^[a-fA-F0-9]{7,64}$/, "unknown"),
+                lkg_deployment_id: sanitize(process.env.PREV_DEPLOYMENT_ID, /^[a-zA-Z0-9_-]{8,64}$/, "unknown"),
+                run_id: sanitize(process.env.RUN_ID, /^[0-9]{1,32}$/, "unknown"),
+                probe_stage: sanitize(process.env.PROBE_STAGE, /^[a-zA-Z0-9_./:-]{1,80}$/, "unknown"),
+              };
+              const body = [
+                "Production auto-deploy for `maxldale` has been automatically halted after a post-deploy health probe failure and Cloudflare Pages rollback.",
+                "",
+                "```json",
+                JSON.stringify(fields, null, 2),
+                "```",
+                "",
+                "Subsequent pushes to `main` will fail closed until this issue is closed after verifying live production health.",
+              ].join("\n");
+              fs.writeFileSync(process.argv[1], JSON.stringify({ title: "[MAIN_HALTED] maxldale", labels: ["main-halted"], body }), { mode: 0o600 });
+              fs.writeFileSync(process.argv[2], JSON.stringify({ title: "[MAIN_HALTED] maxldale", body }), { mode: 0o600 });
+            ' "${ISSUE_PAYLOAD}" "${ISSUE_PAYLOAD_NOLABEL}"
+
+            if curl -sS --fail --connect-timeout 5 --max-time 20 -K "${GH_AUTH_CFG}" \
+              -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              -H "Content-Type: application/json" \
+              --data-binary "@${ISSUE_PAYLOAD}" \
+              "${GH_API}/repos/${GITHUB_REPOSITORY}/issues" \
+              -o "${ISSUE_RESP}" || curl -sS --fail --connect-timeout 5 --max-time 20 -K "${GH_AUTH_CFG}" \
+              -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              -H "Content-Type: application/json" \
+              --data-binary "@${ISSUE_PAYLOAD_NOLABEL}" \
+              "${GH_API}/repos/${GITHUB_REPOSITORY}/issues" \
+              -o "${ISSUE_RESP}"; then
+              ISSUE_NUM="$(node -e '
+                const fs = require("node:fs");
+                const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+                if (Number.isInteger(data?.number)) process.stdout.write(String(data.number));
+              ' "${ISSUE_RESP}" 2>/dev/null || true)"
+              ISSUE_STATUS="opened_#${ISSUE_NUM:-unknown}"
+            else
+              ISSUE_STATUS="api_request_failed"
+            fi
+          fi
+
+          HALT_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          echo "::error::TIER-3 ESCALATION [MAIN_HALTED]: repo=${REPO_SLUG} sha=${GIT_SHA:0:12} run=${RUN_ID} stage=${PROBE_STAGE} prev_id=${PREV_DEPLOYMENT_ID} rollback=${ROLLBACK_STATUS} halt_issue=${ISSUE_STATUS} halted_utc=${HALT_UTC}" >&2
+          {
+            echo "### Production Auto-Rollback-Halt Triggered (Tier 3 Escalation)"
+            echo ""
+            echo "- **Repository / Project:** \`${REPO_SLUG}\` / \`${PAGES_PROJECT}\`"
+            echo "- **Failed Commit:** \`${GIT_SHA:0:12}\` (run \`${RUN_ID}\`)"
+            echo "- **Probe Stage / Failure:** \`${PROBE_STAGE}\` (\`${PROBE_REASON}\`) on ${PROD_URL}/ (HTTP ${LAST_CODE}, ${LAST_BYTES}B)"
+            echo "- **Rollback Target:** \`${PREV_DEPLOYMENT_ID}\` → **\`${ROLLBACK_STATUS}\`**"
+            echo "- **Halt Issue (\`[MAIN_HALTED] maxldale\`):** \`${ISSUE_STATUS}\`"
+            echo "- **Halted UTC:** \`${HALT_UTC}\`"
+            echo ""
+            echo "**Tier 3 Action Required:** Subsequent \`main\` deploys are automatically halted while the \`[MAIN_HALTED] maxldale\` issue remains open. Investigate, verify ${PROD_URL}/ health, and close the halt issue only after recovery."
+          } >> "${GITHUB_STEP_SUMMARY}"
+          exit 1
+
+      - name: Clean up isolated per-run scratch
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_ROOT="${RUNNER_TEMP}/${REPO_SLUG}/${RUN_ID}"
+          RUN_CACHE="${RUN_ROOT}/deploy-main"
+          if [[ -n "${RUN_ID}" && -d "${RUN_CACHE}" ]]; then
+            rm -rf "${RUN_CACHE}"
+            rmdir "${RUN_ROOT}" 2>/dev/null || true
+          fi
