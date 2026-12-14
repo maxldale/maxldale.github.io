@@ -1,0 +1,51 @@
+/* Black Label deep obsidian OLED theme — WCAG AAA body (>= 7:1) & copper-gold accent. */
+:root[data-theme="black-label"] {
+  --surface-ground: #050506;
+  --surface-band: #0b0b0e;
+  --surface-card: #121216;
+  --surface-card-hover: #1a1a20;
+  --border-hairline: #27272e;
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #d4d4dc;
+  --ink-muted: #a9a9b5;
+  --accent-amber: #e8a24a;
+  --accent-amber-hover: #f7c25c;
+  --accent-ink: #050506;
+  --accent-glow: rgba(232, 162, 74, 0.15);
+}
+
+:root[data-theme="black-label"] body {
+  background-color: var(--surface-ground);
+  background-image: none;
+  color: var(--ink-primary);
+}
+
+:root[data-theme="black-label"] .hero-glow {
+  display: none;
+}
+
+:root[data-theme="black-label"] ::selection {
+  background-color: rgba(232, 162, 74, 0.32);
+  color: var(--ink-primary);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent-amber);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 1rem;
+}
+
+main:focus {
+  outline: none;
+}

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./black-label.css";
 @import "./essay.css";
 @import "./highlights.css";
 @import "./ambient-glow.css";
@@ -30,6 +31,8 @@
   --ink-muted: #938c84;
   --accent-amber: #d99b4e;
   --accent-amber-hover: #e8b36b;
+  --accent-ink: #101012;
+  --accent-glow: rgba(217, 155, 78, 0.14);
 }
 
 html {

@@ -11,11 +11,11 @@ const {
 ---
 
 <section
-  class="hero relative overflow-hidden bg-[#101012] px-6 py-20 text-[#efece6] sm:px-10 sm:py-28"
+  class="hero relative overflow-hidden bg-[var(--surface-ground)] px-6 py-20 text-[var(--ink-primary)] sm:px-10 sm:py-28"
 >
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0"
+    class="hero-glow pointer-events-none absolute inset-0"
     style="background: radial-gradient(ellipse 65% 55% at 28% 45%, rgba(217, 155, 78, 0.065), transparent 72%);"
   ></div>
 
@@ -28,13 +28,13 @@ const {
       class="aspect-[2/3] w-36 shrink-0 rounded-full border border-[#26262c] object-cover object-top shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85)] ring-1 ring-[#d99b4e]/25 md:w-40"
     />
     <div class="text-center md:text-left">
-      <h1 class="font-serif text-4xl font-medium tracking-tight text-[#efece6] leading-[1.12] sm:text-5xl">
+      <h1 class="font-serif text-4xl font-medium tracking-tight text-[var(--ink-primary)] leading-[1.12] sm:text-5xl">
         {primaryIntroduction}
       </h1>
-      <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[#a6a098] sm:text-lg">
+      <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
         {secondaryIntroduction}
       </p>
-      <p class="mt-4 font-serif text-lg italic text-[#d99b4e]/90">
+      <p class="mt-4 font-serif text-lg italic text-[var(--accent-amber)]/90">
         {hook}
       </p>
     </div>

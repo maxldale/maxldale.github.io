@@ -17,7 +17,7 @@ const {
   aria-labelledby={`modal-title-${id}`}
   class="modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
 >
-  <div class="relative w-full max-w-lg rounded-2xl border border-[#2c2c34] bg-[#16161a] p-7 text-[#efece6] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] sm:p-8">
+  <div class="relative w-full max-w-lg rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-7 text-[var(--ink-primary)] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)] sm:p-8">
     <button
       type="button"
       aria-label="Close project details"
@@ -41,7 +41,7 @@ const {
         href={actionUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#d99b4e] px-5 py-2.5 text-sm font-semibold text-[#101012] transition-colors duration-150 hover:bg-[#e8b36b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8b36b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16161a]"
+        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--accent-amber)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors duration-150 hover:bg-[var(--accent-amber-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber-hover)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-card)]"
       >
         <span>{actionText}</span>
         <span aria-hidden="true">↗</span>
