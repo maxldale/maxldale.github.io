@@ -1,6 +1,6 @@
 # Maxl Dale Personal Site (`people/maxldale`) — SHA-Pinned Auto-CI/CD + Auto-Rollback-Halt
 #
-# Governance & Security Invariants (KR-003 + D5-CICD-02 + WD-003):
+# Governance & Security Invariants (KR-003 + D5-CICD-02):
 #   - GitHub-hosted `ubuntu-latest` ONLY (`maxldale/maxldale.github.io` lives under
 #     personal account `maxldale` outside the `aThousandCarets` org — NEVER attaches
 #     to the private org self-hosted runner).
@@ -16,9 +16,11 @@
 #   - Stage 3 (`deploy-main`): gated on `push` to `main` + `vars.AUTO_CD_ENABLED == 'true'`
 #     (`production` environment); fails closed FIRST if `vars.MAIN_HALTED == 'true'` or an
 #     open `[MAIN_HALTED] maxldale` / `main-halted` issue exists, fails closed if prior
-#     known-good deployment ID lookup fails, deploys prod, probes live endpoint + compat
-#     routes, and on failure auto-rolls back via Pages API and opens a `[MAIN_HALTED] maxldale`
-#     issue so subsequent pushes halt until closed.
+#     known-good deployment ID lookup fails, deploys prod without a premature update
+#     manifest, runs adaptive post-deploy dwell (`3m -> 20m` driven by `vars.PROD_FAILURE_SCORE`),
+#     publishes `/verified-release.json` strictly AFTER full dwell passes, and on failure
+#     auto-rolls back via Pages API, confirms restored health, emits a `rolled_back_to_safe`
+#     manifest, and opens a `[MAIN_HALTED] maxldale` issue so subsequent pushes halt until closed.
 #
 # © 2026 aThousandCarets, LLC. All rights reserved.
 
@@ -377,10 +379,11 @@ jobs:
           fi
 
   deploy-main:
-    name: Stage 3 · Deploy Prod (main) + Auto-Rollback-Halt
+    name: Stage 3 · Deploy Prod (main) + Adaptive Dwell & Auto-Rollback-Halt
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AUTO_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: production
       url: https://maxldale.com
@@ -526,6 +529,7 @@ jobs:
             echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
             exit 1
           fi
+          rm -f dist/verified-release.json
 
       - name: Record previous known-good Pages deployment ID
         id: prev
@@ -600,7 +604,7 @@ jobs:
           echo "deploy_url=${DEPLOY_URL}" >> "${GITHUB_OUTPUT}"
           echo "Production deploy complete (${DEPLOY_URL:-${PROD_URL}})."
 
-      - name: Bounded live health probe & Auto-Rollback-Halt on failure
+      - name: Adaptive post-deploy dwell (3m -> 20m), release manifest publish & Auto-Rollback-Halt
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -609,90 +613,274 @@ jobs:
           GITHUB_API_URL: ${{ github.api_url }}
           PREV_DEPLOYMENT_ID: ${{ steps.prev.outputs.prev_deployment_id }}
           DEPLOY_URL: ${{ steps.deploy.outputs.deploy_url }}
+          PROD_FAILURE_SCORE: ${{ vars.PROD_FAILURE_SCORE }}
+          RELEASE_MANIFEST_HOOK_URL: ${{ vars.RELEASE_MANIFEST_HOOK_URL }}
+          RELEASE_MANIFEST_HOOK_TOKEN: ${{ secrets.RELEASE_MANIFEST_HOOK_TOKEN }}
           GIT_SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          BODY_FILE="${RUN_CACHE}/live-probe.html"
           AUTH_CFG="${RUN_CACHE}/cf-rollback-auth.cfg"
+          HOOK_CFG="${RUN_CACHE}/release-hook-auth.cfg"
           ROLLBACK_JSON="${RUN_CACHE}/cf-rollback.json"
+          DWELL_RESULT_JSON="${RUN_CACHE}/dwell-result.json"
+          MANIFEST_JSON="${RUN_CACHE}/verified-release.json"
+          MANIFEST_DEPLOY_LOG="${RUN_CACHE}/wrangler-manifest-deploy.log"
           GH_AUTH_CFG="${RUN_CACHE}/gh-halt-issue-auth.cfg"
           ISSUE_PAYLOAD="${RUN_CACHE}/gh-halt-issue-payload.json"
           ISSUE_PAYLOAD_NOLABEL="${RUN_CACHE}/gh-halt-issue-payload-nolabel.json"
           ISSUE_RESP="${RUN_CACHE}/gh-halt-issue-resp.json"
-          trap 'rm -f "${AUTH_CFG}" "${ROLLBACK_JSON}" "${GH_AUTH_CFG}" "${ISSUE_PAYLOAD}" "${ISSUE_PAYLOAD_NOLABEL}" "${ISSUE_RESP}"' EXIT
+          trap 'rm -f "${AUTH_CFG}" "${HOOK_CFG}" "${ROLLBACK_JSON}" "${GH_AUTH_CFG}" "${ISSUE_PAYLOAD}" "${ISSUE_PAYLOAD_NOLABEL}" "${ISSUE_RESP}"' EXIT
 
-          MAX_ATTEMPTS=6
-          DELAY_SECS=5
-          PASSED=0
-          LAST_CODE="000"
-          LAST_BYTES=0
-          PROBE_REASON="unknown"
-          PROBE_STAGE="unknown"
+          set +e
+          node --input-type=module -e '
+            import fs from "node:fs";
 
-          for attempt in $(seq 1 "${MAX_ATTEMPTS}"); do
-            HTTP_CODE="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PROD_URL}/" || echo "000")"
-            BODY_BYTES="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
-            LAST_CODE="${HTTP_CODE}"
-            LAST_BYTES="${BODY_BYTES}"
-            if [[ "${HTTP_CODE}" =~ ^5 ]]; then
-              PROBE_STAGE="root_http_5xx"
-              PROBE_REASON="server_error_http_${HTTP_CODE}"
-            elif [[ "${HTTP_CODE}" != "200" ]]; then
-              PROBE_STAGE="root_http_status"
-              PROBE_REASON="unexpected_http_${HTTP_CODE}"
-            elif [[ "${BODY_BYTES}" -lt 200 ]]; then
-              PROBE_STAGE="root_body_size"
-              PROBE_REASON="body_too_small_${BODY_BYTES}B"
-            elif ! grep -Fq "${HTML_MARKER}" "${BODY_FILE}"; then
-              PROBE_STAGE="root_html_marker"
-              PROBE_REASON="missing_expected_html_marker"
-            else
-              COMPAT_OK=1
-              for route in /pieces/ /essay/ /essays/; do
-                RC="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PROD_URL}${route}" || echo "000")"
-                RB="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
-                if [[ "${RC}" =~ ^5 ]]; then
-                  PROBE_STAGE="compat_route:${route}:http_5xx"
-                  PROBE_REASON="compat_${route}_server_error_http_${RC}"
-                  LAST_CODE="${RC}"
-                  COMPAT_OK=0
-                  break
-                elif [[ "${RC}" != "200" || "${RB}" -lt 200 ]]; then
-                  PROBE_STAGE="compat_route:${route}:status_or_size"
-                  PROBE_REASON="compat_${route}_http_${RC}_${RB}B"
-                  LAST_CODE="${RC}"
-                  COMPAT_OK=0
-                  break
-                fi
-              done
-              if [[ "${COMPAT_OK}" -eq 1 ]]; then
-                PASSED=1
-                break
-              fi
+            const base = process.env.PROD_URL;
+            const marker = process.env.HTML_MARKER || "<title>Home | Maxl Dale</title>";
+            const outFile = process.argv[1];
+            const rawScore = Number.parseInt(String(process.env.PROD_FAILURE_SCORE ?? "0").trim(), 10);
+            const score = Number.isFinite(rawScore) && rawScore > 0 ? rawScore : 0;
+            const totalTicks = score === 0 ? 18 : score === 1 ? 36 : score === 2 ? 60 : score === 3 ? 90 : 120;
+            const tickIntervalMs = 10_000;
+            const attemptTimeoutMs = 4_000;
+            const retryBackoffMs = 2_000;
+            const maxConsecutiveFailed = 2;
+            const maxTotalBlips = 3;
+            const compatRoutes = ["/pieces/", "/essay/", "/essays/"];
+
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+            function isTlsError(err) {
+              const parts = [err?.name, err?.code, err?.message, err?.cause?.code, err?.cause?.message]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase();
+              return /tls|ssl|cert|x509|handshake|hostname_mismatch|self_signed/.test(parts);
+            }
+
+            async function probeOnce(isFullMatrix) {
+              const routes = isFullMatrix ? ["/", ...compatRoutes] : ["/"];
+              for (const route of routes) {
+                const url = `${base}${route}`;
+                try {
+                  const res = await fetch(url, { signal: AbortSignal.timeout(attemptTimeoutMs), redirect: "follow", cache: "no-store" });
+                  const body = await res.text();
+                  if (res.status >= 500) {
+                    return { kind: "hard", stage: `${route === "/" ? "root" : `compat_route:${route}`}:http_5xx`, reason: `server_error_http_${res.status}`, code: String(res.status), bytes: body.length };
+                  }
+                  if (res.status !== 200) {
+                    return { kind: "hard", stage: `${route === "/" ? "root" : `compat_route:${route}`}:http_status`, reason: `unexpected_http_${res.status}`, code: String(res.status), bytes: body.length };
+                  }
+                  if (body.length < 200) {
+                    return { kind: "hard", stage: `${route === "/" ? "root" : `compat_route:${route}`}:body_size`, reason: `body_too_small_${body.length}B`, code: "200", bytes: body.length };
+                  }
+                  if (route === "/" && !body.includes(marker)) {
+                    return { kind: "hard", stage: "root_html_marker", reason: "missing_expected_html_marker", code: "200", bytes: body.length };
+                  }
+                } catch (err) {
+                  if (isTlsError(err)) {
+                    return { kind: "hard", stage: "tls_error", reason: `tls_${String(err?.cause?.code || err?.code || "handshake_error")}`, code: "000", bytes: 0 };
+                  }
+                  return { kind: "transient", stage: "transport_blip", reason: String(err?.name === "TimeoutError" ? "timeout_4s" : (err?.cause?.code || err?.code || "network_error")), code: "000", bytes: 0 };
+                }
+              }
+              return { kind: "healthy", stage: "ok", reason: "ok", code: "200", bytes: 200 };
+            }
+
+            let totalBlips = 0;
+            let consecutiveFailed = 0;
+            let completedTicks = 0;
+            let tripped = false;
+            let tripReason = "";
+            let lastStage = "ok";
+            let lastReason = "ok";
+            let lastCode = "200";
+            let lastBytes = 0;
+
+            console.log(`Starting adaptive post-deploy dwell: score=${score}, ticks=${totalTicks} (${Math.round((totalTicks * 10) / 60)}m at 10s cadence, 4s timeout).`);
+
+            for (let tick = 1; tick <= totalTicks; tick++) {
+              const slotStart = Date.now();
+              const isFullMatrix = tick === 1 || tick % 6 === 0 || tick === totalTicks;
+              let res = await probeOnce(isFullMatrix);
+              lastStage = res.stage;
+              lastReason = res.reason;
+              lastCode = res.code;
+              lastBytes = res.bytes;
+
+              if (res.kind === "healthy") {
+                consecutiveFailed = 0;
+                completedTicks = tick;
+                if (isFullMatrix) {
+                  console.log(`[DWELL ${tick}/${totalTicks} full] PASS (blips=${totalBlips})`);
+                }
+              } else if (res.kind === "hard") {
+                tripped = true;
+                tripReason = `hard_regression:${res.reason}`;
+                completedTicks = tick;
+                console.error(`[DWELL ${tick}/${totalTicks}] HARD REGRESSION (${res.reason}); tripping rollback immediately.`);
+                break;
+              } else {
+                totalBlips += 1;
+                console.error(`[DWELL ${tick}/${totalTicks}] transient blip #${totalBlips} (${res.reason}); retrying once in slot...`);
+                if (totalBlips > maxTotalBlips) {
+                  tripped = true;
+                  tripReason = `blip_budget_exceeded:${totalBlips}`;
+                  completedTicks = tick;
+                  break;
+                }
+                await sleep(retryBackoffMs);
+                res = await probeOnce(isFullMatrix);
+                lastStage = res.stage;
+                lastReason = res.reason;
+                lastCode = res.code;
+                lastBytes = res.bytes;
+                if (res.kind === "healthy") {
+                  consecutiveFailed = 0;
+                  completedTicks = tick;
+                  console.log(`[DWELL ${tick}/${totalTicks}] recovered on in-slot retry (blips=${totalBlips}).`);
+                } else if (res.kind === "hard") {
+                  tripped = true;
+                  tripReason = `hard_regression:${res.reason}`;
+                  completedTicks = tick;
+                  console.error(`[DWELL ${tick}/${totalTicks}] HARD REGRESSION on retry (${res.reason}); tripping rollback.`);
+                  break;
+                } else {
+                  consecutiveFailed += 1;
+                  completedTicks = tick;
+                  console.error(`[DWELL ${tick}/${totalTicks}] tick failed after retry (consecutive=${consecutiveFailed}/${maxConsecutiveFailed}, blips=${totalBlips}).`);
+                  if (consecutiveFailed >= maxConsecutiveFailed) {
+                    tripped = true;
+                    tripReason = `consecutive_failed_ticks:${consecutiveFailed}`;
+                    break;
+                  }
+                }
+              }
+
+              if (tick < totalTicks) {
+                const remain = tickIntervalMs - (Date.now() - slotStart);
+                if (remain > 0) await sleep(remain);
+              }
+            }
+
+            const passed = !tripped && completedTicks === totalTicks;
+            fs.writeFileSync(outFile, JSON.stringify({
+              passed,
+              score,
+              total_ticks: totalTicks,
+              completed_ticks: completedTicks,
+              total_blips: totalBlips,
+              trip_reason: tripReason || null,
+              stage: lastStage,
+              reason: lastReason,
+              code: lastCode,
+              bytes: lastBytes,
+            }) + "\n", { mode: 0o600 });
+            process.exit(passed ? 0 : 1);
+          ' "${DWELL_RESULT_JSON}"
+          DWELL_RC=$?
+          set -e
+
+          DWELL_SUMMARY="$(node -e '
+            const fs = require("node:fs");
+            const r = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            process.stdout.write(`score=${r.score} ticks=${r.completed_ticks}/${r.total_ticks} blips=${r.total_blips} stage=${r.stage} reason=${r.trip_reason || r.reason}`);
+          ' "${DWELL_RESULT_JSON}")"
+          PROBE_STAGE="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(String(r.stage || "unknown"));' "${DWELL_RESULT_JSON}")"
+          PROBE_REASON="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(String(r.trip_reason || r.reason || "unknown"));' "${DWELL_RESULT_JSON}")"
+          LAST_CODE="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(String(r.code || "000"));' "${DWELL_RESULT_JSON}")"
+          LAST_BYTES="$(node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(String(r.bytes || 0));' "${DWELL_RESULT_JSON}")"
+
+          publish_hook_manifest() {
+            local manifest_file="$1"
+            if [[ -z "${RELEASE_MANIFEST_HOOK_URL:-}" ]]; then
+              return 0
             fi
-            echo "Live probe attempt ${attempt}/${MAX_ATTEMPTS} failed (${PROBE_REASON}); retrying..." >&2
-            if [[ "${attempt}" -lt "${MAX_ATTEMPTS}" ]]; then
-              sleep "${DELAY_SECS}"
+            if [[ ! "${RELEASE_MANIFEST_HOOK_URL}" =~ ^https://[^@[:space:]]+$ ]]; then
+              echo "::warning::Skipping malformed or non-HTTPS RELEASE_MANIFEST_HOOK_URL." >&2
+              return 0
             fi
-          done
+            local curl_args=(-sS --fail --connect-timeout 5 --max-time 15 -X POST -H "Content-Type: application/json" --data-binary "@${manifest_file}")
+            if [[ -n "${RELEASE_MANIFEST_HOOK_TOKEN:-}" ]]; then
+              (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${RELEASE_MANIFEST_HOOK_TOKEN}" > "${HOOK_CFG}")
+              curl_args+=(-K "${HOOK_CFG}")
+            fi
+            if ! curl "${curl_args[@]}" "${RELEASE_MANIFEST_HOOK_URL}" >/dev/null; then
+              echo "::warning::Optional RELEASE_MANIFEST_HOOK_URL POST did not succeed." >&2
+            fi
+          }
 
-          if [[ "${PASSED}" -eq 1 ]]; then
-            echo "Live health probe PASSED on ${PROD_URL}/ (+ compat routes): HTTP 200 (${LAST_BYTES}B, marker verified)."
+          if [[ "${DWELL_RC}" -eq 0 ]]; then
+            RELEASE_ID="sha-${GIT_SHA:0:12}"
+            PUBLISHED_UTC="$(date -u +%s)"
+            export RELEASE_ID PUBLISHED_UTC
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const manifest = {
+                schema_version: 1,
+                release_id: process.env.RELEASE_ID,
+                state: "verified",
+                published_utc: Number(process.env.PUBLISHED_UTC),
+                preserve_client_state: true,
+                public_notice: "A fresh update is ready — reload when you\x27re ready.",
+              };
+              const text = JSON.stringify(manifest, null, 2) + "\n";
+              if (manifest.schema_version !== 1 || manifest.state !== "verified" || manifest.preserve_client_state !== true) {
+                throw new Error("Invalid verified-release manifest fields");
+              }
+              fs.writeFileSync(process.argv[1], text, { mode: 0o644 });
+            ' "${MANIFEST_JSON}"
+            cp "${MANIFEST_JSON}" dist/verified-release.json
+
+            npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist \
+              --project-name "${PAGES_PROJECT}" \
+              --branch main \
+              --commit-hash "${GIT_SHA}" \
+              --commit-dirty=true > "${MANIFEST_DEPLOY_LOG}" 2>&1 || {
+                echo "::error::Post-dwell verified-release.json Pages publish failed." >&2
+                tail -n 20 "${MANIFEST_DEPLOY_LOG}" >&2 || true
+                exit 1
+              }
+
+            node --input-type=module -e '
+              const url = `${process.env.PROD_URL}/verified-release.json`;
+              const expectedId = process.env.RELEASE_ID;
+              for (let attempt = 1; attempt <= 6; attempt++) {
+                try {
+                  const res = await fetch(url, { signal: AbortSignal.timeout(4000), cache: "no-store" });
+                  if (res.status === 200) {
+                    const data = await res.json();
+                    if (data?.schema_version === 1 && data?.state === "verified" && data?.release_id === expectedId && data?.preserve_client_state === true) {
+                      console.log(`Confirmed live /verified-release.json (${expectedId}, state=verified) on attempt ${attempt}/6.`);
+                      process.exit(0);
+                    }
+                  }
+                } catch {}
+                if (attempt < 6) await new Promise((r) => setTimeout(r, 5000));
+              }
+              console.error(`::error::Failed to confirm live ${url} for ${expectedId}.`);
+              process.exit(1);
+            '
+            publish_hook_manifest "${MANIFEST_JSON}"
+
+            echo "Adaptive post-deploy dwell PASSED on ${PROD_URL}/ (+ compat routes): ${DWELL_SUMMARY}."
             {
               echo "### Production Deployed & Verified (\`${PAGES_PROJECT}\` · \`main\`)"
               echo ""
               echo "- **Commit:** \`${GIT_SHA:0:12}\`"
               echo "- **Live URL:** ${PROD_URL}/"
-              echo "- **Previous LKG Deployment ID:** \`${PREV_DEPLOYMENT_ID}\`"
-              echo "- **Health Probe:** HTTP 200 · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified · zero 5xx"
+              echo "- **Prior Known-Good Deployment ID:** \`${PREV_DEPLOYMENT_ID}\`"
+              echo "- **Adaptive Dwell:** PASS (\`${DWELL_SUMMARY}\` · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified)"
+              echo "- **Verified Release Manifest:** \`/verified-release.json\` published (\`release_id=${RELEASE_ID}\`, \`state=verified\`)"
             } >> "${GITHUB_STEP_SUMMARY}"
             exit 0
           fi
 
-          echo "::error::Live health probe FAILED on ${PROD_URL}/ (${PROBE_REASON}). Initiating deterministic Auto-Rollback-Halt." >&2
+          echo "::error::Adaptive post-deploy dwell FAILED on ${PROD_URL}/ (${DWELL_SUMMARY}). Initiating deterministic Auto-Rollback-Halt." >&2
 
           ROLLBACK_STATUS="skipped_invalid_previous_id"
+          ROLLBACK_CONFIRMED="skipped"
           if [[ -n "${PREV_DEPLOYMENT_ID}" && "${PREV_DEPLOYMENT_ID}" =~ ^[a-zA-Z0-9_-]{8,64}$ ]]; then
             (umask 077 && printf 'header = "Authorization: Bearer %s"\n' "${CLOUDFLARE_API_TOKEN}" > "${AUTH_CFG}")
             if curl -sS --fail --connect-timeout 5 --max-time 20 -K "${AUTH_CFG}" \
@@ -716,6 +904,45 @@ jobs:
             fi
           fi
 
+          if [[ "${ROLLBACK_STATUS}" == "succeeded" ]]; then
+            if node --input-type=module -e '
+              const base = process.env.PROD_URL;
+              const marker = process.env.HTML_MARKER || "<title>Home | Maxl Dale</title>";
+              for (let attempt = 1; attempt <= 6; attempt++) {
+                try {
+                  const res = await fetch(`${base}/`, { signal: AbortSignal.timeout(4000), redirect: "follow", cache: "no-store" });
+                  const body = await res.text();
+                  if (res.status === 200 && body.length >= 200 && body.includes(marker)) {
+                    console.log(`Rollback confirmation probe PASSED on attempt ${attempt}/6.`);
+                    process.exit(0);
+                  }
+                } catch {}
+                if (attempt < 6) await new Promise((r) => setTimeout(r, 5000));
+              }
+              process.exit(1);
+            '; then
+              ROLLBACK_CONFIRMED="passed"
+              RESTORED_ID="stable-${PREV_DEPLOYMENT_ID:0:12}"
+              PUBLISHED_UTC="$(date -u +%s)"
+              export RESTORED_ID PUBLISHED_UTC
+              node --input-type=module -e '
+                import fs from "node:fs";
+                const manifest = {
+                  schema_version: 1,
+                  release_id: process.env.RESTORED_ID,
+                  state: "rolled_back_to_safe",
+                  published_utc: Number(process.env.PUBLISHED_UTC),
+                  preserve_client_state: true,
+                  public_notice: "We noticed a hiccup with the latest update and already restored the stable version. Your work is saved — reload when you\x27re ready.",
+                };
+                fs.writeFileSync(process.argv[1], JSON.stringify(manifest, null, 2) + "\n", { mode: 0o644 });
+              ' "${MANIFEST_JSON}"
+              publish_hook_manifest "${MANIFEST_JSON}"
+            else
+              ROLLBACK_CONFIRMED="failed"
+            fi
+          fi
+
           ISSUE_STATUS="skipped_missing_github_token"
           if [[ -n "${GITHUB_TOKEN}" && -n "${GITHUB_REPOSITORY}" ]]; then
             GH_API="${GITHUB_API_URL:-https://api.github.com}"
@@ -729,12 +956,12 @@ jobs:
               };
               const fields = {
                 failed_sha: sanitize(process.env.GIT_SHA, /^[a-fA-F0-9]{7,64}$/, "unknown"),
-                lkg_deployment_id: sanitize(process.env.PREV_DEPLOYMENT_ID, /^[a-zA-Z0-9_-]{8,64}$/, "unknown"),
+                prior_deployment_id: sanitize(process.env.PREV_DEPLOYMENT_ID, /^[a-zA-Z0-9_-]{8,64}$/, "unknown"),
                 run_id: sanitize(process.env.RUN_ID, /^[0-9]{1,32}$/, "unknown"),
                 probe_stage: sanitize(process.env.PROBE_STAGE, /^[a-zA-Z0-9_./:-]{1,80}$/, "unknown"),
               };
               const body = [
-                "Production auto-deploy for `maxldale` has been automatically halted after a post-deploy health probe failure and Cloudflare Pages rollback.",
+                "Production auto-deploy for `maxldale` has been automatically halted after an adaptive post-deploy dwell failure and Cloudflare Pages rollback.",
                 "",
                 "```json",
                 JSON.stringify(fields, null, 2),
@@ -773,14 +1000,15 @@ jobs:
           fi
 
           HALT_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          echo "::error::TIER-3 ESCALATION [MAIN_HALTED]: repo=${REPO_SLUG} sha=${GIT_SHA:0:12} run=${RUN_ID} stage=${PROBE_STAGE} prev_id=${PREV_DEPLOYMENT_ID} rollback=${ROLLBACK_STATUS} halt_issue=${ISSUE_STATUS} halted_utc=${HALT_UTC}" >&2
+          echo "::error::TIER-3 ESCALATION [MAIN_HALTED]: repo=${REPO_SLUG} sha=${GIT_SHA:0:12} run=${RUN_ID} stage=${PROBE_STAGE} prev_id=${PREV_DEPLOYMENT_ID} rollback=${ROLLBACK_STATUS} confirmed=${ROLLBACK_CONFIRMED} halt_issue=${ISSUE_STATUS} halted_utc=${HALT_UTC}" >&2
           {
             echo "### Production Auto-Rollback-Halt Triggered (Tier 3 Escalation)"
             echo ""
             echo "- **Repository / Project:** \`${REPO_SLUG}\` / \`${PAGES_PROJECT}\`"
             echo "- **Failed Commit:** \`${GIT_SHA:0:12}\` (run \`${RUN_ID}\`)"
-            echo "- **Probe Stage / Failure:** \`${PROBE_STAGE}\` (\`${PROBE_REASON}\`) on ${PROD_URL}/ (HTTP ${LAST_CODE}, ${LAST_BYTES}B)"
-            echo "- **Rollback Target:** \`${PREV_DEPLOYMENT_ID}\` → **\`${ROLLBACK_STATUS}\`**"
+            echo "- **Adaptive Dwell Failure:** \`${DWELL_SUMMARY}\` on ${PROD_URL}/ (HTTP ${LAST_CODE}, ${LAST_BYTES}B)"
+            echo "- **Rollback Target:** \`${PREV_DEPLOYMENT_ID}\` → **\`${ROLLBACK_STATUS}\`** (confirmation probe: \`${ROLLBACK_CONFIRMED}\`)"
+            echo "- **Rollback Manifest:** \`state=rolled_back_to_safe\` (\`preserve_client_state=true\`)"
             echo "- **Halt Issue (\`[MAIN_HALTED] maxldale\`):** \`${ISSUE_STATUS}\`"
             echo "- **Halted UTC:** \`${HALT_UTC}\`"
             echo ""
