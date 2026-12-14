@@ -455,7 +455,10 @@ jobs:
                 const labels = Array.isArray(it.labels)
                   ? it.labels.map((l) => String(l?.name || "").trim().toLowerCase())
                   : [];
-                if (title === "[MAIN_HALTED] maxldale" || labels.includes("main-halted")) {
+                const trustedAuthor =
+                  it.user?.login === "github-actions[bot]" ||
+                  ["OWNER", "MEMBER", "COLLABORATOR"].includes(String(it.author_association || "").toUpperCase());
+                if ((trustedAuthor && title === "[MAIN_HALTED] maxldale") || labels.includes("main-halted")) {
                   const num = Number(it.number);
                   if (Number.isInteger(num) && !seen.has(num)) {
                     seen.add(num);
