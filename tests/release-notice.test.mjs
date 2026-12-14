@@ -22,9 +22,10 @@ function makeStorage(initial = {}) {
   };
 }
 
-function makeEl(tag, opts = {}) {
+function makeEl(tag, opts = {}, hooks = {}) {
   const attrs = new Map(Object.entries(opts.attrs || {}));
   const listeners = new Map();
+  const focusCalls = [];
   const el = {
     tagName: tag.toUpperCase(),
     id: opts.id || '',
@@ -38,6 +39,17 @@ function makeEl(tag, opts = {}) {
     textContent: '',
     children: [],
     parentNode: null,
+    focusCalls,
+    get isConnected() {
+      let cur = el;
+      while (cur) { if (cur.tagName === 'BODY') return true; cur = cur.parentNode; }
+      return false;
+    },
+    contains: (node) => {
+      let cur = node;
+      while (cur) { if (cur === el) return true; cur = cur.parentNode; }
+      return false;
+    },
     setAttribute: (k, v) => { attrs.set(k, String(v)); },
     getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
     hasAttribute: (k) => attrs.has(k),
@@ -49,8 +61,13 @@ function makeEl(tag, opts = {}) {
     },
     remove: () => {
       if (!el.parentNode) return;
+      hooks.onRemove?.(el);
       el.parentNode.children = el.parentNode.children.filter((c) => c !== el);
       el.parentNode = null;
+    },
+    focus: (focusOpts) => {
+      focusCalls.push(focusOpts ?? null);
+      hooks.onFocus?.(el);
     },
     addEventListener: (t, fn) => {
       if (!listeners.has(t)) listeners.set(t, []);
@@ -68,11 +85,22 @@ function makeEl(tag, opts = {}) {
 function makeEnv({ fields = [], pathname = '/essays', scrollY = 0, reducedMotion = false } = {}) {
   const docListeners = new Map();
   const intervals = [];
-  const body = makeEl('body');
+  const hooks = {
+    onFocus: (el) => {
+      doc.activeElement = el;
+      docListeners.get('focusin')?.({ target: el });
+    },
+    onRemove: (el) => {
+      if (el.contains(doc.activeElement)) doc.activeElement = body;
+    },
+  };
+  const body = makeEl('body', {}, hooks);
   const doc = {
     visibilityState: 'visible',
     body,
-    createElement: (tag) => makeEl(tag),
+    activeElement: body,
+    createElement: (tag) => makeEl(tag, {}, hooks),
+    querySelector: () => null,
     querySelectorAll: (sel) => (sel === 'input, textarea, select' ? fields : []),
     addEventListener: (t, fn) => { docListeners.set(t, fn); },
     removeEventListener: (t) => { docListeners.delete(t); },
@@ -87,7 +115,7 @@ function makeEnv({ fields = [], pathname = '/essays', scrollY = 0, reducedMotion
     setInterval: (fn, ms) => { intervals.push({ fn, ms }); return intervals.length; },
     clearInterval: () => {},
   };
-  return { doc, win, body, docListeners, intervals, scrolled, getReloads: () => reloaded };
+  return { doc, win, body, hooks, docListeners, intervals, scrolled, getReloads: () => reloaded };
 }
 
 test('parseReleaseNotice validates strict v1 shape and rejects invalid payloads', () => {
@@ -230,4 +258,43 @@ test('BaseLayout, global.css, and release modules wire cleanly with zero DOM HTM
     assert.equal(src.includes(hostPath), false);
     assert.equal(sinks.test(src), false);
   }
+});
+
+test('dismissing banner restores focus to prior element or main fallback without dropping to body', async () => {
+  const storage = makeStorage();
+  const env = makeEnv({ pathname: '/essays' });
+  const main = makeEl('main', {}, env.hooks);
+  const priorLink = makeEl('a', { id: 'essay-link' }, env.hooks);
+  env.body.append(main, priorLink);
+  env.doc.querySelector = (sel) => (sel === 'main, [role="main"], h1' ? main : null);
+
+  let payload = { schema_version: 1, release_id: 'f-1', state: 'verified' };
+  const handle = initReleaseNotice({
+    doc: env.doc, win: env.win, storage, deferInitialCheck: true,
+    fetchFn: async () => ({ ok: true, json: async () => payload }),
+  });
+
+  priorLink.focus();
+  await handle.checkNow();
+  payload = { schema_version: 1, release_id: 'f-2', state: 'verified' };
+  await handle.checkNow();
+
+  const [, laterBtn] = env.body.children.at(-1).children[1].children;
+  laterBtn.focus();
+  laterBtn.click();
+  assert.equal(env.doc.activeElement, priorLink);
+  assert.deepEqual(priorLink.focusCalls.at(-1), { preventScroll: true });
+
+  payload = { schema_version: 1, release_id: 'f-3', state: 'verified' };
+  await handle.checkNow();
+  const [, laterBtn2] = env.body.children.at(-1).children[1].children;
+  priorLink.remove();
+  laterBtn2.focus();
+  laterBtn2.click();
+  assert.equal(env.doc.activeElement, main);
+  assert.notEqual(env.doc.activeElement, env.body);
+  assert.equal(main.tabIndex, -1);
+  assert.deepEqual(main.focusCalls.at(-1), { preventScroll: true });
+  handle.destroy();
+  assert.equal(env.docListeners.has('focusin'), false);
 });
