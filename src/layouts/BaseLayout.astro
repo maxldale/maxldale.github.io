@@ -55,5 +55,9 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import { initReleaseNotice } from '../scripts/release/releaseNotice';
+      initReleaseNotice();
+    </script>
   </body>
 </html>
