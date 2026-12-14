@@ -381,7 +381,7 @@ jobs:
   deploy-main:
     name: Stage 3 · Deploy Prod (main) + Adaptive Dwell & Auto-Rollback-Halt
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AUTO_CD_ENABLED == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.AUTO_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
