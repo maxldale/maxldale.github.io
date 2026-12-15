@@ -1,14 +1,18 @@
 ---
+import { siteConfig } from '../site.config';
+
 interface Props {
   to: string;
 }
 
 const { to } = Astro.props;
-const canonicalHref = Astro.site ? new URL(to, Astro.site).toString() : to;
+const canonicalHref = new URL(to, Astro.site ?? siteConfig.siteOrigin).toString();
+const { defaultColor, defaultInkSecondary, defaultAccent } = siteConfig.theme;
+const themeVars = `--surface-ground: ${defaultColor}; --ink-secondary: ${defaultInkSecondary}; --accent-amber: ${defaultAccent};`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={themeVars}>
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex, nofollow" />
@@ -16,11 +20,6 @@ const canonicalHref = Astro.site ? new URL(to, Astro.site).toString() : to;
     <link rel="canonical" href={canonicalHref} />
     <title>Redirecting…</title>
     <style>
-      :root {
-        --surface-ground: #101012;
-        --ink-secondary: #c8c2b9;
-        --accent-amber: #d99b4e;
-      }
       body {
         margin: 0;
         min-height: 100vh;

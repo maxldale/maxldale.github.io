@@ -11,12 +11,15 @@ import {
   isCleanHttpsUrl,
   resolvePieceCanonicalUrl,
 } from '../src/lib/piecesGraduation.ts';
+import { siteConfig } from '../src/site.config.ts';
 
 const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 test('piecesGraduation manifest preserves compat-routes.json parity and zero-tracking URLs', () => {
   const compat = JSON.parse(readFileSync(join(SITE_ROOT, 'compat-routes.json'), 'utf8'));
   assert.equal(compat.routes.length, 33, 'compat-routes.json must preserve all 33 routes');
+  assert.equal(siteConfig.companion.origin, 'https://earnedtruths.com');
+  assert.equal(EARNED_TRUTHS_ORIGIN, 'https://earnedtruths.com');
   assert.ok(GRADUATED_PIECE_LINKS.length > 0);
 
   for (const entry of GRADUATED_PIECE_LINKS) {
@@ -65,6 +68,7 @@ test('maxldale piece templates and built dist/ preserve live routes, canonical t
       pieceHtml.includes(`<link rel="canonical" href="${entry.earnedTruthsUrl}">`),
       `Missing canonical link to ${entry.earnedTruthsUrl} in ${distPiece}`,
     );
+    assert.equal(pieceHtml.includes('earned-truths.pages.dev'), false, `Placeholder origin leaked in ${distPiece}`);
     assert.ok(
       pieceHtml.includes(`href="${entry.earnedTruthsUrl}"`),
       `Missing quiet companion link in ${distPiece}`,
@@ -75,6 +79,7 @@ test('maxldale piece templates and built dist/ preserve live routes, canonical t
     const shelfHtml = readFileSync(distShelf, 'utf8');
     assert.ok(shelfHtml.includes(`href="${entry.piecePath}"`), `Shelf missing live route ${entry.piecePath}`);
     assert.ok(shelfHtml.includes(`href="${entry.earnedTruthsUrl}"`), `Shelf missing companion link ${entry.earnedTruthsUrl}`);
+    assert.equal(shelfHtml.includes('earned-truths.pages.dev'), false, `Placeholder origin leaked in ${distShelf}`);
     assert.equal(/utm_/i.test(shelfHtml), false, `Tracking query param leaked in ${distShelf}`);
   }
 });

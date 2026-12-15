@@ -1,5 +1,7 @@
-export const EARNED_TRUTHS_ORIGIN = 'https://earned-truths.pages.dev' as const;
-export const MAXLDALE_ORIGIN = 'https://maxldale.com' as const;
+import { siteConfig } from '../site.config.ts';
+
+export const EARNED_TRUTHS_ORIGIN = siteConfig.companion.origin;
+export const MAXLDALE_ORIGIN = siteConfig.siteOrigin;
 
 export type GraduationStatus = 'pre-deploy-companion' | 'graduated';
 
@@ -25,10 +27,10 @@ export const GRADUATED_PIECE_LINKS: readonly GraduatedPieceLink[] = [
     ],
     earnedTruthsSlug: 'the-age-of-extraction',
     earnedTruthsPath: '/essays/the-age-of-extraction',
-    earnedTruthsUrl: 'https://earned-truths.pages.dev/essays/the-age-of-extraction',
-    originUrl: 'https://maxldale.com/pieces/the-age-of-extraction/',
+    earnedTruthsUrl: `${EARNED_TRUTHS_ORIGIN}/essays/the-age-of-extraction`,
+    originUrl: `${MAXLDALE_ORIGIN}/pieces/the-age-of-extraction/`,
     status: 'pre-deploy-companion',
-    companionLabel: 'Earned Truths',
+    companionLabel: siteConfig.companion.label,
   },
 ];
 

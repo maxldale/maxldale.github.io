@@ -12,6 +12,7 @@ import {
   saveSiteTheme,
   shouldIgnoreThemeHotkey,
 } from '../src/scripts/theme/blackLabel.ts';
+import { siteConfig } from '../src/site.config.ts';
 
 const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SRC_ROOT = join(SITE_ROOT, 'src');
@@ -165,6 +166,10 @@ test('Black Label OLED and default dark theme tokens satisfy WCAG 2.1 AAA (>= 7.
       `Default dark AAA failure for --accent-ink (${def['--accent-ink']}) on ${accentKey} (${def[accentKey]}): ${ratio.toFixed(2)}:1`,
     );
   }
+
+  assert.ok(bl['--hero-glow'], 'Missing --hero-glow token in black-label.css :root[data-theme="black-label"]');
+  assert.ok(def['--hero-glow'], 'Missing --hero-glow token in global.css :root');
+  assert.ok(readFileSync(join(SRC_ROOT, 'components/Hero.astro'), 'utf8').includes('var(--hero-glow)'));
 
   const highlightKeys = [
     '--highlight-mine-bg',
@@ -332,12 +337,37 @@ test('BaseLayout, ThemeToggle, SiteFooter, and src/** uphold FOUC-free script, a
   assert.ok(toggle.includes('data-theme-toggle'));
   assert.ok(/data-theme-status\s+role="status"\s+aria-live="polite"/.test(toggle));
 
-  // Quiet public LLC footer intact (no internal proprietary notice).
-  assert.ok(footer.includes('Maxl Dale'));
-  assert.ok(footer.includes('aThousandCarets, LLC'));
-  assert.ok(footer.includes('All rights reserved.'));
+  // Quiet public LLC footer intact via siteConfig (no internal proprietary notice).
+  assert.equal(siteConfig.ownerName, 'Maxl Dale');
+  assert.equal(siteConfig.studio.name, 'aThousandCarets, LLC');
+  assert.equal(siteConfig.studio.url, 'https://athousandcarets.com');
+  assert.equal(siteConfig.studio.privacyUrl, 'https://athousandcarets.com/legal/privacy');
+  assert.equal(siteConfig.studio.privacyLabel, 'Privacy Notice');
+  assert.equal(siteConfig.copyrightTail, 'All rights reserved.');
+  assert.equal(siteConfig.variantLabel, 'Maxl Dale Variant');
+  assert.equal(siteConfig.theme.storageKey, MAXLDALE_THEME_STORAGE_KEY);
+  assert.ok(footer.includes('siteConfig.ownerName'));
+  assert.ok(footer.includes('siteConfig.studio.url'));
+  assert.ok(footer.includes('siteConfig.studio.name'));
+  assert.ok(footer.includes('siteConfig.studio.privacyUrl'));
+  assert.ok(footer.includes('siteConfig.studio.privacyLabel'));
+  assert.ok(footer.includes('siteConfig.copyrightTail'));
   assert.ok(footer.includes('rel="noopener noreferrer"'));
+  assert.ok(footer.includes('data-atomic'));
   assert.equal(footer.includes('Proprietary'), false);
+
+  const distIndex = readFileSync(join(SITE_ROOT, 'dist/index.html'), 'utf8');
+  const distFooterMatch = distIndex.match(/<footer[\s\S]*?<\/footer>/);
+  assert.ok(distFooterMatch, 'Built dist/index.html missing <footer>');
+  const distFooter = distFooterMatch[0];
+  assert.ok(distFooter.includes('Maxl Dale'));
+  assert.ok(distFooter.includes('aThousandCarets, LLC'));
+  assert.ok(distFooter.includes('https://athousandcarets.com'));
+  assert.ok(distFooter.includes('https://athousandcarets.com/legal/privacy'));
+  assert.ok(distFooter.includes('Privacy Notice'));
+  assert.ok(distFooter.includes('All rights reserved.'));
+  assert.ok(distFooter.includes('rel="noopener noreferrer"'));
+  assert.equal(distFooter.includes('Proprietary'), false);
 
   // Zero innerHTML / outerHTML across entire src/** tree.
   const files = walkFiles(SRC_ROOT);
@@ -356,6 +386,8 @@ test('SiteFooter, essay.css, pieces/*, and essay chrome rely on semantic theme t
   const tokenizedFiles = [
     'components/SiteFooter.astro',
     'components/SiteHeader.astro',
+    'components/Hero.astro',
+    'components/RedirectPage.astro',
     'components/EssayHighlights.astro',
     'components/PoemComparison.astro',
     'components/pieces/EssayShell.astro',

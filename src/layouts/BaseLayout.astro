@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { siteConfig } from '../site.config';
 
 interface Props {
   title: string;
@@ -25,7 +26,7 @@ const {
   headerContainerClass,
 } = Astro.props;
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://maxldale.com';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? siteConfig.siteOrigin;
 const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}`;
 ---
 
@@ -34,7 +35,7 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101012" />
+    <meta name="theme-color" content={siteConfig.theme.defaultColor} />
     <script is:inline>
       try {
         if (localStorage.getItem('maxldale_theme_v1') === 'black-label') {
@@ -49,7 +50,7 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content={nofollow ? 'noindex, nofollow' : 'noindex'} />}
     {(!noindex || Boolean(explicitCanonicalUrl)) && <link rel="canonical" href={canonicalUrl} />}
-    <title>{title} | Maxl Dale</title>
+    <title>{title} | {siteConfig.titleSuffix}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <slot name="head" />
   </head>

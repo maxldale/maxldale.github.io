@@ -12,6 +12,7 @@
   --accent-amber-hover: #f7c25c;
   --accent-ink: #050506;
   --accent-glow: rgba(232, 162, 74, 0.15);
+  --hero-glow: transparent;
 }
 
 :root[data-theme="black-label"] body {

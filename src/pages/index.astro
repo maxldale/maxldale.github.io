@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Projects from '../components/Projects.astro';
 import Contact from '../components/Contact.astro';
+import { siteConfig } from '../site.config';
 import { heroConfig } from '../data/hero';
 import { aboutConfig } from '../data/about';
 import { projectProps } from '../data/projects';
@@ -11,8 +12,8 @@ import { contactData } from '../data/contact';
 ---
 
 <BaseLayout
-  title="Home"
-  description="Personal site of Maxl Dale (Maximilian Dale) in Howard County, Maryland — founder of aThousandCarets, LLC."
+  title={siteConfig.defaultTitle}
+  description={siteConfig.homeDescription}
   showSectionLink={true}
   noindex={false}
   mainClass="flex-1"

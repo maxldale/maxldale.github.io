@@ -36,6 +36,7 @@
   --accent-amber-hover: #e8b36b;
   --accent-ink: #101012;
   --accent-glow: color-mix(in srgb, var(--accent-amber) 14%, transparent);
+  --hero-glow: color-mix(in srgb, var(--accent-amber) 6.5%, transparent);
   --highlight-mine-bg: #68400b;
   --highlight-1-bg: #271e3d;
   --highlight-2-bg: #372858;

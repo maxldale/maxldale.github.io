@@ -1,10 +1,12 @@
+import { siteConfig } from '../../site.config.ts';
+
 export type SiteTheme = 'default' | 'black-label';
 
-export const MAXLDALE_THEME_STORAGE_KEY = 'maxldale_theme_v1';
+export const MAXLDALE_THEME_STORAGE_KEY = siteConfig.theme.storageKey;
 
 const THEME_META: Record<SiteTheme, { label: string; themeColor: string }> = {
-  default: { label: 'Obsidian Charcoal', themeColor: '#101012' },
-  'black-label': { label: 'Black Label', themeColor: '#050506' },
+  default: { label: siteConfig.theme.defaultLabel, themeColor: siteConfig.theme.defaultColor },
+  'black-label': { label: siteConfig.theme.blackLabelLabel, themeColor: siteConfig.theme.blackLabelColor },
 };
 
 export function normalizeSiteTheme(raw: string | null | undefined): SiteTheme | null {
@@ -72,7 +74,7 @@ export function initBlackLabelToggle(doc: Document = document, storage?: Pick<St
       'aria-label',
       isBlack ? 'Switch to default dark theme (shortcut: T)' : 'Switch to Black Label OLED theme (shortcut: T)',
     );
-    if (labelEl) labelEl.textContent = isBlack ? 'Black Label' : 'OLED';
+    if (labelEl) labelEl.textContent = isBlack ? THEME_META['black-label'].label : 'OLED';
     if (announce && statusEl) {
       statusEl.textContent = isBlack
         ? 'Theme set to Black Label OLED high contrast.'

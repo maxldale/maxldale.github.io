@@ -1,5 +1,6 @@
 ---
 import type { StanzaPair } from '../types';
+import { siteConfig } from '../site.config';
 import { formatInlineMarkdown, normalizePoemLine } from '../utils';
 
 interface Props {
@@ -24,7 +25,7 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
     <div class="lg:pl-8">
       <h2 class="text-xl font-medium tracking-tight text-[var(--ink-primary)]">{variantTitle}</h2>
       <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[var(--accent-amber)]">
-        Maxl Dale Variant
+        {siteConfig.variantLabel}
       </p>
     </div>
   </div>
@@ -56,7 +57,7 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
             <div class="mb-3 lg:hidden">
               <h2 class="text-lg font-medium text-[var(--ink-primary)]">{variantTitle}</h2>
               <p class="font-mono text-[11px] tracking-wider uppercase text-[var(--accent-amber)]">
-                Maxl Dale Variant
+                {siteConfig.variantLabel}
               </p>
             </div>
           )}
