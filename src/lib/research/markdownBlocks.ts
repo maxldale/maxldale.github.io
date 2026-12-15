@@ -1,5 +1,8 @@
 import { compileLatexToMathMl } from './katexMath.ts';
-import { parseFigureBlock, parseTableBlock, slugifyHeading, type ResearchBlock, type ResearchListItem } from './markdownHelpers.ts';
+import {
+  extractDetailsParts, parseFigureBlock, parseTableBlock, slugifyHeading,
+  type ResearchBlock, type ResearchListItem,
+} from './markdownHelpers.ts';
 import { renderInlineMarkdown } from './markdownInline.ts';
 
 export type { ResearchBlock, ResearchListItem } from './markdownHelpers.ts';
@@ -26,9 +29,9 @@ export function parseResearchMarkdown(md: string): ResearchBlock[] {
     if (!trimmed) { i += 1; continue; }
     if (trimmed === '---') { out.push({ kind: 'hr' }); i += 1; continue; }
 
-    const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+    const h = trimmed.match(/^(#{1,4})\s+(.+)$/);
     if (h) {
-      const level = h[1].length as 1 | 2 | 3;
+      const level = h[1].length as 1 | 2 | 3 | 4;
       lastHeading = h[2].replace(/\*\*/g, '');
       out.push({ kind: 'heading', level, id: slugifyHeading(lastHeading), html: renderInlineMarkdown(h[2]) });
       i += 1;
@@ -50,16 +53,17 @@ export function parseResearchMarkdown(md: string): ResearchBlock[] {
       continue;
     }
 
-    if (trimmed === '<details>') {
+    if (trimmed === '<details>' || trimmed === '<details open>') {
       const fence = readFence(lines, i, '</details>');
-      let summary = 'Details';
-      const inner = fence.lines.filter((ln) => {
-        const m = ln.trim().match(/^<summary>(.*)<\/summary>$/);
-        if (m) { summary = m[1]; return false; }
-        return true;
-      });
-      out.push({ kind: 'details', summary, blocks: parseResearchMarkdown(inner.join('\n')) });
+      const { summaryHtml, bodyMd } = extractDetailsParts(fence.lines);
+      out.push({ kind: 'details', summaryHtml, blocks: parseResearchMarkdown(bodyMd) });
       i = fence.next;
+      continue;
+    }
+    if (trimmed.startsWith('>')) {
+      const q: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) { q.push(lines[i].trim().replace(/^>\s?/, '')); i += 1; }
+      out.push({ kind: 'blockquote', blocks: parseResearchMarkdown(q.join('\n')) });
       continue;
     }
 
@@ -91,7 +95,7 @@ export function parseResearchMarkdown(md: string): ResearchBlock[] {
     }
 
     const pBuf: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|---|```|\$\$|<details>|!\[|\||-\s|\d+\.\s)/.test(lines[i].trim())) {
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|---|```|\$\$|<details>|!\[|\||>\s?|-\s|\d+\.\s)/.test(lines[i].trim())) {
       pBuf.push(lines[i].trim());
       i += 1;
     }

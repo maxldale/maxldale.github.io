@@ -5,12 +5,14 @@ interface Props {
   pngSrc: string;
   alt: string;
   captionHtml: string;
+  idPrefix?: string;
 }
 
-const { num, svgSrc, pngSrc, alt, captionHtml } = Astro.props;
+const { num, svgSrc, pngSrc, alt, captionHtml, idPrefix = '' } = Astro.props;
+const figId = num ? `${idPrefix}figure-${num}` : undefined;
 ---
 
-<figure class="research-figure" data-figure={num || undefined}>
+<figure id={figId} class="research-figure" data-figure={num || undefined}>
   <div class="research-figure-canvas">
     <img src={svgSrc} alt={alt} loading="lazy" decoding="async" />
   </div>

@@ -21,6 +21,8 @@ export type ResearchTableCell =
       align?: 'left' | 'right' | 'center';
     };
 
+const VIEW_JUMP_RE = /^\?level=(public|builder|formal)&pace=(1m|3m|full)(?:#([a-z0-9-]+))?$/;
+
 function formatProseSegment(raw: string, glue: boolean, tokenSlots: readonly string[]): string {
   const slots: string[] = [];
   const stash = (html: string) => {
@@ -29,7 +31,14 @@ function formatProseSegment(raw: string, glue: boolean, tokenSlots: readonly str
   };
   let out = raw.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
     const ext = /^https?:\/\//.test(href);
-    const attrs = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const jump = href.match(VIEW_JUMP_RE);
+    const attrs = ext
+      ? ' target="_blank" rel="noopener noreferrer"'
+      : jump
+        ? ` data-jump-level="${jump[1]}" data-jump-pace="${jump[2]}"${jump[3] ? ` data-jump-target="${jump[3]}"` : ''} class="rr-jump-link"`
+        : href.startsWith('#')
+          ? ' class="rr-jump-link"'
+          : '';
     return stash(`<a href="${escapeMathHtml(href)}"${attrs}>${formatProseSegment(label, false, tokenSlots)}</a>`);
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, (_, inner) =>
@@ -82,8 +91,9 @@ function cleanMathSnippet(tex: string): string {
 }
 
 export function toTableCell(raw: string): ResearchTableCell {
-  const trimmed = raw.trim();
-  const codeOnly = trimmed.match(/^`([^`]+)`$/);
+  const trimmed = raw.trim().replace(/`([^`\n]+)`/g, '$1');
+  const rawTrim = raw.trim();
+  const codeOnly = rawTrim.match(/^`([^`]+)`$/);
   if (codeOnly) return { text: codeOnly[1], tag: 'code' };
   const strongOnly = trimmed.match(/^\*\*([^*]+)\*\*$/);
   if (strongOnly) return { text: strongOnly[1], tag: 'strong' };
@@ -92,6 +102,5 @@ export function toTableCell(raw: string): ResearchTableCell {
   return trimmed
     .replace(/\$([^$\n]+?)\$/g, (_, tex) => cleanMathSnippet(tex))
     .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*\n]+)\*/g, '$1')
-    .replace(/`([^`]+)`/g, '$1');
+    .replace(/\*([^*\n]+)\*/g, '$1');
 }

@@ -1,22 +1,33 @@
 ---
 import DataTable, { type TableCellInput, type TableColumn } from '../DataTable.astro';
-import type { ResearchBlock } from '../../lib/research/markdownBlocks';
+import { slugifyHeading, type ResearchBlock } from '../../lib/research/markdownHelpers';
 import WhitepaperFigure from './WhitepaperFigure.astro';
 
 interface Props {
   blocks: ResearchBlock[];
+  idPrefix?: string;
 }
 
-const { blocks } = Astro.props;
+const { blocks, idPrefix = '' } = Astro.props;
+const tblId = (cap: string) => (idPrefix ? `${idPrefix}tbl-${slugifyHeading(cap).slice(0, 40)}` : undefined);
 ---
 
 {blocks.map((block) => {
   if (block.kind === 'heading') {
-    if (block.level === 1) return <h1 id={block.id}><Fragment set:html={block.html} /></h1>;
-    if (block.level === 2) return <h2 id={block.id}><Fragment set:html={block.html} /></h2>;
-    return <h3 id={block.id}><Fragment set:html={block.html} /></h3>;
+    const hid = `${idPrefix}${block.id}`;
+    if (block.level === 1) return <h1 id={hid}><Fragment set:html={block.html} /></h1>;
+    if (block.level === 2) return <h2 id={hid}><Fragment set:html={block.html} /></h2>;
+    if (block.level === 3) return <h3 id={hid}><Fragment set:html={block.html} /></h3>;
+    return <h4 id={hid}><Fragment set:html={block.html} /></h4>;
   }
   if (block.kind === 'paragraph') return <p><Fragment set:html={block.html} /></p>;
+  if (block.kind === 'blockquote') {
+    return (
+      <blockquote class="research-blockquote">
+        <Astro.self blocks={block.blocks} idPrefix={idPrefix} />
+      </blockquote>
+    );
+  }
   if (block.kind === 'hr') return <hr />;
   if (block.kind === 'code') return <pre class="research-code"><code>{block.text}</code></pre>;
   if (block.kind === 'math') return <Fragment set:html={block.html} />;
@@ -28,12 +39,14 @@ const { blocks } = Astro.props;
         pngSrc={block.pngSrc}
         alt={block.alt}
         captionHtml={block.captionHtml}
+        idPrefix={idPrefix}
       />
     );
   }
   if (block.kind === 'table') {
     return (
       <DataTable
+        id={tblId(block.caption)}
         caption={block.caption}
         columns={block.columns as TableColumn[]}
         rows={block.rows as TableCellInput[][]}
@@ -58,9 +71,9 @@ const { blocks } = Astro.props;
   if (block.kind === 'details') {
     return (
       <details class="research-details">
-        <summary>{block.summary}</summary>
-        <div class="mt-3">
-          <Astro.self blocks={block.blocks} />
+        <summary><Fragment set:html={block.summaryHtml} /></summary>
+        <div class="research-details-body">
+          <Astro.self blocks={block.blocks} idPrefix={idPrefix} />
         </div>
       </details>
     );

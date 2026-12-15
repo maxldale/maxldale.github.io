@@ -6,19 +6,38 @@ export interface ResearchListItem {
 }
 
 export type ResearchBlock =
-  | { kind: 'heading'; level: 1 | 2 | 3; id: string; html: string }
+  | { kind: 'heading'; level: 1 | 2 | 3 | 4; id: string; html: string }
   | { kind: 'paragraph'; html: string }
+  | { kind: 'blockquote'; blocks: ResearchBlock[] }
   | { kind: 'list'; ordered: boolean; items: ResearchListItem[] }
   | { kind: 'code'; lang: string; text: string }
   | { kind: 'math'; tex: string; html: string }
   | { kind: 'hr' }
   | { kind: 'figure'; num: number; title: string; svgSrc: string; pngSrc: string; alt: string; captionHtml: string }
   | { kind: 'table'; caption: string; columns: ResearchTableColumn[]; rows: ResearchTableCell[][] }
-  | { kind: 'details'; summary: string; blocks: ResearchBlock[] }
+  | { kind: 'details'; summaryHtml: string; blocks: ResearchBlock[] }
   | { kind: 'colophon'; html: string };
 
 export const slugifyHeading = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+
+export function extractDetailsParts(lines: string[]): { summaryHtml: string; bodyMd: string } {
+  const sumParts: string[] = [];
+  let inSum = false;
+  const inner: string[] = [];
+  for (const ln of lines) {
+    const s = ln.trim();
+    if (s.startsWith('<summary>') && s.endsWith('</summary>')) { sumParts.push(s.slice(9, -10)); continue; }
+    if (s.startsWith('<summary>')) { inSum = true; sumParts.push(s.slice(9)); continue; }
+    if (inSum) {
+      if (s.endsWith('</summary>')) { sumParts.push(s.slice(0, -10)); inSum = false; }
+      else sumParts.push(s);
+      continue;
+    }
+    inner.push(ln);
+  }
+  return { summaryHtml: renderInlineMarkdown(sumParts.join(' ').trim() || 'Details'), bodyMd: inner.join('\n') };
+}
 
 const splitRow = (line: string) =>
   line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());

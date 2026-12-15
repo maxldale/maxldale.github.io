@@ -1,0 +1,76 @@
+/* 3x3 Technical Depth x Reading Time switcher — WCAG AAA across all 4 themes. */
+:root {
+  --rr-surface: #16161a; --rr-surface-alt: #1e1e24; --rr-border: #44444e;
+  --rr-ink: #efece6; --rr-muted: #c8c2b9; --rr-link: #e8b36b;
+  --rr-active-bg: #e2a85b; --rr-active-ink: #101012;
+  --rr-ok-bg: #102418; --rr-ok-ink: #d9f7e2;
+}
+:root[data-theme="black-label"] {
+  --rr-surface: #0e0e12; --rr-surface-alt: #181820; --rr-border: #4a4a56;
+  --rr-ink: #f5f5f7; --rr-muted: #d4d4dc; --rr-link: #f7c25c;
+  --rr-active-bg: #f7c25c; --rr-active-ink: #050506;
+  --rr-ok-bg: #0b1c12; --rr-ok-ink: #e2faea;
+}
+:root[data-theme="warm-paper"], :root[data-theme="paper"] {
+  --rr-surface: #fbf7f0; --rr-surface-alt: #f0e8da; --rr-border: #8a7965;
+  --rr-ink: #171411; --rr-muted: #3f372e; --rr-link: #6e300e;
+  --rr-active-bg: #6e300e; --rr-active-ink: #fffdf9;
+  --rr-ok-bg: #e7f5ec; --rr-ok-ink: #124227;
+}
+:root[data-theme="linen"], :root[data-theme="sunlit-linen"] {
+  --rr-surface: #fffdf9; --rr-surface-alt: #ede5d8; --rr-border: #877764;
+  --rr-ink: #1a1714; --rr-muted: #41382f; --rr-link: #6b340d;
+  --rr-active-bg: #6b3e06; --rr-active-ink: #fffdf9;
+  --rr-ok-bg: #e7f5ec; --rr-ok-ink: #124227;
+}
+
+html[data-rr-boot="1"] [data-rr-panels] { visibility: hidden; }
+.rr-reader-bar {
+  margin-bottom: 1.75rem; padding: 0.95rem 1.05rem; border-radius: 0.85rem;
+  border: 1px solid var(--rr-border); background: var(--rr-surface); color: var(--rr-ink);
+  font-family: var(--font-sans);
+}
+.rr-bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; }
+.rr-status { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--rr-muted); }
+.rr-status strong { color: var(--rr-ink); font-weight: 600; }
+.rr-controls { display: grid; gap: 0.7rem; margin-top: 0.85rem; }
+.rr-axis { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; }
+.rr-axis-label {
+  min-width: 3.4rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--rr-muted);
+}
+.rr-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.rr-pill, .rr-copy-btn {
+  display: inline-flex; align-items: baseline; gap: 0.35rem; min-height: 40px; padding: 0.42rem 0.8rem;
+  border-radius: 0.55rem; border: 1.5px solid var(--rr-border); background: var(--rr-surface-alt);
+  color: var(--rr-ink); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600;
+  line-height: 1.3; cursor: pointer; max-width: 100%; overflow-wrap: anywhere;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.rr-pill:hover, .rr-copy-btn:hover { border-color: var(--rr-link); }
+.rr-pill:focus-visible, .rr-copy-btn:focus-visible { outline: 2px solid var(--rr-link); outline-offset: 2px; }
+.rr-opt-sub { font-size: 0.76rem; font-weight: 500; color: var(--rr-muted); }
+.rr-pill[aria-pressed="true"] { background: var(--rr-active-bg); color: var(--rr-active-ink); border-color: var(--rr-active-bg); }
+.rr-pill[aria-pressed="true"] .rr-opt-sub { color: var(--rr-active-ink); font-weight: 600; }
+.rr-copy-btn { min-height: 36px; font-size: 0.8rem; border-radius: 999px; padding: 0.32rem 0.82rem; }
+.rr-copy-btn[data-copied="true"] { background: var(--rr-ok-bg); color: var(--rr-ok-ink); border-color: var(--rr-ok-ink); }
+.rr-helper { margin: 0.75rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--rr-muted); }
+.rr-noscript { display: none; margin-top: 0.65rem; }
+.rr-panel[hidden] { display: none; }
+.rr-noscript-banner {
+  display: none; margin-bottom: 0.75rem; font-family: var(--font-sans);
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rr-muted);
+}
+.rr-jump-link { color: var(--rr-link); text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 260px) { .rr-copy-btn.atomic { white-space: normal; overflow-wrap: anywhere; } }
+@media (prefers-reduced-motion: reduce) { .rr-pill, .rr-copy-btn { transition: none; } }
+@media (forced-colors: active) {
+  .rr-pill[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 1px; }
+}
+@media (scripting: none) {
+  .rr-controls, .rr-copy-btn { display: none; }
+  .rr-noscript, .rr-noscript-banner { display: block; }
+  .rr-panel[hidden] { display: block; margin-top: 2.5rem; padding-top: 2rem; border-top: 2px solid var(--rr-border); }
+}
+@media print { .rr-reader-bar { display: none !important; } }

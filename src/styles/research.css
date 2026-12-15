@@ -12,14 +12,24 @@
   max-width: 100%;
 }
 
-.research-article .essay-body > p,
-.research-article .essay-body > ul,
-.research-article .essay-body > ol,
-.research-article .essay-body > h1,
-.research-article .essay-body > h2,
-.research-article .essay-body > h3 {
+.research-article .essay-body :where(p, ul, ol, h1, h2, h3, h4, blockquote) {
   max-width: 64ch;
 }
+
+.research-article .essay-body h4 {
+  margin-block: 1.45em 0.45em;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.research-blockquote {
+  margin-block: 1.35rem; padding: 0.85rem 1.05rem; border-left: 3px solid var(--accent-amber);
+  border-radius: 0 0.6rem 0.6rem 0; background: var(--surface-card); color: var(--ink-primary); font-style: normal;
+}
+.research-blockquote > :first-child { margin-top: 0; }
+.research-blockquote > :last-child { margin-bottom: 0; }
 
 .research-article .essay-body h1 {
   font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
@@ -88,9 +98,4 @@
   overflow-x: auto;
 }
 
-.research-colophon {
-  margin-top: 2rem;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
+.research-colophon { margin-top: 2rem; font-family: var(--font-sans); font-size: 0.84rem; color: var(--ink-muted); }

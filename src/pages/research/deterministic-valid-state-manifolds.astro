@@ -1,31 +1,48 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/research.css';
-import WhitepaperArticle from '../../components/research/WhitepaperArticle.astro';
-import WhitepaperDraftDiffs from '../../components/research/WhitepaperDraftDiffs.astro';
-import { parseResearchMarkdown } from '../../lib/research/markdownBlocks';
-import v01Raw from '../../data/research/manifold/v01.md?raw';
-import v02Raw from '../../data/research/manifold/v02.md?raw';
-import v03Raw from '../../data/research/manifold/v03.md?raw';
-
-const v03Blocks = parseResearchMarkdown(v03Raw);
+import '../../styles/research-reader.css';
+import ManifoldGlossary from '../../components/research/ManifoldGlossary.astro';
+import ManifoldPanelDeck from '../../components/research/ManifoldPanelDeck.astro';
+import ManifoldReaderControls from '../../components/research/ManifoldReaderControls.astro';
 ---
 
 <BaseLayout
   title="Deterministic Valid-State Manifolds"
-  description="Technical white paper on recursive pipeline collapse, cryptographic provenance, bijective dual-surface grammars, and grounded two-loop control."
+  description="Technical white paper and multi-depth companion guides on recursive pipeline collapse, cryptographic provenance, bijective dual-surface grammars, and grounded two-loop control."
   noindex={true}
   nofollow={true}
   showSectionLink={false}
   headerContainerClass="max-w-4xl"
   mainClass="mx-auto w-full max-w-4xl flex-1 px-5 pt-12 pb-20 sm:px-10 sm:pt-16"
 >
-  <article class="research-article">
+  <script slot="head" is:inline>
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var l = p.get('level');
+      var t = p.get('pace');
+      if ((l === 'public' || l === 'builder' || l === 'formal') && (t === '1m' || t === '3m' || t === 'full') && (l !== 'formal' || t !== 'full')) {
+        document.documentElement.dataset.rrBoot = '1';
+      } else if ((l === 'public' || l === 'builder') || (t === '1m' || t === '3m')) {
+        document.documentElement.dataset.rrBoot = '1';
+      }
+    } catch (_) {
+      /* Progressive enhancement fallback */
+    }
+  </script>
+
+  <article class="research-article research-reader">
     <div class="prose-container w-full">
       <div class="essay-body font-serif leading-[1.8]">
-        <WhitepaperArticle blocks={v03Blocks} />
-        <WhitepaperDraftDiffs v01Raw={v01Raw} v02Raw={v02Raw} v03Raw={v03Raw} />
+        <ManifoldReaderControls />
+        <ManifoldPanelDeck />
+        <ManifoldGlossary />
       </div>
     </div>
   </article>
+
+  <script>
+    import { initManifoldReader } from '../../scripts/research/manifoldReader';
+    initManifoldReader();
+  </script>
 </BaseLayout>
