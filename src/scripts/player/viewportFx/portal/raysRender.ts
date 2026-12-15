@@ -47,8 +47,8 @@ export function drawEdgeTyndallRays(
   const endRgb = edge === 'bottom' || edge === 'left' ? edgeLight.rgb : (edgeLight.rgbEnd ?? edgeLight.rgb);
   if (edgeLight.rgbEnd) {
     const grad = scratchCtx.createLinearGradient(0, 0, scratchSize, 0);
-    grad.addColorStop(0.12, `rgb(${startRgb[0]}, ${startRgb[1]}, ${startRgb[2]})`);
-    grad.addColorStop(0.88, `rgb(${endRgb[0]}, ${endRgb[1]}, ${endRgb[2]})`);
+    grad.addColorStop(0.14, `rgb(${startRgb[0]}, ${startRgb[1]}, ${startRgb[2]})`);
+    grad.addColorStop(0.86, `rgb(${endRgb[0]}, ${endRgb[1]}, ${endRgb[2]})`);
     scratchCtx.fillStyle = grad;
   } else {
     scratchCtx.fillStyle = `rgb(${startRgb[0]}, ${startRgb[1]}, ${startRgb[2]})`;
@@ -66,7 +66,7 @@ export function drawEdgeTyndallRays(
         ? Math.max(rw * 0.36, rh * 0.46)
         : Math.max(rw * 0.58, rh * 0.78);
   const drawH = baseDepth * (edgeLight.reachScale ?? 1);
-  const edgeGain = edge === 'bottom' ? 0.42 : edge === 'right' ? 0.74 : 0.88;
+  const edgeGain = edge === 'bottom' ? 0.42 : edge === 'right' ? 0.74 : 0.86;
   const rayAlpha = clamp01(edgeLight.intensity * tyndallVisibility * edgeGain);
   if (rayAlpha <= 0.005) return;
 

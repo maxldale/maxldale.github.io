@@ -58,7 +58,7 @@ export function buildCarRimWispEmitters(
       driftX,
       driftY,
       startScale: 0.44 + hash01(s + 9) * 0.16,
-      endScale: 0.88 + hash01(s + 10) * 0.3,
+      endScale: 0.86 + hash01(s + 10) * 0.3,
       tilt: baseTilt,
       spin: (hash01(s + 11) - 0.5) * 0.3,
       swayAmp: 0.03 + hash01(s + 12) * 0.038,

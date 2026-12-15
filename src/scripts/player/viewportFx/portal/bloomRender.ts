@@ -45,8 +45,8 @@ export function drawCleanAirBezelBloom(
   const lobes: Array<{ offsetX: number; rgb: RgbTriplet; radiusX: number; weight: number }> =
     edgeLight.rgbEnd
       ? [
-          { offsetX: -span * 0.24, rgb: leftRgb, radiusX: span * 0.48, weight: 0.88 },
-          { offsetX: span * 0.24, rgb: rightRgb, radiusX: span * 0.48, weight: 0.88 },
+          { offsetX: -span * 0.24, rgb: leftRgb, radiusX: span * 0.48, weight: 0.86 },
+          { offsetX: span * 0.24, rgb: rightRgb, radiusX: span * 0.48, weight: 0.86 },
         ]
       : [{ offsetX: 0, rgb: leftRgb, radiusX: span * 0.62, weight: 1.0 }];
 

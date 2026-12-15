@@ -19,7 +19,7 @@ export function buildCarCloudEmitters(
     const s = seedBase + i * 31.7;
     const birth = isBurst
       ? hits[i % hits.length] + hash01(s + 1) * 0.45
-      : start + (i / Math.max(1, volCount - 1)) * span * 0.88 + hash01(s + 1) * 0.35;
+      : start + (i / Math.max(1, volCount - 1)) * span * 0.86 + hash01(s + 1) * 0.35;
     const progress = clamp01((birth - start) / span);
     const weight = (isBurst ? 1.0 : 0.8 + progress * 0.36) * stackBoost;
     const x = 0.14 + ((i + 0.5) / volCount) * 0.72 + (hash01(s + 2) - 0.5) * 0.14;

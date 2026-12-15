@@ -53,7 +53,7 @@ export function applyPolicePortalLight(
   if (red > 0.01) pushStaticContribution(out.left, POLICE_RED_RGB, red * 0.92, 1.06, sweep);
   if (blue > 0.01) pushStaticContribution(out.right, POLICE_BLUE_RGB, blue * 0.94, 0.96, -sweep);
 
-  const topI = Math.max(red, blue) * 0.88;
+  const topI = Math.max(red, blue) * 0.86;
   if (topI > 0.01) {
     blendRgbWeightedInto(TOP_START_SCRATCH, POLICE_RED_RGB, red + 0.08, POLICE_BLUE_RGB, blue * 0.18);
     blendRgbWeightedInto(TOP_END_SCRATCH, POLICE_BLUE_RGB, blue + 0.08, POLICE_RED_RGB, red * 0.18);

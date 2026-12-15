@@ -67,7 +67,7 @@ export function createAmbientGlowController(
     if (isPlaying) {
       if (spectrum.length > 0) {
         const [sb, sm, sh] = sampleSpectrum(currentTime, fps, spectrum, RESTING_SPECTRUM);
-        [tBass, tMid, tHigh] = [0.12 + Math.pow(sb, 0.9) * 0.88, 0.1 + Math.pow(sm, 0.95) * 0.85, 0.08 + sh * 0.82];
+        [tBass, tMid, tHigh] = [0.13 + Math.pow(sb, 0.9) * 0.87, 0.1 + Math.pow(sm, 0.95) * 0.85, 0.08 + sh * 0.82];
       } else {
         [tBass, tMid, tHigh] = [0.34, 0.26, 0.18];
       }

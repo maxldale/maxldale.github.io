@@ -52,7 +52,7 @@ export function createPortalLightingFxLayer(
     const burstRayBoost = composePortalLightingInto(edgesScratch, frame, reducedMotion, extraEdges, rayBursts);
     if (getMaxEdgeIntensity(edgesScratch) <= 0.008) { clear(); return; }
 
-    const tyndallVisibility = Math.max(smoothstep(0.025, 0.68, clamp01(light.smokeDensity)), clamp01(burstRayBoost * 0.88));
+    const tyndallVisibility = Math.max(smoothstep(0.025, 0.68, clamp01(light.smokeDensity)), clamp01(burstRayBoost * 0.86));
     const hasRayDemand = light.smokeDensity > 0.01 || burstRayBoost > 0.01 || Boolean(rayBursts && rayBursts.length > 0);
     ensurePortalRayResources(rayResources, qualityTier, reducedMotion, raysCanvas !== null, hasRayDemand);
 

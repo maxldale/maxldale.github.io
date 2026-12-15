@@ -49,7 +49,7 @@ export function renderSmokeFrame(
       if (age <= 0 || age >= em.life) continue;
       const u = age / em.life;
       const fadeIn = smoothstep01(age / (isGun ? 1.15 : 0.9));
-      const uDecay = clamp01((u - (isGun ? 0.12 : 0.18)) / (isGun ? 0.88 : 0.82));
+      const uDecay = clamp01((u - (isGun ? 0.13 : 0.18)) / (isGun ? 0.87 : 0.82));
       const alpha = Math.min(0.86, em.peakAlpha * fadeIn * Math.pow(1 - uDecay, isGun ? 1.5 : 1.4) * tuning.opacityScale);
       if (alpha <= 0.004) continue;
 
