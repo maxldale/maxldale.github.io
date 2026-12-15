@@ -146,7 +146,8 @@ test('public/_headers and dist/_headers pin Cloudflare Pages edge caching and se
   }
 
   const root = blocks.get('/*') ?? [];
-  assert.ok(root.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains'));
+  assert.ok(root.includes('Strict-Transport-Security: max-age=15552000; includeSubDomains'));
+  assert.equal(root.some((h) => /preload/i.test(h)), false);
   assert.ok(root.includes('X-Content-Type-Options: nosniff'));
   assert.ok(root.includes('Referrer-Policy: strict-origin-when-cross-origin'));
   assert.ok(root.includes('X-Frame-Options: DENY'));
@@ -165,6 +166,13 @@ test('public/_headers and dist/_headers pin Cloudflare Pages edge caching and se
 
   const distRaw = readFileSync(join(SITE_ROOT, 'dist/_headers'), 'utf8');
   assert.equal(distRaw, raw, 'dist/_headers must match public/_headers after build');
+
+  const secTxt = readFileSync(join(SITE_ROOT, 'public/.well-known/security.txt'), 'utf8');
+  assert.ok(secTxt.includes('Contact: mailto:security@athousandcarets.com'));
+  assert.ok(secTxt.includes('Expires: 2027-12-01T00:00:00.000Z'));
+  assert.ok(secTxt.includes('Preferred-Languages: en'));
+  assert.ok(secTxt.includes('Canonical: https://maxldale.com/.well-known/security.txt'));
+  assert.equal(readFileSync(join(SITE_ROOT, 'dist/.well-known/security.txt'), 'utf8'), secTxt);
 });
 
 test('compat-routes.json routes all exist in dist/ and satisfy min_bytes', () => {
