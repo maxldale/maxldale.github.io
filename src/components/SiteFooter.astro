@@ -18,6 +18,15 @@ const linkClass =
     <a href={siteConfig.studio.privacyUrl} target="_blank" rel="noopener noreferrer" data-atomic class={linkClass}>
       {siteConfig.studio.privacyLabel}
     </a>
+    <span aria-hidden="true" class="text-[var(--ink-muted)]">·</span>
+    <button
+      type="button"
+      data-fb="open-trigger"
+      data-atomic
+      class={`${linkClass} atc-fb-trigger inline-flex cursor-pointer items-center border-0 bg-transparent p-0 font-inherit`}
+    >
+      Share feedback
+    </button>
   </p>
 </footer>
 

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ContextFeedback from '../components/feedback/ContextFeedback.astro';
 import { siteConfig } from '../site.config';
 
 interface Props {
@@ -61,6 +62,7 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
       <slot />
     </main>
     <SiteFooter />
+    <ContextFeedback />
     <script>
       import { initThinWeb } from '../scripts/thinWeb';
       import { initReleaseNotice } from '../scripts/release/releaseNotice';

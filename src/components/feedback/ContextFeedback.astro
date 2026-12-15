@@ -1,0 +1,72 @@
+---
+import { FEEDBACK_EMAIL } from '../../lib/feedback/redact';
+import '../../styles/feedback.css';
+---
+
+<div id="atc-context-feedback" data-fb="root">
+  <div data-fb="pin" class="atc-fb-pin" hidden aria-hidden="true"></div>
+
+  <div
+    data-fb="popover"
+    class="atc-fb-popover"
+    role="dialog"
+    aria-label="Share page feedback"
+    hidden
+  >
+    <div class="atc-fb-hdr">
+      <div class="atc-fb-brand">
+        <span class="atc-fb-dot" aria-hidden="true"></span>
+        <span class="atc-fb-title">Quick Feedback</span>
+      </div>
+      <div class="atc-fb-meta">
+        <span class="atc-fb-badge">Local-Only · Zero Tracking</span>
+        <button
+          type="button"
+          data-fb="close"
+          aria-label="Close feedback popover"
+          class="atc-fb-close"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <div class="atc-fb-ctx">
+      <p data-fb="chip" class="atc-fb-chip"></p>
+      <p data-fb="snippet" class="atc-fb-snippet"></p>
+    </div>
+
+    <label class="block">
+      <span class="sr-only">Optional feedback note</span>
+      <textarea
+        data-fb="note"
+        rows="2"
+        placeholder="What caught your eye here? (optional)"
+        class="atc-fb-textarea"
+      ></textarea>
+    </label>
+
+    <div class="atc-fb-actions">
+      <button type="button" data-fb="copy" class="atc-fb-btn atc-fb-btn-primary">
+        Copy Clean Note
+      </button>
+      <a
+        data-fb="email"
+        href={`mailto:${FEEDBACK_EMAIL}`}
+        class="atc-fb-btn atc-fb-btn-secondary"
+      >
+        Email Feedback
+      </a>
+    </div>
+
+    <p class="atc-fb-hint">Shift+Right-Click for browser menu</p>
+    <span class="sr-only" role="status" aria-live="polite" data-fb="live"></span>
+  </div>
+</div>
+
+<script>
+  import { mountContextFeedback } from '../../lib/feedback/mountFeedback.ts';
+
+  const root = document.getElementById('atc-context-feedback');
+  if (root) mountContextFeedback(root);
+</script>
