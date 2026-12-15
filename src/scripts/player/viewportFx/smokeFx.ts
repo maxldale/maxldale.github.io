@@ -1,3 +1,4 @@
+/** Canvas smoke and exhaust overlay layer controller. */
 import type { IndexedLine } from '../syncTypes';
 import { getVideoRectInCanvas } from './canvasUtils';
 import { renderSmokeFrame, type SmokeDensityScratch, type SmokeRenderBuffers } from './smoke/render';

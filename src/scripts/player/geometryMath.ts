@@ -1,3 +1,4 @@
+/** Desktop sticky video and lyrics geometry calculations. */
 export const DESKTOP_BREAKPOINT = 1024;
 export const MIN_STICKY_TOP = 72;
 const HEADER_GAP = 16;

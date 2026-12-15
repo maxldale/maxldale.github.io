@@ -1,0 +1,86 @@
+---
+import type { CellAlign, TableCellInput, TableColumn } from '../lib/table/types.ts';
+
+export type { TableCellInput, TableColumn };
+
+interface Props {
+  caption: string;
+  columns?: readonly (string | TableColumn)[];
+  rows?: readonly (readonly TableCellInput[])[];
+  compact?: boolean;
+  id?: string;
+}
+
+const { caption, columns, rows, compact = false, id } = Astro.props;
+const slug = caption.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'table';
+const titleId = id ?? `tbl-${slug}`;
+const normCols: TableColumn[] = (columns ?? []).map((c) => (typeof c === 'string' ? { label: c } : c));
+const bodyRows: readonly (readonly TableCellInput[])[] = rows ?? [];
+const hasPropsTable = normCols.length > 0 && rows !== undefined;
+
+function cellClass(col?: TableColumn, align?: CellAlign, numeric?: boolean): string | undefined {
+  const effectiveAlign = align ?? col?.align;
+  if (numeric || col?.numeric || effectiveAlign === 'right') return 'dt-num';
+  if (effectiveAlign === 'center') return 'dt-center';
+  return undefined;
+}
+---
+
+<figure class="dt-table-wrap" data-dt-table data-compact={compact ? 'true' : undefined}>
+  <div class="dt-table-bar">
+    <figcaption id={titleId} class="dt-table-caption">{caption}</figcaption>
+    <div class="dt-table-actions" hidden>
+      <button type="button" class="dt-copy-pill atomic" data-copy="md">Copy&nbsp;MD</button>
+      <button type="button" class="dt-copy-pill atomic" data-copy="tsv">Copy&nbsp;TSV</button>
+    </div>
+  </div>
+  <div class="dt-table-scroll" tabindex="0" role="region" aria-labelledby={titleId}>
+    {hasPropsTable ? (
+      <table class="dt-table" aria-labelledby={titleId}>
+        <thead>
+          <tr>
+            {normCols.map((col) => (
+              <th scope="col" class={cellClass(col)}>{col.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {bodyRows.map((row) => (
+            <tr>
+              {row.map((cell, idx) => {
+                const col = normCols[idx];
+                const obj = typeof cell === 'object' && cell !== null ? cell : null;
+                const text = String(obj ? obj.text : cell);
+                const cls = cellClass(col, obj?.align, obj?.numeric);
+                const CellEl = idx === 0 && col?.rowHeader ? 'th' : 'td';
+                const scope = CellEl === 'th' ? 'row' : undefined;
+                return (
+                  <CellEl scope={scope} class={cls}>
+                    {obj?.href ? (
+                      <a href={obj.href} target={obj.external ? '_blank' : undefined} rel={obj.external ? 'noopener noreferrer' : undefined}>
+                        {text}{obj.external && <span class="sr-only"> (opens in a new tab)</span>}
+                      </a>
+                    ) : obj?.tag === 'code' ? (<code>{text}</code>)
+                      : obj?.tag === 'ins' ? (<ins>{text}</ins>)
+                      : obj?.tag === 'del' ? (<del>{text}</del>)
+                      : obj?.tag === 'strong' ? (<strong>{text}</strong>)
+                      : obj?.tag === 'em' ? (<em>{text}</em>)
+                      : text}
+                  </CellEl>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <slot />
+    )}
+  </div>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</figure>
+
+<script>
+  import { initDataTables } from '../lib/table/bind.ts';
+  initDataTables();
+</script>

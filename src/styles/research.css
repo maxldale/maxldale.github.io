@@ -1,0 +1,96 @@
+/* Unlisted research white paper: KaTeX MathML, publication figures, and 64ch measure. */
+:root {
+  --wp-paper-bg: #ffffff;
+  --wp-paper-bd: #cbd5e1;
+}
+
+.research-article {
+  max-width: min(100%, 54rem);
+}
+
+.research-article .essay-body {
+  max-width: 100%;
+}
+
+.research-article .essay-body > p,
+.research-article .essay-body > ul,
+.research-article .essay-body > ol,
+.research-article .essay-body > h1,
+.research-article .essay-body > h2,
+.research-article .essay-body > h3 {
+  max-width: 64ch;
+}
+
+.research-article .essay-body h1 {
+  font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 1.25rem;
+}
+
+.research-article .essay-body .katex math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", Georgia, serif;
+}
+
+.research-article .essay-body .katex-display {
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+}
+
+.research-article .essay-body .katex-aligned {
+  border-spacing: 0.45em 0.3em;
+}
+
+.research-figure {
+  margin-block: 1.75rem;
+  max-width: 100%;
+}
+
+.research-figure-canvas {
+  border-radius: 0.75rem;
+  border: 1px solid var(--wp-paper-bd);
+  background: var(--wp-paper-bg);
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+.research-figure-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
+
+.research-figcaption {
+  margin-top: 0.65rem;
+  max-width: 64ch;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.research-code {
+  margin-block: 1.35rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.research-colophon {
+  margin-top: 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}

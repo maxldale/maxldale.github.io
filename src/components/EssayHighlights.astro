@@ -9,22 +9,22 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   class="mt-6 flex items-center gap-2 font-mono text-[11px] tracking-wide text-[var(--ink-muted)]"
   hidden
 >
-  <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]/75"></span>
+  <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[var(--accent-amber)]"></span>
   <span>Select text to highlight a passage.</span>
 </p>
 
 <section
   id="essay-highlights"
-  class="my-7 max-w-[64ch] text-sm text-[#a6a098]"
+  class="my-7 max-w-[64ch] text-sm text-[var(--ink-secondary)]"
   data-url={url}
   data-publishable-key={publishableKey}
   data-site-key={siteKey}
   hidden
 >
-  <details class="group rounded-xl border border-[#26262c] bg-[#16161a]/80 px-4 py-3">
-    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-[#a6a098] transition-colors hover:text-[#efece6] [&::-webkit-details-marker]:hidden">
+  <details class="group rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/80 px-4 py-3">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)] [&::-webkit-details-marker]:hidden">
       <span class="inline-flex items-center gap-2">
-        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]"></span>
+        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[var(--accent-amber)]"></span>
         <span class="font-mono tracking-wider uppercase text-[11px]">Reader Highlights</span>
       </span>
       <svg
@@ -39,37 +39,37 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
       </svg>
     </summary>
 
-    <div class="mt-3 space-y-3 border-t border-[#26262c] pt-3">
+    <div class="mt-3 space-y-3 border-t border-[var(--border-hairline)] pt-3">
       <p id="highlight-intro" class="text-xs leading-relaxed text-[var(--ink-muted)]" hidden>
         Saved passages count toward the shared highlights. Reader names are never shown.
       </p>
 
-      <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#efece6]/90">
+      <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[var(--ink-primary)]">
         <input
           type="checkbox"
           id="show-reader-highlights"
-          class="h-3.5 w-3.5 cursor-pointer rounded border-[#383842] bg-[#101012] accent-[#d99b4e]"
+          class="h-3.5 w-3.5 cursor-pointer rounded border-[var(--border-hairline)] bg-[var(--surface-ground)] accent-[var(--accent-amber)]"
         />
         <span>Show reader highlights</span>
       </label>
 
-      <p id="highlight-status" role="status" class="text-xs text-[#d99b4e] empty:hidden"></p>
+      <p id="highlight-status" role="status" class="text-xs text-[var(--accent-amber)] empty:hidden"></p>
 
       <details
         id="highlight-counts"
-        class="rounded-lg border border-[#26262c]/80 bg-[#101012]/60 px-3 py-2 text-xs"
+        class="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-ground)]/60 px-3 py-2 text-xs"
         hidden
       >
-        <summary class="cursor-pointer font-medium text-[#efece6]/90">Highlighted passages</summary>
+        <summary class="cursor-pointer font-medium text-[var(--ink-primary)]">Highlighted passages</summary>
         <ul class="mt-2 space-y-1.5 pl-1"></ul>
       </details>
 
       <details
         id="my-highlights"
-        class="rounded-lg border border-[#26262c]/80 bg-[#101012]/60 px-3 py-2 text-xs"
+        class="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-ground)]/60 px-3 py-2 text-xs"
         hidden
       >
-        <summary class="cursor-pointer font-medium text-[#efece6]/90">My highlights</summary>
+        <summary class="cursor-pointer font-medium text-[var(--ink-primary)]">My highlights</summary>
         <ul class="mt-2 space-y-1.5 pl-1"></ul>
       </details>
     </div>
@@ -78,7 +78,7 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   <aside id="highlight-action" hidden>
     <button type="button">This resonated</button>
     <div id="highlight-challenge"></div>
-    <p id="highlight-save-error" role="status" class="mt-1 text-xs text-[#e8b36b] empty:hidden"></p>
+    <p id="highlight-save-error" role="status" class="mt-1 text-xs text-[var(--accent-amber-hover)] empty:hidden"></p>
   </aside>
 </section>
 

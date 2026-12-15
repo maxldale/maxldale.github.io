@@ -1,7 +1,7 @@
 @layer components {
   .essay-body {
     max-width: 64ch;
-    color: rgba(239, 236, 230, 0.9);
+    color: var(--ink-primary);
     font-optical-sizing: auto;
     text-wrap: pretty;
   }
@@ -9,9 +9,9 @@
   .essay-body a {
     color: var(--accent-amber);
     text-decoration: underline;
-    text-decoration-color: rgba(217, 155, 78, 0.45);
+    text-decoration-color: color-mix(in srgb, var(--accent-amber) 55%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
     transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
@@ -54,7 +54,7 @@
   .essay-body blockquote {
     margin-block: 1.5em;
     padding-left: 1.15em;
-    border-left: 2px solid rgba(217, 155, 78, 0.45);
+    border-left: 2px solid color-mix(in srgb, var(--accent-amber) 55%, transparent);
     color: var(--ink-secondary);
     font-style: italic;
   }
@@ -84,6 +84,6 @@
   }
 
   .essay-body li::marker {
-    color: rgba(217, 155, 78, 0.7);
+    color: var(--accent-amber);
   }
 }

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1638 420" width="1638" height="420" role="img" aria-label="Figure 2: Cryptographic Merkle Provenance DAG" data-theme="paper-publication">
+  <title>Figure 2: Cryptographic Merkle Provenance DAG</title>
+  <desc>Hash-Chained Execution Steps -&gt; Deterministic Local Replay &amp; Optional 32-Byte Anchor. States (7): Hash Step 1, Hash Step 2, Optional 32B Anchor, State 0 Initial, State 1 Chained, State 2 Verified, Tamper Rejected. Transitions (7): Hash Step 1 to State 1 Chained (ok); Hash Step 1 to Tamper Rejected (fail); Hash Step 2 to State 2 Verified (ok); Hash Step 2 to Tamper Rejected (fail); State 0 Initial to Hash Step 1 (op1 input1); State 1 Chained to Hash Step 2 (op2 input2); State 1 Chained to Optional 32B Anchor (optional 32B anchor).</desc>
+  <defs>
+    <style>.fig-t{font:700 16px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-m{font:500 11px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-n{font:600 13px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-e{font:500 10px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}</style>
+    <pattern id="pub-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/></pattern>
+    <marker id="fig-arr-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="fig-arr-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1638" height="420" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="72" width="1636" height="316" fill="url(#pub-grid)"/>
+  <rect x="1" y="1" width="1636" height="70" rx="9" fill="#F1F5F9"/>
+  <line x1="0" y1="72" x2="1638" y2="72" stroke="#9A3412" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="24" y="28" class="fig-t" fill="#111827">Figure 2: Cryptographic Merkle Provenance DAG</text>
+  <text x="24" y="50" class="fig-m" fill="#334155">Hash-Chained Execution Steps -&gt; Deterministic Local Replay &amp; Optional 32-Byte Anchor</text>
+  <g class="fig-edges">
+    <g class="fig-layered-edge" data-from="Hash_Step_1" data-to="State_1_Chained" data-reversed="false">
+      <path d="M 552 270 L 616 270 L 616 252 L 700 252" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 552 270 L 616 270 L 616 252 L 700 252" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Hash_Step_1" data-to="Tamper_Rejected" data-reversed="false">
+      <path d="M 552 234 L 568 234 L 568 150 L 1398 150 L 1398 284 L 1414 284" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 552 234 L 568 234 L 568 150 L 1398 150 L 1398 284 L 1414 284" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Hash_Step_2" data-to="State_2_Verified" data-reversed="false">
+      <path d="M 1256 184 L 1340 184 L 1340 202 L 1414 202" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1256 184 L 1340 184 L 1340 202 L 1414 202" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Hash_Step_2" data-to="Tamper_Rejected" data-reversed="false">
+      <path d="M 1256 220 L 1350 220 L 1350 320 L 1414 320" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1256 220 L 1350 220 L 1350 320 L 1414 320" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="State_0_Initial" data-to="Hash_Step_1" data-reversed="false">
+      <path d="M 224 252 L 298 252 L 298 252 L 372 252" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 224 252 L 298 252 L 298 252 L 372 252" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="State_1_Chained" data-to="Hash_Step_2" data-reversed="false">
+      <path d="M 880 234 L 973 234 L 973 202 L 1076 202" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 880 234 L 973 234 L 973 202 L 1076 202" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="State_1_Chained" data-to="Optional_32B_Anchor" data-reversed="false">
+      <path d="M 880 270 L 983 270 L 983 302 L 1066 302" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 880 270 L 983 270 L 983 302 L 1066 302" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+  </g>
+  <g class="fig-nodes">
+    <g class="fig-layered-node" data-id="Hash_Step_1" data-layer="1" data-order="0">
+      <rect x="372" y="224" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="373" y="230" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="388" y="250" class="fig-n" fill="#111827">Hash Step 1</text>
+      <text x="388" y="266" class="fig-e" fill="#334155">Stage 2 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Hash_Step_2" data-layer="3" data-order="0">
+      <rect x="1076" y="174" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1077" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1092" y="200" class="fig-n" fill="#111827">Hash Step 2</text>
+      <text x="1092" y="216" class="fig-e" fill="#334155">Stage 4 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Optional_32B_Anchor" data-layer="3" data-order="1">
+      <rect x="1066" y="274" width="200" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1067" y="280" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1082" y="300" class="fig-n" fill="#111827">Optional 32B Anchor</text>
+      <text x="1082" y="316" class="fig-e" fill="#334155">Stage 4 · #1</text>
+    </g>
+    <g class="fig-layered-node" data-id="State_0_Initial" data-layer="0" data-order="0">
+      <rect x="44" y="224" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="45" y="230" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="60" y="250" class="fig-n" fill="#111827">State 0 Initial</text>
+      <text x="60" y="266" class="fig-e" fill="#334155">Stage 1 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="State_1_Chained" data-layer="2" data-order="0">
+      <rect x="700" y="224" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="701" y="230" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="716" y="250" class="fig-n" fill="#111827">State 1 Chained</text>
+      <text x="716" y="266" class="fig-e" fill="#334155">Stage 3 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="State_2_Verified" data-layer="4" data-order="0">
+      <rect x="1414" y="174" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1415" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1430" y="200" class="fig-n" fill="#111827">State 2 Verified</text>
+      <text x="1430" y="216" class="fig-e" fill="#334155">Stage 5 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Tamper_Rejected" data-layer="4" data-order="1">
+      <rect x="1414" y="274" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1415" y="280" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1430" y="300" class="fig-n" fill="#111827">Tamper Rejected</text>
+      <text x="1430" y="316" class="fig-e" fill="#334155">Stage 5 · #1</text>
+    </g>
+  </g>
+  <g class="fig-edge-labels">
+    <g class="fig-edge-label" data-from="Hash_Step_1" data-to="State_1_Chained">
+      <rect x="594" y="252" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="616" y="264" text-anchor="middle" class="fig-e" fill="#111827">ok</text>
+    </g>
+    <g class="fig-edge-label" data-from="Hash_Step_1" data-to="Tamper_Rejected">
+      <rect x="961" y="141" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="983" y="153" text-anchor="middle" class="fig-e" fill="#111827">fail</text>
+    </g>
+    <g class="fig-edge-label" data-from="Hash_Step_2" data-to="State_2_Verified">
+      <rect x="1318" y="184" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1340" y="196" text-anchor="middle" class="fig-e" fill="#111827">ok</text>
+    </g>
+    <g class="fig-edge-label" data-from="Hash_Step_2" data-to="Tamper_Rejected">
+      <rect x="1328" y="261" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1350" y="273" text-anchor="middle" class="fig-e" fill="#111827">fail</text>
+    </g>
+    <g class="fig-edge-label" data-from="State_0_Initial" data-to="Hash_Step_1">
+      <rect x="259" y="243" width="78" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="298" y="255" text-anchor="middle" class="fig-e" fill="#111827">op1 input1</text>
+    </g>
+    <g class="fig-edge-label" data-from="State_1_Chained" data-to="Hash_Step_2">
+      <rect x="934" y="209" width="78" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="973" y="221" text-anchor="middle" class="fig-e" fill="#111827">op2 input2</text>
+    </g>
+    <g class="fig-edge-label" data-from="State_1_Chained" data-to="Optional_32B_Anchor">
+      <rect x="917" y="277" width="132" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="983" y="289" text-anchor="middle" class="fig-e" fill="#111827">optional 32B anchor</text>
+    </g>
+  </g>
+  <line x1="0" y1="390" x2="1638" y2="390" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1618" y="409" text-anchor="end" class="fig-e" fill="#475569">© 2026 aThousandCarets, LLC. All rights reserved.</text>
+</svg>

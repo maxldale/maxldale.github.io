@@ -1,3 +1,4 @@
+/** Adaptive viewport theater quality tier selector. */
 import type { TheaterManifest, TheaterTierName, TheaterTierOverride } from './theaterTypes';
 
 interface NetworkConnectionHint {

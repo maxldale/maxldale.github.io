@@ -1,4 +1,4 @@
-const ACTIVE_CLASSES = ['text-[#efece6]', 'font-medium', 'underline'] as const;
+const ACTIVE_CLASSES = ['text-[var(--ink-primary)]', 'font-medium', 'underline'] as const;
 const BOTTOM_EPSILON_PX = 24;
 const PROBE_RATIO = 0.35;
 const CLICK_LOCK_MS = 700;
@@ -30,7 +30,7 @@ export function initNavHighlight(): void {
     activeId = nextId;
     for (const entry of entries) {
       const isCurrent = entry.id === nextId;
-      entry.link.classList.toggle('text-[#a6a098]', !isCurrent);
+      entry.link.classList.toggle('text-[var(--ink-secondary)]', !isCurrent);
       entry.link.classList.toggle(ACTIVE_CLASSES[0], isCurrent);
       entry.link.classList.toggle(ACTIVE_CLASSES[1], isCurrent);
       entry.link.classList.toggle(ACTIVE_CLASSES[2], isCurrent);

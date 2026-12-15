@@ -14,12 +14,14 @@ const {
 } = Astro.props;
 ---
 
-<BaseLayout title={meta.title} showSectionLink={true}>
+<BaseLayout title={meta.title} showSectionLink={true} canonicalUrl={meta.canonicalUrl}>
   <article>
     <PieceHeader format="essay" {...meta} />
     {enableHighlights && <EssayHighlights />}
-    <div class="essay-body mt-9 font-serif text-[1.125rem] leading-[1.82] sm:text-[1.225rem]">
-      <slot />
+    <div class="prose-container">
+      <div class="essay-body mt-9 font-serif leading-[1.8]">
+        <slot />
+      </div>
     </div>
   </article>
 </BaseLayout>

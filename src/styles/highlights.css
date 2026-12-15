@@ -7,9 +7,9 @@
     transform: translateX(-50%);
     width: max-content;
     max-width: calc(100% - 1.5rem);
-    background: rgba(22, 22, 26, 0.96);
+    background: color-mix(in srgb, var(--surface-card) 96%, transparent);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(217, 155, 78, 0.42);
+    border: 1px solid color-mix(in srgb, var(--accent-amber) 42%, transparent);
     border-radius: 0.75rem;
     padding: 0.55rem 0.95rem;
     text-align: center;
@@ -46,8 +46,8 @@
     color: var(--ink-secondary);
     text-align: left;
     text-decoration: underline;
-    text-decoration-color: rgba(217, 155, 78, 0.35);
-    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+    text-underline-offset: 0.22em;
     cursor: pointer;
     transition: color 140ms ease;
   }
@@ -58,37 +58,37 @@
   }
 
   ::highlight(resonated-mine) {
-    background: #8a5610;
-    color: #efece6;
+    background: var(--highlight-mine-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-1) {
-    background: #2f2547;
-    color: #efece6;
+    background: var(--highlight-1-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-2) {
-    background: #46346e;
-    color: #efece6;
+    background: var(--highlight-2-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-3) {
-    background: #5e4494;
-    color: #efece6;
+    background: var(--highlight-3-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-4) {
-    background: #7553b0;
-    color: #efece6;
+    background: var(--highlight-4-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-passage) {
-    background: #5b21b6;
-    color: #efece6;
+    background: var(--highlight-passage-bg);
+    color: var(--ink-primary);
   }
 
   ::highlight(resonated-my-passage) {
-    background: #d99b4e;
-    color: #101012;
+    background: var(--accent-amber);
+    color: var(--accent-ink);
   }
 }

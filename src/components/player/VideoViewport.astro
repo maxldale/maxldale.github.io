@@ -42,7 +42,7 @@ const embedUrl = buildYouTubeEmbedUrl(youtubeId);
   <div
     id={`video-container-${youtubeId}`}
     data-video-container
-    class="ambient-video-frame relative aspect-video w-full overflow-hidden rounded-xl border border-[#26262c] bg-black shadow-2xl"
+    class="ambient-video-frame relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-black shadow-2xl"
   >
     <iframe
       id={`yt-player-${youtubeId}`}

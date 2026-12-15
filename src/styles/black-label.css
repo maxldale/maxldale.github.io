@@ -25,7 +25,7 @@
 }
 
 :root[data-theme="black-label"] ::selection {
-  background-color: rgba(232, 162, 74, 0.32);
+  background-color: color-mix(in srgb, var(--accent-amber) 32%, transparent);
   color: var(--ink-primary);
 }
 

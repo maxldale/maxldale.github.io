@@ -1,0 +1,76 @@
+/* Linear revision trail, collapsible snapshots, and WCAG AAA diff highlights. */
+:root {
+  --wp-add-bg: #102418;
+  --wp-add-ink: #d9f7e2;
+  --wp-add-bd: #6fc48a;
+  --wp-del-bg: #291111;
+  --wp-del-ink: #ffe0de;
+  --wp-del-bd: #eb7870;
+}
+
+.research-details {
+  margin-block: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+}
+
+.research-details > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.research-diff-aside {
+  margin-block: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent-amber);
+  background: var(--surface-card);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.research-diff-hunk {
+  margin-top: 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-hairline);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.research-diff-hdr {
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-band);
+  color: var(--ink-muted);
+}
+
+.research-diff-line {
+  display: block;
+  padding: 0.15rem 0.7rem;
+  white-space: pre-wrap;
+  text-decoration: none;
+}
+
+ins.research-diff-line {
+  background: var(--wp-add-bg);
+  color: var(--wp-add-ink);
+  border-left: 3px solid var(--wp-add-bd);
+}
+
+del.research-diff-line {
+  background: var(--wp-del-bg);
+  color: var(--wp-del-ink);
+  border-left: 3px solid var(--wp-del-bd);
+}
+
+.research-diff-ctx {
+  color: var(--ink-muted);
+}

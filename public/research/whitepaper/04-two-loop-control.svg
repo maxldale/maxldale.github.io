@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1814 448" width="1814" height="448" role="img" aria-label="Figure 5: Two-Loop Grounded Control" data-theme="paper-publication">
+  <title>Figure 5: Two-Loop Grounded Control</title>
+  <desc>Probabilistic Sensory Proposal Shell &lt;-&gt; Compiled Reflex-Speed Core. States (6): Fail Safe Hold, Incoming Perception, Neural Proposal Shell, Safety Bounds Gate, Verified Actuation, Verified Reflex Core. Transitions (7): Incoming Perception to Neural Proposal Shell (propose trajectory); Neural Proposal Shell to Safety Bounds Gate (verify bounds); Safety Bounds Gate to Incoming Perception (fail); Safety Bounds Gate to Verified Reflex Core (ok); Verified Reflex Core to Fail Safe Hold (safety abort); Verified Reflex Core to Neural Proposal Shell (cache miss novel edge); Verified Reflex Core to Verified Actuation (reflex O1 dispatch).</desc>
+  <defs>
+    <style>.fig-t{font:700 16px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-m{font:500 11px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-n{font:600 13px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-e{font:500 10px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}</style>
+    <pattern id="pub-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/></pattern>
+    <marker id="fig-arr-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="fig-arr-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1814" height="448" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="72" width="1812" height="344" fill="url(#pub-grid)"/>
+  <rect x="1" y="1" width="1812" height="70" rx="9" fill="#F1F5F9"/>
+  <line x1="0" y1="72" x2="1814" y2="72" stroke="#9A3412" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="24" y="28" class="fig-t" fill="#111827">Figure 5: Two-Loop Grounded Control</text>
+  <text x="24" y="50" class="fig-m" fill="#334155">Probabilistic Sensory Proposal Shell &lt;-&gt; Compiled Reflex-Speed Core</text>
+  <g class="fig-edges">
+    <g class="fig-layered-edge" data-from="Incoming_Perception" data-to="Neural_Proposal_Shell" data-reversed="false">
+      <path d="M 260 202 L 347 202 L 347 184 L 454 184" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 260 202 L 347 202 L 347 184 L 454 184" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Neural_Proposal_Shell" data-to="Safety_Bounds_Gate" data-reversed="false">
+      <path d="M 670 202 L 752 202 L 752 184 L 834 184" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 670 202 L 752 202 L 752 184 L 834 184" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Safety_Bounds_Gate" data-to="Incoming_Perception" data-reversed="true">
+      <path d="M 834 220 L 818 220 L 818 304 L 44 304 L 44 202 L 60 202" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 834 220 L 818 220 L 818 304 L 44 304 L 44 202 L 60 202" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-rev)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Safety_Bounds_Gate" data-to="Verified_Reflex_Core" data-reversed="false">
+      <path d="M 1026 202 L 1110 202 L 1110 184 L 1174 184" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1026 202 L 1110 202 L 1110 184 L 1174 184" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Verified_Reflex_Core" data-to="Fail_Safe_Hold" data-reversed="false">
+      <path d="M 1382 184 L 1462 184 L 1462 152 L 1568 152" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1382 184 L 1462 184 L 1462 152 L 1568 152" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Verified_Reflex_Core" data-to="Neural_Proposal_Shell" data-reversed="true">
+      <path d="M 1174 220 L 1158 220 L 1158 330 L 438 330 L 438 220 L 454 220" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1174 220 L 1158 220 L 1158 330 L 438 330 L 438 220 L 454 220" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-rev)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Verified_Reflex_Core" data-to="Verified_Actuation" data-reversed="false">
+      <path d="M 1382 220 L 1472 220 L 1472 252 L 1562 252" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1382 220 L 1472 220 L 1472 252 L 1562 252" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+  </g>
+  <g class="fig-nodes">
+    <g class="fig-layered-node" data-id="Fail_Safe_Hold" data-layer="4" data-order="0">
+      <rect x="1568" y="124" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1569" y="130" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1584" y="150" class="fig-n" fill="#111827">Fail Safe Hold</text>
+      <text x="1584" y="166" class="fig-e" fill="#334155">Stage 5 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Incoming_Perception" data-layer="0" data-order="0">
+      <rect x="60" y="174" width="200" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="61" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="76" y="200" class="fig-n" fill="#111827">Incoming Perception</text>
+      <text x="76" y="216" class="fig-e" fill="#334155">Stage 1 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Neural_Proposal_Shell" data-layer="1" data-order="0">
+      <rect x="454" y="174" width="216" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="455" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="470" y="200" class="fig-n" fill="#111827">Neural Proposal Shell</text>
+      <text x="470" y="216" class="fig-e" fill="#334155">Stage 2 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Safety_Bounds_Gate" data-layer="2" data-order="0">
+      <rect x="834" y="174" width="192" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="835" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="850" y="200" class="fig-n" fill="#111827">Safety Bounds Gate</text>
+      <text x="850" y="216" class="fig-e" fill="#334155">Stage 3 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Verified_Actuation" data-layer="4" data-order="1">
+      <rect x="1562" y="224" width="192" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1563" y="230" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1578" y="250" class="fig-n" fill="#111827">Verified Actuation</text>
+      <text x="1578" y="266" class="fig-e" fill="#334155">Stage 5 · #1</text>
+    </g>
+    <g class="fig-layered-node" data-id="Verified_Reflex_Core" data-layer="3" data-order="0">
+      <rect x="1174" y="174" width="208" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1175" y="180" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1190" y="200" class="fig-n" fill="#111827">Verified Reflex Core</text>
+      <text x="1190" y="216" class="fig-e" fill="#334155">Stage 4 · #0</text>
+    </g>
+  </g>
+  <g class="fig-edge-labels">
+    <g class="fig-edge-label" data-from="Incoming_Perception" data-to="Neural_Proposal_Shell">
+      <rect x="284" y="184" width="126" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="347" y="196" text-anchor="middle" class="fig-e" fill="#111827">propose trajectory</text>
+    </g>
+    <g class="fig-edge-label" data-from="Neural_Proposal_Shell" data-to="Safety_Bounds_Gate">
+      <rect x="704" y="184" width="96" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="752" y="196" text-anchor="middle" class="fig-e" fill="#111827">verify bounds</text>
+    </g>
+    <g class="fig-edge-label" data-from="Safety_Bounds_Gate" data-to="Incoming_Perception">
+      <rect x="377" y="295" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#9A3412" stroke-width="1"/>
+      <text x="399" y="307" text-anchor="middle" class="fig-e" fill="#111827">fail</text>
+    </g>
+    <g class="fig-edge-label" data-from="Safety_Bounds_Gate" data-to="Verified_Reflex_Core">
+      <rect x="1088" y="184" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1110" y="196" text-anchor="middle" class="fig-e" fill="#111827">ok</text>
+    </g>
+    <g class="fig-edge-label" data-from="Verified_Reflex_Core" data-to="Fail_Safe_Hold">
+      <rect x="1417" y="159" width="90" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1462" y="171" text-anchor="middle" class="fig-e" fill="#111827">safety abort</text>
+    </g>
+    <g class="fig-edge-label" data-from="Verified_Reflex_Core" data-to="Neural_Proposal_Shell">
+      <rect x="726" y="321" width="144" height="18" rx="4" fill="#F1F5F9" stroke="#9A3412" stroke-width="1"/>
+      <text x="798" y="333" text-anchor="middle" class="fig-e" fill="#111827">cache miss novel edge</text>
+    </g>
+    <g class="fig-edge-label" data-from="Verified_Reflex_Core" data-to="Verified_Actuation">
+      <rect x="1409" y="227" width="126" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1472" y="239" text-anchor="middle" class="fig-e" fill="#111827">reflex O1 dispatch</text>
+    </g>
+  </g>
+  <line x1="0" y1="418" x2="1814" y2="418" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1794" y="437" text-anchor="end" class="fig-e" fill="#475569">© 2026 aThousandCarets, LLC. All rights reserved.</text>
+</svg>

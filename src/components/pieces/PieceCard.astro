@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { findGraduatedPieceLink } from '../../lib/piecesGraduation';
+import { glueEditorialText } from '../../lib/typography/glue.mjs';
 import {
   formatIsoDate,
   formatPieceDate,
@@ -15,16 +17,17 @@ const { entry } = Astro.props;
 const isoDate = formatIsoDate(entry.data.date);
 const displayDate = formatPieceDate(entry.data.date, entry.data.month);
 const titleParts = splitTrailingParenthetical(entry.data.title);
+const graduated = findGraduatedPieceLink(entry.id);
 ---
 
-<li>
+<li class="flex h-full flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-amber)]/45 hover:bg-[var(--surface-card-hover)]">
   <a
     href={`/pieces/${entry.id}/`}
-    class="group flex h-full flex-col justify-between rounded-xl border border-[#26262c] bg-[#16161a] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d99b4e]/45 hover:bg-[#1b1b21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99b4e]/70 sm:p-6"
+    class="group flex flex-1 flex-col justify-between rounded-xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amber)]/70 sm:p-6"
   >
     <div>
       <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-        <span class="text-[#a6a098]">
+        <span class="text-[var(--ink-secondary)]">
           {entry.data.category ?? PIECE_FORMAT_LABELS[entry.data.format]}
         </span>
         <time datetime={isoDate} class="shrink-0 whitespace-nowrap">
@@ -32,7 +35,7 @@ const titleParts = splitTrailingParenthetical(entry.data.title);
         </time>
       </div>
 
-      <h3 class="mt-3 font-serif text-xl font-medium tracking-tight leading-[1.22] text-[#efece6] transition-colors duration-150 group-hover:text-[#e8b36b] sm:text-2xl">
+      <h3 class="mt-3 font-serif text-xl font-medium tracking-tight leading-[1.22] text-[var(--ink-primary)] transition-colors duration-150 group-hover:text-[var(--accent-amber-hover)] sm:text-2xl">
         {titleParts.main}
         {titleParts.parenthetical && (
           <>
@@ -48,19 +51,34 @@ const titleParts = splitTrailingParenthetical(entry.data.title);
         </p>
       )}
 
-      <p class="mt-2.5 text-sm leading-relaxed text-[#a6a098]">
-        {entry.data.description}
+      <p class="mt-2.5 text-sm leading-[1.7] text-[var(--ink-secondary)]">
+        {glueEditorialText(entry.data.description)}
       </p>
     </div>
 
     {entry.data.tags.length > 0 && (
       <div class="mt-5 flex flex-wrap gap-1.5">
         {entry.data.tags.map((tag) => (
-          <span class="rounded-full border border-[#26262c] bg-[#101012]/80 px-2.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
+          <span class="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-ground)]/80 px-2.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
             {tag}
           </span>
         ))}
       </div>
     )}
   </a>
+
+  {graduated && (
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-5 py-3 font-mono text-[11px] text-[var(--ink-muted)] sm:px-6">
+      <span>Companion edition</span>
+      <a
+        href={graduated.earnedTruthsUrl}
+        rel="noopener noreferrer"
+        class="atomic inline-flex items-center gap-1 text-[var(--accent-amber)] underline decoration-[var(--accent-amber)]/55 underline-offset-[0.22em] transition-colors duration-150 hover:text-[var(--accent-amber-hover)] hover:decoration-[var(--accent-amber-hover)]"
+        data-atomic
+      >
+        <span>{graduated.companionLabel}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  )}
 </li>

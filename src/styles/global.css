@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./black-label.css";
 @import "./release-notice.css";
+@import "./rhythm.css";
+@import "./datatable.css";
 @import "./essay.css";
 @import "./highlights.css";
 @import "./ambient-glow.css";
@@ -28,12 +30,18 @@
   --surface-card-hover: #1b1b21;
   --border-hairline: #26262c;
   --ink-primary: #efece6;
-  --ink-secondary: #a6a098;
-  --ink-muted: #938c84;
+  --ink-secondary: #c8c2b9;
+  --ink-muted: #afa8a0;
   --accent-amber: #d99b4e;
   --accent-amber-hover: #e8b36b;
   --accent-ink: #101012;
-  --accent-glow: rgba(217, 155, 78, 0.14);
+  --accent-glow: color-mix(in srgb, var(--accent-amber) 14%, transparent);
+  --highlight-mine-bg: #68400b;
+  --highlight-1-bg: #271e3d;
+  --highlight-2-bg: #372858;
+  --highlight-3-bg: #473272;
+  --highlight-4-bg: #543984;
+  --highlight-passage-bg: #4d1d9a;
 }
 
 html {
@@ -80,7 +88,7 @@ li {
 }
 
 ::selection {
-  background-color: rgba(217, 155, 78, 0.28);
+  background-color: color-mix(in srgb, var(--accent-amber) 28%, transparent);
   color: var(--ink-primary);
 }
 

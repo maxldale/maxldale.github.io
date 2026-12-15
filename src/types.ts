@@ -60,6 +60,8 @@ export interface PieceMeta {
   month?: string;
   backHref?: string;
   backLabel?: string;
+  canonicalUrl?: string;
+  companion?: { url: string; label: string };
 }
 
 export interface StanzaPair {

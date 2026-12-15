@@ -14,16 +14,16 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
 
 <section aria-label="Side-by-side poem comparison" class="font-serif">
   {/* Sticky Column Headers docked cleanly below SiteHeader */}
-  <div class="sticky top-[var(--header-height)] z-10 mb-9 hidden border-b border-[#26262c] bg-[#101012]/92 pt-4 pb-4 backdrop-blur-md lg:grid lg:grid-cols-2 lg:gap-10">
+  <div class="sticky top-[var(--header-height)] z-10 mb-9 hidden border-b border-[var(--border-hairline)] bg-[var(--surface-ground)]/92 pt-4 pb-4 backdrop-blur-md lg:grid lg:grid-cols-2 lg:gap-10">
     <div>
-      <h2 class="text-xl font-medium tracking-tight text-[#a6a098]">{originalTitle}</h2>
+      <h2 class="text-xl font-medium tracking-tight text-[var(--ink-secondary)]">{originalTitle}</h2>
       <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[var(--ink-muted)]">
         {originalAuthor}
       </p>
     </div>
     <div class="lg:pl-8">
-      <h2 class="text-xl font-medium tracking-tight text-[#efece6]">{variantTitle}</h2>
-      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[#d99b4e]/90">
+      <h2 class="text-xl font-medium tracking-tight text-[var(--ink-primary)]">{variantTitle}</h2>
+      <p class="mt-1 font-mono text-[11px] tracking-wider uppercase text-[var(--accent-amber)]">
         Maxl Dale Variant
       </p>
     </div>
@@ -32,18 +32,18 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
   {/* Stanza Rows */}
   <div class="space-y-11 lg:space-y-14">
     {stanzas.map((stanza: StanzaPair, stanzaIdx: number) => (
-      <div class="grid grid-cols-1 gap-6 border-b border-[#26262c]/70 pb-10 lg:grid-cols-2 lg:gap-10 lg:border-none lg:pb-0">
+      <div class="grid grid-cols-1 gap-6 border-b border-[var(--border-hairline)] pb-10 lg:grid-cols-2 lg:gap-10 lg:border-none lg:pb-0">
         {/* Left Column: Original */}
         <div>
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
-              <h2 class="text-lg font-medium text-[#a6a098]">{originalTitle}</h2>
+              <h2 class="text-lg font-medium text-[var(--ink-secondary)]">{originalTitle}</h2>
               <p class="font-mono text-[11px] tracking-wider uppercase text-[var(--ink-muted)]">
                 {originalAuthor}
               </p>
             </div>
           )}
-          <div class="space-y-1.5 text-[1.0625rem] leading-[1.74] text-[#a6a098]/85 sm:text-[1.15rem]">
+          <div class="space-y-1.5 text-[1.0625rem] leading-[1.74] text-[var(--ink-secondary)] sm:text-[1.15rem]">
             {stanza.original.map((line: string) => (
               <p set:html={formatInlineMarkdown(line)} />
             ))}
@@ -51,11 +51,11 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
         </div>
 
         {/* Right Column: Maxl Dale Variant */}
-        <div class="border-l border-[#d99b4e]/35 pl-4 lg:border-[#26262c] lg:pl-8">
+        <div class="border-l border-[var(--accent-amber)]/35 pl-4 lg:border-[var(--border-hairline)] lg:pl-8">
           {stanzaIdx === 0 && (
             <div class="mb-3 lg:hidden">
-              <h2 class="text-lg font-medium text-[#efece6]">{variantTitle}</h2>
-              <p class="font-mono text-[11px] tracking-wider uppercase text-[#d99b4e]/90">
+              <h2 class="text-lg font-medium text-[var(--ink-primary)]">{variantTitle}</h2>
+              <p class="font-mono text-[11px] tracking-wider uppercase text-[var(--accent-amber)]">
                 Maxl Dale Variant
               </p>
             </div>
@@ -68,8 +68,8 @@ const { originalTitle, originalAuthor, variantTitle, stanzas } = Astro.props;
                 <p
                   class={
                     isIdentical
-                      ? 'text-[var(--ink-muted)] transition-colors duration-150 hover:text-[#a6a098]'
-                      : 'text-[#efece6]'
+                      ? 'text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--ink-secondary)]'
+                      : 'text-[var(--ink-primary)]'
                   }
                   set:html={formatInlineMarkdown(line)}
                 />

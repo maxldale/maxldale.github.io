@@ -45,7 +45,7 @@ function parseCssBlockTokens(cssText, blockPattern, label) {
   assert.ok(match, `missing expected CSS block: ${label}`);
   const tokens = {};
   for (const line of match[1].split('\n')) {
-    const m = line.match(/(--[a-z-]+)\s*:\s*([^;]+);/);
+    const m = line.match(/(--[a-z0-9-]+)\s*:\s*([^;]+);/);
     if (m) tokens[m[1]] = m[2].trim().toLowerCase();
   }
   return tokens;
@@ -109,7 +109,7 @@ function makeMockDocument({ openDialogKind = null } = {}) {
   return { doc, rootAttrs, metaAttrs, btnAttrs, labelEl, statusEl, listeners, listenerCalls };
 }
 
-test('Black Label OLED tokens satisfy WCAG 2.1 AAA (>= 7.0:1) and default dark theme satisfies AA (>= 4.5:1)', () => {
+test('Black Label OLED and default dark theme tokens satisfy WCAG 2.1 AAA (>= 7.0:1) across all surfaces', () => {
   assert.equal(Number(contrastRatio('#ffffff', '#000000').toFixed(2)), 21.0);
   assert.equal(contrastRatio('#050506', '#050506'), 1.0);
 
@@ -129,8 +129,8 @@ test('Black Label OLED tokens satisfy WCAG 2.1 AAA (>= 7.0:1) and default dark t
   assert.equal(bl['--accent-amber'], '#e8a24a');
   assert.equal(bl['--accent-ink'], '#050506');
 
-  for (const bgKey of ['--surface-ground', '--surface-card', '--surface-card-hover']) {
-    for (const fgKey of ['--ink-primary', '--ink-secondary', '--ink-muted', '--accent-amber']) {
+  for (const bgKey of ['--surface-ground', '--surface-band', '--surface-card', '--surface-card-hover']) {
+    for (const fgKey of ['--ink-primary', '--ink-secondary', '--ink-muted', '--accent-amber', '--accent-amber-hover']) {
       const ratio = contrastRatio(bl[fgKey], bl[bgKey]);
       assert.ok(
         ratio >= 7.0,
@@ -139,24 +139,51 @@ test('Black Label OLED tokens satisfy WCAG 2.1 AAA (>= 7.0:1) and default dark t
     }
   }
 
-  const accentInkRatio = contrastRatio(bl['--accent-ink'], bl['--accent-amber']);
-  assert.ok(
-    accentInkRatio >= 7.0,
-    `Black Label AAA failure for --accent-ink (${bl['--accent-ink']}) on --accent-amber (${bl['--accent-amber']}): ${accentInkRatio.toFixed(2)}:1`,
-  );
+  for (const accentKey of ['--accent-amber', '--accent-amber-hover']) {
+    const accentInkRatio = contrastRatio(bl['--accent-ink'], bl[accentKey]);
+    assert.ok(
+      accentInkRatio >= 7.0,
+      `Black Label AAA failure for --accent-ink (${bl['--accent-ink']}) on ${accentKey} (${bl[accentKey]}): ${accentInkRatio.toFixed(2)}:1`,
+    );
+  }
 
   const globalCss = readFileSync(join(SRC_ROOT, 'styles/global.css'), 'utf8');
   const def = parseCssBlockTokens(globalCss, /:root\s*\{([^}]+)\}/, ':root');
-  for (const bgKey of ['--surface-ground', '--surface-card', '--surface-card-hover']) {
-    for (const fgKey of ['--ink-primary', '--ink-secondary', '--ink-muted', '--accent-amber']) {
+  for (const bgKey of ['--surface-ground', '--surface-band', '--surface-card', '--surface-card-hover']) {
+    for (const fgKey of ['--ink-primary', '--ink-secondary', '--ink-muted', '--accent-amber', '--accent-amber-hover']) {
       const ratio = contrastRatio(def[fgKey], def[bgKey]);
       assert.ok(
-        ratio >= 4.5,
-        `Default dark AA failure for ${fgKey} (${def[fgKey]}) on ${bgKey} (${def[bgKey]}): ${ratio.toFixed(2)}:1 < 4.5:1`,
+        ratio >= 7.0,
+        `Default dark AAA failure for ${fgKey} (${def[fgKey]}) on ${bgKey} (${def[bgKey]}): ${ratio.toFixed(2)}:1 < 7.0:1`,
       );
     }
   }
-  assert.ok(contrastRatio(def['--accent-ink'], def['--accent-amber']) >= 4.5);
+  for (const accentKey of ['--accent-amber', '--accent-amber-hover']) {
+    const ratio = contrastRatio(def['--accent-ink'], def[accentKey]);
+    assert.ok(
+      ratio >= 7.0,
+      `Default dark AAA failure for --accent-ink (${def['--accent-ink']}) on ${accentKey} (${def[accentKey]}): ${ratio.toFixed(2)}:1`,
+    );
+  }
+
+  const highlightKeys = [
+    '--highlight-mine-bg',
+    '--highlight-1-bg',
+    '--highlight-2-bg',
+    '--highlight-3-bg',
+    '--highlight-4-bg',
+    '--highlight-passage-bg',
+  ];
+  for (const bgKey of highlightKeys) {
+    assert.ok(def[bgKey], `Missing highlight token ${bgKey} in global.css :root`);
+    for (const [themeName, inkHex] of [['default-dark', def['--ink-primary']], ['black-label', bl['--ink-primary']]]) {
+      const ratio = contrastRatio(inkHex, def[bgKey]);
+      assert.ok(
+        ratio >= 7.0,
+        `${themeName} highlight AAA failure for --ink-primary (${inkHex}) on ${bgKey} (${def[bgKey]}): ${ratio.toFixed(2)}:1 < 7.0:1`,
+      );
+    }
+  }
 });
 
 test('normalizeSiteTheme, applySiteTheme, and maxldale_theme_v1 storage helpers stay deterministic and fail-safe', () => {
@@ -319,4 +346,54 @@ test('BaseLayout, ThemeToggle, SiteFooter, and src/** uphold FOUC-free script, a
     const content = readFileSync(file, 'utf8');
     assert.equal(/\b(?:innerHTML|outerHTML)\b/.test(content), false, `DOM HTML sink found in ${file}`);
   }
+});
+
+test('SiteFooter, essay.css, pieces/*, and essay chrome rely on semantic theme tokens instead of hardcoded palette colors', () => {
+  const legacyHexRe = /#(?:767068|a6a098|938c84|efece6|d99b4e|e8b36b|26262c|16161a|101012|1b1b21|0a0a0c|383842)\b/i;
+  const legacyRgbaRe = /rgba\(\s*(?:239,\s*236,\s*230|217,\s*155,\s*78|22,\s*22,\s*26)\s*,/;
+  const rawTailwindPaletteRe = /\b(?:text|bg|border|decoration|ring)-(?:slate|zinc)-\d+/;
+
+  const tokenizedFiles = [
+    'components/SiteFooter.astro',
+    'components/SiteHeader.astro',
+    'components/EssayHighlights.astro',
+    'components/PoemComparison.astro',
+    'components/pieces/EssayShell.astro',
+    'components/pieces/PieceCard.astro',
+    'components/pieces/PieceHeader.astro',
+    'components/pieces/SideBySideShell.astro',
+    'components/pieces/VideoShell.astro',
+    'pages/pieces/index.astro',
+    'pages/404.astro',
+    'styles/essay.css',
+    'styles/highlights.css',
+  ];
+
+  for (const rel of tokenizedFiles) {
+    const src = readFileSync(join(SRC_ROOT, rel), 'utf8');
+    assert.equal(legacyHexRe.test(src), false, `Hardcoded palette hex found in ${rel}`);
+    assert.equal(legacyRgbaRe.test(src), false, `Hardcoded essay/surface rgba found in ${rel}`);
+    assert.equal(rawTailwindPaletteRe.test(src), false, `Raw Tailwind slate/zinc utility found in ${rel}`);
+    assert.equal(src.includes('border-white/['), false, `Non-theme white border alpha found in ${rel}`);
+  }
+
+  const highlightsCss = readFileSync(join(SRC_ROOT, 'styles/highlights.css'), 'utf8');
+  assert.equal(/#[0-9a-f]{3,8}\b/i.test(highlightsCss), false, 'highlights.css must not hardcode hex colors');
+  assert.ok(highlightsCss.includes('color: var(--ink-primary);'));
+  assert.ok(highlightsCss.includes('color: var(--accent-ink);'));
+  assert.ok(highlightsCss.includes('var(--highlight-mine-bg)'));
+  assert.ok(highlightsCss.includes('var(--highlight-passage-bg)'));
+
+  const footer = readFileSync(join(SRC_ROOT, 'components/SiteFooter.astro'), 'utf8');
+  assert.ok(footer.includes('var(--surface-ground)'));
+  assert.ok(footer.includes('var(--border-hairline)'));
+  assert.ok(footer.includes('var(--ink-muted)'));
+  assert.ok(footer.includes('var(--ink-secondary)'));
+  assert.ok(footer.includes('var(--accent-amber)'));
+
+  const essayCss = readFileSync(join(SRC_ROOT, 'styles/essay.css'), 'utf8');
+  assert.ok(essayCss.includes('color: var(--ink-primary);'));
+  assert.ok(essayCss.includes('color: var(--ink-secondary);'));
+  assert.ok(essayCss.includes('color: var(--accent-amber);'));
+  assert.ok(essayCss.includes('var(--border-hairline)'));
 });

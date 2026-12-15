@@ -1,5 +1,6 @@
 ---
 import type { PieceFormat, PieceMeta } from '../../types';
+import { glueEditorialText } from '../../lib/typography/glue.mjs';
 import {
   formatIsoDate,
   formatPieceDate,
@@ -25,9 +26,10 @@ const {
   month,
   backHref = '/pieces/',
   backLabel = 'Pieces',
-  headerClass = 'border-b border-[#26262c] pb-8',
-  titleClass = 'mt-3 font-serif text-3xl font-medium tracking-tight leading-[1.12] text-[#efece6] sm:text-5xl',
-  descriptionClass = 'mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-[#a6a098] sm:text-xl',
+  companion,
+  headerClass = 'border-b border-[var(--border-hairline)] pb-8',
+  titleClass = 'mt-3 font-serif text-3xl font-medium tracking-tight leading-[1.12] text-[var(--ink-primary)] sm:text-5xl',
+  descriptionClass = 'mt-4 max-w-[60ch] font-serif text-lg leading-[1.8] text-[var(--ink-secondary)] sm:text-xl',
   centered = false,
 } = Astro.props;
 
@@ -40,7 +42,7 @@ const titleParts = splitTrailingParenthetical(title);
 <header class:list={[headerClass, centered && 'text-center']}>
   <a
     href={backHref}
-    class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[var(--ink-muted)] transition-colors duration-150 hover:text-[#e8b36b]"
+    class="inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--accent-amber-hover)]"
   >
     <span aria-hidden="true">←</span>
     <span>{backLabel}</span>
@@ -53,7 +55,7 @@ const titleParts = splitTrailingParenthetical(title);
     ]}
   >
     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span class="text-[#d99b4e]">{formatLabel}</span>
+      <span class="text-[var(--accent-amber)]">{formatLabel}</span>
       {category && (
         <>
           <span aria-hidden="true">·</span>
@@ -75,16 +77,30 @@ const titleParts = splitTrailingParenthetical(title);
     <slot name="title-extra" />
   </h1>
 
-  <p class:list={[descriptionClass, centered && 'mx-auto']}>{description}</p>
+  <p class:list={[descriptionClass, centered && 'mx-auto']}>{description ? glueEditorialText(description) : description}</p>
 
   {tags.length > 0 && (
     <ul class:list={['mt-5 flex flex-wrap gap-2', centered && 'justify-center']} aria-label="Tags">
       {tags.map((tag) => (
-        <li class="rounded-full border border-[#26262c] bg-[#16161a] px-3 py-1 font-mono text-[11px] text-[#a6a098]">
+        <li class="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 font-mono text-[11px] text-[var(--ink-secondary)]">
           {tag}
         </li>
       ))}
     </ul>
+  )}
+  {companion && (
+    <p class:list={['mt-4 font-mono text-xs text-[var(--ink-muted)]', centered && 'text-center']}>
+      Companion edition on{' '}
+      <a
+        href={companion.url}
+        rel="noopener noreferrer"
+        class="atomic inline-flex items-center gap-1 text-[var(--accent-amber)] underline decoration-[var(--accent-amber)]/55 underline-offset-[0.22em] transition-colors duration-150 hover:text-[var(--accent-amber-hover)] hover:decoration-[var(--accent-amber-hover)]"
+        data-atomic
+      >
+        <span>{companion.label}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </p>
   )}
   <slot />
 </header>

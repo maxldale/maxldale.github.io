@@ -1,0 +1,109 @@
+/* Baseline typography rhythm, @container measure, and zero-jitter inline rules. */
+body {
+  line-height: 1.7;
+  font-optical-sizing: auto;
+}
+
+.prose-container {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  container-name: prose;
+}
+
+.essay-body:not(.text-sm),
+.editorial-prose {
+  font-size: clamp(1.0625rem, 0.98rem + 0.38cqi, 1.225rem);
+  line-height: 1.8;
+  font-optical-sizing: auto;
+}
+
+.essay-body.text-sm,
+.editorial-lead {
+  line-height: 1.8;
+  font-optical-sizing: auto;
+}
+
+.essay-body a,
+.editorial-prose a,
+.editorial-lead a {
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+}
+
+sup,
+sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup { top: -0.45em; }
+sub { bottom: -0.25em; }
+
+:not(pre) > code:not(.dt-table code) {
+  padding-block: 0.05em;
+  padding-inline: 0.32em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.katex {
+  font-size: 1.04em;
+  line-height: 1.2;
+}
+
+.katex-display {
+  margin-block: 1.25em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4,
+.prose-punch,
+[data-wrap="balance"] {
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+p, li, blockquote, figcaption {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.no-split,
+.atomic,
+[data-atomic] {
+  white-space: nowrap;
+}
+
+@media (max-width: 260px) {
+  .no-split,
+  .atomic,
+  [data-atomic] {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+@container prose (max-width: 26rem) {
+  .essay-body,
+  .editorial-prose {
+    max-width: 100%;
+  }
+  .essay-body blockquote {
+    padding-left: 0.9em;
+  }
+  .essay-body ol,
+  .essay-body ul {
+    padding-left: 1.2em;
+  }
+}
+
+@container prose (min-width: 44rem) {
+  .essay-body {
+    max-width: 64ch;
+  }
+}

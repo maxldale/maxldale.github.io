@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2090 498" width="2090" height="498" role="img" aria-label="Figure 4: Bijective Dual-Surface Grammar" data-theme="paper-publication">
+  <title>Figure 4: Bijective Dual-Surface Grammar</title>
+  <desc>Canonical IR &amp; SHA-256 Mint Certificate Anchoring Machine &lt;-&gt; Human Surfaces. States (7): Audit Rejected, Canonical IR Core, Human Projection Surface, Lossless Parity, Machine Wire Surface, Mint Certificate, Verified Anchor. Transitions (9): Canonical IR Core to Mint Certificate (attest ir); Human Projection Surface to Lossless Parity (verify parity); Human Projection Surface to Machine Wire Surface (biject to wire); Machine Wire Surface to Human Projection Surface (biject to human); Machine Wire Surface to Lossless Parity (verify parity); Mint Certificate to Audit Rejected (fail); Mint Certificate to Verified Anchor (ok); Verified Anchor to Human Projection Surface (render prose); Verified Anchor to Machine Wire Surface (encode compact).</desc>
+  <defs>
+    <style>.fig-t{font:700 16px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-m{font:500 11px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-n{font:600 13px 'Inter','SF Pro Display','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif}.fig-e{font:500 10px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}</style>
+    <pattern id="pub-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/></pattern>
+    <marker id="fig-arr-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="fig-arr-rev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/></marker>
+  </defs>
+  <rect x="0" y="0" width="2090" height="498" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="72" width="2088" height="394" fill="url(#pub-grid)"/>
+  <rect x="1" y="1" width="2088" height="70" rx="9" fill="#F1F5F9"/>
+  <line x1="0" y1="72" x2="2090" y2="72" stroke="#9A3412" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="24" y="28" class="fig-t" fill="#111827">Figure 4: Bijective Dual-Surface Grammar</text>
+  <text x="24" y="50" class="fig-m" fill="#334155">Canonical IR &amp; SHA-256 Mint Certificate Anchoring Machine &lt;-&gt; Human Surfaces</text>
+  <g class="fig-edges">
+    <g class="fig-layered-edge" data-from="Canonical_IR_Core" data-to="Mint_Certificate" data-reversed="false">
+      <path d="M 228 278 L 302 278 L 302 278 L 376 278" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 228 278 L 302 278 L 302 278 L 376 278" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Human_Projection_Surface" data-to="Lossless_Parity" data-reversed="false">
+      <path d="M 1296 260 L 1312 260 L 1312 176 L 1850 176 L 1850 260 L 1866 260" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1296 260 L 1312 260 L 1312 176 L 1850 176 L 1850 260 L 1866 260" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Human_Projection_Surface" data-to="Machine_Wire_Surface" data-reversed="false">
+      <path d="M 1296 296 L 1395 296 L 1395 278 L 1494 278" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1296 296 L 1395 296 L 1395 278 L 1494 278" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Machine_Wire_Surface" data-to="Human_Projection_Surface" data-reversed="true">
+      <path d="M 1494 296 L 1478 296 L 1478 380 L 1028 380 L 1028 296 L 1056 296" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1494 296 L 1478 296 L 1478 380 L 1028 380 L 1028 296 L 1056 296" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-rev)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Machine_Wire_Surface" data-to="Lossless_Parity" data-reversed="false">
+      <path d="M 1702 278 L 1794 278 L 1794 296 L 1866 296" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1702 278 L 1794 278 L 1794 296 L 1866 296" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Mint_Certificate" data-to="Audit_Rejected" data-reversed="false">
+      <path d="M 556 260 L 620 260 L 620 228 L 704 228" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 556 260 L 620 260 L 620 228 L 704 228" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Mint_Certificate" data-to="Verified_Anchor" data-reversed="false">
+      <path d="M 556 296 L 630 296 L 630 328 L 704 328" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 556 296 L 630 296 L 630 328 L 704 328" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Verified_Anchor" data-to="Human_Projection_Surface" data-reversed="false">
+      <path d="M 884 346 L 980 346 L 980 260 L 1056 260" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 884 346 L 980 346 L 980 260 L 1056 260" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+    <g class="fig-layered-edge" data-from="Verified_Anchor" data-to="Machine_Wire_Surface" data-reversed="false">
+      <path d="M 884 310 L 900 310 L 900 150 L 1466 150 L 1466 260 L 1494 260" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 884 310 L 900 310 L 900 150 L 1466 150 L 1466 260 L 1494 260" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-arr-fwd)"/>
+    </g>
+  </g>
+  <g class="fig-nodes">
+    <g class="fig-layered-node" data-id="Audit_Rejected" data-layer="2" data-order="0">
+      <rect x="704" y="200" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="705" y="206" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="720" y="226" class="fig-n" fill="#111827">Audit Rejected</text>
+      <text x="720" y="242" class="fig-e" fill="#334155">Stage 3 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Canonical_IR_Core" data-layer="0" data-order="0">
+      <rect x="44" y="250" width="184" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="45" y="256" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="60" y="276" class="fig-n" fill="#111827">Canonical IR Core</text>
+      <text x="60" y="292" class="fig-e" fill="#334155">Stage 1 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Human_Projection_Surface" data-layer="3" data-order="0">
+      <rect x="1056" y="250" width="240" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1057" y="256" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1072" y="276" class="fig-n" fill="#111827">Human Projection Surface</text>
+      <text x="1072" y="292" class="fig-e" fill="#334155">Stage 4 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Lossless_Parity" data-layer="5" data-order="0">
+      <rect x="1866" y="250" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1867" y="256" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1882" y="276" class="fig-n" fill="#111827">Lossless Parity</text>
+      <text x="1882" y="292" class="fig-e" fill="#334155">Stage 6 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Machine_Wire_Surface" data-layer="4" data-order="0">
+      <rect x="1494" y="250" width="208" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="1495" y="256" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="1510" y="276" class="fig-n" fill="#111827">Machine Wire Surface</text>
+      <text x="1510" y="292" class="fig-e" fill="#334155">Stage 5 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Mint_Certificate" data-layer="1" data-order="0">
+      <rect x="376" y="250" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="377" y="256" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="392" y="276" class="fig-n" fill="#111827">Mint Certificate</text>
+      <text x="392" y="292" class="fig-e" fill="#334155">Stage 2 · #0</text>
+    </g>
+    <g class="fig-layered-node" data-id="Verified_Anchor" data-layer="2" data-order="1">
+      <rect x="704" y="300" width="180" height="56" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="1.5"/>
+      <rect x="705" y="306" width="5" height="44" rx="2" fill="#B45309"/>
+      <text x="720" y="326" class="fig-n" fill="#111827">Verified Anchor</text>
+      <text x="720" y="342" class="fig-e" fill="#334155">Stage 3 · #1</text>
+    </g>
+  </g>
+  <g class="fig-edge-labels">
+    <g class="fig-edge-label" data-from="Canonical_IR_Core" data-to="Mint_Certificate">
+      <rect x="266" y="269" width="72" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="302" y="281" text-anchor="middle" class="fig-e" fill="#111827">attest ir</text>
+    </g>
+    <g class="fig-edge-label" data-from="Human_Projection_Surface" data-to="Lossless_Parity">
+      <rect x="1533" y="167" width="96" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1581" y="179" text-anchor="middle" class="fig-e" fill="#111827">verify parity</text>
+    </g>
+    <g class="fig-edge-label" data-from="Human_Projection_Surface" data-to="Machine_Wire_Surface">
+      <rect x="1344" y="278" width="102" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1395" y="290" text-anchor="middle" class="fig-e" fill="#111827">biject to wire</text>
+    </g>
+    <g class="fig-edge-label" data-from="Machine_Wire_Surface" data-to="Human_Projection_Surface">
+      <rect x="1199" y="371" width="108" height="18" rx="4" fill="#F1F5F9" stroke="#9A3412" stroke-width="1"/>
+      <text x="1253" y="383" text-anchor="middle" class="fig-e" fill="#111827">biject to human</text>
+    </g>
+    <g class="fig-edge-label" data-from="Machine_Wire_Surface" data-to="Lossless_Parity">
+      <rect x="1746" y="278" width="96" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1794" y="290" text-anchor="middle" class="fig-e" fill="#111827">verify parity</text>
+    </g>
+    <g class="fig-edge-label" data-from="Mint_Certificate" data-to="Audit_Rejected">
+      <rect x="598" y="235" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="620" y="247" text-anchor="middle" class="fig-e" fill="#111827">fail</text>
+    </g>
+    <g class="fig-edge-label" data-from="Mint_Certificate" data-to="Verified_Anchor">
+      <rect x="608" y="303" width="44" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="630" y="315" text-anchor="middle" class="fig-e" fill="#111827">ok</text>
+    </g>
+    <g class="fig-edge-label" data-from="Verified_Anchor" data-to="Human_Projection_Surface">
+      <rect x="919" y="337" width="90" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="964" y="349" text-anchor="middle" class="fig-e" fill="#111827">render prose</text>
+    </g>
+    <g class="fig-edge-label" data-from="Verified_Anchor" data-to="Machine_Wire_Surface">
+      <rect x="1132" y="141" width="102" height="18" rx="4" fill="#F1F5F9" stroke="#334155" stroke-width="1"/>
+      <text x="1183" y="153" text-anchor="middle" class="fig-e" fill="#111827">encode compact</text>
+    </g>
+  </g>
+  <line x1="0" y1="468" x2="2090" y2="468" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="2070" y="487" text-anchor="end" class="fig-e" fill="#475569">© 2026 aThousandCarets, LLC. All rights reserved.</text>
+</svg>

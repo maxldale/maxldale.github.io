@@ -16,17 +16,22 @@ const canonicalHref = Astro.site ? new URL(to, Astro.site).toString() : to;
     <link rel="canonical" href={canonicalHref} />
     <title>Redirecting…</title>
     <style>
+      :root {
+        --surface-ground: #101012;
+        --ink-secondary: #c8c2b9;
+        --accent-amber: #d99b4e;
+      }
       body {
         margin: 0;
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: #101012;
-        color: #a6a098;
+        background: var(--surface-ground);
+        color: var(--ink-secondary);
         font-family: system-ui, -apple-system, sans-serif;
         font-size: 0.9rem;
       }
-      a { color: #d99b4e; text-underline-offset: 4px; }
+      a { color: var(--accent-amber); text-underline-offset: 0.22em; }
     </style>
     <script is:inline define:vars={{ to }}>
       window.location.replace(to + window.location.search + window.location.hash);

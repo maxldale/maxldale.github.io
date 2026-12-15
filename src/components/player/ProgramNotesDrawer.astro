@@ -29,12 +29,12 @@ const creditEntity = rightsHolder ?? artist;
 <div
   data-program-notes
   hidden
-  class="border-t border-[#26262c] bg-[#121216]/95 px-4 py-3.5 text-left"
+  class="border-t border-[var(--border-hairline)] bg-[var(--surface-card)]/95 px-4 py-3.5 text-left"
 >
   {tags.length > 0 && (
     <ul class="mb-2 flex flex-wrap items-center gap-1.5" aria-label="Themes">
       {tags.map((tag) => (
-        <li class="rounded-full border border-[#26262c] bg-[#101012] px-2.5 py-0.5 font-mono text-[10px] text-[#a6a098]">
+        <li class="rounded-full border border-[var(--border-hairline)] bg-[var(--surface-ground)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
           {tag}
         </li>
       ))}
@@ -42,7 +42,7 @@ const creditEntity = rightsHolder ?? artist;
   )}
 
   {description && (
-    <p class="font-serif text-sm leading-relaxed text-[#efece6]/85">
+    <p class="font-serif text-sm leading-relaxed text-[var(--ink-primary)]">
       {description}
     </p>
   )}
@@ -63,7 +63,7 @@ const creditEntity = rightsHolder ?? artist;
           href={videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-[#a6a098] underline decoration-[#767068]/60 underline-offset-2 transition hover:text-[#e8b36b]"
+          class="text-[var(--ink-secondary)] underline decoration-[var(--ink-muted)] underline-offset-[0.22em] transition hover:text-[var(--accent-amber-hover)]"
         >
           YouTube
         </a>

@@ -1,0 +1,12 @@
+export const NBSP: string;
+export const MAX_ATOMIC_CHARS: number;
+export const MAX_WIDOW_WORD_CHARS: number;
+export const PUNCH_MAX_WORDS: number;
+export const PUNCH_MAX_CHARS: number;
+export function normalizeWords(text: string): string;
+export function glueSupText(text: string): string;
+export function splitCompoundFigures(text: string): Array<{ value: string; atomic: boolean }>;
+export function glueNonBreakingSpaces(text: string): string;
+export function glueTrailingWidow(text: string): string;
+export function glueEditorialText(text: string): string;
+export function isShortPunchText(text: string): boolean;

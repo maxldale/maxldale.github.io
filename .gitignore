@@ -27,10 +27,6 @@ Desktop.ini
 # JetBrains settings folder
 .idea/
 
-# :)
-/GEMINI.md
-/prompts/
-/tools/
 /.cache/
 src/content/lyrics/*.txt
 src/content/lyrics/*.raw.json

@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   showSectionLink?: boolean;
   noindex?: boolean;
+  nofollow?: boolean;
+  canonicalUrl?: string;
   mainClass?: string;
   headerContainerClass?: string;
 }
@@ -17,12 +19,14 @@ const {
   description,
   showSectionLink = true,
   noindex = true,
-  mainClass = 'mx-auto w-full max-w-3xl flex-1 px-6 pt-12 pb-20 sm:px-10 sm:pt-16',
+  nofollow = false,
+  canonicalUrl: explicitCanonicalUrl,
+  mainClass = 'mx-auto w-full max-w-3xl flex-1 px-5 pt-12 pb-20 sm:px-10 sm:pt-16',
   headerContainerClass,
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://maxldale.com';
-const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -43,7 +47,8 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
       }
     </script>
     {description && <meta name="description" content={description} />}
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content={nofollow ? 'noindex, nofollow' : 'noindex'} />}
+    {(!noindex || Boolean(explicitCanonicalUrl)) && <link rel="canonical" href={canonicalUrl} />}
     <title>{title} | Maxl Dale</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <slot name="head" />

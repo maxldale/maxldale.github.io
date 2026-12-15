@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import EssayShell from '../../components/pieces/EssayShell.astro';
 import SideBySideShell from '../../components/pieces/SideBySideShell.astro';
 import VideoShell from '../../components/pieces/VideoShell.astro';
+import { findGraduatedPieceLink } from '../../lib/piecesGraduation';
 
 export async function getStaticPaths() {
   const pieces = await getCollection('pieces', ({ data }) => !data.unpublished);
@@ -22,6 +23,8 @@ const { data } = entry;
 const hasBody = Boolean(entry.body?.trim());
 const { Content } = hasBody ? await render(entry) : { Content: null };
 
+const graduated = findGraduatedPieceLink(entry.id);
+
 const sharedMeta = {
   title: data.title,
   date: data.date,
@@ -29,6 +32,10 @@ const sharedMeta = {
   tags: data.tags,
   category: data.category,
   month: data.month,
+  canonicalUrl: graduated?.earnedTruthsUrl,
+  companion: graduated
+    ? { url: graduated.earnedTruthsUrl, label: graduated.companionLabel }
+    : undefined,
 };
 
 const lyricsEntry =

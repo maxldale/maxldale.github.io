@@ -59,10 +59,10 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
   <div class="lg:col-span-7">
     <div
       data-sticky-wrapper
-      class="sticky z-20 flex flex-col gap-3 bg-[#101012]/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
+      class="sticky z-20 flex flex-col gap-3 bg-[var(--surface-ground)]/95 pt-2 pb-3 backdrop-blur-xs lg:bg-transparent lg:p-0"
       style="top: calc(var(--header-height) + 0.75rem);"
     >
-      <div class="overflow-hidden rounded-xl border border-[#26262c] bg-[#16161a]/90 shadow-lg">
+      <div class="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 shadow-lg">
         <SyncStatusBar
           title={title}
           artist={artist}
@@ -88,7 +88,7 @@ const serializedAudio = audio ? JSON.stringify(audio) : null;
         rightsHolder={rightsHolder}
         videoUrl={videoUrl}
       />
-      <div class="overflow-hidden rounded-xl border border-[#26262c] bg-[#16161a]/90 shadow-lg">
+      <div class="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 shadow-lg">
         <PlayerTransport repeatable={repeatable} />
       </div>
     </div>
