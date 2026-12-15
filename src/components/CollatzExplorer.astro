@@ -67,5 +67,7 @@ const PRESETS = ['27', '97', '871', '6171', '989345275647'];
 
 <script>
   import { initCollatzExplorer } from '../lib/collatz-render';
-  initCollatzExplorer(document.getElementById('collatz-explorer'));
+  const bootCollatz = () => initCollatzExplorer(document.getElementById('collatz-explorer'));
+  document.addEventListener('astro:page-load', bootCollatz);
+  bootCollatz();
 </script>

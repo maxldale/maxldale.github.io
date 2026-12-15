@@ -91,15 +91,20 @@ const hasProgramNotes = Boolean(description || tags.length > 0 || contentWarning
 )}
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-notes-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const drawer = btn.closest('[data-sticky-wrapper]')?.querySelector<HTMLElement>('[data-program-notes]');
-      if (!drawer) return;
-      const open = Boolean(drawer.hidden);
-      drawer.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      btn.classList.toggle('border-[var(--accent-amber)]/55', open);
-      btn.classList.toggle('text-[var(--accent-amber-hover)]', open);
+  const bootNotes = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-notes-toggle]').forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const drawer = btn.closest('[data-sticky-wrapper]')?.querySelector<HTMLElement>('[data-program-notes]');
+        if (!drawer) return;
+        const open = Boolean(drawer.hidden);
+        drawer.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.classList.toggle('border-[var(--accent-amber)]/55', open);
+        btn.classList.toggle('text-[var(--accent-amber-hover)]', open);
+      });
     });
-  });
+  };
+  document.addEventListener('astro:page-load', bootNotes); bootNotes();
 </script>

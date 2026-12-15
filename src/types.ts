@@ -52,6 +52,7 @@ export interface ContactProps {
 export type PieceFormat = 'essay' | 'side-by-side' | 'video';
 
 export interface PieceMeta {
+  slug?: string;
   title: string;
   date: Date;
   description: string;

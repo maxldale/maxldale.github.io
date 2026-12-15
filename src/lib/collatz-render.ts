@@ -7,7 +7,8 @@ export function initCollatzExplorer(
   root: HTMLElement | null,
   doc: Document = document,
 ): { inspect: (raw: string) => boolean } | null {
-  if (!root) return null;
+  if (!root || root.dataset.collatzBound === '1') return null;
+  root.dataset.collatzBound = '1';
   const q = <T extends Element>(sel: string) => root.querySelector<T>(sel);
   const form = q<HTMLFormElement>('#collatz-form');
   const input = q<HTMLInputElement>('#collatz-n');

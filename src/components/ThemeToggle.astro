@@ -16,7 +16,20 @@
 </button>
 <span data-theme-status role="status" aria-live="polite" class="sr-only"></span>
 
+<script is:inline>
+  (function () {
+    var b = document.querySelector('[data-theme-toggle]');
+    if (!b) return;
+    var isBlack = document.documentElement.getAttribute('data-theme') === 'black-label';
+    var lbl = b.querySelector('[data-theme-label]');
+    b.setAttribute('aria-pressed', String(isBlack));
+    if (lbl) lbl.textContent = isBlack ? 'Black Label' : 'OLED';
+  })();
+</script>
+
 <script>
   import { initBlackLabelToggle } from '../scripts/theme/blackLabel';
-  initBlackLabelToggle();
+  const bootToggle = () => initBlackLabelToggle();
+  document.addEventListener('astro:page-load', bootToggle);
+  bootToggle();
 </script>

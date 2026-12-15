@@ -63,12 +63,15 @@ const navLinkClass =
               <span class="h-1 w-1 rounded-full bg-[var(--accent-amber)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
             </button>
             <script is:inline>
-              const target = document.currentScript?.previousElementSibling;
-              if (target instanceof HTMLButtonElement) {
-                target.addEventListener('click', () => {
-                  window.location.assign(atob('L3BpZWNlcy8='));
-                });
-              }
+              (() => {
+                var target = document.currentScript?.previousElementSibling;
+                if (target instanceof HTMLButtonElement && target.dataset.bound !== '1') {
+                  target.dataset.bound = '1';
+                  target.addEventListener('click', () => {
+                    window.location.assign(atob('L3BpZWNlcy8='));
+                  });
+                }
+              })();
             </script>
           </Fragment>
         ) : showSectionLink && (
@@ -91,7 +94,11 @@ const navLinkClass =
 
 <script>
   import { initNavHighlight } from '../scripts/home/navHighlight';
-
-  initNavHighlight();
+  let stopNav: (() => void) | undefined;
+  const teardown = () => { stopNav?.(); stopNav = undefined; };
+  const boot = () => { teardown(); stopNav = initNavHighlight(); };
+  document.addEventListener('astro:before-swap', teardown);
+  document.addEventListener('astro:page-load', boot);
+  boot();
 </script>
 

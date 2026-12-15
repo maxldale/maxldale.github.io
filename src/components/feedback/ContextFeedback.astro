@@ -3,7 +3,7 @@ import { FEEDBACK_EMAIL } from '../../lib/feedback/redact';
 import '../../styles/feedback.css';
 ---
 
-<div id="atc-context-feedback" data-fb="root">
+<div id="atc-context-feedback" data-fb="root" transition:persist="atc-context-feedback">
   <div data-fb="pin" class="atc-fb-pin" hidden aria-hidden="true"></div>
 
   <div
@@ -66,7 +66,10 @@ import '../../styles/feedback.css';
 
 <script>
   import { mountContextFeedback } from '../../lib/feedback/mountFeedback.ts';
-
-  const root = document.getElementById('atc-context-feedback');
-  if (root) mountContextFeedback(root);
+  const bootFeedback = () => {
+    const root = document.getElementById('atc-context-feedback');
+    if (root) mountContextFeedback(root);
+  };
+  document.addEventListener('astro:page-load', bootFeedback);
+  bootFeedback();
 </script>

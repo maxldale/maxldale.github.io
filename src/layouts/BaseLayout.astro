@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -37,16 +38,36 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content={siteConfig.theme.defaultColor} />
+    <ClientRouter />
     <script is:inline>
-      try {
-        if (localStorage.getItem('maxldale_theme_v1') === 'black-label') {
-          document.documentElement.setAttribute('data-theme', 'black-label');
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', '#050506');
+      (function () {
+        var sync = function (doc) {
+          try {
+            var root = doc.documentElement;
+            var m = doc.querySelector('meta[name="theme-color"]');
+            if (localStorage.getItem('maxldale_theme_v1') === 'black-label') {
+              root.setAttribute('data-theme', 'black-label');
+              if (m) m.setAttribute('content', '#050506');
+            } else {
+              root.removeAttribute('data-theme');
+              if (m) m.setAttribute('content', '#101012');
+            }
+          } catch (_) { /* Private browsing storage fallback */ }
+        };
+        try {
+          if (localStorage.getItem('maxldale_theme_v1') === 'black-label') {
+            document.documentElement.setAttribute('data-theme', 'black-label');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#050506');
+          }
+        } catch (_) {
+          /* Private browsing storage fallback */
         }
-      } catch (_) {
-        /* Private browsing storage fallback */
-      }
+        if (typeof window !== 'undefined' && !window.__maxldaleThemeSwapBound) {
+          window.__maxldaleThemeSwapBound = true;
+          document.addEventListener('astro:before-swap', function (ev) { if (ev && ev.newDocument) sync(ev.newDocument); });
+        }
+      })();
     </script>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content={nofollow ? 'noindex, nofollow' : 'noindex'} />}

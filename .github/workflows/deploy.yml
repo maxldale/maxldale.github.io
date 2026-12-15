@@ -4,8 +4,11 @@
 #   - GitHub-hosted `ubuntu-latest` runners ONLY (`maxldale/maxldale.github.io`
 #     executes exclusively in clean, ephemeral GitHub-hosted virtual environments).
 #   - Top-level `permissions: {}`; zero `pull_request_target`; every third-party action
-#     pinned to an immutable 40-char commit SHA (`actions/checkout` v6.0.3 +
-#     `actions/setup-node` v6.0.0 on Node 24, zero floating tags).
+#     pinned to an immutable 40-char commit SHA (`actions/checkout` v6.0.3 with
+#     `persist-credentials: false` + `actions/setup-node` v6.0.0 on Node 24, zero floating tags).
+#   - Full 64-hex SHA-256 bundle digest (`^sha256:[0-9a-f]{64}$`) + 40-hex thumbprint
+#     (`^sha256-[0-9a-f]{40}$`) verified across `verify`/`deploy-dev`/`deploy-main` and
+#     published in `/verified-release.json` (`artifact_sha256` + `release_id`).
 #   - Isolated `0700` per-run scratch under `${RUNNER_TEMP}/maxldale/<run_id>` with
 #     `npm_config_cache=${RUN_CACHE}/npm-cache` and `if: always()` cleanup; Cloudflare
 #     & GitHub tokens streamed solely through `0600` temp `curl -K` config files
@@ -65,6 +68,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      sha256_hex: ${{ steps.dist_digest.outputs.sha256_hex }}
+      artifact_digest: ${{ steps.dist_digest.outputs.artifact_digest }}
+      canonical_tag: ${{ steps.dist_digest.outputs.canonical_tag }}
     steps:
       - name: Provision isolated 0700 per-run scratch
         env:
@@ -84,6 +91,8 @@ jobs:
 
       - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js 24 (SHA-pinned v6.0.0)
         uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
@@ -93,6 +102,10 @@ jobs:
       - name: Install dependencies (lockfile-pinned)
         run: |
           set -euo pipefail
+          if [[ ! -f package-lock.json ]]; then
+            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+            exit 1
+          fi
           npm ci
 
       - name: Run Astro type & template checks
@@ -231,6 +244,55 @@ jobs:
             console.log(`Public leak scan PASS (${files} file(s) scanned across source + dist).`);
           '
 
+      - name: Compute & verify full 64-hex SHA-256 artifact digest + 40-hex thumbprint
+        id: dist_digest
+        run: |
+          set -euo pipefail
+          META="$(node -e '
+            const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+            const root = path.resolve("dist");
+            const files = [];
+            (function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                const rel = path.relative(root, full).split(path.sep).join("/");
+                if (rel === "verified-release.json") continue;
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) throw new Error(`Refusing symlink in dist: ${rel}`);
+                if (st.isDirectory()) walk(full);
+                else if (st.isFile()) files.push(rel);
+              }
+            })(root);
+            files.sort();
+            if (files.length === 0) throw new Error("Empty dist/ output");
+            const h = crypto.createHash("sha256");
+            for (const rel of files) {
+              h.update(rel + "\n");
+              h.update(fs.readFileSync(path.join(root, rel)));
+              h.update("\n");
+            }
+            const hex = h.digest("hex");
+            if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error(`Invalid sha256 hex: ${hex}`);
+            const tag = `sha256-${hex.slice(0, 40)}`;
+            if (!/^sha256-[0-9a-f]{40}$/.test(tag)) throw new Error(`Invalid thumbprint: ${tag}`);
+            process.stdout.write(`${hex}|sha256:${hex}|${tag}`);
+          ')"
+          IFS='|' read -r SHA256_HEX ARTIFACT_DIGEST CANONICAL_TAG <<< "${META}"
+          if [[ ! "${ARTIFACT_DIGEST}" =~ ^sha256:[0-9a-f]{64}$ || ! "${CANONICAL_TAG}" =~ ^sha256-[0-9a-f]{40}$ || "${CANONICAL_TAG}" != "sha256-${SHA256_HEX:0:40}" ]]; then
+            echo "::error::Invalid static artifact digest/thumbprint pairing (${ARTIFACT_DIGEST}, ${CANONICAL_TAG})." >&2
+            exit 1
+          fi
+          {
+            echo "sha256_hex=${SHA256_HEX}"
+            echo "artifact_digest=${ARTIFACT_DIGEST}"
+            echo "canonical_tag=${CANONICAL_TAG}"
+          } >> "${GITHUB_OUTPUT}"
+          {
+            echo "### ${REPO_SLUG} Static Bundle Digest"
+            echo "- **Full SHA-256 Digest:** \`${ARTIFACT_DIGEST}\`"
+            echo "- **40-Hex Thumbprint:** \`${CANONICAL_TAG}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
       - name: Clean up isolated per-run scratch
         if: always()
         env:
@@ -292,6 +354,8 @@ jobs:
 
       - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js 24 (SHA-pinned v6.0.0)
         uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
@@ -301,6 +365,10 @@ jobs:
       - name: Build static Astro output & pre-upload leak scan
         run: |
           set -euo pipefail
+          if [[ ! -f package-lock.json ]]; then
+            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+            exit 1
+          fi
           npm ci
           npm run build
           if [[ ! -d dist ]]; then
@@ -373,6 +441,50 @@ jobs:
             console.log(`Pre-upload leak scan PASS (${files} file(s) scanned in dist/).`);
           '
 
+      - name: Compute & verify preview 64-hex SHA-256 digest + 40-hex thumbprint
+        id: dist_digest
+        run: |
+          set -euo pipefail
+          META="$(node -e '
+            const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+            const root = path.resolve("dist");
+            const files = [];
+            (function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                const rel = path.relative(root, full).split(path.sep).join("/");
+                if (rel === "verified-release.json") continue;
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) throw new Error(`Refusing symlink in dist: ${rel}`);
+                if (st.isDirectory()) walk(full);
+                else if (st.isFile()) files.push(rel);
+              }
+            })(root);
+            files.sort();
+            if (files.length === 0) throw new Error("Empty dist/ output");
+            const h = crypto.createHash("sha256");
+            for (const rel of files) {
+              h.update(rel + "\n");
+              h.update(fs.readFileSync(path.join(root, rel)));
+              h.update("\n");
+            }
+            const hex = h.digest("hex");
+            if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error(`Invalid sha256 hex: ${hex}`);
+            const tag = `sha256-${hex.slice(0, 40)}`;
+            if (!/^sha256-[0-9a-f]{40}$/.test(tag)) throw new Error(`Invalid thumbprint: ${tag}`);
+            process.stdout.write(`${hex}|sha256:${hex}|${tag}`);
+          ')"
+          IFS='|' read -r SHA256_HEX ARTIFACT_DIGEST CANONICAL_TAG <<< "${META}"
+          if [[ ! "${ARTIFACT_DIGEST}" =~ ^sha256:[0-9a-f]{64}$ || ! "${CANONICAL_TAG}" =~ ^sha256-[0-9a-f]{40}$ || "${CANONICAL_TAG}" != "sha256-${SHA256_HEX:0:40}" ]]; then
+            echo "::error::Invalid preview artifact digest/thumbprint (${ARTIFACT_DIGEST}, ${CANONICAL_TAG})." >&2
+            exit 1
+          fi
+          {
+            echo "sha256_hex=${SHA256_HEX}"
+            echo "artifact_digest=${ARTIFACT_DIGEST}"
+            echo "canonical_tag=${CANONICAL_TAG}"
+          } >> "${GITHUB_OUTPUT}"
+
       - name: Deploy preview to Cloudflare Pages (branch dev)
         id: deploy
         env:
@@ -406,6 +518,8 @@ jobs:
       - name: Run bounded post-deploy smoke probe (preview + key compat routes)
         env:
           PREVIEW_URL: ${{ steps.deploy.outputs.preview_url }}
+          ARTIFACT_DIGEST: ${{ steps.dist_digest.outputs.artifact_digest }}
+          CANONICAL_TAG: ${{ steps.dist_digest.outputs.canonical_tag }}
           GIT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
@@ -453,8 +567,9 @@ jobs:
           {
             echo "### Preview Deployed (\`${PAGES_PROJECT}\` · \`dev\`)"
             echo ""
-            echo "- **Commit:** \`${GIT_SHA:0:12}\`"
+            echo "- **Commit:** \`${GIT_SHA}\`"
             echo "- **Preview URL:** ${PREVIEW_URL}/"
+            echo "- **Bundle Digest:** \`${ARTIFACT_DIGEST}\` (\`${CANONICAL_TAG}\`)"
             echo "- **Smoke Probe:** HTTP 200 · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified · zero 5xx"
           } >> "${GITHUB_STEP_SUMMARY}"
 
@@ -611,6 +726,8 @@ jobs:
 
       - name: Checkout repository (SHA-pinned v6.0.3, SHA-256 repo support)
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js 24 (SHA-pinned v6.0.0)
         uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
@@ -620,6 +737,10 @@ jobs:
       - name: Build static Astro output & pre-upload leak scan
         run: |
           set -euo pipefail
+          if [[ ! -f package-lock.json ]]; then
+            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+            exit 1
+          fi
           npm ci
           npm run build
           if [[ ! -d dist ]]; then
@@ -692,6 +813,50 @@ jobs:
             }
             console.log(`Pre-upload leak scan PASS (${files} file(s) scanned in dist/).`);
           '
+
+      - name: Compute & verify production 64-hex SHA-256 digest + 40-hex thumbprint
+        id: dist_digest
+        run: |
+          set -euo pipefail
+          META="$(node -e '
+            const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+            const root = path.resolve("dist");
+            const files = [];
+            (function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                const rel = path.relative(root, full).split(path.sep).join("/");
+                if (rel === "verified-release.json") continue;
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) throw new Error(`Refusing symlink in dist: ${rel}`);
+                if (st.isDirectory()) walk(full);
+                else if (st.isFile()) files.push(rel);
+              }
+            })(root);
+            files.sort();
+            if (files.length === 0) throw new Error("Empty dist/ output");
+            const h = crypto.createHash("sha256");
+            for (const rel of files) {
+              h.update(rel + "\n");
+              h.update(fs.readFileSync(path.join(root, rel)));
+              h.update("\n");
+            }
+            const hex = h.digest("hex");
+            if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error(`Invalid sha256 hex: ${hex}`);
+            const tag = `sha256-${hex.slice(0, 40)}`;
+            if (!/^sha256-[0-9a-f]{40}$/.test(tag)) throw new Error(`Invalid thumbprint: ${tag}`);
+            process.stdout.write(`${hex}|sha256:${hex}|${tag}`);
+          ')"
+          IFS='|' read -r SHA256_HEX ARTIFACT_DIGEST CANONICAL_TAG <<< "${META}"
+          if [[ ! "${ARTIFACT_DIGEST}" =~ ^sha256:[0-9a-f]{64}$ || ! "${CANONICAL_TAG}" =~ ^sha256-[0-9a-f]{40}$ || "${CANONICAL_TAG}" != "sha256-${SHA256_HEX:0:40}" ]]; then
+            echo "::error::Invalid production artifact digest/thumbprint (${ARTIFACT_DIGEST}, ${CANONICAL_TAG})." >&2
+            exit 1
+          fi
+          {
+            echo "sha256_hex=${SHA256_HEX}"
+            echo "artifact_digest=${ARTIFACT_DIGEST}"
+            echo "canonical_tag=${CANONICAL_TAG}"
+          } >> "${GITHUB_OUTPUT}"
 
       - name: Record previous known-good Pages deployment ID
         id: prev
@@ -895,6 +1060,8 @@ jobs:
           BOOTSTRAP_MODE: ${{ steps.prev.outputs.bootstrap_mode }}
           PREV_DEPLOYMENT_ID: ${{ steps.prev.outputs.prev_id }}
           DEPLOY_URL: ${{ steps.deploy.outputs.deploy_url }}
+          ARTIFACT_DIGEST: ${{ steps.dist_digest.outputs.artifact_digest }}
+          CANONICAL_TAG: ${{ steps.dist_digest.outputs.canonical_tag }}
           PROD_FAILURE_SCORE: ${{ vars.PROD_FAILURE_SCORE }}
           RELEASE_MANIFEST_HOOK_URL: ${{ vars.RELEASE_MANIFEST_HOOK_URL }}
           RELEASE_MANIFEST_HOOK_TOKEN: ${{ secrets.RELEASE_MANIFEST_HOOK_TOKEN }}
@@ -1094,21 +1261,32 @@ jobs:
           }
 
           if [[ "${DWELL_RC}" -eq 0 ]]; then
-            RELEASE_ID="sha-${GIT_SHA:0:12}"
+            if [[ ! "${ARTIFACT_DIGEST}" =~ ^sha256:[0-9a-f]{64}$ || ! "${CANONICAL_TAG}" =~ ^sha256-[0-9a-f]{40}$ || "${CANONICAL_TAG}" != "sha256-${ARTIFACT_DIGEST:7:40}" ]]; then
+              echo "::error::Invalid artifact digest/thumbprint for verified-release.json (${ARTIFACT_DIGEST}, ${CANONICAL_TAG})." >&2
+              exit 1
+            fi
+            RELEASE_ID="${CANONICAL_TAG}"
             PUBLISHED_UTC="$(date -u +%s)"
-            export RELEASE_ID PUBLISHED_UTC
+            export RELEASE_ID ARTIFACT_DIGEST PUBLISHED_UTC
             node --input-type=module -e '
               import fs from "node:fs";
               const manifest = {
                 schema_version: 1,
                 release_id: process.env.RELEASE_ID,
+                artifact_sha256: process.env.ARTIFACT_DIGEST,
                 state: "verified",
                 published_utc: Number(process.env.PUBLISHED_UTC),
                 preserve_client_state: true,
                 public_notice: "A fresh update is ready — reload when you\x27re ready.",
               };
               const text = JSON.stringify(manifest, null, 2) + "\n";
-              if (manifest.schema_version !== 1 || manifest.state !== "verified" || manifest.preserve_client_state !== true) {
+              if (
+                manifest.schema_version !== 1 ||
+                !/^sha256-[0-9a-f]{40}$/.test(manifest.release_id) ||
+                !/^sha256:[0-9a-f]{64}$/.test(manifest.artifact_sha256) ||
+                manifest.state !== "verified" ||
+                manifest.preserve_client_state !== true
+              ) {
                 throw new Error("Invalid verified-release manifest fields");
               }
               fs.writeFileSync(process.argv[1], text, { mode: 0o644 });
@@ -1128,13 +1306,20 @@ jobs:
             node --input-type=module -e '
               const url = `${process.env.PROD_URL}/verified-release.json`;
               const expectedId = process.env.RELEASE_ID;
+              const expectedDigest = process.env.ARTIFACT_DIGEST;
               for (let attempt = 1; attempt <= 6; attempt++) {
                 try {
                   const res = await fetch(url, { signal: AbortSignal.timeout(4000), cache: "no-store" });
                   if (res.status === 200) {
                     const data = await res.json();
-                    if (data?.schema_version === 1 && data?.state === "verified" && data?.release_id === expectedId && data?.preserve_client_state === true) {
-                      console.log(`Confirmed live /verified-release.json (${expectedId}, state=verified) on attempt ${attempt}/6.`);
+                    if (
+                      data?.schema_version === 1 &&
+                      data?.state === "verified" &&
+                      data?.release_id === expectedId &&
+                      data?.artifact_sha256 === expectedDigest &&
+                      data?.preserve_client_state === true
+                    ) {
+                      console.log(`Confirmed live /verified-release.json (${expectedId}, ${expectedDigest}, state=verified) on attempt ${attempt}/6.`);
                       process.exit(0);
                     }
                   }
@@ -1150,7 +1335,7 @@ jobs:
             {
               echo "### Production Deployed & Verified (\`${PAGES_PROJECT}\` · \`main\`)"
               echo ""
-              echo "- **Commit:** \`${GIT_SHA:0:12}\`"
+              echo "- **Commit:** \`${GIT_SHA}\`"
               echo "- **Live URL:** ${PROD_URL}/"
               if [[ "${BOOTSTRAP_MODE}" == "true" ]]; then
                 echo "- **Prior Known-Good Deployment ID:** \`none (initial-infra bootstrap)\`"
@@ -1158,6 +1343,7 @@ jobs:
                 echo "- **Prior Known-Good Deployment ID:** \`${PREV_DEPLOYMENT_ID}\`"
               fi
               echo "- **Adaptive Dwell:** PASS (\`${DWELL_SUMMARY}\` · marker + \`/pieces/\`, \`/essay/\`, \`/essays/\` verified)"
+              echo "- **Full SHA-256 Digest:** \`${ARTIFACT_DIGEST}\`"
               echo "- **Verified Release Manifest:** \`/verified-release.json\` published (\`release_id=${RELEASE_ID}\`, \`state=verified\`)"
             } >> "${GITHUB_STEP_SUMMARY}"
             exit 0
@@ -1212,7 +1398,7 @@ jobs:
                 process.exit(1);
               '; then
                 ROLLBACK_CONFIRMED="passed"
-                RESTORED_ID="stable-${PREV_DEPLOYMENT_ID:0:12}"
+                RESTORED_ID="stable-${PREV_DEPLOYMENT_ID}"
                 PUBLISHED_UTC="$(date -u +%s)"
                 export RESTORED_ID PUBLISHED_UTC
                 node --input-type=module -e '
@@ -1308,7 +1494,7 @@ jobs:
           fi
 
           HALT_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-          echo "::error::MAINTAINER ESCALATION [MAIN_HALTED]: repo=${REPO_SLUG} sha=${GIT_SHA:0:12} run=${RUN_ID} stage=${PROBE_STAGE} prev_id=${PREV_DEPLOYMENT_ID:-none_initial_bootstrap} rollback=${ROLLBACK_STATUS} confirmed=${ROLLBACK_CONFIRMED} halt_issue=${ISSUE_STATUS} halted_utc=${HALT_UTC}" >&2
+          echo "::error::MAINTAINER ESCALATION [MAIN_HALTED]: repo=${REPO_SLUG} sha=${GIT_SHA} run=${RUN_ID} stage=${PROBE_STAGE} prev_id=${PREV_DEPLOYMENT_ID:-none_initial_bootstrap} rollback=${ROLLBACK_STATUS} confirmed=${ROLLBACK_CONFIRMED} halt_issue=${ISSUE_STATUS} halted_utc=${HALT_UTC}" >&2
           {
             if [[ "${BOOTSTRAP_MODE}" == "true" ]]; then
               echo "### Production Initial-Bootstrap Dwell Failed — HALTED"
@@ -1317,7 +1503,7 @@ jobs:
             fi
             echo ""
             echo "- **Repository / Project:** \`${REPO_SLUG}\` / \`${PAGES_PROJECT}\`"
-            echo "- **Failed Commit:** \`${GIT_SHA:0:12}\` (run \`${RUN_ID}\`)"
+            echo "- **Failed Commit:** \`${GIT_SHA}\` (run \`${RUN_ID}\`)"
             echo "- **Adaptive Dwell Failure:** \`${DWELL_SUMMARY}\` on ${PROD_URL}/ (HTTP ${LAST_CODE}, ${LAST_BYTES}B)"
             if [[ "${BOOTSTRAP_MODE}" == "true" ]]; then
               echo "- **Rollback Target:** \`none (initial-infra bootstrap)\` → **\`${ROLLBACK_STATUS}\`** (confirmation probe: \`${ROLLBACK_CONFIRMED}\`)"

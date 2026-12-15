@@ -42,6 +42,7 @@ export function initManifoldReader(doc: Document = document, win?: Window, nav?:
   let current = resolveReaderState(gWin?.location?.search ?? '');
   const initHash = gWin?.location?.hash?.slice(1) ?? '';
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  doc.addEventListener?.('astro:before-swap', () => { if (copyTimer) clearTimeout(copyTimer); }, { once: true });
 
   const setView = (level: ReaderLevel, pace: ReaderPace, opts: { syncUrl: boolean; announce: boolean; hash?: string }) => {
     current = { level, pace };

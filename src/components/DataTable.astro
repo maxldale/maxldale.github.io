@@ -82,5 +82,10 @@ function cellClass(col?: TableColumn, align?: CellAlign, numeric?: boolean): str
 
 <script>
   import { initDataTables } from '../lib/table/bind.ts';
-  initDataTables();
+  let stopTables: (() => void) | undefined;
+  const teardown = () => { stopTables?.(); stopTables = undefined; };
+  const boot = () => { teardown(); stopTables = initDataTables(); };
+  document.addEventListener('astro:before-swap', teardown);
+  document.addEventListener('astro:page-load', boot);
+  boot();
 </script>

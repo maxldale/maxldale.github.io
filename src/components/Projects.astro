@@ -34,6 +34,10 @@ const gridClass = resolveProjectGridClasses(projects.length);
 
 <script>
   import { initProjectModals } from '../scripts/home/modal';
-
-  initProjectModals();
+  let stopModals: (() => void) | undefined;
+  const teardown = () => { stopModals?.(); stopModals = undefined; };
+  const boot = () => { teardown(); stopModals = initProjectModals(); };
+  document.addEventListener('astro:before-swap', teardown);
+  document.addEventListener('astro:page-load', boot);
+  boot();
 </script>

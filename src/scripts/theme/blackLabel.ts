@@ -54,6 +54,9 @@ export function shouldIgnoreThemeHotkey(ev: KeyboardEvent, doc?: Document): bool
   return Boolean(target.isContentEditable || target.closest?.('[contenteditable="true"], [contenteditable=""]'));
 }
 
+const BOUND_KEYDOWN_DOCS = new WeakSet<object>();
+const DOC_TOGGLE_HANDLERS = new WeakMap<object, () => void>();
+
 export function initBlackLabelToggle(doc: Document = document, storage?: Pick<Storage, 'getItem' | 'setItem'>): void {
   const btn = doc.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (!btn || btn.dataset.bound === '1') return;
@@ -85,10 +88,13 @@ export function initBlackLabelToggle(doc: Document = document, storage?: Pick<St
   sync(current, false, false);
   const toggle = () => sync(current === 'black-label' ? 'default' : 'black-label', true, true);
   btn.addEventListener('click', toggle);
+  DOC_TOGGLE_HANDLERS.set(doc, toggle);
+  if (BOUND_KEYDOWN_DOCS.has(doc)) return;
+  BOUND_KEYDOWN_DOCS.add(doc);
   doc.addEventListener('keydown', (ev) => {
     if ((ev.key === 't' || ev.key === 'T') && !shouldIgnoreThemeHotkey(ev, doc)) {
       ev.preventDefault();
-      toggle();
+      DOC_TOGGLE_HANDLERS.get(doc)?.();
     }
   });
 }

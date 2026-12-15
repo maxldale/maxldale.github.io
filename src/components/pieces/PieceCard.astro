@@ -35,7 +35,10 @@ const graduated = findGraduatedPieceLink(entry.id);
         </time>
       </div>
 
-      <h3 class="mt-3 font-serif text-xl font-medium tracking-tight leading-[1.22] text-[var(--ink-primary)] transition-colors duration-150 group-hover:text-[var(--accent-amber-hover)] sm:text-2xl">
+      <h3
+        transition:name={entry.data.format !== 'video' ? `piece-title-${entry.id}` : undefined}
+        class="mt-3 font-serif text-xl font-medium tracking-tight leading-[1.22] text-[var(--ink-primary)] transition-colors duration-150 group-hover:text-[var(--accent-amber-hover)] sm:text-2xl"
+      >
         {titleParts.main}
         {titleParts.parenthetical && (
           <>

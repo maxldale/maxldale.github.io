@@ -12,7 +12,7 @@ import { whenYouTubeApiReady } from './youtubeApi';
 import { createYouTubePlayerInstance } from './youtubeMount';
 
 function mountPlayer(root: HTMLElement, yt: YTNamespace): void {
-  if (root.dataset.initialized === 'true') return;
+  if (!root.isConnected || root.dataset.initialized === 'true') return;
   root.dataset.initialized = 'true';
 
   const els = queryPlayerElements(root);

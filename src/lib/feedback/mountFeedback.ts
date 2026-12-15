@@ -98,4 +98,9 @@ export function mountContextFeedback(root: HTMLElement): void {
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !popover.hidden) close(true);
   });
+
+  document.addEventListener('astro:before-swap', () => {
+    window.clearTimeout(copyTimer);
+    if (!popover.hidden) close(false);
+  });
 }

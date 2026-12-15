@@ -26,6 +26,7 @@ const { Content } = hasBody ? await render(entry) : { Content: null };
 const graduated = findGraduatedPieceLink(entry.id);
 
 const sharedMeta = {
+  slug: entry.id,
   title: data.title,
   date: data.date,
   description: data.description,

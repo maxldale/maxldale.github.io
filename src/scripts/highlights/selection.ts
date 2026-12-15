@@ -10,8 +10,9 @@ export interface SelectionSaveDeps {
   onAfterSaveAttempt: () => void;
 }
 
-export function bindSelectionCapture(deps: SelectionSaveDeps): void {
+export function bindSelectionCapture(deps: SelectionSaveDeps): () => void {
   const { els, article, index } = deps;
+  const ctrl = new AbortController(), { signal } = ctrl;
   let pending: SavedHighlight | undefined;
   let busy = false;
 
@@ -37,17 +38,17 @@ export function bindSelectionCapture(deps: SelectionSaveDeps): void {
     }
 
     els.action.hidden = !pending;
-  });
+  }, { signal });
 
   document.addEventListener('pointerdown', (event) => {
     if (!busy && event.target instanceof Node && !els.action.contains(event.target)) {
       clearPending();
     }
-  });
+  }, { signal });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !busy) clearPending();
-  });
+  }, { signal });
 
   els.save.onpointerdown = (event) => {
     if (event.pointerType === 'mouse') event.preventDefault();
@@ -76,4 +77,6 @@ export function bindSelectionCapture(deps: SelectionSaveDeps): void {
       if (!pending) els.save.textContent = 'This resonated';
     }
   };
+
+  return () => { ctrl.abort(); clearPending(); els.save.onpointerdown = null; els.save.onclick = null; };
 }

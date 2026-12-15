@@ -9,7 +9,7 @@ interface NavEntry {
   section: HTMLElement;
 }
 
-export function initNavHighlight(): void {
+export function initNavHighlight(): () => void {
   const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-nav-target]'))
     .map((link): NavEntry | null => {
       const id = link.getAttribute('data-nav-target');
@@ -17,13 +17,9 @@ export function initNavHighlight(): void {
       return id && section ? { id, link, section } : null;
     })
     .filter((entry): entry is NavEntry => entry !== null);
-
-  if (entries.length === 0) return;
-
-  let activeId: string | null = null;
-  let clickLockId: string | null = null;
-  let clickLockTimer: number | undefined;
-  let rafId = 0;
+  if (entries.length === 0) return () => {};
+  const ctrl = new AbortController(), { signal } = ctrl;
+  let activeId: string | null = null, clickLockId: string | null = null, clickLockTimer: number | undefined, rafId = 0;
 
   const setActive = (nextId: string | null) => {
     if (nextId === activeId) return;
@@ -97,12 +93,16 @@ export function initNavHighlight(): void {
       setActive(entry.id);
       if (clickLockTimer !== undefined) window.clearTimeout(clickLockTimer);
       clickLockTimer = window.setTimeout(clearClickLock, CLICK_LOCK_MS);
-    });
+    }, { signal });
   }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  window.addEventListener('wheel', clearClickLock, { passive: true });
-  window.addEventListener('touchstart', clearClickLock, { passive: true });
+  window.addEventListener('scroll', schedule, { passive: true, signal });
+  window.addEventListener('resize', schedule, { passive: true, signal });
+  window.addEventListener('wheel', clearClickLock, { passive: true, signal });
+  window.addEventListener('touchstart', clearClickLock, { passive: true, signal });
   evaluate();
+  return () => {
+    ctrl.abort();
+    if (rafId) window.cancelAnimationFrame(rafId);
+    if (clickLockTimer !== undefined) window.clearTimeout(clickLockTimer);
+  };
 }
