@@ -58,6 +58,7 @@ test('katexMath and markdownInline render bold+code, bold+math, and table math c
     'src/data/research/manifold/v01.md',
     'src/data/research/manifold/v02.md',
     'src/data/research/manifold/v03.md',
+    'src/data/research/manifold/v04.md',
   ]) {
     const blocks = parseResearchMarkdown(readRel(rel));
     const serialized = JSON.stringify(blocks);
@@ -65,10 +66,11 @@ test('katexMath and markdownInline render bold+code, bold+math, and table math c
   }
 });
 
-test('lineDiff builds deterministic linear diffs across v0.1 -> v0.2 -> v0.3', () => {
+test('lineDiff builds deterministic linear diffs across v0.1 -> v0.2 -> v0.3 -> v0.4', () => {
   const v01 = readRel('src/data/research/manifold/v01.md');
   const v02 = readRel('src/data/research/manifold/v02.md');
   const v03 = readRel('src/data/research/manifold/v03.md');
+  const v04 = readRel('src/data/research/manifold/v04.md');
 
   const d12 = buildLinearDiff('v0.1', 'v0.2', v01, v02);
   assert.ok(d12.addedCount > 0 && d12.removedCount > 0 && d12.hunks.length > 0);
@@ -77,26 +79,31 @@ test('lineDiff builds deterministic linear diffs across v0.1 -> v0.2 -> v0.3', (
   const d23 = buildLinearDiff('v0.2', 'v0.3', v02, v03);
   assert.ok(d23.addedCount > 50 && d23.removedCount > 10 && d23.hunks.length >= 5);
   assert.ok(d23.hunks.some((h) => h.lines.some((l) => l.kind === 'ins' && l.text.includes('01-admissibility-dag.svg'))));
+
+  const d34 = buildLinearDiff('v0.3', 'v0.4', v03, v04);
+  assert.ok(d34.addedCount > 0 && d34.removedCount > 0 && d34.hunks.length > 0);
+  assert.ok(d34.hunks.some((h) => h.lines.some((l) => l.kind === 'ins' && l.text.includes('Generated-Only'))));
+  assert.ok(d34.hunks.some((h) => h.lines.some((l) => l.kind === 'ins' && l.text.toLowerCase().includes('non-crash'))));
 });
 
 test('public drafts, sequential Fig 1..5 assets, modules, AAA diff tokens, and unlisted posture hold', () => {
   const v01 = readRel('src/data/research/manifold/v01.md');
   const v02 = readRel('src/data/research/manifold/v02.md');
   const v03 = readRel('src/data/research/manifold/v03.md');
+  const v04 = readRel('src/data/research/manifold/v04.md');
 
-  for (const [name, text] of [['v01.md', v01], ['v02.md', v02], ['v03.md', v03]]) {
+  for (const [name, text] of [['v01.md', v01], ['v02.md', v02], ['v03.md', v03], ['v04.md', v04]]) {
     assert.equal(/\bProprietary\b/i.test(text), false, `Unexpected Proprietary notice in ${name}`);
     assert.ok(text.includes('Maximilian Dale'));
     assert.ok(text.includes('© 2026 aThousandCarets, LLC. All rights reserved.'));
   }
-  for (const stage of ['local', 'ephemeral', 'staging', 'production']) {
-    assert.ok(v03.includes(stage), `v03.md missing promotion stage ${stage}`);
+  for (const [name, text] of [['v03.md', v03], ['v04.md', v04]]) {
+    for (const stage of ['local', 'ephemeral', 'staging', 'production']) {
+      assert.ok(text.includes(stage), `${name} missing promotion stage ${stage}`);
+    }
+    assert.equal(/\b110\b/.test(text), false, `${name} should describe single-screen discipline without line constants`);
   }
-  assert.equal(/\b110\b/.test(v03), false, 'v03.md should describe single-screen discipline without line constants');
 
-  const v03Blocks = parseResearchMarkdown(v03);
-  const figs = v03Blocks.filter((b) => b.kind === 'figure');
-  assert.equal(figs.length, 5);
   const expectedFiles = [
     '01-admissibility-dag',
     '05-merkle-provenance-dag',
@@ -104,16 +111,20 @@ test('public drafts, sequential Fig 1..5 assets, modules, AAA diff tokens, and u
     '03-bijective-dual-surface',
     '04-two-loop-control',
   ];
-  figs.forEach((fig, idx) => {
-    assert.equal(fig.num, idx + 1);
-    assert.equal(fig.svgSrc, `/research/whitepaper/${expectedFiles[idx]}.svg`);
-    assert.equal(fig.pngSrc, `/research/whitepaper/${expectedFiles[idx]}.png`);
-    assert.ok(existsSync(join(SITE_ROOT, 'public', fig.svgSrc.slice(1))));
-    assert.ok(existsSync(join(SITE_ROOT, 'public', fig.pngSrc.slice(1))));
-  });
-
-  const tables = v03Blocks.filter((b) => b.kind === 'table');
-  assert.equal(tables.length, 6);
+  for (const [name, text] of [['v03.md', v03], ['v04.md', v04]]) {
+    const parsedBlocks = parseResearchMarkdown(text);
+    const figs = parsedBlocks.filter((b) => b.kind === 'figure');
+    assert.equal(figs.length, 5, `${name} expected 5 figures`);
+    figs.forEach((fig, idx) => {
+      assert.equal(fig.num, idx + 1);
+      assert.equal(fig.svgSrc, `/research/whitepaper/${expectedFiles[idx]}.svg`);
+      assert.equal(fig.pngSrc, `/research/whitepaper/${expectedFiles[idx]}.png`);
+      assert.ok(existsSync(join(SITE_ROOT, 'public', fig.svgSrc.slice(1))));
+      assert.ok(existsSync(join(SITE_ROOT, 'public', fig.pngSrc.slice(1))));
+    });
+    const tables = parsedBlocks.filter((b) => b.kind === 'table');
+    assert.equal(tables.length, 6, `${name} expected 6 tables`);
+  }
 
   const diffCss = readRel('src/styles/research-diff.css');
   const wpTokens = Object.fromEntries(
@@ -165,6 +176,11 @@ test('public drafts, sequential Fig 1..5 assets, modules, AAA diff tokens, and u
       .replace(/<(?:ins|del|span) class="research-diff-line[^"]*">[\s\S]*?<\/(?:ins|del|span)>/g, '');
     assert.equal(/\\begin\{aligned\}|\\mathcal\{|\$\$|\\mus\b/.test(htmlProseOnly), false, 'Raw LaTeX leaked in built HTML');
     assert.equal(/\*\*/.test(htmlProseOnly), false, 'Unparsed bold markdown asterisks leaked in built HTML');
+    assert.ok(html.includes('White Paper v0.4'));
+    assert.ok(html.includes('v0.1 → v0.2'));
+    assert.ok(html.includes('v0.2 → v0.3'));
+    assert.ok(html.includes('v0.3 → v0.4'));
+    assert.ok(html.includes('Full Sanitized Draft Snapshot: v0.3'));
     for (const file of expectedFiles) {
       assert.ok(html.includes(`/research/whitepaper/${file}.svg`));
       assert.ok(html.includes(`/research/whitepaper/${file}.png`));

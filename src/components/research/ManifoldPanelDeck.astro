@@ -14,6 +14,7 @@ import formal3mRaw from '../../data/research/manifold/formal-3m.md?raw';
 import v01Raw from '../../data/research/manifold/v01.md?raw';
 import v02Raw from '../../data/research/manifold/v02.md?raw';
 import v03Raw from '../../data/research/manifold/v03.md?raw';
+import v04Raw from '../../data/research/manifold/v04.md?raw';
 
 const SOURCES: [ReaderLevel, ReaderPace, string][] = [
   ['public', '1m', public1mRaw],
@@ -24,7 +25,7 @@ const SOURCES: [ReaderLevel, ReaderPace, string][] = [
   ['builder', 'full', builderFullRaw],
   ['formal', '1m', formal1mRaw],
   ['formal', '3m', formal3mRaw],
-  ['formal', 'full', v03Raw],
+  ['formal', 'full', v04Raw],
 ];
 
 const PANELS = SOURCES.map(([level, pace, raw]) => ({
@@ -47,7 +48,7 @@ const PANELS = SOURCES.map(([level, pace, raw]) => ({
     >
       <p class="rr-noscript-banner">{meta.statusText}</p>
       <WhitepaperArticle blocks={blocks} idPrefix={meta.idPrefix} />
-      {isDefault && <WhitepaperDraftDiffs v01Raw={v01Raw} v02Raw={v02Raw} v03Raw={v03Raw} />}
+      {isDefault && <WhitepaperDraftDiffs v01Raw={v01Raw} v02Raw={v02Raw} v03Raw={v03Raw} v04Raw={v04Raw} />}
     </section>
   ))}
 </div>

@@ -8,9 +8,10 @@ interface Props {
   v01Raw: string;
   v02Raw: string;
   v03Raw: string;
+  v04Raw: string;
 }
 
-const { v01Raw, v02Raw, v03Raw } = Astro.props;
+const { v01Raw, v02Raw, v03Raw, v04Raw } = Astro.props;
 const diffs = [
   {
     title: 'v0.1 → v0.2 (Empirical Manifold Baseline Seed)',
@@ -20,16 +21,24 @@ const diffs = [
     title: 'v0.2 → v0.3 (Formal Spec, Promotion Envelope, Context & Dual-Surface Grammar)',
     diff: buildLinearDiff('v0.2', 'v0.3', v02Raw, v03Raw),
   },
+  {
+    title: 'v0.3 → v0.4 (Generated-Only Manifolds, Hardware/OS Envelopes, Non-Crash Floor & Strangler Bridge)',
+    diff: buildLinearDiff('v0.3', 'v0.4', v03Raw, v04Raw),
+  },
 ];
-const v01Blocks = parseResearchMarkdown(v01Raw);
-const v02Blocks = parseResearchMarkdown(v02Raw);
+const snapshots = [
+  { label: 'v0.1 (Initial Architectural Outline)', blocks: parseResearchMarkdown(v01Raw), idPrefix: 'v01-' },
+  { label: 'v0.2 (Empirical Baseline Seed)', blocks: parseResearchMarkdown(v02Raw), idPrefix: 'v02-' },
+  { label: 'v0.3 (Formal Manifold Spec & Figures)', blocks: parseResearchMarkdown(v03Raw), idPrefix: 'v03-' },
+];
 ---
 
 <section aria-labelledby="revision-trail-heading" class="mt-14 border-t border-[var(--border-hairline)] pt-10">
-  <h2 id="revision-trail-heading">Linear Draft Revision Trail (v0.1 → v0.2 → v0.3)</h2>
+  <h2 id="revision-trail-heading">Linear Draft Revision Trail (v0.1 → v0.2 → v0.3 → v0.4)</h2>
   <aside class="research-diff-aside">
-    Public Layer-3 revision diffs across the three working drafts: initial architectural outline (v0.1),
-    empirical boundary baseline seed (v0.2), and formal specification with sequential architecture figures (v0.3).
+    Public Layer-3 revision diffs across the four working drafts: initial architectural outline (v0.1),
+    empirical boundary baseline seed (v0.2), formal specification with sequential architecture figures (v0.3),
+    and generated-only manifolds, hardware/OS envelopes, non-crash safety floor, and strangler bridge (v0.4).
   </aside>
 
   {diffs.map(({ title, diff }) => (
@@ -58,17 +67,12 @@ const v02Blocks = parseResearchMarkdown(v02Raw);
     </details>
   ))}
 
-  <details class="research-details">
-    <summary>Full Sanitized Draft Snapshot: v0.1 (Initial Architectural Outline)</summary>
-    <div class="mt-4">
-      <WhitepaperArticle blocks={v01Blocks} idPrefix="v01-" />
-    </div>
-  </details>
-
-  <details class="research-details">
-    <summary>Full Sanitized Draft Snapshot: v0.2 (Empirical Baseline Seed)</summary>
-    <div class="mt-4">
-      <WhitepaperArticle blocks={v02Blocks} idPrefix="v02-" />
-    </div>
-  </details>
+  {snapshots.map(({ label, blocks, idPrefix }) => (
+    <details class="research-details">
+      <summary>Full Sanitized Draft Snapshot: {label}</summary>
+      <div class="mt-4">
+        <WhitepaperArticle blocks={blocks} idPrefix={idPrefix} />
+      </div>
+    </details>
+  ))}
 </section>

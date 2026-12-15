@@ -38,7 +38,7 @@ export const FULL_READ_ESTIMATES: Record<ReaderLevel, string> = {
 export const LEVEL_OPTIONS: readonly LevelOption[] = [
   { id: 'public', label: 'Public', sublabel: 'Plain English' },
   { id: 'builder', label: 'Builder', sublabel: 'Engineering' },
-  { id: 'formal', label: 'Formal', sublabel: 'White Paper v0.3' },
+  { id: 'formal', label: 'Formal', sublabel: 'White Paper v0.4' },
 ];
 
 export const PACE_OPTIONS: readonly PaceOption[] = [

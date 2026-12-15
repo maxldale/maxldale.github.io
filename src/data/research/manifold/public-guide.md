@@ -1,13 +1,13 @@
 # Why Reliable Software Works Like a Switchyard, Not a Guessing Machine
 
 - **Author:** Maximilian Dale — **aThousandCarets, LLC**
-- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([Technical White Paper, v0.3](?level=formal&pace=full))
+- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([Technical White Paper, v0.4](?level=formal&pace=full))
 - **Date:** December 2026
 - **How to Read This:** Designed as a **~6-minute plain-English read** from top to bottom. Curious readers who want the underlying systems engineering, numbers, or math intuition can expand any **"Go deeper"** note along the way or browse the [Glossary for Curious Readers](#glossary-for-curious-readers) at the end.
 
 ---
 
-> **The Short Version:** Modern software—and modern AI tooling—wastes roughly **90% or more** of its energy repeatedly checking messy text, re-reading raw files from scratch, and guarding against accidental randomness. Instead of trusting every possible arrangement of bits inside a computer, this architecture maps out only the much smaller network of **known-safe, valid states**—and turns the computer's own lookup cache into a locked switchyard gate. Familiar, proven steps run directly at hardware speed; genuinely unfamiliar steps pause for a quick sandbox safety test; rule violations stop calmly before anything breaks. Meanwhile, AI and human creativity stay on the outside handling a noisy, open world, while verified deterministic rails execute inside.
+> **The Short Version:** Modern software—and modern AI tooling—wastes roughly **90% or more** of its energy repeatedly checking messy text, re-reading raw files from scratch, and guarding against accidental randomness. Instead of trusting every possible arrangement of bits inside a computer, this architecture maps out only the much smaller network of **known-safe, valid states**—and turns the computer's own lookup cache into a locked switchyard gate. Those safety tracks are never handwritten piecemeal: they are synthesized from verified rules, enforce strict memory, CPU, disk, and operating-system ceilings so software never crashes hardware or the OS, and adopt clean deterministic building blocks step by step behind a thin bridge rather than through risky rewrites. Familiar, proven steps run directly at hardware speed; genuinely unfamiliar steps pause for a quick sandbox safety test; rule violations stop calmly before anything breaks. Meanwhile, AI and human creativity stay on the outside handling a noisy, open world, while verified deterministic rails execute inside.
 
 ---
 
@@ -59,7 +59,7 @@ Formally, a scoped software workflow over an $N$-bit machine inhabits a tiny rea
 - $s \in \mathcal{V}$ is a canonical, already-valid prior state.
 - $\text{op} \in \mathcal{O}$ is a verified operator.
 - $x \in \mathcal{X}$ is a canonicalized input payload.
-- $c \in \mathcal{C}$ is an explicit **pinned capability envelope** (declaring exact virtual clocks, random seeds, and I/O bounds—no secret globals).
+- $c \in \mathcal{C}$ is an explicit **pinned capability envelope**—declaring exact virtual clocks, random seeds, data visibility limits, and concrete **hardware and operating-system constraints** (**architecture**, **OS floor**, **memory ceiling**, **CPU budget**, and **disk/filesystem bounds**)—with zero secret globals or unbounded host assumptions.
 - $\mathcal{A}(s, \text{op}, x, c)$ issues a strict pre-flight verdict before any memory changes.
 - $\delta$ executes only admitted transitions deterministically back into $\mathcal{V}$.
 
@@ -88,12 +88,14 @@ Every incoming action passes through a gatekeeper that returns one of three calm
 
 1. **`Admit` (Green Light — Instant Dispatch):** We have seen this exact starting state, verified rule, input shape, and permission set before. Look it up directly and execute immediately—zero re-parsing, zero guesswork.
 2. **`Synthesize` (Amber Pause — Verify in an Isolated Sandbox First):** The move looks structurally legal, but this specific combination hasn't been stamped yet. State changes pause right there while a quarantined verification pass tests it end-to-end, checks every boundary rule, and stamps a cryptographic receipt before adding the new route to the safe map.
-3. **`Quarantine` (Red Stop — Halt Without Guessing):** Something broke the rules—a malformed path, missing permission, drifted file, or boundary violation. Execution stops on the spot before mutating anything important, writing diagnostics into isolated triage.
+3. **`Quarantine` (Red Stop — Halt Without Guessing):** Something broke the rules—a malformed path, missing permission, memory or disk ceiling breach, drifted file, or boundary violation. Execution stops on the spot before mutating anything important—and before risking an OS or hardware crash—writing sanitized diagnostics into isolated triage.
+
+This upholds a **hard non-crash safety floor**: pre-flight checks verify disk, architecture, and permissions up front; hard memory, CPU, and file ceilings stop runaway jobs cold; and non-destructive atomic file swaps keep prior data safe if an update fails halfway.
 
 And just like a pilot's sealed pre-flight checklist, every accepted step signs off on the next step with a mathematical hash—creating a **tamper-evident audit chain** ("blockchain without the bloat"). You get cryptographic proof that Step 2 genuinely followed Step 1 with exact verified inputs, without burning electricity on proof-of-work mining, tokens, or asking a global network of strangers to agree. When outside partners genuinely need independent proof, publishing a single **32-byte summary fingerprint** locks the whole history in place without exposing private files.
 
 <details>
-<summary>Go deeper: Local Merkle DAG provenance, optional 32-byte anchoring, and v0.3 audited boundary metrics</summary>
+<summary>Go deeper: Local Merkle DAG provenance, optional 32-byte anchoring, and v0.4 audited boundary metrics</summary>
 
 Conventional public blockchains weld two separate ideas together: **tamper-evident Merkle Directed Acyclic Graphs (DAGs)** and **global distributed consensus**. Keeping only the append-only local Merkle chain yields unspoofable auditability at microsecond hashing cost:
 
@@ -103,13 +105,13 @@ $$
 
 Re-running any step reproduces the exact digest independently, making silent tampering computationally infeasible. If external non-repudiation matters across separate organizations, anchoring a lone **32-byte Merkle root** publicly pins the entire local DAG without leaking inputs. *(See [Figure 2](?level=formal&pace=full#figure-2) and [Formal §2](?level=formal&pace=full#2-cryptographic-provenance-blockchain-without-the-bloat))*
 
-Across the **v0.3 verified baseline** implemented in pure Rust, seven audited software boundaries already enforce this model against adversarial fuzzing and strict size/hygiene gates:
+Across the **v0.4 verified baseline** implemented in pure Rust, seven audited software boundaries already enforce this model against adversarial fuzzing and strict size/hygiene gates:
 
 - **Promotion policy & diff fence:** A 216-state typed policy lattice prunes **`93.5%`** of invalid policy combinations overall (**`99.1%`** on production rules).
 - **Quotient state-machine compiler & layered grapher:** Reduces a 4×15 transition grid to `36/60` valid edges (**`40.0%`** pruned) for zero-allocation $O(1)$ lookup, verified by **`138/138` compiler/grapher tests** and **`256`-seed fuzzing (`0` false accepts)**.
 - **Proof-backed context packer & read-gate:** Verified by **`141/141` tests** (`71.0%` line reduction on self-pack, staged observe/soft/hard rollout, and strict zero-log quarantine for excluded sensitive domains).
 - **Command & path execution gate + live black-box probes:** AST JSON payload checks, symlink-preserving path normalization, and depth-8 shell-substitution guards verified by **`134/134` live CLI probes** with `0` bypasses.
-- **Stage 1 declarative tool generator:** Compiles dual-format specs into single-screen bounded modules (every module across **`1,000/1,000` core CLI modules stays single-screen bounded**) sealed by an offline-verifiable SHA-256 Mint Certificate that fails on single-byte manual edits.
+- **Stage 1 declarative tool generator:** Compiles dual-format specs into small single-screen bounded modules (every file across **`1,000/1,000` core CLI modules stays single-screen bounded**) sealed by an offline-verifiable SHA-256 Mint Certificate that fails on single-byte manual edits.
 - **Encrypted disaster-recovery verification:** Synthetically verified full decrypt and single-byte tamper rejection in **`45 ms`** (`303 ms` across `215` living docs).
 
 *(Note: Hardware-pinned latency tables comparing raw multi-stage services against Rung 3 memory-mapped dispatch remain open pending dedicated hardware benchmark runs.)*
@@ -120,7 +122,7 @@ Across the **v0.3 verified baseline** implemented in pure Rust, seven audited so
 
 ## 4. Three Steps From Messy to Instant (And Four Safeguards to Live Software)
 
-You don't rewrite an entire company or machine overnight. Software climbs toward near-instant reliability one concrete step at a time—both inside a single program and across how updates reach live users.
+You don't rewrite an entire company or machine overnight. Instead of ripping out working code all at once, teams adopt clean **atomic deterministic building blocks**—sorted ordered maps, traversal-proof file paths, sanitized bounded logs, cryptographic hashes, hardware-bounded permission slips, and safe atomic file slots—behind a **thin zero-dependency strangler bridge**, swapping legacy glue out one small workflow at a time. Equally important, **safe switchyard tracks are never handwritten by guesswork**: state machines in production tooling are always **generated automatically** from verified input/output rules and sealed by cryptographic mint certificates. Software climbs toward near-instant reliability step by step—both inside a single program and across how updates reach live users.
 
 Inside a program, execution climbs a **three-rung determinism ladder**:
 
@@ -137,6 +139,7 @@ Just as important, this model refuses to confuse **real structural brokenness** 
 
 When one verified canonical **Intermediate Representation (IR)** sits at the center of a workflow, machine speed and plain-English transparency stop competing:
 
+- **Generated-Only State Machines & Incremental Strangler Adoption:** Production switchyard tables are never hand-authored piecemeal; typed wrappers, emitters, or native compiled synthesizers generate verified modules directly from validated specifications and guard them with continuous certificate checks. Existing systems transition smoothly via a thin zero-dependency adapter that retires one messy parsing, redaction, hashing, or atomic file-swap helper at a time behind exact parity checks.
 - **Bijective Dual-Surface Grammars:** Ordinary "human summaries" paraphrase machine state loosely and silently drop constraints. Pairing a **bijective codebook** with **audience-ring lenses** guarantees that compact local runtime commands and clear human-readable receipts are **1:1 lossless projections** of the exact same verified IR object—keeping compact codes strictly on private local channels while every shared surface stays honest, unadorned plain English.
 - **Reactive Zero-Polling Local Buses:** Local autonomous tools coordinate via filesystem-watch message buses with idempotent deduplication (retries never run duplicate work) and parent-child active-work guards (avoiding premature session archival while sub-tasks remain running), replacing wasteful status polling.
 - **Deterministic Publishing (Diagrams & Typography):** Documentation diagrams use integer-grid topological layering, crossing minimization, and haloed orthogonal routing so exported SVG and retina PNG figures never tangle edge lines across labels. Text styling anchors inline math, footnotes, and code chips proportionally in `em` / line-height units so lines breathe smoothly from `320px` narrow panes through `200%` accessibility zoom without horizontal overflow. *(See [Figure 3](?level=formal&pace=full#figure-3) and [Formal §3–§4](?level=formal&pace=full#3-climbing-the-determinism-envelope-four-rung-promotion-discipline))*
@@ -190,7 +193,7 @@ In security architecture, every guarantee relies on an underlying **Trusted Comp
 - Inside the verified manifold, transitions cannot drift silently or execute speculative bypasses.
 - Beneath the manifold, physical security, kernel integrity, and microarchitectural timing defenses stay orthogonal engineering requirements.
 
-The concrete empirical roadmap ahead builds directly on the verified v0.3 baseline: publishing hardware-pinned microbenchmarks (exact CPU model, memory bandwidth, fixed seeds, virtual clocks, and 32-byte replay manifests), advancing staged context-bundle telemetry from passive observation toward strict enforcement, expanding declarative rule-to-code generation across boundary code, and validating outer-loop proposal graduation in closed-loop physical motion trials. *(See [Formal §6.5](?level=formal&pace=full#6-5-experimental-methodology-reproducibility-protocol) and [§7](?level=formal&pace=full#7-boundaries-failure-modes-non-goals))*
+The concrete empirical roadmap ahead builds directly on the verified v0.4 baseline: publishing hardware-pinned microbenchmarks (exact CPU model, memory bandwidth, fixed seeds, virtual clocks, and 32-byte replay manifests), rolling out atomic deterministic primitives and generated-only state machines incrementally behind a thin zero-dependency strangler bridge, advancing staged context-bundle telemetry from passive observation toward strict enforcement, and validating outer-loop proposal graduation in closed-loop physical motion trials. *(See [Formal §6.5](?level=formal&pace=full#6-5-experimental-methodology-reproducibility-protocol) and [§7](?level=formal&pace=full#7-boundaries-failure-modes-non-goals))*
 
 </details>
 

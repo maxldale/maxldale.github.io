@@ -90,7 +90,7 @@ test('all 9 manifold markdown views + glossary parse cleanly with zero hygiene l
   const files = [
     'public-1m.md', 'public-3m.md', 'public-guide.md',
     'builder-1m.md', 'builder-3m.md', 'builder-guide.md',
-    'formal-1m.md', 'formal-3m.md', 'glossary.md', 'v03.md',
+    'formal-1m.md', 'formal-3m.md', 'glossary.md', 'v04.md',
   ];
   const parsed = {};
   const numRe = new RegExp(`\\b${'8' + '8'}\\b`);
@@ -113,12 +113,12 @@ test('all 9 manifold markdown views + glossary parse cleanly with zero hygiene l
   assert.ok(parsed['public-guide.md'].blocks.filter((b) => b.kind === 'details').length >= 4);
   assert.ok(parsed['builder-guide.md'].blocks.filter((b) => b.kind === 'details').length >= 2);
   assert.ok(parsed['glossary.md'].blocks.some((b) => b.kind === 'heading' && b.id === 'glossary-for-curious-readers'));
-  assert.ok(parsed['glossary.md'].blocks.some((b) => b.kind === 'table' && b.rows.length === 12));
+  assert.ok(parsed['glossary.md'].blocks.some((b) => b.kind === 'table' && b.rows.length === 15));
 
   const targetIds = {
     'public:full': collectIds(parsed['public-guide.md'].blocks, 'pub-'),
     'builder:full': collectIds(parsed['builder-guide.md'].blocks, 'bld-'),
-    'formal:full': collectIds(parsed['v03.md'].blocks, ''),
+    'formal:full': collectIds(parsed['v04.md'].blocks, ''),
   };
   for (const f of files) {
     for (const m of parsed[f].raw.matchAll(/\(\?level=(public|builder|formal)&pace=(1m|3m|full)(?:#([a-z0-9-]+))?\)/g)) {
@@ -294,6 +294,8 @@ test('built dist whitepaper page preserves 9 panels, single glossary ID, unique 
   assert.equal([...html.matchAll(/data-rr-panel\b/g)].length, 9);
   assert.ok(html.includes('id="panel-formal-full"') && !/id="panel-formal-full"[^>]*\shidden\b/.test(html));
   assert.equal([...html.matchAll(/id="glossary-for-curious-readers"/g)].length, 1);
+  assert.ok(html.includes('White Paper v0.4'));
+  assert.ok(html.includes('v0.3 → v0.4'));
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dupes = ids.filter((id, idx) => ids.indexOf(id) !== idx);
