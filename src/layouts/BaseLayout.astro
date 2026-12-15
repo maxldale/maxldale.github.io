@@ -56,8 +56,10 @@ const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
     </main>
     <SiteFooter />
     <script>
+      import { initThinWeb } from '../scripts/thinWeb';
       import { initReleaseNotice } from '../scripts/release/releaseNotice';
-      initReleaseNotice();
+      const nav = initThinWeb();
+      initReleaseNotice({ signal: nav?.signal });
     </script>
   </body>
 </html>

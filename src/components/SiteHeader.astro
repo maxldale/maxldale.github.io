@@ -14,20 +14,21 @@ const isPiecesIndex = pathname === '/pieces' || pathname === '/pieces/';
 const homePrefix = isHome ? '' : '/';
 const navContainerClass = containerClass ?? (isHome || isPiecesIndex ? 'max-w-4xl' : 'max-w-3xl');
 const navLinkClass =
-  'text-sm text-[#a6a098] transition-colors duration-150 hover:text-[#efece6] decoration-[#d99b4e] decoration-[1.5px] underline-offset-[6px] focus-visible:text-[#e8b36b]';
+  'atomic text-xs sm:text-sm text-[#a6a098] transition-colors duration-150 hover:text-[#efece6] decoration-[#d99b4e] decoration-[1.5px] underline-offset-[6px] focus-visible:text-[#e8b36b]';
 ---
 
-<header class="sticky top-0 z-50 flex h-[var(--header-height)] w-full items-center border-b border-white/[0.06] bg-[var(--surface-ground)]/85 px-6 text-sm text-[var(--ink-primary)] backdrop-blur-md sm:px-10">
-  <nav aria-label="Main navigation" class={`mx-auto flex w-full ${navContainerClass} items-center justify-between gap-4`}>
+<header class="sticky top-0 z-50 flex min-h-[var(--header-height)] w-full items-center border-b border-white/[0.06] bg-[var(--surface-ground)]/85 px-3 py-2 text-sm text-[var(--ink-primary)] backdrop-blur-md sm:px-10">
+  <nav aria-label="Main navigation" class={`mx-auto flex w-full ${navContainerClass} flex-wrap items-center justify-between gap-x-3 gap-y-1.5`}>
     <a
       href="/"
-      class="font-serif text-[1.28rem] font-medium tracking-tight text-[#efece6] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:text-[#e8b36b]"
+      data-atomic
+      class="atomic font-serif text-[1.18rem] font-medium tracking-tight text-[#efece6] transition-colors duration-150 hover:text-[#e8b36b] focus-visible:text-[#e8b36b] sm:text-[1.28rem]"
     >
       maxldale
     </a>
 
     {isPiecesRoute ? (
-      <div class="flex items-center gap-4 sm:gap-6">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-6">
         {isPiecesIndex ? (
           <span aria-current="page" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#efece6]">
             <span class="h-1.5 w-1.5 rounded-full bg-[#d99b4e]" aria-hidden="true"></span>
@@ -47,12 +48,12 @@ const navLinkClass =
         <ThemeToggle />
       </div>
     ) : (
-      <div class="flex items-center gap-6 sm:gap-7">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-7">
         {isHome ? (
           <Fragment>
             <button
               type="button"
-              class="group inline-flex h-6 w-11 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent transition-all duration-300 hover:border-[#d99b4e]/35 hover:bg-[#d99b4e]/10"
+              class="group hidden h-6 w-11 cursor-pointer items-center justify-center rounded-full border border-transparent bg-transparent transition-all duration-300 hover:border-[#d99b4e]/35 hover:bg-[#d99b4e]/10 sm:inline-flex"
               tabindex="-1"
               aria-hidden="true"
             >

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/collatz.css';
+import CollatzExplorer from '../../components/CollatzExplorer.astro';
+---
+
+<BaseLayout
+  title="Collatz Visual Explorer"
+  description="Interactive exact-BigInt Collatz chain calculator, stopping-time histogram, and reverse-tree visualizer."
+  showSectionLink={true}
+  noindex={true}
+  mainClass="mx-auto w-full max-w-5xl flex-1 px-6 pt-10 pb-20 sm:px-10"
+>
+  <CollatzExplorer />
+</BaseLayout>

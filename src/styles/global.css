@@ -46,12 +46,27 @@ html {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   text-wrap: balance;
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
+}
+
+.atomic,
+[data-atomic] {
+  white-space: nowrap;
+}
+
+@media (max-width: 260px) {
+  .atomic,
+  [data-atomic] {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

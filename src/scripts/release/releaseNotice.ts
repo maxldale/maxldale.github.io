@@ -1,3 +1,4 @@
+import { getNavSignal, islandSignal } from '../thinWeb.ts';
 import { capturePageState, parseReleaseNotice, readAckIds, rememberAckId, restorePageState, savePageState, type ReleaseNotice, type StorageLike } from './releaseState.ts';
 
 export const RELEASE_ENDPOINT = '/verified-release.json';
@@ -6,8 +7,8 @@ export const VERIFIED_COPY = "A fresh update is ready — reload when you're rea
 export const ROLLBACK_COPY = "We noticed a hiccup with the latest update and already restored the stable version. Your work is saved — reload when you're ready.";
 
 export type BannerSpec = { kind: 'verified' | 'rollback'; releaseId: string; message: string; primaryLabel: string; secondaryLabel: string };
-export type FetchLike = (url: string, init?: { cache?: RequestCache }) => Promise<{ ok: boolean; json: () => Promise<unknown> }>;
-export type ReleaseNoticeOptions = { doc?: Document; win?: Window; storage?: StorageLike | null; fetchFn?: FetchLike | null; intervalMs?: number; deferInitialCheck?: boolean };
+export type FetchLike = (url: string, init?: { cache?: RequestCache; signal?: AbortSignal }) => Promise<{ ok: boolean; json: () => Promise<unknown> }>;
+export type ReleaseNoticeOptions = { doc?: Document; win?: Window; storage?: StorageLike | null; fetchFn?: FetchLike | null; intervalMs?: number; deferInitialCheck?: boolean; signal?: AbortSignal; timeoutMs?: number };
 
 export function selectBannerSpec(notice: ReleaseNotice | null, baselineId: string | null, dismissedIds?: Set<string>): BannerSpec | null {
   if (!notice || dismissedIds?.has(notice.release_id)) return null;
@@ -22,11 +23,12 @@ export function selectBannerSpec(notice: ReleaseNotice | null, baselineId: strin
   return null;
 }
 
-export async function fetchReleaseNotice(fetchFn: FetchLike | null | undefined): Promise<ReleaseNotice | null> {
-  if (typeof fetchFn !== 'function') return null;
+export async function fetchReleaseNotice(fetchFn: FetchLike | null | undefined, navSignal?: AbortSignal, timeoutMs?: number): Promise<ReleaseNotice | null> {
+  if (typeof fetchFn !== 'function' || navSignal?.aborted) return null;
+  const signal = islandSignal(timeoutMs, navSignal);
   try {
-    const res = await fetchFn(RELEASE_ENDPOINT, { cache: 'no-store' });
-    return res?.ok ? parseReleaseNotice(await res.json()) : null;
+    const res = await fetchFn(RELEASE_ENDPOINT, { cache: 'no-store', signal });
+    return !signal.aborted && res?.ok ? parseReleaseNotice(await res.json()) : null;
   } catch { return null; }
 }
 
@@ -63,6 +65,7 @@ export function initReleaseNotice(opts: ReleaseNoticeOptions = {}): { checkNow: 
   const storage = 'storage' in opts ? opts.storage : safeSession(win);
   const fetchFn: FetchLike | null = 'fetchFn' in opts ? (opts.fetchFn ?? null) : (typeof win.fetch === 'function' ? win.fetch.bind(win) : null);
   const intervalMs = typeof opts.intervalMs === 'number' ? opts.intervalMs : POLL_INTERVAL_MS;
+  const navSignal = opts.signal ?? getNavSignal();
   restorePageState(doc, win, storage);
   let baselineId: string | null = null, activeBanner: HTMLElement | null = null, activeReleaseId: string | null = null, inFlight = false, lastFocus: HTMLElement | null = null;
   const dismissed = new Set<string>(readAckIds(storage));
@@ -75,11 +78,11 @@ export function initReleaseNotice(opts: ReleaseNoticeOptions = {}): { checkNow: 
     if (hadFocus) restoreFocus(doc, lastFocus);
   };
   const checkNow = async (): Promise<BannerSpec | null> => {
-    if (inFlight) return null;
+    if (inFlight || navSignal.aborted) return null;
     inFlight = true;
     try {
-      const notice = await fetchReleaseNotice(fetchFn);
-      if (!notice) return null;
+      const notice = await fetchReleaseNotice(fetchFn, navSignal, opts.timeoutMs);
+      if (!notice || navSignal.aborted) return null;
       if (baselineId === null) baselineId = notice.release_id;
       const spec = selectBannerSpec(notice, baselineId, dismissed);
       if (!spec || activeReleaseId === spec.releaseId) return spec;
@@ -97,7 +100,9 @@ export function initReleaseNotice(opts: ReleaseNoticeOptions = {}): { checkNow: 
   const onFocusIn = (e: Event): void => recordFocus(e?.target);
   doc.addEventListener('visibilitychange', onVisibility);
   doc.addEventListener('focusin', onFocusIn);
-  const timer = intervalMs > 0 ? win.setInterval(() => { if (doc.visibilityState !== 'hidden') void checkNow(); }, intervalMs) : null;
-  if (!opts.deferInitialCheck) void checkNow();
-  return { checkNow, destroy: () => { doc.removeEventListener('visibilitychange', onVisibility); doc.removeEventListener('focusin', onFocusIn); if (timer !== null) win.clearInterval(timer); removeBanner(); } };
+  const timer = intervalMs > 0 ? win.setInterval(() => { if (doc.visibilityState !== 'hidden' && !navSignal.aborted) void checkNow(); }, intervalMs) : null;
+  const stopPoll = (): void => { if (timer !== null) win.clearInterval(timer); };
+  navSignal.addEventListener('abort', stopPoll, { once: true });
+  if (!opts.deferInitialCheck && !navSignal.aborted) void checkNow();
+  return { checkNow, destroy: () => { navSignal.removeEventListener('abort', stopPoll); doc.removeEventListener('visibilitychange', onVisibility); doc.removeEventListener('focusin', onFocusIn); stopPoll(); removeBanner(); } };
 }

@@ -38,14 +38,14 @@ const socialPillClass =
 
       <p class="mt-4 text-sm leading-relaxed text-[#a6a098] sm:text-[15px]">
         This site stays intentionally quiet. Studio updates live at{' '}
-        <a href={studioUrl} target="_blank" rel="noopener noreferrer" class={inlineLinkClass}>
+        <a href={studioUrl} target="_blank" rel="noopener noreferrer" data-atomic class={`atomic ${inlineLinkClass}`}>
           athousandcarets.com
         </a>
         , and direct inquiries go to{' '}
-        <a href={`mailto:${publicEmail}`} class={inlineLinkClass}>
+        <a href={`mailto:${publicEmail}`} data-atomic class={`atomic ${inlineLinkClass}`}>
           {publicEmail}
         </a>{' '}
-        (human-read; no automated replies).
+        <span class="atomic" data-atomic>(human-read;&nbsp;no&nbsp;automated&nbsp;replies).</span>
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">

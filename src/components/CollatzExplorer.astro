@@ -1,0 +1,71 @@
+---
+const PRESETS = ['27', '97', '871', '6171', '989345275647'];
+---
+
+<section id="collatz-explorer" class="collatz-shell" data-collatz-surface="dark" aria-labelledby="collatz-title">
+  <header class="cz-head">
+    <div>
+      <p class="cz-eyebrow">Interactive Math Prototype · 3n + 1</p>
+      <h1 id="collatz-title">Collatz Visual Explorer</h1>
+      <p class="cz-lead">
+        Inspect exact arbitrary-precision Collatz orbits, stopping-time distributions, and the reverse predecessor tree directly in the browser with zero external libraries.
+      </p>
+    </div>
+    <button id="collatz-surface-btn" type="button" class="cz-btn atomic" data-atomic aria-pressed="false">Surface: Dark AAA</button>
+  </header>
+
+  <section class="cz-card" aria-labelledby="cz-chain-heading">
+    <h2 id="cz-chain-heading">Exact BigInt Chain Inspector</h2>
+    <form id="collatz-form" class="cz-form" novalidate>
+      <div class="cz-field">
+        <label for="collatz-n">Starting positive integer (up to 60 digits)</label>
+        <input id="collatz-n" type="text" inputmode="numeric" value="27" autocomplete="off" />
+      </div>
+      <button type="submit" class="cz-btn cz-btn--primary atomic" data-atomic>Inspect Orbit</button>
+    </form>
+
+    <div class="cz-presets" role="group" aria-label="Notable starting values">
+      <span>Presets:</span>
+      {PRESETS.map(p => <button type="button" class="cz-btn" data-preset={p}>{p}</button>)}
+    </div>
+
+    <p id="collatz-status" class="cz-status" role="status" aria-live="polite"></p>
+
+    <div class="cz-stats" aria-label="Orbit summary statistics">
+      <div class="cz-stat"><strong id="cz-stat-steps">0</strong><span>Stopping Time</span></div>
+      <div class="cz-stat"><strong id="cz-stat-peak">0</strong><span>Peak Value</span></div>
+      <div class="cz-stat"><strong id="cz-stat-parity">0 / 0</strong><span>Odd / Even</span></div>
+      <div class="cz-stat"><strong id="cz-stat-glide">0</strong><span>Glide (&lt; n)</span></div>
+    </div>
+
+    <svg id="collatz-traj-svg" class="cz-svg" role="img" aria-label="Collatz log-scale trajectory"></svg>
+    <div id="collatz-chips" class="cz-chips" aria-label="Orbit step sequence"></div>
+  </section>
+
+  <section class="cz-card" aria-labelledby="cz-hist-heading">
+    <div class="cz-card-head">
+      <h2 id="cz-hist-heading">Stopping-Time Histogram</h2>
+      <label class="cz-meta" for="collatz-hist-limit">Range 1..N</label>
+      <input id="collatz-hist-limit" type="range" min="50" max="1000" step="50" value="250" />
+    </div>
+    <p id="collatz-hist-meta" class="cz-meta" role="status" aria-live="polite"></p>
+    <svg id="collatz-hist-svg" class="cz-svg" role="img" aria-label="Stopping-time histogram"></svg>
+  </section>
+
+  <section class="cz-card" aria-labelledby="cz-tree-heading">
+    <div class="cz-card-head">
+      <h2 id="cz-tree-heading">Interactive Reverse-Tree Explorer</h2>
+      <label class="cz-meta" for="collatz-tree-depth">Tree Depth</label>
+      <input id="collatz-tree-depth" type="range" min="3" max="8" step="1" value="6" />
+    </div>
+    <p id="collatz-tree-meta" class="cz-meta" role="status" aria-live="polite"></p>
+    <svg id="collatz-tree-svg" class="cz-svg" role="img" aria-label="Interactive Collatz reverse tree"></svg>
+  </section>
+
+  <p class="cz-colophon"><span class="atomic" data-atomic>© 2026 aThousandCarets, LLC.</span> <span class="atomic" data-atomic>All rights reserved.</span></p>
+</section>
+
+<script>
+  import { initCollatzExplorer } from '../lib/collatz-render';
+  initCollatzExplorer(document.getElementById('collatz-explorer'));
+</script>
