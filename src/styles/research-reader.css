@@ -64,6 +64,7 @@ html[data-rr-boot="1"] [data-rr-panels] { visibility: hidden; }
 .rr-jump-link { color: var(--rr-link); text-decoration: underline; text-underline-offset: 0.2em; }
 
 @media (max-width: 260px) { .rr-copy-btn.atomic { white-space: normal; overflow-wrap: anywhere; } }
+@media (pointer: coarse) { .rr-pill, .rr-copy-btn { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .rr-pill, .rr-copy-btn { transition: none; } }
 @media (forced-colors: active) {
   .rr-pill[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 1px; }

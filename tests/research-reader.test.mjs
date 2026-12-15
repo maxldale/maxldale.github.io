@@ -220,6 +220,40 @@ test('initManifoldReader switches 3x3 panels, updates history, expands details o
   assert.equal(copyBtn.dataset.copied, 'true');
 });
 
+test('initManifoldReader opens ancestor <details> and focuses/scrolls on default formal+full hash deep links', () => {
+  const bar = makeEl('aside', { 'data-rr-bar': '' });
+  const deck = makeEl('div', { 'data-rr-panels': '' });
+  const panel = makeEl('section', { id: 'panel-formal-full', 'data-rr-panel': '', 'data-rr-level': 'formal', 'data-rr-pace': 'full' });
+  const detailsWrap = makeEl('details');
+  const target = makeEl('h2', { id: 'target-inside-details' });
+  detailsWrap.append(target);
+  panel.append(detailsWrap);
+  deck.append(panel);
+
+  bar.querySelector = () => null;
+  bar.querySelectorAll = () => [];
+  deck.querySelectorAll = () => [panel];
+  const win = {
+    location: {
+      search: '',
+      href: 'https://maxldale.com/research/deterministic-valid-state-manifolds/#target-inside-details',
+      hash: '#target-inside-details',
+    },
+  };
+  const doc = {
+    documentElement: { dataset: {} },
+    querySelector: (sel) => (sel === '[data-rr-bar]' ? bar : sel === '[data-rr-panels]' ? deck : null),
+    getElementById: (id) => (id === 'target-inside-details' ? target : null),
+  };
+
+  initManifoldReader(doc, win);
+  assert.equal(panel.hidden, false);
+  assert.equal(detailsWrap.open, true);
+  assert.equal(target.scrolled, true);
+  assert.equal(target.focused, true);
+  assert.equal(target.getAttribute('tabindex'), '-1');
+});
+
 test('research-reader.css enforces WCAG AAA (>= 7.0:1) across all 4 themes and modules respect 110L / zero sinks', () => {
   const css = readRel('src/styles/research-reader.css');
   const blocks = [...css.matchAll(/(:root(?:\[[^\]]+\](?:,\s*:root\[[^\]]+\])*)?)\s*\{([^}]+)\}/g)];
@@ -232,6 +266,9 @@ test('research-reader.css enforces WCAG AAA (>= 7.0:1) across all 4 themes and m
     assert.ok(contrast(vars['--rr-active-ink'], vars['--rr-active-bg']) >= 7.0, `AAA active pill fail on ${sel}`);
     assert.ok(contrast(vars['--rr-ok-ink'], vars['--rr-ok-bg']) >= 7.0, `AAA ok badge fail on ${sel}`);
   }
+
+  assert.match(css, /@media\s*\(pointer:\s*coarse\)\s*\{\s*\.rr-pill,\s*\.rr-copy-btn\s*\{\s*min-height:\s*44px;\s*\}\s*\}/);
+  assert.ok(css.indexOf('min-height: 36px') < css.indexOf('@media (pointer: coarse)'), 'coarse pointer 44px rule must follow 36px base .rr-copy-btn');
 
   for (const rel of [
     'src/lib/research/manifoldViews.ts', 'src/lib/research/markdownHelpers.ts',

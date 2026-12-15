@@ -62,9 +62,7 @@ export function initManifoldReader(doc: Document = document, win?: Window, nav?:
 
   setView(current.level, current.pace, { syncUrl: false, announce: false });
   delete doc.documentElement.dataset.rrBoot;
-  if (initHash && (current.level !== DEFAULT_LEVEL || current.pace !== DEFAULT_PACE)) {
-    focusAndScroll(doc, gWin, initHash);
-  }
+  if (initHash) focusAndScroll(doc, gWin, initHash);
 
   for (const btn of levelBtns) {
     btn.addEventListener('click', () => {
