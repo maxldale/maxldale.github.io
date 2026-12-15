@@ -23,8 +23,7 @@ export type ResearchTableCell =
 
 const VIEW_JUMP_RE = /^\?level=(public|builder|formal)&pace=(1m|3m|full)(?:#([a-z0-9-]+))?$/;
 
-function formatProseSegment(raw: string, glue: boolean, tokenSlots: readonly string[]): string {
-  const slots: string[] = [];
+function formatProseSegment(raw: string, glue: boolean, tokenSlots: readonly string[], slots: string[] = []): string {
   const stash = (html: string) => {
     slots.push(html);
     return `\u0000${slots.length - 1}\u0000`;
@@ -39,16 +38,16 @@ function formatProseSegment(raw: string, glue: boolean, tokenSlots: readonly str
         : href.startsWith('#')
           ? ' class="rr-jump-link"'
           : '';
-    return stash(`<a href="${escapeMathHtml(href)}"${attrs}>${formatProseSegment(label, false, tokenSlots)}</a>`);
+    return stash(`<a href="${escapeMathHtml(href)}"${attrs}>${formatProseSegment(label, false, tokenSlots, slots)}</a>`);
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, (_, inner) =>
-    stash(`<strong>${formatProseSegment(inner, glue, tokenSlots)}</strong>`),
+    stash(`<strong>${formatProseSegment(inner, glue, tokenSlots, slots)}</strong>`),
   );
   out = out.replace(/\*([^*\n]+)\*/g, (_, inner) =>
-    stash(`<em>${formatProseSegment(inner, glue, tokenSlots)}</em>`),
+    stash(`<em>${formatProseSegment(inner, glue, tokenSlots, slots)}</em>`),
   );
   out = out.replace(/(^|[\s(])_([^_\n]+)_(?=[\s.,;:!?)]|$)/g, (_, pre, inner) =>
-    `${pre}${stash(`<em>${formatProseSegment(inner, glue, tokenSlots)}</em>`)}`,
+    `${pre}${stash(`<em>${formatProseSegment(inner, glue, tokenSlots, slots)}</em>`)}`,
   );
   return out
     .split(/(\u0000\d+\u0000|\u0001\d+\u0001)/)

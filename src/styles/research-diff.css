@@ -103,3 +103,7 @@ del.research-diff-line {
 .research-diff-ctx {
   color: var(--ink-muted);
 }
+
+@media (pointer: coarse) {
+  .research-details > summary { min-height: 44px; padding-block: 0.55rem; }
+}

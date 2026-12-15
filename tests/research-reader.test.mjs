@@ -136,6 +136,13 @@ test('renderInlineMarkdown emits data-jump attributes for cross-links and detail
   assert.ok(link.includes('data-jump-pace="full"'));
   assert.ok(link.includes('data-jump-target="pub-1-the-hidden-tax-inside-modern-software"'));
 
+  const nestedEmLink = renderInlineMarkdown('*(Jump → [Public §1](?level=public&pace=full#pub-1-the-hidden-tax-inside-modern-software))*');
+  assert.ok(nestedEmLink.includes('<em>(Jump') && nestedEmLink.includes('<a ') && nestedEmLink.includes('>Public §1</a>)</em>'));
+  assert.ok(nestedEmLink.includes('data-jump-target="pub-1-the-hidden-tax-inside-modern-software"'));
+
+  const nestedStrongCodeLink = renderInlineMarkdown('**[`§1`](?level=formal&pace=full#abstract):**');
+  assert.match(nestedStrongCodeLink, /^<strong><a [^>]+data-jump-target="abstract"[^>]*><code>§1<\/code><\/a>:<\/strong>$/);
+
   const blocks = parseResearchMarkdown(readRel('src/data/research/manifold/public-guide.md'));
   const detWithMath = blocks.find((b) => b.kind === 'details' && b.summaryHtml.includes('<span class="katex">'));
   assert.ok(detWithMath, 'Expected KaTeX MathML inside <summary> of public-guide.md');
@@ -269,6 +276,8 @@ test('research-reader.css enforces WCAG AAA (>= 7.0:1) across all 4 themes and m
 
   assert.match(css, /@media\s*\(pointer:\s*coarse\)\s*\{\s*\.rr-pill,\s*\.rr-copy-btn\s*\{\s*min-height:\s*44px;\s*\}\s*\}/);
   assert.ok(css.indexOf('min-height: 36px') < css.indexOf('@media (pointer: coarse)'), 'coarse pointer 44px rule must follow 36px base .rr-copy-btn');
+  const diffCss = readRel('src/styles/research-diff.css');
+  assert.match(diffCss, /@media\s*\(pointer:\s*coarse\)\s*\{\s*\.research-details\s*>\s*summary\s*\{[^}]*min-height:\s*44px;/);
 
   for (const rel of [
     'src/lib/research/manifoldViews.ts', 'src/lib/research/markdownHelpers.ts',
@@ -296,6 +305,8 @@ test('built dist whitepaper page preserves 9 panels, single glossary ID, unique 
   assert.equal([...html.matchAll(/id="glossary-for-curious-readers"/g)].length, 1);
   assert.ok(html.includes('White Paper v0.4'));
   assert.ok(html.includes('v0.3 → v0.4'));
+  assert.ok(html.includes('data-jump-target="pub-1-the-hidden-tax-inside-modern-software"'));
+  assert.equal(/\(\s*\):|Jump\s*→\s*\)|Go\s*deeper\s*→\s*\)/.test(html), false, 'Dropped nested link inside built HTML');
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dupes = ids.filter((id, idx) => ids.indexOf(id) !== idx);
