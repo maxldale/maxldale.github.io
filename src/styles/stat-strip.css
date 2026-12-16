@@ -1,0 +1,104 @@
+/* Editorial Stat Strip / Financial Gravity Callout (WCAG AAA across Charcoal, Black Label & light surfaces). */
+:root, [data-surface="charcoal"] {
+  --st-bg: #101012; --st-surface: #131317; --st-card: #1b1b21; --st-rule: #26262c;
+  --st-ink: #efece6; --st-ink-muted: #afa8a0; --st-accent: #e8b36b; --st-focus: #e8b36b;
+  --st-measure: 64ch; --st-font-figure: var(--font-serif);
+}
+:root[data-theme="black-label"], [data-surface="black-label"] {
+  --st-bg: #050506; --st-surface: #0c0c0f; --st-card: #141418; --st-rule: #27272e;
+  --st-ink: #f5f5f7; --st-ink-muted: #a9a9b5; --st-accent: #f7c25c; --st-focus: #f7c25c;
+}
+[data-surface="paper"] {
+  --st-bg: #f7f3ea; --st-surface: #efe9dc; --st-card: #ffffff; --st-rule: #cec3b1;
+  --st-ink: #1d1915; --st-ink-muted: #4d4339; --st-accent: #7f3610; --st-focus: #7f3610;
+}
+[data-surface="linen"] {
+  --st-bg: #f6f1e8; --st-surface: #efe8dc; --st-card: #ffffff; --st-rule: #c8bfb2;
+  --st-ink: #1e1b18; --st-ink-muted: #4a423b; --st-accent: #5c4009; --st-focus: #5c4009;
+}
+[data-surface="basalt"] {
+  --st-bg: #121110; --st-surface: #1b1917; --st-card: #23201d; --st-rule: #36302b;
+  --st-ink: #f2ece4; --st-ink-muted: #b7aba0; --st-accent: #eaa176; --st-focus: #f5b041;
+}
+
+.et-stat-strip {
+  container-type: inline-size; container-name: stat-strip;
+  width: 100%; min-width: 0; max-width: min(100%, var(--st-measure, 68ch));
+  margin-block: 1.75rem; border: 1px solid var(--st-rule); border-radius: 0.5rem;
+  background: var(--st-surface); color: var(--st-ink);
+  font-family: var(--font-sans); overflow-x: clip; --st-item-bg: var(--st-surface);
+}
+.et-stat-strip[data-surface] { background: var(--st-bg); --st-item-bg: var(--st-bg); }
+.et-stat-strip[data-compact="true"] {
+  margin-block: 1.25rem; border-inline: 0; border-radius: 0;
+  background: transparent; --st-item-bg: var(--st-bg);
+}
+.et-stat-strip__head { padding: 0.65rem 1rem; border-bottom: 1px solid var(--st-rule); background: var(--st-surface); }
+.et-stat-strip[data-compact="true"] .et-stat-strip__head { padding-inline: 0; background: transparent; }
+.et-stat-strip__caption { margin: 0; font: 600 0.85rem/1.45 var(--font-sans); color: var(--st-ink-muted); text-wrap: balance; }
+
+.et-stat-strip__grid {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--st-rule);
+}
+.et-stat-strip__item {
+  container-type: inline-size; container-name: stat-item;
+  min-width: 0; display: flex; flex-direction: column; gap: 0.35rem;
+  padding: clamp(0.85rem, 0.72rem + 1cqi, 1.2rem) clamp(0.9rem, 0.75rem + 1.2cqi, 1.25rem);
+  background: var(--st-item-bg); transition: background-color 120ms ease-out;
+}
+.et-stat-strip__item:hover, .et-stat-strip__item:focus-within { background: var(--st-card); }
+
+.et-stat-strip__figure {
+  margin: 0; font-family: var(--st-font-figure);
+  font-size: clamp(1.28rem, 1.08rem + 1.4cqi, 1.9rem); font-weight: 500;
+  line-height: 1.22; letter-spacing: -0.015em; color: var(--st-ink);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+  font-optical-sizing: auto; overflow-wrap: break-word;
+}
+.et-stat-strip__figure .cite-sup {
+  font-family: var(--font-sans); font-size: 0.48em; font-weight: 500;
+  line-height: 0; position: relative; vertical-align: baseline; top: -0.45em;
+  letter-spacing: 0; color: var(--st-ink-muted); margin-inline-start: 0.14em;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.et-stat-strip__label { margin: 0; font: 500 0.92rem/1.55 var(--font-sans); color: var(--st-ink-muted); text-wrap: pretty; overflow-wrap: break-word; }
+.et-stat-strip__meta { margin: 0; font: 400 0.8rem/1.5 var(--font-sans); color: var(--st-ink-muted); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.et-stat-strip__meta a { color: var(--st-accent); text-decoration: underline; text-underline-offset: 0.22em; text-decoration-skip-ink: auto; font-weight: 500; }
+.et-stat-strip__meta a:hover { color: var(--st-ink); }
+.et-stat-strip__meta a:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 2px; border-radius: 2px; }
+
+@container stat-strip (min-width: 30rem) {
+  .et-stat-strip__grid:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .et-stat-strip__item[data-wide="true"],
+  .et-stat-strip__item[data-span-two="true"] { grid-column: 1 / -1; }
+}
+@container stat-strip (min-width: 42rem) {
+  .et-stat-strip__grid[data-count="3"]:not([data-has-wide="true"]),
+  .et-stat-strip__grid[data-multi="true"]:not([data-has-wide="true"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .et-stat-strip__grid[data-count="3"]:not([data-has-wide="true"]) > .et-stat-strip__item[data-span-two="true"],
+  .et-stat-strip__grid[data-multi="true"]:not([data-has-wide="true"]) > .et-stat-strip__item[data-span-two="true"] { grid-column: auto; }
+}
+@container stat-strip (min-width: 48rem) {
+  .et-stat-strip__grid[data-count="4"]:not([data-has-wide="true"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .et-stat-strip__grid[data-count="4"]:not([data-has-wide="true"]) > .et-stat-strip__item[data-span-two="true"] { grid-column: auto; }
+}
+@container stat-item (max-width: 260px) {
+  .atomic, [data-atomic], .cite-sup { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 260px) {
+  .et-stat-strip .atomic, .et-stat-strip [data-atomic], .et-stat-strip .cite-sup { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .et-stat-strip { margin-block: 1rem; height: auto; min-height: 0; }
+  .et-stat-strip__item { padding-block: 0.7rem; }
+}
+@media (pointer: coarse) {
+  .et-stat-strip__meta a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .et-stat-strip__item { transition-duration: 0ms; } }
+@media (forced-colors: active) {
+  .et-stat-strip, .et-stat-strip__item { border-color: CanvasText; }
+  .et-stat-strip__meta a:focus-visible { outline: 2px solid Highlight; }
+}
+@media print { .et-stat-strip, .et-stat-strip__item { break-inside: avoid; } }

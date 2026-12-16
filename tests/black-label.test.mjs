@@ -313,6 +313,19 @@ test('initBlackLabelToggle binds listeners strictly once, persists storage, and 
   assert.equal(rootAttrs.has('data-theme'), false);
   assert.equal(btnAttrs.get('aria-pressed'), 'false');
   assert.equal(statusEl.textContent, 'Theme set to default dark palette.');
+
+  // Cross-tab storage sync via defaultView storage listener.
+  const winListeners = new Map();
+  const winDoc = makeMockDocument();
+  winDoc.doc.defaultView = {
+    addEventListener(type, fn) { winListeners.set(type, fn); },
+  };
+  const sharedStore = { getItem: (k) => backing.get(k) ?? null, setItem: (k, v) => backing.set(k, v) };
+  initBlackLabelToggle(winDoc.doc, sharedStore);
+  backing.set(MAXLDALE_THEME_STORAGE_KEY, 'black-label');
+  winListeners.get('storage')?.({ key: MAXLDALE_THEME_STORAGE_KEY });
+  assert.equal(winDoc.rootAttrs.get('data-theme'), 'black-label');
+  assert.equal(winDoc.labelEl.textContent, 'Black Label');
 });
 
 test('BaseLayout, ThemeToggle, SiteFooter, and src/** uphold FOUC-free script, a11y, zero innerHTML, and quiet LLC footer', () => {

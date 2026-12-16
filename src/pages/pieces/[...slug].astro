@@ -52,7 +52,7 @@ const theaterManifestUrl =
 ---
 
 {data.format === 'essay' && (
-  <EssayShell {...sharedMeta} enableHighlights={data.enableHighlights}>
+  <EssayShell {...sharedMeta} enableHighlights={data.enableHighlights} statStrip={data.statStrip}>
     {Content && <Content />}
   </EssayShell>
 )}

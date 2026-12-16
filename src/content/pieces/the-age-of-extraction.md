@@ -9,6 +9,23 @@ tags:
   - Economy
   - Culture
 enableHighlights: true
+statStrip:
+  caption: "Key federal figures cited below"
+  items:
+    - value: "$2 trillion"
+      cite: "Table 1 on pg. 1"
+      label: "Fiscal year 2026 federal deficit"
+      href: "#source-1"
+      sourceLabel: "CBO summary"
+    - value: "$1.14 trillion"
+      cite: "Table 3 on pg. 5"
+      label: "Net interest on the public debt"
+      href: "#source-1"
+      sourceLabel: "CBO summary"
+    - value: "$40,770,711,005,867.60 (40.77 trillion)"
+      label: "Federal debt as of November 25, 2026"
+      href: "#source-2"
+      sourceLabel: "Treasury data"
 ---
 
 A few weeks ago, a major business publication ran a headline claiming that millennials are finally “satisfied” at work because they've stopped expecting more.

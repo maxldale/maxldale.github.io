@@ -55,7 +55,9 @@ export function shouldIgnoreThemeHotkey(ev: KeyboardEvent, doc?: Document): bool
 }
 
 const BOUND_KEYDOWN_DOCS = new WeakSet<object>();
+const BOUND_STORAGE_WINS = new WeakSet<object>();
 const DOC_TOGGLE_HANDLERS = new WeakMap<object, () => void>();
+const WIN_SYNC_HANDLERS = new WeakMap<object, () => void>();
 
 export function initBlackLabelToggle(doc: Document = document, storage?: Pick<Storage, 'getItem' | 'setItem'>): void {
   const btn = doc.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -65,23 +67,17 @@ export function initBlackLabelToggle(doc: Document = document, storage?: Pick<St
   const statusEl = doc.querySelector<HTMLElement>('[data-theme-status]');
 
   let current: SiteTheme = loadSavedSiteTheme(storage)
-    ?? normalizeSiteTheme(doc.documentElement.getAttribute('data-theme'))
-    ?? 'default';
+    ?? normalizeSiteTheme(doc.documentElement.getAttribute('data-theme')) ?? 'default';
 
   const sync = (next: SiteTheme, persist: boolean, announce: boolean) => {
     current = applySiteTheme(next, doc);
     if (persist) saveSiteTheme(current, storage);
     const isBlack = current === 'black-label';
     btn.setAttribute('aria-pressed', String(isBlack));
-    btn.setAttribute(
-      'aria-label',
-      isBlack ? 'Switch to default dark theme (shortcut: T)' : 'Switch to Black Label OLED theme (shortcut: T)',
-    );
+    btn.setAttribute('aria-label', isBlack ? 'Switch to default dark theme (shortcut: T)' : 'Switch to Black Label OLED theme (shortcut: T)');
     if (labelEl) labelEl.textContent = isBlack ? THEME_META['black-label'].label : 'OLED';
     if (announce && statusEl) {
-      statusEl.textContent = isBlack
-        ? 'Theme set to Black Label OLED high contrast.'
-        : 'Theme set to default dark palette.';
+      statusEl.textContent = isBlack ? 'Theme set to Black Label OLED high contrast.' : 'Theme set to default dark palette.';
     }
   };
 
@@ -89,6 +85,16 @@ export function initBlackLabelToggle(doc: Document = document, storage?: Pick<St
   const toggle = () => sync(current === 'black-label' ? 'default' : 'black-label', true, true);
   btn.addEventListener('click', toggle);
   DOC_TOGGLE_HANDLERS.set(doc, toggle);
+  const win = doc.defaultView ?? (typeof window !== 'undefined' ? window : null);
+  if (win) {
+    WIN_SYNC_HANDLERS.set(win, () => sync(loadSavedSiteTheme(storage) ?? 'default', false, false));
+    if (!BOUND_STORAGE_WINS.has(win)) {
+      BOUND_STORAGE_WINS.add(win);
+      win.addEventListener('storage', (ev) => {
+        if (ev.key === MAXLDALE_THEME_STORAGE_KEY || ev.key === null) WIN_SYNC_HANDLERS.get(win)?.();
+      });
+    }
+  }
   if (BOUND_KEYDOWN_DOCS.has(doc)) return;
   BOUND_KEYDOWN_DOCS.add(doc);
   doc.addEventListener('keydown', (ev) => {

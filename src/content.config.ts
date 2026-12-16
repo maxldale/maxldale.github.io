@@ -43,6 +43,9 @@ const lyricsAudioProfileSchema = z.object({
   spectrum: z.array(z.tuple([z.number(), z.number(), z.number()])).optional(),
 });
 
+const statItemSchema = z.object({ value: z.string().min(1), label: z.string().min(1), cite: z.string().optional(), note: z.string().optional(), href: z.string().optional(), sourceLabel: z.string().optional(), external: z.boolean().optional(), wide: z.boolean().optional() });
+const statStripSchema = z.object({ caption: z.string().optional(), compact: z.boolean().optional(), items: z.array(statItemSchema).min(1) });
+
 const pieces = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pieces' }),
   schema: z.object({
@@ -60,6 +63,7 @@ const pieces = defineCollection({
 
     // Essay-specific optional fields
     enableHighlights: z.boolean().default(false),
+    statStrip: statStripSchema.optional(),
 
     // Side-by-side optional fields
     leftColumnTitle: z.string().optional(),
