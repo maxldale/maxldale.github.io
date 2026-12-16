@@ -45,11 +45,11 @@
   color: var(--fb-ink); box-shadow: var(--fb-shadow); font-family: var(--font-sans);
 }
 .atc-fb-popover[hidden], .atc-fb-pin[hidden] { display: none; }
-.atc-fb-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.atc-fb-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.5rem; }
 .atc-fb-brand { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
 .atc-fb-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--fb-status-ok); flex-shrink: 0; }
 .atc-fb-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fb-ink); }
-.atc-fb-meta { display: flex; align-items: center; gap: 0.4rem; }
+.atc-fb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-left: auto; }
 .atc-fb-badge {
   border-radius: 4px; border: 1px solid var(--fb-badge-ink); background: var(--fb-badge-bg);
   padding: 0.12rem 0.4rem; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--fb-badge-ink);
@@ -92,6 +92,7 @@
 @media (pointer: coarse) {
   .atc-fb-close { min-width: 44px; min-height: 44px; }
   .atc-fb-btn, .atc-fb-trigger { min-height: 44px; }
+  .atc-fb-trigger { padding-inline: 0.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atc-fb-pin, .atc-fb-popover, .atc-fb-close, .atc-fb-btn { transition: none; }

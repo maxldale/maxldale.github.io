@@ -22,7 +22,7 @@ export function mountContextFeedback(root: HTMLElement): void {
     popover.hidden = true;
     pin.hidden = true;
     currentAnchor = null;
-    if (restoreFocus && returnFocusEl) returnFocusEl.focus?.();
+    if (restoreFocus && returnFocusEl?.isConnected) returnFocusEl.focus?.({ preventScroll: true });
     returnFocusEl = null;
   };
 
@@ -39,6 +39,7 @@ export function mountContextFeedback(root: HTMLElement): void {
     currentAnchor = anchor;
     noteInput.value = '';
     copyBtn.textContent = 'Copy Clean Note';
+    if (liveEl) liveEl.textContent = '';
     syncNote();
 
     pin.style.left = `${clientX}px`;
@@ -82,7 +83,7 @@ export function mountContextFeedback(root: HTMLElement): void {
     copyBtn.textContent = 'Copied!';
     if (liveEl) liveEl.textContent = 'Clean feedback note copied to clipboard.';
     window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => { copyBtn.textContent = 'Copy Clean Note'; }, 1600);
+    copyTimer = window.setTimeout(() => { copyBtn.textContent = 'Copy Clean Note'; if (liveEl) liveEl.textContent = ''; }, 1600);
   });
 
   root.addEventListener('click', (ev) => {

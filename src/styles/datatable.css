@@ -73,6 +73,6 @@
 .dt-copy-pill[data-copied="true"] { color: var(--dt-ok-ink); background: var(--dt-ok-bg); border-color: var(--dt-ok-ink); }
 @media (max-width: 260px) { .dt-copy-pill.atomic { white-space: normal; overflow-wrap: anywhere; } }
 @media (pointer: coarse), (hover: none) { .dt-table-actions { opacity: 1; } }
-@media (pointer: coarse) { .dt-copy-pill { min-height: 40px; padding: 6px 12px; } }
+@media (pointer: coarse) { .dt-copy-pill { min-height: 44px; padding: 6px 12px; } }
 @media (prefers-reduced-motion: reduce) { .dt-table-actions, .dt-copy-pill { transition-duration: 0ms; } }
 @media print { .dt-table-actions { display: none !important; } .dt-table tr { break-inside: avoid; } }

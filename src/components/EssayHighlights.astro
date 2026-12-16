@@ -53,7 +53,7 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
         <span>Show reader highlights</span>
       </label>
 
-      <p id="highlight-status" role="status" class="text-xs text-[var(--accent-amber)] empty:hidden"></p>
+      <p id="highlight-status" role="status" aria-live="polite" class="text-xs text-[var(--accent-amber)] empty:hidden"></p>
 
       <details
         id="highlight-counts"
@@ -78,7 +78,7 @@ const siteKey = '0x4AAAAAAGZh1HktSNegevw4';
   <aside id="highlight-action" hidden>
     <button type="button">This resonated</button>
     <div id="highlight-challenge"></div>
-    <p id="highlight-save-error" role="status" class="mt-1 text-xs text-[var(--accent-amber-hover)] empty:hidden"></p>
+    <p id="highlight-save-error" role="status" aria-live="polite" class="mt-1 text-xs text-[var(--accent-amber-hover)] empty:hidden"></p>
   </aside>
 </section>
 

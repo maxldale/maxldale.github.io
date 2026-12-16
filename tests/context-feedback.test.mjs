@@ -100,11 +100,18 @@ test('feedback.css satisfies WCAG AAA across all themes, 44px coarse targets, re
     assert.ok(contrast(vars['--fb-badge-ink'], vars['--fb-badge-bg']) >= 7.0, `AAA badge fail on ${sel}`);
   }
 
+  assert.ok(css.includes('flex-wrap: wrap'));
   assert.ok(css.includes('@media (pointer: coarse)'));
   assert.ok(css.includes('min-height: 44px'));
   assert.ok(css.indexOf('min-height: 36px') < css.indexOf('@media (pointer: coarse)'));
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
   assert.ok(css.includes('@media print'));
+
+  const feedbackAstro = readRel('src/components/feedback/ContextFeedback.astro');
+  const mountTs = readRel('src/lib/feedback/mountFeedback.ts');
+  assert.ok(feedbackAstro.includes('role="status" aria-live="polite" data-fb="live"'));
+  assert.ok(mountTs.includes("root.dataset.fbBound === '1'"));
+  assert.ok(mountTs.includes('[data-fb="live"]'));
 
   for (const rel of [
     'src/components/feedback/ContextFeedback.astro',
