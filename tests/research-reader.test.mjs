@@ -114,6 +114,15 @@ test('all 9 manifold markdown views + glossary parse cleanly with zero hygiene l
   assert.ok(parsed['builder-guide.md'].blocks.filter((b) => b.kind === 'details').length >= 2);
   assert.ok(parsed['glossary.md'].blocks.some((b) => b.kind === 'heading' && b.id === 'glossary-for-curious-readers'));
   assert.ok(parsed['glossary.md'].blocks.some((b) => b.kind === 'table' && b.rows.length === 15));
+  for (const pf of ['public-1m.md', 'public-3m.md', 'public-guide.md']) {
+    assert.ok(parsed[pf].raw.includes('Trains on Custom Tracks'), `Missing updated title in ${pf}`);
+    assert.equal(/switchyard|guessing machine/i.test(parsed[pf].raw), false, `Stale Switchyard/Guessing Machine wording in ${pf}`);
+  }
+  assert.ok(parsed['public-1m.md'].raw.includes('bumper cars'));
+  assert.ok(parsed['public-3m.md'].raw.includes('straw straight through an onion'));
+  assert.ok(parsed['public-guide.md'].raw.includes('bumper cars') && parsed['public-guide.md'].raw.includes('straw straight through an onion'));
+  assert.equal(/safe road network/i.test(parsed['glossary.md'].raw), false, 'Stale road-network phrasing in glossary.md');
+  assert.ok(parsed['glossary.md'].raw.includes('compact, finite interior'));
 
   const targetIds = {
     'public:full': collectIds(parsed['public-guide.md'].blocks, 'pub-'),

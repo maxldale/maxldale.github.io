@@ -15,5 +15,5 @@
 | **Partial Evaluation** | Pre-computing everything already known at build time (like a pipeline's wiring and static checks) so the running program skips redundant setup work later. |
 | **Proof-Backed Context Bundle** | A compact structural map of code or documents tagged with cryptographic digests per file and line range, sparing AI tools and reviewers from re-reading raw files from top to bottom. |
 | **Strangler Bridge** | A thin zero-dependency adapter introducing clean, atomic deterministic primitives step by step into existing codebases—replacing fragile legacy helpers one pipeline at a time instead of via risky big-bang rewrites. |
-| **Valid-State Manifold** | The tiny, structured "safe road network" of legal, reachable states inside the astronomically huge space of all raw bit patterns a computer could theoretically hold. |
+| **Valid-State Manifold** | The compact, finite interior of legal, reachable states inside the astronomically huge space of all raw bit patterns a computer could theoretically hold. |
 | **Zero-Copy Memory Mapping (mmap)** | Letting a running program read verified read-only tables straight from prebuilt memory without spending time copying or re-parsing text. |
