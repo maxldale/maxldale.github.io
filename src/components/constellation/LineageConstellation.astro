@@ -1,0 +1,69 @@
+---
+import {
+  CONSTELLATION_EDGES, CONSTELLATION_EPOCHS, CONSTELLATION_NODES,
+  VIEWBOX, edgePath, nodeById,
+} from '../../data/constellation';
+
+const epochMap = Object.fromEntries(CONSTELLATION_EPOCHS.map((epoch) => [epoch.id, epoch]));
+---
+
+<figure class="constellation-figure" data-constellation-root>
+  <div class="constellation-epochs" aria-hidden="true">
+    {CONSTELLATION_EPOCHS.map((epoch) => (
+      <div class="constellation-epoch">
+        <div class="constellation-epoch-heading">{epoch.label}</div>
+        <div>{epoch.years}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="constellation-stage">
+    <svg class="constellation-svg" viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`} role="img" aria-labelledby="constellation-title constellation-desc">
+      <title id="constellation-title">Project lineage constellation</title>
+      <desc id="constellation-desc">Chronological connections from early software prototypes and concurrency engines to aThousandCarets</desc>
+      <g aria-hidden="true">
+        {CONSTELLATION_EPOCHS.map((epoch) => <line class="constellation-arc" x1={epoch.x} y1="24" x2={epoch.x} y2="316" />)}
+        <path class="constellation-arc" d="M 64 282 Q 410 42 756 282" />
+      </g>
+      <g class="constellation-edges" aria-hidden="true">
+        {CONSTELLATION_EDGES.map((edge) => {
+          const fromNode = nodeById(edge.from), toNode = nodeById(edge.to);
+          return fromNode && toNode ? (
+            <path class="constellation-edge" d={edgePath(fromNode, toNode)} data-edge-id={edge.id} data-edge-from={edge.from} data-edge-to={edge.to} data-edge-story={edge.threadStory} />
+          ) : null;
+        })}
+      </g>
+    </svg>
+
+    <ul role="list" class="constellation-nodes">
+      {CONSTELLATION_NODES.map((node) => {
+        const ep = epochMap[node.epoch];
+        const coords = `--nx: ${((node.x / VIEWBOX.width) * 100).toFixed(2)}%; --ny: ${((node.y / VIEWBOX.height) * 100).toFixed(2)}%;`;
+        const shared = { class: 'constellation-trigger', 'data-constellation-node': node.id, 'data-node-title': node.title, 'data-node-story': node.summary, 'aria-describedby': 'constellation-story-text' };
+        return (
+          <li class="constellation-node" data-node-id={node.id} data-epoch={node.epoch} style={coords}>
+            <span class="constellation-node__epoch">{ep?.label} · {ep?.years}</span>
+            {node.actionKind === 'modal' ? (
+              <button type="button" data-modal-trigger={node.modalId} {...shared}>
+                <span class="constellation-star" aria-hidden="true"></span>
+                <span class="constellation-meta"><span class="constellation-title">{node.title}</span><span class="constellation-sub">{node.discipline}</span></span>
+              </button>
+            ) : (
+              <a href={node.href} {...shared}>
+                <span class="constellation-star" aria-hidden="true"></span>
+                <span class="constellation-meta"><span class="constellation-title">{node.title}</span><span class="constellation-sub">{node.discipline}</span></span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <figcaption class="constellation-caption">
+    <div class="constellation-story" aria-live="polite" aria-atomic="true">
+      <span id="constellation-story-text" data-constellation-story>Select or focus any project to trace its lineage across epochs.</span>
+    </div>
+    <button type="button" class="constellation-inspect-action" data-constellation-open hidden>Open details ↗</button>
+  </figcaption>
+</figure>

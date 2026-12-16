@@ -5,6 +5,7 @@ import {
   resolveProjectGridClasses,
   resolveProjectTileSpanClasses,
 } from '../utils';
+import LineageConstellation from './constellation/LineageConstellation.astro';
 import ProjectModal from './ProjectModal.astro';
 import ProjectTile from './ProjectTile.astro';
 
@@ -18,14 +19,33 @@ const gridClass = resolveProjectGridClasses(projects.length);
       Projects
     </h2>
 
-    <div class={gridClass}>
-      {projects.map((project, index) => (
-        <ProjectTile
-          {...project}
-          featured={isFeaturedProjectTile(index, projects.length)}
-          spanClass={resolveProjectTileSpanClasses(index, projects.length)}
-        />
-      ))}
+    <div class="min-w-0">
+      <div class="projects-toolbar">
+        <div class="projects-view-switch" role="group" aria-label="Projects view">
+          <button type="button" class="projects-view-btn" data-projects-view-btn="map" aria-pressed="true">
+            Lineage Map
+          </button>
+          <button type="button" class="projects-view-btn" data-projects-view-btn="cards" aria-pressed="false">
+            Project Cards
+          </button>
+        </div>
+      </div>
+
+      <div data-projects-view-panel="map">
+        <LineageConstellation />
+      </div>
+
+      <div data-projects-view-panel="cards" hidden>
+        <div class={gridClass}>
+          {projects.map((project, index) => (
+            <ProjectTile
+              {...project}
+              featured={isFeaturedProjectTile(index, projects.length)}
+              spanClass={resolveProjectTileSpanClasses(index, projects.length)}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -34,9 +54,20 @@ const gridClass = resolveProjectGridClasses(projects.length);
 
 <script>
   import { initProjectModals } from '../scripts/home/modal';
+  import { initConstellation } from '../scripts/home/constellation';
   let stopModals: (() => void) | undefined;
-  const teardown = () => { stopModals?.(); stopModals = undefined; };
-  const boot = () => { teardown(); stopModals = initProjectModals(); };
+  let stopConstellation: (() => void) | undefined;
+  const teardown = () => {
+    stopConstellation?.();
+    stopConstellation = undefined;
+    stopModals?.();
+    stopModals = undefined;
+  };
+  const boot = () => {
+    teardown();
+    stopConstellation = initConstellation();
+    stopModals = initProjectModals();
+  };
   document.addEventListener('astro:before-swap', teardown);
   document.addEventListener('astro:page-load', boot);
   boot();

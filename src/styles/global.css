@@ -15,6 +15,7 @@
 @import "./viewport-fx.css";
 @import "./viewport-fx-tunnel.css";
 @import "./viewport-fx-dialogue.css";
+@import "./constellation.css";
 
 @theme {
   /* Zero external font CDN requests — crisp system serif, sans, and mono stacks */

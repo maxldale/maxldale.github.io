@@ -1,0 +1,95 @@
+/* Living Constellation layout, Nocturnal Charcoal + Black Label OLED AAA tokens, and responsive rail. */
+.constellation-figure {
+  --cn-hairline: #4a433d;
+  --cn-muted-node: #625a52;
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  background: var(--surface-card);
+  overflow: hidden;
+}
+:root[data-theme="black-label"] .constellation-figure {
+  --cn-hairline: #4e4740;
+  --cn-muted-node: #6e6862;
+}
+.projects-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 1rem; }
+.projects-view-switch {
+  display: inline-flex; padding: 0.2rem; gap: 0.25rem; border-radius: 0.65rem;
+  border: 1px solid var(--border-hairline); background: var(--surface-card);
+}
+.projects-view-btn {
+  min-height: 44px; padding: 0.45rem 0.9rem; border: 0; border-radius: 0.5rem;
+  background: transparent; color: var(--ink-primary); font-size: 0.8125rem; font-weight: 500; cursor: pointer;
+}
+.projects-view-btn[aria-pressed="true"] { background: var(--accent-amber); color: var(--accent-ink); font-weight: 600; }
+.constellation-epochs { display: none; }
+.constellation-stage { position: relative; padding: 1rem; }
+.constellation-svg { display: none; pointer-events: none; }
+.constellation-arc { fill: none; stroke: var(--border-hairline); stroke-width: 1; opacity: 0.65; }
+.constellation-edge { fill: none; stroke: var(--cn-hairline); stroke-width: 1; stroke-dasharray: 2 4; }
+.constellation-edge.is-lineage { stroke: var(--accent-amber); stroke-width: 1.75; stroke-dasharray: none; }
+.constellation-edge.is-dimmed { opacity: 0.25; }
+.constellation-nodes {
+  margin: 0 0 0 0.375rem; padding: 0 0 0 0.875rem; list-style: none;
+  border-left: 2px solid var(--accent-amber); display: flex; flex-direction: column; gap: 0.625rem;
+}
+.constellation-node { min-width: 0; }
+.constellation-node__epoch { display: block; margin-bottom: 0.2rem; font-size: 0.75rem; color: var(--ink-muted); font-family: var(--font-mono); }
+.constellation-trigger {
+  width: 100%; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.45rem 0.75rem; border-radius: 0.75rem; border: 1px solid var(--border-hairline);
+  background: var(--surface-ground); color: var(--ink-primary); text-align: left; text-decoration: none; cursor: pointer;
+}
+.constellation-star { flex: none; width: 10px; height: 10px; border-radius: 9999px; background: var(--accent-amber); }
+.constellation-meta { display: flex; flex-direction: column; min-width: 0; }
+.constellation-title { font-family: var(--font-serif); font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--ink-primary); }
+.constellation-sub { font-size: 0.75rem; line-height: 1.25; color: var(--ink-muted); }
+.constellation-node.is-lineage .constellation-trigger,
+.constellation-trigger:hover { border-color: var(--accent-amber); background: var(--surface-card-hover); }
+.constellation-node.is-lineage .constellation-title,
+.constellation-trigger:hover .constellation-title { color: var(--accent-amber-hover); }
+.constellation-node.is-lineage .constellation-star { background: var(--accent-amber-hover); box-shadow: 0 0 0 4px var(--accent-glow); }
+.constellation-node.is-dimmed .constellation-trigger { border-color: transparent; background: var(--surface-card); }
+.constellation-node.is-dimmed .constellation-star { opacity: 0.35; background: var(--cn-muted-node); }
+.constellation-node.is-dimmed .constellation-title { color: var(--ink-muted); }
+.constellation-caption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.75rem 1rem; border-top: 1px solid var(--border-hairline); font-size: 0.8125rem; color: var(--ink-muted);
+}
+.constellation-story { flex: 1 1 14rem; min-width: 0; }
+.constellation-inspect-action {
+  min-height: 44px; padding: 0.4rem 0.85rem; border-radius: 0.5rem; cursor: pointer;
+  border: 1px solid var(--accent-amber); background: transparent; color: var(--accent-amber-hover); font-size: 0.75rem; font-weight: 600;
+}
+.constellation-trigger:focus-visible,
+.projects-view-btn:focus-visible,
+.constellation-inspect-action:focus-visible { outline: 2px solid var(--accent-amber-hover); outline-offset: 2px; }
+
+@container (min-width: 600px) {
+  .constellation-epochs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+    padding: 0.75rem 1rem 0; font-size: 0.75rem; text-align: center; color: var(--ink-muted);
+  }
+  .constellation-epoch-heading { font-family: var(--font-serif); font-size: 0.875rem; color: var(--ink-primary); }
+  .constellation-stage { padding: 0; aspect-ratio: 820 / 340; }
+  .constellation-svg { display: block; width: 100%; height: 100%; }
+  .constellation-nodes { position: absolute; inset: 0; margin: 0; padding: 0; border-left: 0; display: block; }
+  .constellation-node { position: absolute; left: var(--nx); top: var(--ny); transform: translate(-50%, -50%); }
+  .constellation-node__epoch { display: none; }
+  .constellation-trigger { width: auto; max-width: 13.5rem; border-radius: 9999px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .constellation-edge, .constellation-trigger, .constellation-star, .projects-view-btn {
+    transition: opacity 160ms cubic-bezier(0.22, 0.7, 0.28, 1), stroke 160ms cubic-bezier(0.22, 0.7, 0.28, 1),
+      border-color 160ms cubic-bezier(0.22, 0.7, 0.28, 1), color 160ms cubic-bezier(0.22, 0.7, 0.28, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation-edge, .constellation-trigger, .constellation-star, .projects-view-btn { transition: none; animation: none; }
+}
+@media (forced-colors: active) {
+  .constellation-figure, .constellation-trigger, .projects-view-btn, .constellation-inspect-action { border: 1px solid ButtonText; forced-color-adjust: auto; }
+  .constellation-star { background: ButtonText; box-shadow: none; }
+  .constellation-edge.is-lineage { stroke: Highlight; }
+  .constellation-trigger:focus-visible, .projects-view-btn:focus-visible, .constellation-inspect-action:focus-visible { outline: 2px solid Highlight; }
+}
