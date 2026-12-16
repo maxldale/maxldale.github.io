@@ -244,6 +244,68 @@ jobs:
             console.log(`Public leak scan PASS (${files} file(s) scanned across source + dist).`);
           '
 
+      - name: Verify Koban Mint Certificates (koban toolgen --check / atc.toolgen.mint.v1)
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+            import crypto from "node:crypto";
+            import { execFileSync } from "node:child_process";
+            import fs from "node:fs";
+            import path from "node:path";
+            const skip = new Set([".git", "target", "node_modules", ".carets-trash", "dist", ".astro", ".wrangler", ".worktrees"]);
+            const certs = [];
+            (function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, ent.name);
+                const st = fs.lstatSync(p);
+                if (st.isSymbolicLink()) continue;
+                if (st.isDirectory()) { if (!skip.has(ent.name)) walk(p); }
+                else if (st.isFile() && ent.name.endsWith(".mint.json")) certs.push(p);
+              }
+            })(".");
+            certs.sort();
+            const findInPath = (bin) => (process.env.PATH || "").split(path.delimiter).filter(Boolean).map((d) => path.join(d, bin)).find((p) => { try { fs.accessSync(p, fs.constants.X_OK); return true; } catch { return false; } }) || null;
+            const kobanExe = process.env.KOBAN_BIN || findInPath("koban");
+            for (const certPath of certs) {
+              const certDir = path.dirname(certPath);
+              const cert = JSON.parse(fs.readFileSync(certPath, "utf8"));
+              if (cert?.schema !== "atc.toolgen.mint.v1" || typeof cert?.tool !== "string" || !/^[a-z0-9_]+$/.test(cert.tool)) throw new Error(`Invalid mint cert: ${certPath}`);
+              for (const k of ["kbn_e001_e004", "kbn_e005", "kbn_e006", "ir_bridge", "input_guards", "line_ceiling_110"]) {
+                if (cert?.checks?.[k] !== "pass") throw new Error(`${certPath}: check ${k} failed`);
+              }
+              if (cert?.checks?.zero_external_deps !== true || cert?.checks?.deterministic_wall_clock_free !== true) throw new Error(`${certPath}: deterministic checks failed`);
+              const files = Array.isArray(cert.files) ? cert.files : [];
+              if (files.length === 0 || cert?.metrics?.emitted_files !== files.length) throw new Error(`${certPath}: emitted_files mismatch`);
+              const certified = new Set();
+              for (const f of files) {
+                const rel = String(f?.path || "");
+                if (!rel || rel.includes("/") || rel.includes("\\") || rel.includes("..")) throw new Error(`${certPath}: unsafe file ${rel}`);
+                const full = path.join(certDir, rel);
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink() || !st.isFile()) throw new Error(`${certPath}: invalid regular file ${rel}`);
+                const body = fs.readFileSync(full, "utf8");
+                const lines = body.length === 0 ? 0 : body.replace(/\r?\n$/, "").split(/\r?\n/).length;
+                const sha = crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex");
+                if (lines > 110 || lines !== f.lines || st.size !== f.bytes || sha !== f.sha256) throw new Error(`${certPath}: parity mismatch on ${rel}`);
+                certified.add(rel);
+              }
+              for (const ent of fs.readdirSync(certDir, { withFileTypes: true })) {
+                if (ent.name.endsWith(".rs") && !certified.has(ent.name)) throw new Error(`${certPath}: uncertified .rs file ${ent.name}`);
+              }
+              const specCands = [
+                path.join(certDir, `${cert.tool}.kbn`), path.join(certDir, `${cert.tool}.toolgen.json`),
+                path.join("specs", `${cert.tool}.kbn`), path.join("specs", `${cert.tool}.toolgen.json`),
+                path.join("examples", `${cert.tool}.toolgen.json`),
+              ];
+              const spec = specCands.find((s) => { try { return fs.lstatSync(s).isFile(); } catch { return false; } });
+              if (spec && kobanExe) {
+                const out = JSON.parse(execFileSync(kobanExe, ["toolgen", spec, "--out-dir", certDir, "--check", "--json"], { encoding: "utf8" }));
+                if (out?.ok !== true || out?.checked !== true) throw new Error(`koban toolgen --check failed for ${spec}`);
+              }
+            }
+            console.log(`[MINT-CERT:PASS] ${certs.length} atc.toolgen.mint.v1 certificate(s) verified.`);
+          '
+
       - name: Compute & verify full 64-hex SHA-256 artifact digest + 40-hex thumbprint
         id: dist_digest
         run: |
