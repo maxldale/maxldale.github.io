@@ -1,0 +1,56 @@
+---
+// Static arena: every car, rail and spark is pre-rendered here; the script only moves them.
+const TIERS = [3, 4, 6, 8, 12];
+const ON = 8;
+const ring = (i: number, n: number) => {
+  const a = (2 * Math.PI * i) / n;
+  return `translate(${(200 + 150 * Math.cos(a)).toFixed(1)} ${(120 + 80 * Math.sin(a)).toFixed(1)})`;
+};
+const ids = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<section class="bt" data-bt-root data-mode="tracks" aria-labelledby="bt-h">
+  <h2 id="bt-h" class="bt-h">Bumper cars and tracks</h2>
+  <p class="bt-lede">
+    Same cars, same speed. On the open floor, one bad move means a crash. On the track, the rails only allow
+    safe positions, so a bad move is turned away before cars ever touch. Try it, then press <strong>Inject fault</strong>.
+  </p>
+  <div class="bt-row" role="group" aria-label="Mode">
+    <button type="button" class="bt-btn" data-bt-mode="bumper" aria-pressed="false">Bumper cars</button>
+    <button type="button" class="bt-btn" data-bt-mode="tracks" aria-pressed="true">Tracks</button>
+  </div>
+  <div class="bt-row" role="group" aria-label="Number of cars">
+    {TIERS.map((n) => <button type="button" class="bt-btn bt-pill" data-bt-tier={n} aria-pressed={n === ON ? 'true' : 'false'}>{n}<span class="bt-sr"> cars</span></button>)}
+  </div>
+  <figure class="bt-fig">
+    <svg class="bt-svg" viewBox="0 0 400 240" role="img" aria-labelledby="bt-t bt-d">
+      <title id="bt-t">Arena with cars</title>
+      <desc id="bt-d">Cars drive around an oval arena. In Tracks mode they follow a rail loop and never touch. In Bumper mode they bounce off walls and each other.</desc>
+      <rect class="bt-floor" x="2" y="2" width="396" height="236" rx="14"></rect>
+      <ellipse class="bt-rail" cx="200" cy="120" rx="150" ry="80"></ellipse>
+      <ellipse class="bt-rail-lit" cx="200" cy="120" rx="150" ry="80"></ellipse>
+      {ids.map((i) => (
+        <g class={`bt-car bt-car-${i % 3}`} data-bt-car={i} transform={ring(i, ON)} visibility={i < ON ? 'visible' : 'hidden'}>
+          {i % 3 === 0 && <rect x="-11" y="-8" width="22" height="16" rx="4"></rect>}
+          {i % 3 === 1 && <polygon points="0,-11 12,0 0,11 -12,0"></polygon>}
+          {i % 3 === 2 && <circle r="10"></circle>}
+          <circle class="bt-lamp" cx="5" cy="0" r="2"></circle>
+        </g>
+      ))}
+      {ids.map((i) => <circle class="bt-spark" data-bt-spark={i} cx="0" cy="0" r="6" opacity="0"></circle>)}
+    </svg>
+    <figcaption class="bt-cap">Why geometry beats runtime patches</figcaption>
+  </figure>
+  <dl class="bt-stats">
+    <div><dt>Steps</dt><dd data-bt-out="steps">0</dd></div>
+    <div><dt>Collisions</dt><dd data-bt-out="collisions">0</dd></div>
+    <div><dt>Invalid states</dt><dd data-bt-out="invalid">0</dd></div>
+  </dl>
+  <div class="bt-row" role="group" aria-label="Controls">
+    <button type="button" class="bt-btn" data-bt-step>Step</button>
+    <button type="button" class="bt-btn" data-bt-fault>Inject fault</button>
+    <button type="button" class="bt-btn" data-bt-play aria-pressed="false">Play</button>
+    <button type="button" class="bt-btn" data-bt-reset>Reset</button>
+  </div>
+  <p class="bt-status" data-bt-status role="status" aria-live="polite">Tracks: every car has its own slot on the rail.</p>
+</section>

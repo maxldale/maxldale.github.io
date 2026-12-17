@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/research.css';
 import '../../styles/research-reader.css';
+import '../../styles/bumper-tracks.css';
+import BumperTracksWidget from '../../components/research/BumperTracksWidget.astro';
 import ManifoldGlossary from '../../components/research/ManifoldGlossary.astro';
 import ManifoldPanelDeck from '../../components/research/ManifoldPanelDeck.astro';
 import ManifoldReaderControls from '../../components/research/ManifoldReaderControls.astro';
@@ -9,7 +11,7 @@ import ManifoldReaderControls from '../../components/research/ManifoldReaderCont
 
 <BaseLayout
   title="Deterministic Valid-State Manifolds"
-  description="Technical white paper (v0.4) and multi-depth companion guides on recursive pipeline collapse, generated-only state machines, hardware-bounded non-crash safety, cryptographic provenance, bijective dual-surface grammars, and grounded two-loop control."
+  description="Technical white paper (v0.5) and multi-depth companion guides on recursive pipeline collapse, generated-only state machines, hardware-bounded non-crash safety, cryptographic provenance, bijective dual-surface grammars, and grounded two-loop control."
   noindex={true}
   nofollow={true}
   showSectionLink={false}
@@ -37,6 +39,7 @@ import ManifoldReaderControls from '../../components/research/ManifoldReaderCont
     <div class="prose-container w-full">
       <div class="essay-body font-serif leading-[1.8]">
         <ManifoldReaderControls />
+        <BumperTracksWidget />
         <ManifoldPanelDeck />
         <ManifoldGlossary />
       </div>
@@ -45,7 +48,8 @@ import ManifoldReaderControls from '../../components/research/ManifoldReaderCont
 
   <script>
     import { initManifoldReader } from '../../scripts/research/manifoldReader';
-    const bootReader = () => initManifoldReader();
+    import { initBumperTracks } from '../../scripts/research/bumperTracksDom';
+    const bootReader = () => { initManifoldReader(); initBumperTracks(); };
     document.addEventListener('astro:page-load', bootReader);
     bootReader();
   </script>
