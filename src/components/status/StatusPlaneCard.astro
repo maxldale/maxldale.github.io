@@ -1,0 +1,21 @@
+---
+import { FALLBACK_STATUS } from '../../data/publicStatus';
+import { formatEpochUtc } from '../../lib/status/schema';
+---
+
+<section class="md-status-card" aria-labelledby="status-plane-heading">
+  <div class="md-status-row">
+    <div class="md-status-badges">
+      <span class="md-state-pill" data-status-badge>Unavailable ○</span>
+      <output class="md-source-pill" data-status-source role="status" aria-live="polite">Static fallback snapshot</output>
+    </div>
+    <button type="button" class="md-status-btn" data-status-refresh aria-busy="false">Refresh</button>
+  </div>
+  <h2 id="status-plane-heading" class="md-status-heading">Public Edge Plane</h2>
+  <p class="md-status-headline" data-status-headline>{FALLBACK_STATUS.headline}</p>
+  <dl class="md-status-meta">
+    <div><dt>Domain</dt><dd class="md-code-chip" data-status-domain>{FALLBACK_STATUS.domain}</dd></div>
+    <div><dt>Updated</dt><dd class="tabular-nums" data-status-updated>{formatEpochUtc(FALLBACK_STATUS.updated_epoch)}</dd></div>
+    <div><dt>Services Passing</dt><dd class="tabular-nums" data-status-services>{FALLBACK_STATUS.services_ok ?? 'Unavailable'}</dd></div>
+  </dl>
+</section>
