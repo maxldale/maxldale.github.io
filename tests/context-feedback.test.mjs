@@ -156,7 +156,7 @@ test('shouldInterceptContextMenu, normalizeRoute, scrubTextFailClosed, and scrub
 });
 
 test('buildSubmissionPayload enforces 7-key flat contract, byte ceiling, and fail-closed gates', () => {
-  assert.equal(PUBLIC_FEEDBACK_RELAY_ENABLED, false);
+  assert.equal(PUBLIC_FEEDBACK_RELAY_ENABLED, true);
   assert.equal(PRIVACY_NOTICE, "No email required · No tracking cookies · Private 30-day retention · Please don't include sensitive personal info.");
   const anchor = { route: `/pieces/${'x'.repeat(140)}?q=1`, selector: 'main > p', xPct: 10, yPct: 20, rawSnippet: 'Snippet' };
   const empty = buildSubmissionPayload({ site: 'maxldale', anchor, rawNote: '   ' });
@@ -290,7 +290,7 @@ test('feedback.css enforces AAA, >=12px floor, 44px targets, <=110L ceiling, and
     const html = readFileSync(fullPath, 'utf8');
     const fbSlice = html.slice(html.indexOf('id="atc-context-feedback"'), html.indexOf('id="atc-context-feedback"') + 3000);
     assert.equal(fbSlice.includes('mailto:'), false, `Popover must have zero mailto: in ${rel}`);
-    assert.ok(fbSlice.includes('data-site="maxldale"') && fbSlice.includes('data-relay-enabled="false"'));
+    assert.ok(fbSlice.includes('data-site="maxldale"') && fbSlice.includes('data-relay-enabled="true"'));
     assert.ok(fbSlice.includes('Send Feedback') && fbSlice.includes('Copy Clean Note') && fbSlice.includes('Add reply-to (optional)'));
     assert.ok(fbSlice.replace(/&#39;|&apos;/g, "'").includes(PRIVACY_NOTICE), `Missing MODPA/FTC notice in ${rel}`);
   }

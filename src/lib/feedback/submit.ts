@@ -14,7 +14,7 @@ export interface SubmitOutcome {
 }
 
 export const FEEDBACK_ENDPOINT = 'https://feedback.athousandcarets.com/v1/submit';
-export const PUBLIC_FEEDBACK_RELAY_ENABLED = false;
+export const PUBLIC_FEEDBACK_RELAY_ENABLED = true;
 export const FEEDBACK_TIMEOUT_MS = 6000;
 export const MAX_PAYLOAD_BYTES = 2048;
 export const PRIVACY_NOTICE =
