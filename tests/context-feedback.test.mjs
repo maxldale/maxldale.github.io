@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { captureAnchor, extractCleanSnippet } from '../src/lib/feedback/anchor.ts';
+import { captureAnchor, extractCleanSnippet, placeNonOccludingPopover, shouldDimOverlay } from '../src/lib/feedback/anchor.ts';
 import { mountContextFeedback } from '../src/lib/feedback/mountFeedback.ts';
 import {
   buildCleanFeedbackNote,
@@ -346,4 +346,32 @@ test('feedback.css enforces AAA, >=12px floor, 44px targets, <=110L ceiling, and
     assert.ok(fbSlice.includes('Send Feedback') && fbSlice.includes('Copy Clean Note') && fbSlice.includes('Add reply-to (optional)'));
     assert.ok(fbSlice.replace(/&#39;|&apos;/g, "'").includes(PRIVACY_NOTICE), `Missing MODPA/FTC notice in ${rel}`);
   }
+});
+
+test('placeNonOccludingPopover clears cursor at 4 corners and mountFeedback dims at 25% on drift', async () => {
+  const [w, h, vw, vh, gap] = [336, 340, 1000, 800, 14];
+  for (const [cx, cy] of [[40, 40], [960, 40], [40, 760], [960, 760]]) {
+    const p = placeNonOccludingPopover(cx, cy, w, h, vw, vh, gap, 12);
+    const contains = cx >= p.left && cx <= p.left + w && cy >= p.top && cy <= p.top + h;
+    assert.equal(contains, false, `popover occluded (${cx}, ${cy}) at ${JSON.stringify(p)}`);
+    const dx = Math.max(p.left - cx, cx - (p.left + w), 0);
+    const dy = Math.max(p.top - cy, cy - (p.top + h), 0);
+    assert.ok(dx >= gap || dy >= gap, `popover clearance < ${gap}px at (${cx}, ${cy})`);
+  }
+  assert.equal(shouldDimOverlay(10, 10, { left: 100, top: 100, right: 436, bottom: 440 }, 80, 80), true);
+  assert.equal(shouldDimOverlay(110, 110, { left: 100, top: 100, right: 436, bottom: 440 }, 80, 80), false);
+
+  const fx = makePopoverHarness('false');
+  mountContextFeedback(fx.root, { doc: fx.doc, win: fx.win });
+  await fx.doc.dispatch('contextmenu', { target: fx.doc.body, clientX: 80, clientY: 80, shiftKey: false, preventDefault() {} });
+  assert.equal(fx.popover.hidden, false);
+  assert.equal(fx.popover.style.opacity, '');
+  await fx.doc.dispatch('pointermove', { clientX: 900, clientY: 700 });
+  assert.equal(fx.popover.style.opacity, '0.25');
+  await fx.popover.trigger('pointerenter');
+  assert.equal(fx.popover.style.opacity, '');
+  await fx.doc.dispatch('pointermove', { clientX: 900, clientY: 700 });
+  assert.equal(fx.popover.style.opacity, '0.25');
+  await fx.note.trigger('input');
+  assert.equal(fx.popover.style.opacity, '');
 });

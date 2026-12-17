@@ -85,11 +85,19 @@ export function captureAnchor(target: EventTarget | null, clientX: number, clien
   const yPct = Math.max(0, Math.min(100, (clientY / vh) * 100));
   const rawSnippet = extractCleanSnippet(target);
 
-  return {
-    route: win.location?.pathname || '/',
-    selector: buildCleanSelector(el),
-    xPct,
-    yPct,
-    rawSnippet,
-  };
+  return { route: win.location?.pathname || '/', selector: buildCleanSelector(el), xPct, yPct, rawSnippet };
+}
+const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(lo, v), Math.max(lo, hi));
+export function placeNonOccludingPopover(cx: number, cy: number, w: number, h: number, vw: number, vh: number, gap = 14, margin = 12): { left: number; top: number } {
+  const rightFits = cx + gap + w <= vw - margin, leftFits = cx - gap - w >= margin;
+  const belowFits = cy + gap + h <= vh - margin, aboveFits = cy - gap - h >= margin;
+  const maxL = Math.max(margin, vw - w - margin), maxT = Math.max(margin, vh - h - margin);
+  const left = rightFits ? cx + gap : leftFits ? cx - gap - w : (cx >= vw / 2 ? margin : maxL);
+  const top = belowFits ? cy + gap : aboveFits ? cy - gap - h : (cy >= vh / 2 ? margin : maxT);
+  return { left: Math.round(clamp(left, margin, maxL)), top: Math.round(clamp(top, margin, maxT)) };
+}
+
+export function shouldDimOverlay(px: number, py: number, rect: { left: number; top: number; right: number; bottom: number }, originX: number, originY: number, pad = 28): boolean {
+  const out = px < rect.left - pad || px > rect.right + pad || py < rect.top - pad || py > rect.bottom + pad;
+  return out && Math.hypot(px - originX, py - originY) > pad;
 }
