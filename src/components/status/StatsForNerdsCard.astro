@@ -1,6 +1,6 @@
 ---
 import { FALLBACK_BUILD_CRAFT, FALLBACK_MILESTONES, FALLBACK_STATS, FALLBACK_STATUS } from '../../data/publicStatus';
-import { formatBucket } from '../../lib/status/schema';
+import { boundRawJson, formatBucket } from '../../lib/status/schema';
 
 const { stats } = FALLBACK_STATS;
 ---
@@ -20,6 +20,6 @@ const { stats } = FALLBACK_STATS;
       <div class="md-stat-box"><dt>Median Build Window</dt><dd class="tabular-nums" data-stat-bucket>{stats ? formatBucket(stats.median_build_bucket) : 'Unavailable'}</dd></div>
     </dl>
     <p class="md-craft-note" data-craft-summary>{FALLBACK_BUILD_CRAFT.summary}</p>
-    <pre class="md-raw-json" data-status-raw>{JSON.stringify({ status: FALLBACK_STATUS, stats: FALLBACK_STATS, milestones: FALLBACK_MILESTONES, build_craft: FALLBACK_BUILD_CRAFT }, null, 2)}</pre>
+    <pre class="md-raw-json" data-status-raw>{boundRawJson({ status: FALLBACK_STATUS, stats: FALLBACK_STATS, milestones: FALLBACK_MILESTONES, build_craft: FALLBACK_BUILD_CRAFT })}</pre>
   </div>
 </section>

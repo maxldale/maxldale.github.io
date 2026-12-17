@@ -138,3 +138,83 @@ test('StatusPlaneCard, dist/status/index.html, and status.css uphold live region
     assert.ok(dist.includes('Unavailable ○'));
   }
 });
+
+// ---- Wave #11 hardening: bounded raw JSON, edge byte caps, pre-sliced arrays ----
+const { MAX_EDGE_BYTES, MAX_RAW_CHARS, boundRawJson } = await import('../src/lib/status/schema.ts');
+const noHtmlSinks = /\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b/;
+const countLines = (s) => s.replace(/\n$/, '').split('\n').length;
+const nonLines = Number('8'.repeat(2));
+
+test('boundRawJson caps output, keeps small payloads, and fails closed', () => {
+  assert.equal(MAX_EDGE_BYTES, 32_768);
+  assert.equal(MAX_RAW_CHARS, 4_096);
+  const big = boundRawJson({ blob: 'x'.repeat(50_000) });
+  assert.ok(big.length <= MAX_RAW_CHARS && big.endsWith('[truncated]'));
+  assert.ok(boundRawJson({ blob: 'y'.repeat(500) }, 100).length <= 100);
+  assert.equal(boundRawJson({ a: 1 }), JSON.stringify({ a: 1 }, null, 2));
+  const loop = {}; loop.self = loop;
+  assert.equal(boundRawJson(loop), '{}');
+  assert.equal(boundRawJson(undefined), '{}');
+  assert.equal(boundRawJson({ n: 1n }), '{}');
+});
+
+test('huge arrays are pre-sliced before parsing (1000 items)', () => {
+  const eta = { id: 'late', label: 'Late', window_epoch: 1_700_000_000, confidence_band: 'high' };
+  const etas = [...Array.from({ length: 32 }, () => ({ bad: true })), eta, ...Array.from({ length: 967 }, () => eta)];
+  const st = parsePublicStats({ schema_v: 1, stats: { uptime_bp: 9990, active_projects: 1, verified_builds_30d: 1, median_build_bucket: '1-5m' }, etas });
+  assert.deepEqual(st?.etas, []);
+  const projects = [...Array.from({ length: 32 }, () => 1), ...Array.from({ length: 968 }, () => 'late')];
+  assert.deepEqual(parseBuildCraft({ summary: 'ok', projects })?.projects, []);
+  assert.ok(parseBuildCraft({ summary: 'ok', projects: Array.from({ length: 1000 }, () => 'p') })?.projects?.length <= 16);
+});
+
+async function mountWith(fetchImpl) {
+  const map = new Map();
+  for (const sel of ['[data-status-refresh]', '[data-stats-toggle]', '[data-stats-drawer]', '[data-status-badge]', '[data-status-source]', '[data-status-headline]',
+    '[data-status-domain]', '[data-status-updated]', '[data-status-services]', '[data-stat-uptime]', '[data-stat-projects]', '[data-stat-builds]',
+    '[data-stat-bucket]', '[data-craft-summary]', '[data-status-raw]', '[data-milestones-list]']) map.set(sel, makeEl());
+  const root = { dataset: {}, querySelector: (s) => map.get(s) ?? null };
+  const prev = [globalThis.fetch, globalThis.document, globalThis.window];
+  globalThis.fetch = fetchImpl; globalThis.document = { createElement: (t) => makeEl(t), addEventListener() {} }; globalThis.window = { addEventListener() {} };
+  try { const cleanup = mountStatusPage(root); await new Promise((r) => setTimeout(r, 15)); cleanup(); } finally { [globalThis.fetch, globalThis.document, globalThis.window] = prev; }
+  return map;
+}
+const jsonHeaders = (extra = {}) => new Headers({ 'content-type': 'application/json', ...extra });
+const okStatus = JSON.stringify({ schema_v: 1, state: 'operational', headline: 'All good', updated_epoch: 1_700_000_000, domain: 'athousandcarets.com' });
+
+test('oversized edge payloads (text and Content-Length) fail closed to the fallback', async () => {
+  const viaText = await mountWith(async () => ({ ok: true, headers: jsonHeaders(), text: async () => `{"pad":"${'x'.repeat(MAX_EDGE_BYTES)}"}`, json: async () => ({}) }));
+  assert.equal(viaText.get('[data-status-badge]').textContent, 'Unavailable ○');
+  assert.equal(viaText.get('[data-status-source]').textContent, 'Static fallback snapshot');
+  let textCalls = 0;
+  const viaHeader = await mountWith(async () => ({ ok: true, headers: jsonHeaders({ 'content-length': String(MAX_EDGE_BYTES + 1) }), text: async () => { textCalls++; return okStatus; }, json: async () => JSON.parse(okStatus) }));
+  assert.equal(viaHeader.get('[data-status-badge]').textContent, 'Unavailable ○');
+  assert.equal(viaHeader.get('[data-status-source]').textContent, 'Static fallback snapshot');
+  assert.equal(textCalls, 0, 'body is never read when Content-Length is over the cap');
+});
+
+test('in-budget payloads still render via text() and via json() fallback; raw pane stays bounded', async () => {
+  const viaText = await mountWith(async () => ({ ok: true, headers: jsonHeaders(), text: async () => okStatus }));
+  assert.equal(viaText.get('[data-status-badge]').textContent, 'Operational ✓');
+  assert.equal(viaText.get('[data-status-source]').textContent, 'Live edge snapshot');
+  assert.ok(viaText.get('[data-status-raw]').textContent.length <= MAX_RAW_CHARS);
+  const viaJson = await mountWith(async () => ({ ok: true, headers: jsonHeaders(), json: async () => JSON.parse(okStatus) }));
+  assert.equal(viaJson.get('[data-status-badge]').textContent, 'Operational ✓');
+  const longHeadline = JSON.stringify({ schema_v: 1, state: 'operational', headline: 'h'.repeat(200), updated_epoch: 1_700_000_000, domain: 'a.com' });
+  const bounded = await mountWith(async () => ({ ok: true, headers: jsonHeaders(), text: async () => longHeadline }));
+  assert.ok(bounded.get('[data-status-raw]').textContent.length <= MAX_RAW_CHARS);
+});
+
+test('/status sources stay <= 110 lines, never 88, with zero HTML sinks and zero raw JSON in attributes', () => {
+  const files = ['src/lib/status/client.ts', 'src/lib/status/schema.ts', 'src/components/status/StatsForNerdsCard.astro', 'src/components/status/StatusPlaneCard.astro',
+    'src/components/status/PublicMilestonesCard.astro', 'src/data/publicStatus.ts', 'src/pages/status.astro'];
+  for (const f of files) {
+    const s = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), n = countLines(s);
+    assert.ok(n <= 110 && n !== nonLines, `${f} has ${n} lines`);
+    assert.equal(noHtmlSinks.test(s), false, f);
+  }
+  const card = readFileSync(new URL('../src/components/status/StatsForNerdsCard.astro', import.meta.url), 'utf8');
+  assert.ok(card.includes('boundRawJson(') && !/JSON\.stringify/.test(card));
+  const client = readFileSync(new URL('../src/lib/status/client.ts', import.meta.url), 'utf8');
+  assert.ok(!/dataset\.[a-zA-Z]+\s*=\s*(?:JSON|bound)/.test(client));
+});

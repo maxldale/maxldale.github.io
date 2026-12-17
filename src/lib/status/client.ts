@@ -4,7 +4,7 @@ import {
 } from '../../data/publicStatus';
 import { islandSignal } from '../../scripts/thinWeb';
 import {
-  formatBucket, formatEpochUtc, isJsonResponse,
+  formatBucket, formatEpochUtc, isJsonResponse, MAX_EDGE_BYTES, boundRawJson,
   parseBuildCraft, parseMilestones, parsePublicStats, parsePublicStatus,
 } from './schema';
 
@@ -16,7 +16,10 @@ const STATE_LABEL: Record<PublicUiState, string> = {
 async function fetchJson<T>(url: string, parse: (v: unknown) => T | null, signal: AbortSignal): Promise<T | null> {
   try {
     const res = await fetch(url, { cache: 'no-store', signal, headers: { Accept: 'application/json' } });
-    return res.ok && isJsonResponse(res) ? parse(await res.json()) : null;
+    if (!res.ok || !isJsonResponse(res) || Number(res.headers.get('content-length')) > MAX_EDGE_BYTES) return null;
+    if (typeof res.text !== 'function') return parse(await res.json());
+    const txt = await res.text();
+    return txt.length > MAX_EDGE_BYTES ? null : parse(JSON.parse(txt));
   } catch { return null; }
 }
 
@@ -79,7 +82,7 @@ export function mountStatusPage(root: HTMLElement): () => void {
     setText(root, '[data-stat-builds]', s ? String(s.verified_builds_30d) : 'Unavailable');
     setText(root, '[data-stat-bucket]', s ? formatBucket(s.median_build_bucket) : 'Unavailable');
     setText(root, '[data-craft-summary]', build_craft.summary);
-    setText(root, '[data-status-raw]', JSON.stringify({ status, stats, milestones, build_craft }, null, 2));
+    setText(root, '[data-status-raw]', boundRawJson({ status, stats, milestones, build_craft }));
     renderList(root.querySelector('[data-milestones-list]'), milestones, stats.etas);
     if (btn) { btn.disabled = false; btn.setAttribute('aria-busy', 'false'); }
   };

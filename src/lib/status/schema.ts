@@ -14,6 +14,15 @@ const asStr = (v: unknown, max = 160): string | null =>
 const asInt = (v: unknown, min = 0, max = 9_999_999_999): number | null =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : null;
 
+export const MAX_EDGE_BYTES = 32_768;
+export const MAX_RAW_CHARS = 4_096;
+
+export function boundRawJson(payload: unknown, maxChars = MAX_RAW_CHARS): string {
+  let out: string;
+  try { out = JSON.stringify(payload, null, 2) ?? '{}'; } catch { return '{}'; }
+  return out.length > maxChars ? out.slice(0, Math.max(0, maxChars - 18)) + '\n... [truncated]' : out;
+}
+
 export function isJsonResponse(res: Response): boolean {
   const ct = (res.headers.get('content-type') || '').toLowerCase();
   return ct.includes('application/json') || ct.includes('+json');
@@ -48,7 +57,7 @@ export function parsePublicStats(raw: unknown): PublicStatsData | null {
   if (uptime_bp === null || active_projects === null || verified_builds_30d === null || !bucket || !BUCKETS.has(bucket)) {
     return null;
   }
-  const etas = Array.isArray(raw.etas) ? raw.etas.map(parseEta).filter((e): e is PublicEtaItem => e !== null).slice(0, 12) : [];
+  const etas = Array.isArray(raw.etas) ? raw.etas.slice(0, 32).map(parseEta).filter((e): e is PublicEtaItem => e !== null).slice(0, 12) : [];
   const updated_epoch = asInt(raw.updated_epoch, 1_000_000_000) ?? undefined;
   return { schema_v: 1, updated_epoch, stats: { uptime_bp, active_projects, verified_builds_30d, median_build_bucket: bucket }, etas };
 }
@@ -73,7 +82,7 @@ export function parseBuildCraft(raw: unknown): PublicBuildCraftData | null {
   const verified_suites = asInt(raw.verified_suites, 0, 99_999) ?? undefined;
   const passing_checks = asInt(raw.passing_checks, 0, 99_999) ?? undefined;
   const projects = Array.isArray(raw.projects)
-    ? raw.projects.map((p) => asStr(p, 64)).filter((p): p is string => p !== null).slice(0, 16)
+    ? raw.projects.slice(0, 32).map((p) => asStr(p, 64)).filter((p): p is string => p !== null).slice(0, 16)
     : undefined;
   const liveSummary = verified_suites !== undefined && passing_checks !== undefined
     ? `${passing_checks} checks passing across ${verified_suites} suites` : null;
