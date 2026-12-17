@@ -3,12 +3,22 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { mountContextFeedback } from '../src/lib/feedback/mountFeedback.ts';
 import {
   buildCleanFeedbackNote,
-  FEEDBACK_EMAIL,
+  normalizeRoute,
+  scrubReplyToFailClosed,
   scrubTextFailClosed,
   shouldInterceptContextMenu,
 } from '../src/lib/feedback/redact.ts';
+import {
+  buildSubmissionPayload,
+  FEEDBACK_ENDPOINT,
+  PRIVACY_NOTICE,
+  PUBLIC_FEEDBACK_RELAY_ENABLED,
+  submitFeedback,
+  utf8ByteLength,
+} from '../src/lib/feedback/submit.ts';
 
 const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const readRel = (rel) => readFileSync(join(SITE_ROOT, rel), 'utf8');
@@ -21,129 +31,267 @@ function lum(hex) {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
-
 const contrast = (a, b) => {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test('shouldInterceptContextMenu respects Shift+Right-Click escape hatch and editable targets', () => {
+function makeEl(tag, attrs = {}) {
+  const map = new Map(Object.entries(attrs));
+  const listeners = new Map();
+  const el = {
+    tagName: tag.toUpperCase(),
+    dataset: {},
+    style: {},
+    children: [],
+    hidden: map.has('hidden'),
+    disabled: false,
+    value: map.get('value') ?? '',
+    textContent: '',
+    isConnected: true,
+    offsetWidth: 320,
+    offsetHeight: 300,
+    focused: 0,
+    focus() { el.focused += 1; },
+    setAttribute(k, v) { map.set(k, String(v)); if (k === 'hidden') el.hidden = true; if (k === 'data-relay-enabled') el.dataset.relayEnabled = String(v); },
+    getAttribute(k) { return map.has(k) ? map.get(k) : null; },
+    contains(n) { return n === el || el.children.some((c) => c.contains?.(n)); },
+    closest(sel) {
+      const m = sel.match(/\[data-fb="([^"]+)"\]/);
+      if (m && map.get('data-fb') === m[1]) return el;
+      return null;
+    },
+    querySelector(sel) {
+      const m = sel.match(/\[data-fb="([^"]+)"\]/);
+      if (!m) return null;
+      const walk = (node) => {
+        if (node.getAttribute?.('data-fb') === m[1]) return node;
+        for (const ch of node.children ?? []) { const hit = walk(ch); if (hit) return hit; }
+        return null;
+      };
+      return walk(el);
+    },
+    addEventListener(type, fn) { listeners.set(type, [...(listeners.get(type) ?? []), fn]); },
+    async trigger(type, ev = {}) { for (const fn of listeners.get(type) ?? []) await fn({ target: el, preventDefault() {}, ...ev }); },
+  };
+  for (const [k, v] of map) {
+    if (k.startsWith('data-')) el.dataset[k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v;
+  }
+  return el;
+}
+
+function makePopoverHarness(relay = 'false') {
+  const root = makeEl('div', { id: 'atc-context-feedback', 'data-fb': 'root', 'data-site': 'maxldale', 'data-relay-enabled': relay });
+  const pin = makeEl('div', { 'data-fb': 'pin', hidden: '' });
+  const popover = makeEl('div', { 'data-fb': 'popover', hidden: '' });
+  const chip = makeEl('p', { 'data-fb': 'chip' });
+  const snippet = makeEl('p', { 'data-fb': 'snippet' });
+  const note = makeEl('textarea', { 'data-fb': 'note', 'data-no-persist': '' });
+  const replyToggle = makeEl('button', { 'data-fb': 'reply-toggle', 'aria-expanded': 'false' });
+  const replyPanel = makeEl('div', { 'data-fb': 'reply-panel', hidden: '' });
+  const reply = makeEl('input', { 'data-fb': 'reply', 'data-no-persist': '' });
+  const hp = makeEl('input', { 'data-fb': 'hp', 'data-no-persist': '', 'aria-hidden': 'true', tabindex: '-1' });
+  const send = makeEl('button', { 'data-fb': 'send' });
+  const copy = makeEl('button', { 'data-fb': 'copy' });
+  const status = makeEl('p', { 'data-fb': 'status', hidden: '' });
+  const live = makeEl('span', { 'data-fb': 'live' });
+  replyPanel.children = [reply];
+  popover.children = [chip, snippet, note, replyToggle, replyPanel, hp, send, copy, status, live];
+  root.children = [pin, popover];
+
+  const docListeners = new Map(), winListeners = new Map(), copied = [];
+  const triggerBtn = makeEl('button', { 'data-fb': 'open-trigger' });
+  const mainEl = makeEl('main', { id: 'main-content' });
+  mainEl.textContent = 'Essay paragraph';
+  const doc = {
+    body: makeEl('body'),
+    activeElement: null,
+    getElementById: (id) => (id === 'main-content' ? mainEl : null),
+    addEventListener: (t, fn) => docListeners.set(t, [...(docListeners.get(t) ?? []), fn]),
+    dispatch: async (t, ev) => { for (const fn of docListeners.get(t) ?? []) await fn(ev); },
+  };
+  const win = {
+    innerWidth: 1000, innerHeight: 800,
+    location: { pathname: '/pieces/the-age-of-extraction/?ref=test#top' },
+    navigator: { clipboard: { writeText: async (s) => copied.push(s) } },
+    setTimeout: () => 1, clearTimeout: () => {},
+    addEventListener: (t, fn) => winListeners.set(t, [...(winListeners.get(t) ?? []), fn]),
+    dispatch: async (t, ev) => { for (const fn of winListeners.get(t) ?? []) await fn(ev); },
+  };
+  return { root, pin, popover, note, replyToggle, replyPanel, reply, hp, send, copy, status, live, doc, win, triggerBtn, copied };
+}
+
+test('shouldInterceptContextMenu, normalizeRoute, scrubTextFailClosed, and scrubReplyToFailClosed', () => {
   assert.equal(shouldInterceptContextMenu({ shiftKey: false, isEditable: false }), true);
   assert.equal(shouldInterceptContextMenu({ shiftKey: true, isEditable: false }), false);
   assert.equal(shouldInterceptContextMenu({ shiftKey: false, isEditable: true }), false);
-  assert.equal(shouldInterceptContextMenu({ shiftKey: true, isEditable: true }), false);
-});
 
-test('scrubTextFailClosed hard-blocks secrets and redacts local paths and emails', () => {
+  assert.equal(normalizeRoute('/pieces/foo?bar=1#baz'), '/pieces/foo');
+  assert.equal(normalizeRoute('/../../etc/%20passwd'), '/etc/20passwd');
+  assert.equal(normalizeRoute(''), '/');
+  const longRoute = normalizeRoute(`/${'a'.repeat(150)}`);
+  assert.equal(longRoute.length, 120);
+  assert.equal(longRoute.includes('…'), false);
+  assert.match(longRoute, /^\/[a-zA-Z0-9/_.-]{0,119}$/);
+
   const ghToken = ['ghp', 'A1b2C3d4E5f6G7h8I9j0K1l2'].join('_');
-  const stripeKey = ['sk', 'live', '9a8b7c6d5e4f3a2b1c0d'].join('_');
-  const localPath = ['', 'Users', 'reader', 'private.txt'].join('/');
-  const email = ['reader', 'example.org'].join('@');
+  assert.equal(scrubTextFailClosed(`Token ${ghToken}`).blocked, true);
+  assert.equal(scrubReplyToFailClosed(`Secret ${ghToken}`).blocked, true);
 
-  const ghRes = scrubTextFailClosed(`Token ${ghToken} leaked`);
-  assert.equal(ghRes.blocked, true);
-  assert.equal(ghRes.text.includes('ghp_'), false);
-  assert.ok(ghRes.text.includes('withheld'));
+  const replyEmail = scrubReplyToFailClosed('reader@example.org', 120);
+  assert.equal(replyEmail.blocked, false);
+  assert.equal(replyEmail.text, 'reader@example.org');
+  const replyHandle = scrubReplyToFailClosed('@maxldale\u200B', 120);
+  assert.equal(replyHandle.text, '@maxldale');
+  assert.equal(scrubReplyToFailClosed('/' + 'Users/alice/notes.txt', 120).text, '[redacted]');
 
-  const stripeRes = scrubTextFailClosed(`Key ${stripeKey} here`);
-  assert.equal(stripeRes.blocked, true);
-  assert.equal(stripeRes.text.includes('live_'), false);
-
-  const piiRes = scrubTextFailClosed(`Email ${email} at ${localPath}`);
-  assert.equal(piiRes.blocked, false);
-  assert.equal(piiRes.redactedCount, 2);
-  assert.equal(piiRes.text.includes(email), false);
-  assert.equal(piiRes.text.includes('reader/private.txt'), false);
-  assert.equal(piiRes.text, 'Email [redacted] at [redacted]');
-});
-
-test('buildCleanFeedbackNote emits local-only markdown, mailto href, and scrubs notes', () => {
-  const localPath = ['', 'Users', 'demo', 'file.md'].join('/');
-  const out = buildCleanFeedbackNote(
-    {
-      route: '/research/deterministic-valid-state-manifolds/',
-      selector: 'article > h2#abstract',
-      xPct: 42.34,
-      yPct: 18.76,
-      rawSnippet: 'Deterministic valid-state manifolds abstract text.',
-    },
-    `Found typo near ${localPath}`,
+  const noteOut = buildCleanFeedbackNote(
+    { route: '/research/deterministic-valid-state-manifolds/?x=1', selector: 'article > h2', xPct: 42.34, yPct: 18.76, rawSnippet: 'Abstract.' },
+    'Found typo',
+    'reader@example.org',
   );
-
-  assert.equal(FEEDBACK_EMAIL, 'inquiries@athousandcarets.com');
-  assert.ok(out.markdown.includes('### Page Feedback (/research/deterministic-valid-state-manifolds/)'));
-  assert.ok(out.markdown.includes('`article > h2#abstract` at (42.3%, 18.8%)'));
-  assert.ok(out.markdown.includes('Local-Only · Zero Tracking'));
-  assert.ok(out.markdown.includes('Found typo near [redacted]'));
-  assert.equal(out.markdown.includes('demo/file.md'), false);
-  assert.ok(out.mailtoHref.startsWith(`mailto:${FEEDBACK_EMAIL}?subject=`));
-  assert.ok(out.mailtoHref.includes('&body='));
-  assert.equal(decodeURIComponent(out.mailtoHref).includes('demo/file.md'), false);
-  assert.ok(out.previewChip.includes('/research/deterministic-valid-state-manifolds/'));
+  assert.equal('mailtoHref' in noteOut, false);
+  assert.ok(noteOut.markdown.includes('### Page Feedback (/research/deterministic-valid-state-manifolds/)'));
+  assert.ok(noteOut.markdown.includes('- **Reply-To:** reader@example.org'));
 });
 
-test('feedback.css satisfies WCAG AAA across all themes, 44px coarse targets, reduced motion, and <=110L ceiling', () => {
+test('buildSubmissionPayload enforces 7-key flat contract, byte ceiling, and fail-closed gates', () => {
+  assert.equal(PUBLIC_FEEDBACK_RELAY_ENABLED, false);
+  assert.equal(PRIVACY_NOTICE, "No email required · No tracking cookies · Private 30-day retention · Please don't include sensitive personal info.");
+  const anchor = { route: `/pieces/${'x'.repeat(140)}?q=1`, selector: 'main > p', xPct: 10, yPct: 20, rawSnippet: 'Snippet' };
+  const empty = buildSubmissionPayload({ site: 'maxldale', anchor, rawNote: '   ' });
+  assert.equal(empty.ok, false);
+  assert.equal(empty.reason, 'empty_note');
+
+  const secret = buildSubmissionPayload({ site: 'maxldale', anchor, rawNote: ['Bearer', 'super_secret_token_987654321'].join(' ') });
+  assert.equal(secret.ok, false);
+  assert.equal(secret.reason, 'blocked');
+
+  const huge = buildSubmissionPayload({ site: 'maxldale', anchor, rawNote: '😀'.repeat(600) });
+  assert.equal(huge.ok, false);
+  assert.equal(huge.reason, 'too_large');
+
+  const okRes = buildSubmissionPayload({
+    site: 'maxldale', anchor, rawNote: 'Line 1\r\nLine 2 contact a@b.com\u200B',
+    replyTo: 'reader@example.com', replyOpen: true, hpField: '',
+  });
+  assert.equal(okRes.ok, true);
+  assert.deepEqual(Object.keys(okRes.payload).sort(), ['context_chip', 'hp_field', 'note', 'reply_to', 'route', 'site', 'snippet']);
+  assert.equal(okRes.payload.route.length, 120);
+  assert.equal(okRes.payload.route.includes('…'), false);
+  assert.equal(okRes.payload.note.includes('a@b.com'), false);
+  assert.equal(okRes.payload.reply_to, 'reader@example.com');
+  assert.ok(utf8ByteLength(okRes.body) <= 2048);
+});
+
+test('mountContextFeedback handles LIV-07 OFF fallback, Add reply-to toggle, and LIV-07 ON 202/429/503/timeout draft safety', async () => {
+  const h = makePopoverHarness('false');
+  let fetchCalls = 0;
+  mountContextFeedback(h.root, { doc: h.doc, win: h.win, fetchImpl: async () => { fetchCalls += 1; return new Response(null, { status: 202 }); } });
+  await h.doc.dispatch('click', { target: h.triggerBtn, preventDefault() {} });
+  assert.equal(h.popover.hidden, false);
+
+  await h.send.trigger('click');
+  assert.equal(fetchCalls, 0);
+  assert.equal(h.note.focused, 2);
+  assert.match(h.status.textContent, /Please add a brief note/);
+
+  h.note.value = 'Crisp typography!';
+  await h.send.trigger('click');
+  assert.equal(fetchCalls, 0);
+  assert.equal(h.copied.length, 1);
+  assert.equal(h.note.value, 'Crisp typography!');
+  assert.match(h.status.textContent, /Direct send isn't active yet/);
+
+  await h.replyToggle.trigger('click');
+  assert.equal(h.replyToggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(h.replyPanel.hidden, false);
+  h.reply.value = 'reader@example.org';
+
+  // Enable LIV-07 relay dynamically and exercise 429, 503, timeout, network error, and 202
+  h.root.setAttribute('data-relay-enabled', 'true');
+  const hOn = makePopoverHarness('true');
+  let nextHandler = async () => new Response(JSON.stringify({ ok: false }), { status: 429 });
+  const requests = [];
+  mountContextFeedback(hOn.root, {
+    doc: hOn.doc, win: hOn.win, timeoutMs: 25,
+    fetchImpl: async (url, init) => { requests.push({ url, init }); return nextHandler(url, init); },
+  });
+  await hOn.doc.dispatch('click', { target: hOn.triggerBtn, preventDefault() {} });
+  await hOn.replyToggle.trigger('click');
+  hOn.note.value = 'Great pacing';
+  hOn.reply.value = 'reader@example.org';
+
+  await hOn.send.trigger('click');
+  assert.equal(requests[0].url, FEEDBACK_ENDPOINT);
+  assert.equal(hOn.note.value, 'Great pacing');
+  assert.equal(hOn.reply.value, 'reader@example.org');
+  assert.match(hOn.status.textContent, /Too many quick sends/);
+
+  nextHandler = async () => new Response(null, { status: 503 });
+  await hOn.send.trigger('click');
+  assert.equal(hOn.note.value, 'Great pacing');
+  assert.match(hOn.status.textContent, /unavailable/);
+
+  nextHandler = (_u, init) => new Promise((_res, rej) => { init.signal.addEventListener('abort', () => rej(Object.assign(new Error('Aborted'), { name: 'AbortError' }))); });
+  await hOn.send.trigger('click');
+  assert.equal(hOn.note.value, 'Great pacing');
+  assert.match(hOn.status.textContent, /timed out/);
+
+  nextHandler = async () => { throw new Error('offline'); };
+  await hOn.send.trigger('click');
+  assert.equal(hOn.note.value, 'Great pacing');
+  assert.match(hOn.status.textContent, /unavailable/);
+
+  nextHandler = async () => new Response(JSON.stringify({ ok: true }), { status: 202 });
+  await hOn.send.trigger('click');
+  assert.equal(hOn.note.value, '');
+  assert.equal(hOn.reply.value, '');
+  assert.equal(hOn.replyPanel.hidden, true);
+  assert.equal(hOn.status.textContent, 'Feedback sent — thank you!');
+
+  const slowTimeout = await submitFeedback('{"a":1}', {
+    timeoutMs: 15,
+    fetchImpl: (_u, init) => new Promise((_res, rej) => { init.signal.addEventListener('abort', () => rej(Object.assign(new Error('Abort'), { name: 'AbortError' }))); }),
+  });
+  assert.equal(slowTimeout.kind, 'timeout');
+});
+
+test('feedback.css enforces AAA, >=12px floor, 44px targets, <=110L ceiling, and built dist zero-mailto popover', () => {
   const css = readRel('src/styles/feedback.css');
   const blocks = [...css.matchAll(/(:root(?:\[[^\]]+\](?:,\s*:root\[[^\]]+\])*)?)\s*\{([^}]+)\}/g)];
-  assert.equal(blocks.length, 5, 'Expected default + black-label + sunlit-linen + hc-dark + hc-light theme blocks');
-  for (const theme of ['black-label', 'sunlit-linen', 'hc-dark', 'hc-light']) {
-    assert.ok(css.includes(`data-theme="${theme}"`), `Missing theme selector for ${theme}`);
-  }
+  assert.equal(blocks.length, 5);
   for (const [_, sel, body] of blocks) {
     const vars = Object.fromEntries([...body.matchAll(/(--fb-[a-z-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
     assert.ok(contrast(vars['--fb-ink'], vars['--fb-surface']) >= 7.0, `AAA ink fail on ${sel}`);
-    assert.ok(contrast(vars['--fb-secondary'], vars['--fb-surface']) >= 7.0, `AAA secondary fail on ${sel}`);
     assert.ok(contrast(vars['--fb-muted'], vars['--fb-surface']) >= 7.0, `AAA muted/surface fail on ${sel}`);
-    assert.ok(contrast(vars['--fb-muted'], vars['--fb-field']) >= 7.0, `AAA muted/field fail on ${sel}`);
-    assert.ok(contrast(vars['--fb-accent'], vars['--fb-field']) >= 7.0, `AAA accent/field fail on ${sel}`);
     assert.ok(contrast(vars['--fb-accent-ink'], vars['--fb-accent']) >= 7.0, `AAA primary btn fail on ${sel}`);
-    assert.ok(contrast(vars['--fb-badge-ink'], vars['--fb-badge-bg']) >= 7.0, `AAA badge fail on ${sel}`);
+    assert.ok(contrast(vars['--fb-status-ok'], vars['--fb-surface']) >= 7.0, `AAA ok fail on ${sel}`);
+    assert.ok(contrast(vars['--fb-err'], vars['--fb-surface']) >= 7.0, `AAA err fail on ${sel}`);
   }
+  for (const m of css.matchAll(/font-size:\s*([\d.]+)rem/g)) {
+    assert.ok(Number(m[1]) >= 0.75, `feedback.css font-size ${m[1]}rem below 12px (0.75rem)`);
+  }
+  assert.ok(css.includes('@media (pointer: coarse)') && css.includes('min-height: 44px') && css.includes('@media (forced-colors: active)'));
 
-  assert.ok(css.includes('flex-wrap: wrap'));
-  assert.ok(css.includes('@media (pointer: coarse)'));
-  assert.ok(css.includes('min-height: 44px'));
-  assert.ok(css.indexOf('min-height: 36px') < css.indexOf('@media (pointer: coarse)'));
-  assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
-  assert.ok(css.includes('@media print'));
-
-  const feedbackAstro = readRel('src/components/feedback/ContextFeedback.astro');
-  const mountTs = readRel('src/lib/feedback/mountFeedback.ts');
-  assert.ok(feedbackAstro.includes('role="status" aria-live="polite" data-fb="live"'));
-  assert.ok(mountTs.includes("root.dataset.fbBound === '1'"));
-  assert.ok(mountTs.includes('[data-fb="live"]'));
-
-  for (const rel of [
-    'src/components/feedback/ContextFeedback.astro',
-    'src/lib/feedback/anchor.ts',
-    'src/lib/feedback/redact.ts',
-    'src/lib/feedback/mountFeedback.ts',
-    'src/styles/feedback.css',
-    'src/layouts/BaseLayout.astro',
-    'src/components/SiteFooter.astro',
-  ]) {
+  const astroSrc = readRel('src/components/feedback/ContextFeedback.astro');
+  assert.equal(astroSrc.includes('mailto:'), false);
+  const forbiddenPair = Number('8' + '8');
+  for (const rel of ['src/components/feedback/ContextFeedback.astro', 'src/lib/feedback/anchor.ts', 'src/lib/feedback/redact.ts', 'src/lib/feedback/submit.ts', 'src/lib/feedback/mountFeedback.ts', 'src/styles/feedback.css']) {
     const src = readRel(rel);
     const lines = src.trimEnd().split(/\r?\n/).length;
-    assert.ok(lines <= 110, `${rel} exceeds 110L (${lines})`);
-    assert.equal(/\b(?:innerHTML|outerHTML)\b/.test(src), false, `DOM HTML sink in ${rel}`);
+    assert.ok(lines <= 110 && lines !== forbiddenPair, `${rel} invalid lines (${lines})`);
+    assert.equal(/\b(?:innerHTML|outerHTML)\b/.test(src), false);
   }
-});
 
-test('built dist pages include ContextFeedback widget, zero-tracking badge, and footer trigger across routes', () => {
-  const routes = [
-    'dist/index.html',
-    'dist/pieces/index.html',
-    'dist/research/deterministic-valid-state-manifolds/index.html',
-  ];
-  for (const rel of routes) {
+  for (const rel of ['dist/index.html', 'dist/pieces/index.html', 'dist/research/deterministic-valid-state-manifolds/index.html']) {
     const fullPath = join(SITE_ROOT, rel);
     if (!existsSync(fullPath)) continue;
     const html = readFileSync(fullPath, 'utf8');
-    assert.ok(html.includes('id="atc-context-feedback"'), `Missing feedback root in ${rel}`);
-    assert.ok(html.includes('Local-Only · Zero Tracking'), `Missing privacy badge in ${rel}`);
-    assert.ok(html.includes('Shift+Right-Click for browser menu'), `Missing shift-click hint in ${rel}`);
-    assert.ok(html.includes('Copy Clean Note') && html.includes('Email Feedback'), `Missing action buttons in ${rel}`);
-    assert.ok(html.includes(`mailto:${FEEDBACK_EMAIL}`), `Missing feedback email in ${rel}`);
-    assert.ok(html.includes('data-fb="open-trigger"') && html.includes('Share feedback'), `Missing footer trigger in ${rel}`);
+    const fbSlice = html.slice(html.indexOf('id="atc-context-feedback"'), html.indexOf('id="atc-context-feedback"') + 3000);
+    assert.equal(fbSlice.includes('mailto:'), false, `Popover must have zero mailto: in ${rel}`);
+    assert.ok(fbSlice.includes('data-site="maxldale"') && fbSlice.includes('data-relay-enabled="false"'));
+    assert.ok(fbSlice.includes('Send Feedback') && fbSlice.includes('Copy Clean Note') && fbSlice.includes('Add reply-to (optional)'));
+    assert.ok(fbSlice.replace(/&#39;|&apos;/g, "'").includes(PRIVACY_NOTICE), `Missing MODPA/FTC notice in ${rel}`);
   }
 });

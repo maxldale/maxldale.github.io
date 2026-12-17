@@ -1,9 +1,15 @@
 ---
-import { FEEDBACK_EMAIL } from '../../lib/feedback/redact';
+import { PRIVACY_NOTICE, PUBLIC_FEEDBACK_RELAY_ENABLED } from '../../lib/feedback/submit';
 import '../../styles/feedback.css';
 ---
 
-<div id="atc-context-feedback" data-fb="root" transition:persist="atc-context-feedback">
+<div
+  id="atc-context-feedback"
+  data-fb="root"
+  data-site="maxldale"
+  data-relay-enabled={PUBLIC_FEEDBACK_RELAY_ENABLED ? 'true' : 'false'}
+  transition:persist="atc-context-feedback"
+>
   <div data-fb="pin" class="atc-fb-pin" hidden aria-hidden="true"></div>
 
   <div
@@ -20,14 +26,7 @@ import '../../styles/feedback.css';
       </div>
       <div class="atc-fb-meta">
         <span class="atc-fb-badge">Local-Only · Zero Tracking</span>
-        <button
-          type="button"
-          data-fb="close"
-          aria-label="Close feedback popover"
-          class="atc-fb-close"
-        >
-          ×
-        </button>
+        <button type="button" data-fb="close" aria-label="Close feedback popover" class="atc-fb-close">×</button>
       </div>
     </div>
 
@@ -37,30 +36,62 @@ import '../../styles/feedback.css';
     </div>
 
     <label class="block">
-      <span class="sr-only">Optional feedback note</span>
+      <span class="sr-only">Feedback note</span>
       <textarea
         data-fb="note"
+        data-no-persist=""
         rows="2"
-        placeholder="What caught your eye here? (optional)"
+        maxlength="1000"
+        placeholder="What caught your eye here?"
         class="atc-fb-textarea"
       ></textarea>
     </label>
 
-    <div class="atc-fb-actions">
-      <button type="button" data-fb="copy" class="atc-fb-btn atc-fb-btn-primary">
-        Copy Clean Note
-      </button>
-      <a
-        data-fb="email"
-        href={`mailto:${FEEDBACK_EMAIL}`}
-        class="atc-fb-btn atc-fb-btn-secondary"
+    <div class="atc-fb-reply-row">
+      <button
+        type="button"
+        data-fb="reply-toggle"
+        aria-expanded="false"
+        aria-controls="atc-fb-reply-panel"
+        class="atc-fb-reply-toggle"
       >
-        Email Feedback
-      </a>
+        Add reply-to (optional)
+      </button>
+      <div id="atc-fb-reply-panel" data-fb="reply-panel" hidden>
+        <label class="block">
+          <span class="sr-only">Optional reply-to email or handle</span>
+          <input
+            type="text"
+            data-fb="reply"
+            data-no-persist=""
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Email or handle (optional)"
+            class="atc-fb-input"
+          />
+        </label>
+      </div>
+      <input
+        type="text"
+        data-fb="hp"
+        data-no-persist=""
+        value=""
+        aria-hidden="true"
+        tabindex="-1"
+        autocomplete="off"
+        class="atc-fb-hp"
+      />
     </div>
 
+    <div class="atc-fb-actions">
+      <button type="button" data-fb="send" class="atc-fb-btn atc-fb-btn-primary">Send Feedback</button>
+      <button type="button" data-fb="copy" class="atc-fb-btn atc-fb-btn-secondary">Copy Clean Note</button>
+    </div>
+
+    <p data-fb="status" class="atc-fb-status" hidden></p>
+    <p data-fb="notice" class="atc-fb-notice">{PRIVACY_NOTICE}</p>
     <p class="atc-fb-hint">Shift+Right-Click for browser menu</p>
-    <span class="sr-only" role="status" aria-live="polite" data-fb="live"></span>
+    <span class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-fb="live"></span>
   </div>
 </div>
 

@@ -1,11 +1,12 @@
 import type { FeedbackAnchor } from './redact.ts';
 
 export function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof Element)) return false;
-  if (target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) {
+  if (!target || typeof target !== 'object') return false;
+  const el = target as HTMLElement;
+  if (typeof el.closest === 'function' && el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) {
     return true;
   }
-  return (target as HTMLElement).isContentEditable === true;
+  return el.isContentEditable === true;
 }
 
 export function buildCleanSelector(target: Element | null): string {
@@ -32,16 +33,16 @@ export function buildCleanSelector(target: Element | null): string {
   return parts.length > 0 ? parts.join(' > ') : 'body';
 }
 
-export function captureAnchor(target: EventTarget | null, clientX: number, clientY: number): FeedbackAnchor {
-  const el = target instanceof Element ? target : null;
-  const vw = Math.max(1, window.innerWidth);
-  const vh = Math.max(1, window.innerHeight);
+export function captureAnchor(target: EventTarget | null, clientX: number, clientY: number, win: Window = window): FeedbackAnchor {
+  const el = target && typeof target === 'object' && 'tagName' in target ? (target as Element) : null;
+  const vw = Math.max(1, win.innerWidth);
+  const vh = Math.max(1, win.innerHeight);
   const xPct = Math.max(0, Math.min(100, (clientX / vw) * 100));
   const yPct = Math.max(0, Math.min(100, (clientY / vh) * 100));
   const rawSnippet = el?.textContent ?? '';
 
   return {
-    route: window.location.pathname || '/',
+    route: win.location?.pathname || '/',
     selector: buildCleanSelector(el),
     xPct,
     yPct,
