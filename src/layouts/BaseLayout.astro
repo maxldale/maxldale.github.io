@@ -36,7 +36,11 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-any-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-any-512.png" />
     <meta name="theme-color" content={siteConfig.theme.defaultColor} />
     <ClientRouter />
     <script is:inline>
@@ -87,8 +91,12 @@ const canonicalUrl = explicitCanonicalUrl ?? `${siteOrigin}${Astro.url.pathname}
     <script>
       import { initThinWeb } from '../scripts/thinWeb';
       import { initReleaseNotice } from '../scripts/release/releaseNotice';
+      import { initPwaStatus } from '../scripts/pwaStatus';
       const nav = initThinWeb();
       initReleaseNotice({ signal: nav?.signal });
+      let teardownPwa = initPwaStatus({ signal: nav?.signal });
+      document.addEventListener('astro:before-swap', () => { teardownPwa(); });
+      document.addEventListener('astro:page-load', () => { teardownPwa(); teardownPwa = initPwaStatus({ signal: nav?.signal }); });
     </script>
   </body>
 </html>
