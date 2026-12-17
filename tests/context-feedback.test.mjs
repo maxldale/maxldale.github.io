@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { captureAnchor, extractCleanSnippet } from '../src/lib/feedback/anchor.ts';
 import { mountContextFeedback } from '../src/lib/feedback/mountFeedback.ts';
 import {
   buildCleanFeedbackNote,
@@ -153,6 +154,57 @@ test('shouldInterceptContextMenu, normalizeRoute, scrubTextFailClosed, and scrub
   assert.equal('mailtoHref' in noteOut, false);
   assert.ok(noteOut.markdown.includes('### Page Feedback (/research/deterministic-valid-state-manifolds/)'));
   assert.ok(noteOut.markdown.includes('- **Reply-To:** reader@example.org'));
+});
+
+test('extractCleanSnippet and captureAnchor strip script, style, and noscript nodes across cloneNode and tree paths', () => {
+  assert.equal(extractCleanSnippet(null), '');
+  assert.equal(extractCleanSnippet({ tagName: 'SCRIPT', textContent: 'const x = 1;' }), '');
+  assert.equal(extractCleanSnippet({ tagName: 'style', textContent: 'body{color:red}' }), '');
+  assert.equal(extractCleanSnippet({ tagName: 'noscript', textContent: 'Turn on JS' }), '');
+  assert.equal(extractCleanSnippet({ nodeType: 3, nodeValue: 'Leaf text' }), 'Leaf text');
+
+  const cloneKids = [
+    { tagName: 'SPAN', textContent: 'Visible intro' },
+    { tagName: 'SCRIPT', textContent: 'window.__inlineTest = 1;' },
+    { tagName: 'STYLE', textContent: '.secret { color: red; }' },
+    { tagName: 'NOSCRIPT', textContent: 'Enable JS' },
+    { tagName: 'SPAN', textContent: ' Visible tail' },
+  ];
+  for (const k of cloneKids) k.remove = () => { const i = cloneKids.indexOf(k); if (i >= 0) cloneKids.splice(i, 1); };
+  const clone = {
+    get textContent() { return cloneKids.map((k) => k.textContent).join(''); },
+    querySelectorAll(sel) {
+      assert.equal(sel, 'script, style, noscript');
+      return cloneKids.filter((k) => ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(k.tagName));
+    },
+  };
+  const cloneTarget = {
+    tagName: 'DIV',
+    textContent: 'Visible intro window.__inlineTest = 1; .secret { color: red; } Enable JS Visible tail',
+    cloneNode(deep) { assert.equal(deep, true); return clone; },
+  };
+  assert.equal(extractCleanSnippet(cloneTarget), 'Visible intro Visible tail');
+
+  const treeTarget = {
+    tagName: 'ARTICLE',
+    textContent: 'leaked script inline',
+    childNodes: [
+      { nodeType: 3, nodeValue: 'Alpha' },
+      { tagName: 'SCRIPT', textContent: 'const secret = 1;' },
+      { tagName: 'STYLE', textContent: 'body{}' },
+      { tagName: 'NOSCRIPT', textContent: 'Fallback' },
+      { tagName: 'P', children: [{ tagName: 'SPAN', textContent: 'Beta' }, { tagName: 'SCRIPT', textContent: 'hidden' }, { tagName: 'SPAN', textContent: 'Gamma' }] },
+    ],
+  };
+  assert.equal(extractCleanSnippet(treeTarget), 'Alpha Beta Gamma');
+  assert.equal(extractCleanSnippet({ tagName: 'SECTION', textContent: 'leaked', children: [{ tagName: 'SCRIPT', textContent: 'bad' }, { tagName: 'P', textContent: 'Clean child' }, { tagName: 'STYLE', textContent: 'css' }] }), 'Clean child');
+  assert.equal(extractCleanSnippet({ tagName: 'MAIN', textContent: 'leaked', children: [{ tagName: 'SCRIPT', textContent: 'bad' }, { tagName: 'NOSCRIPT', textContent: 'off' }] }), '');
+  assert.equal(extractCleanSnippet({ tagName: 'MAIN', textContent: 'Flat paragraph', children: [] }), 'Flat paragraph');
+
+  const fakeWin = { innerWidth: 1000, innerHeight: 800, location: { pathname: '/pieces/test' } };
+  const anchored = captureAnchor(treeTarget, 200, 100, fakeWin);
+  assert.equal(anchored.rawSnippet, 'Alpha Beta Gamma');
+  assert.equal(captureAnchor({ tagName: 'SCRIPT', textContent: 'bad' }, 10, 10, fakeWin).rawSnippet, '');
 });
 
 test('buildSubmissionPayload enforces 7-key flat contract, byte ceiling, and fail-closed gates', () => {
