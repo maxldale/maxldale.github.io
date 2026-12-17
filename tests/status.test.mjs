@@ -205,7 +205,7 @@ test('in-budget payloads still render via text() and via json() fallback; raw pa
   assert.ok(bounded.get('[data-status-raw]').textContent.length <= MAX_RAW_CHARS);
 });
 
-test('/status sources stay <= 110 lines, never 88, with zero HTML sinks and zero raw JSON in attributes', () => {
+test('/status sources stay <= 110 lines, skip restricted count, zero HTML sinks', () => {
   const files = ['src/lib/status/client.ts', 'src/lib/status/schema.ts', 'src/components/status/StatsForNerdsCard.astro', 'src/components/status/StatusPlaneCard.astro',
     'src/components/status/PublicMilestonesCard.astro', 'src/data/publicStatus.ts', 'src/pages/status.astro'];
   for (const f of files) {
