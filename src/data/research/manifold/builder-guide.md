@@ -1,7 +1,7 @@
 # Deterministic Valid-State Manifolds: Full Builder & Architecture Guide
 
 - **Author:** Maximilian Dale — **aThousandCarets, LLC**
-- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([White Paper v0.4](?level=formal&pace=full))
+- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([White Paper v0.5](?level=formal&pace=full))
 - **Date:** December 2026
 - **How to Read This:** Designed as an **~8-minute engineering walkthrough** from top to bottom. Expand any **"Go deeper"** note for formal mechanics and audited `v0.4` baseline evidence, or jump directly to the [Formal White Paper](?level=formal&pace=full) and [Glossary](#glossary-for-curious-readers).
 
@@ -11,7 +11,7 @@ Most engineering teams accept defensive overhead as an unavoidable fact of life.
 
 Autonomous coding and ops workflows amplify that exact waste along a second axis: **context churn**. Without a structural boundary, agents spend **25 to 60 reasoning turns** per task re-reading raw files from top to bottom, inferring conventions repeatedly, and applying brittle search-and-replace edits across heterogeneous languages and config formats.
 
-This guide translates **Deterministic Valid-State Manifolds (`v0.4`)** into concrete engineering architecture—showing what collapses today, what remains probabilistic by design, and which numbers are measured versus still queued for hardware benchmarking.
+This guide translates **Deterministic Valid-State Manifolds (`v0.5`)** into concrete engineering architecture—showing what collapses today, what remains probabilistic by design, and which numbers are measured versus still queued for hardware benchmarking.
 
 ---
 
@@ -73,6 +73,7 @@ Rather than inventing ad-hoc rules for AI assistants, apply the exact same IR an
 - **Read-Side Proof Bundles ([`v0.4 §4.1`](?level=formal&pace=full#4-1-read-side-collapse-proof-backed-context-bundles-staged-telemetry)):** Replace unbounded file reads with a deterministic structural packer emitting AST/symbol slices stamped with commit SHA, per-file SHA-256, per-span SHA-256, and a wall-clock-free `receipt_sha256`. On measured self-packing tests, structural slices reduced a raw `100`-line file read to **`29` lines (`319` estimated tokens, `-71.0%`)**, cutting cold bootstrap input to **`2,920` Turn-1 tokens**. Auditing stays honest through staged rollout (`observe` → `soft` → `hard`), an audited `--raw --reason <why>` escape hatch capturing missing-index feedback, non-bricking bounded reads for shell-less advisory reviewers, and an unconditional **zero-log, zero-bundle quarantine** for sensitive personal domains (`141/141` bundle/read-gate tests PASS).
 - **Edit-Side Generated-Only Manifolds & Incremental Strangler Bridge ([`v0.4 §4.2`](?level=formal&pace=full#4-2-edit-side-collapse-generated-only-manifolds-incremental-strangler-bridge-adoption)):** Prohibit hand-authored state machines in production tooling—synthesize verified manifolds strictly under input/output/verifiability rules (realized via typed pure-Rust wrappers/emitters or native compiled synthesis) into small, single-screen bounded source modules (`1,000/1,000` core CLI modules kept single-screen bounded) bound to an offline-verifiable **SHA-256 Mint Certificate** checked continuously in CI (`32`-seed permutation invariant). Adopt across existing codebases incrementally behind a **thin zero-dependency strangler bridge** offering atomic primitives (`Slug`, SHA-256/40-hex digests, traversal-proof relative vs. external paths, explicit `EpochSecs`, blast-radius gate verdicts, dual-pass sanitized text) and bounded containers (`CanonicalMap`, `O_EXCL` `AtomicFileSlot`, fixed-cap `O_NOFOLLOW` `BoundedRingLog`, hardware/OS-bounded `CapabilityEnvelope`, `MintReceipt`)—retiring ad-hoc parsing, hashing, sanitization, and temp-file helpers one parity-tested pipeline at a time.
 - **Bijective Dual-Surface Projection & Zero-Polling Buses ([`v0.4 §4.3–4.4`](?level=formal&pace=full#4-3-bijective-dual-surface-grammars-channel-honesty)):** Project one verified IR cleanly into private local machine tokens *and* losslessly into honest plain-English summaries with zero paraphrase drift—and replace polling loops across multi-agent workers with filesystem-watch message buses featuring recipient+key idempotent deduplication and parent-child active-drain guards before archival.
+- **`v0.5` Connector & Boundary Rules ([`v0.5 §4.5`](?level=formal&pace=full#4-proof-backed-context-bundles-tool-generators-bijective-dual-surface-grammars)):** When wiring new connectors, verify the boundary PoE stamp at entry, isolate client runtimes behind clean-room cross-OS connectors, keep telemetry default-off, wait reactively on completion events rather than polling, and calibrate concurrency fail-closed across `local → ephemeral → staging → production`.
 
 ---
 
@@ -99,7 +100,7 @@ Equally critical are **honest engineering boundaries ([`v0.4 §7`](?level=formal
 - Remember that Mint Certificates and Merkle proofs verify **fidelity to declared specs**, never whether those specs are legally compliant, ethical, or good UX—human sign-off remains irreplaceable.
 - Application-level transition caches do **not** defend against compromised host kernels, physical tampering, speculative CPU side-channels, or timing leaks; kernel integrity, constant-time primitives, and measured hardware boot remain orthogonal Trusted Computing Base (TCB) layers.
 
-*(See [3-Minute Formal Technical Digest](?level=formal&pace=3m) or [White Paper v0.4](?level=formal&pace=full) for exact formal definitions, metrics tables, and the [§6.5 benchmark reproducibility protocol](?level=formal&pace=full#6-5-experimental-methodology-reproducibility-protocol), or browse the [Glossary](#glossary-for-curious-readers).)*
+*(See [3-Minute Formal Technical Digest](?level=formal&pace=3m) or [White Paper v0.5](?level=formal&pace=full) for exact formal definitions, metrics tables, and the [§6.5 benchmark reproducibility protocol](?level=formal&pace=full#6-5-experimental-methodology-reproducibility-protocol), or browse the [Glossary](#glossary-for-curious-readers).)*
 
 ---
 

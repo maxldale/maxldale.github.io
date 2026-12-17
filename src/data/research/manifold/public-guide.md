@@ -1,7 +1,7 @@
 # Why Reliable Software Works Like Trains on Custom Tracks, Not Bumper Cars
 
 - **Author:** Maximilian Dale — **aThousandCarets, LLC**
-- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([Technical White Paper, v0.4](?level=formal&pace=full))
+- **Companion Guide to:** *Deterministic Valid-State Manifolds: Recursive Pipeline Collapse, Proof-Backed Context, Bijective Grammars, and Grounded Control Loops* ([Technical White Paper, v0.5](?level=formal&pace=full))
 - **Date:** December 2026
 - **How to Read This:** Designed as a **~6-minute plain-English read** from top to bottom. Curious readers who want the underlying systems engineering, numbers, or math intuition can expand any **"Go deeper"** note along the way or browse the [Glossary for Curious Readers](#glossary-for-curious-readers) at the end.
 
@@ -143,6 +143,7 @@ When one verified canonical **Intermediate Representation (IR)** sits at the cen
 - **Bijective Dual-Surface Grammars:** Ordinary "human summaries" paraphrase machine state loosely and silently drop constraints. Pairing a **bijective codebook** with **audience-ring lenses** guarantees that compact local runtime commands and clear human-readable receipts are **1:1 lossless projections** of the exact same verified IR object—keeping compact codes strictly on private local channels while every shared surface stays honest, unadorned plain English.
 - **Reactive Zero-Polling Local Buses:** Local autonomous tools coordinate via filesystem-watch message buses with idempotent deduplication (retries never run duplicate work) and parent-child active-work guards (avoiding premature session archival while sub-tasks remain running), replacing wasteful status polling.
 - **Deterministic Publishing (Diagrams & Typography):** Documentation diagrams use integer-grid topological layering, crossing minimization, and haloed orthogonal routing so exported SVG and retina PNG figures never tangle edge lines across labels. Text styling anchors inline math, footnotes, and code chips proportionally in `em` / line-height units so lines breathe smoothly from `320px` narrow panes through `200%` accessibility zoom without horizontal overflow. *(See [Figure 3](?level=formal&pace=full#figure-3) and [Formal §3–§4](?level=formal&pace=full#3-climbing-the-determinism-envelope-four-rung-promotion-discipline))*
+- **v0.5 Platform Promises:** `v0.5` pairs visual track safety with five human-centered guarantees—boundary-stamped execution receipts (`Proof of Execution`), clean-room cross-OS connectors that never expose internal workbench machinery, a plain-English three-part clarity contract for today's Lucky 10,000 readers, local-first sovereignty with default-off telemetry, and event-driven waiting with fail-closed capacity checks. *(See [Formal §4](?level=formal&pace=full#4-proof-backed-context-bundles-tool-generators-bijective-dual-surface-grammars))*
 
 </details>
 

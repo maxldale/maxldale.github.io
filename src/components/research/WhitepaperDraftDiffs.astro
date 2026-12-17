@@ -9,9 +9,10 @@ interface Props {
   v02Raw: string;
   v03Raw: string;
   v04Raw: string;
+  v05Raw: string;
 }
 
-const { v01Raw, v02Raw, v03Raw, v04Raw } = Astro.props;
+const { v01Raw, v02Raw, v03Raw, v04Raw, v05Raw } = Astro.props;
 const diffs = [
   {
     title: 'v0.1 → v0.2 (Empirical Manifold Baseline Seed)',
@@ -25,20 +26,26 @@ const diffs = [
     title: 'v0.3 → v0.4 (Generated-Only Manifolds, Hardware/OS Envelopes, Non-Crash Floor & Strangler Bridge)',
     diff: buildLinearDiff('v0.3', 'v0.4', v03Raw, v04Raw),
   },
+  {
+    title: 'v0.4 → v0.5 (Execution Proofs, Clean-Room Connectors, Clarity Contracts & Event-Driven Calibration)',
+    diff: buildLinearDiff('v0.4', 'v0.5', v04Raw, v05Raw),
+  },
 ];
 const snapshots = [
   { label: 'v0.1 (Initial Architectural Outline)', blocks: parseResearchMarkdown(v01Raw), idPrefix: 'v01-' },
   { label: 'v0.2 (Empirical Baseline Seed)', blocks: parseResearchMarkdown(v02Raw), idPrefix: 'v02-' },
   { label: 'v0.3 (Formal Manifold Spec & Figures)', blocks: parseResearchMarkdown(v03Raw), idPrefix: 'v03-' },
+  { label: 'v0.4 (White Paper v0.4 Baseline)', blocks: parseResearchMarkdown(v04Raw), idPrefix: 'v04-' },
 ];
 ---
 
 <section aria-labelledby="revision-trail-heading" class="mt-14 border-t border-[var(--border-hairline)] pt-10">
-  <h2 id="revision-trail-heading">Linear Draft Revision Trail (v0.1 → v0.2 → v0.3 → v0.4)</h2>
+  <h2 id="revision-trail-heading">Linear Draft Revision Trail (v0.1 → v0.2 → v0.3 → v0.4 → v0.5)</h2>
   <aside class="research-diff-aside">
-    Public Layer-3 revision diffs across the four working drafts: initial architectural outline (v0.1),
+    Public Layer-3 revision diffs across the five working drafts: initial architectural outline (v0.1),
     empirical boundary baseline seed (v0.2), formal specification with sequential architecture figures (v0.3),
-    and generated-only manifolds, hardware/OS envelopes, non-crash safety floor, and strangler bridge (v0.4).
+    generated-only manifolds, hardware/OS envelopes, non-crash safety floor, and strangler bridge (v0.4),
+    and boundary-stamped PoE, clean-room connectors, clarity contracts, and event-driven calibration (v0.5).
   </aside>
 
   {diffs.map(({ title, diff }) => (

@@ -17,3 +17,11 @@
 | **Strangler Bridge** | A thin zero-dependency adapter introducing clean, atomic deterministic primitives step by step into existing codebases—replacing fragile legacy helpers one pipeline at a time instead of via risky big-bang rewrites. |
 | **Valid-State Manifold** | The compact, finite interior of legal, reachable states inside the astronomically huge space of all raw bit patterns a computer could theoretically hold. |
 | **Zero-Copy Memory Mapping (mmap)** | Letting a running program read verified read-only tables straight from prebuilt memory without spending time copying or re-parsing text. |
+
+### New in v0.5
+
+| Term | Plain-English Meaning |
+| :--- | :--- |
+| **Proof of Execution (PoE)** | A compact, tamper-evident boundary stamp binding an accepted transition's input digest, envelope, and Merkle root so downstream stages verify work in constant time. |
+| **Clean-Room Sandboxed Connector** | A cross-OS client bridge built strictly from public-safe contracts so member software never touches internal studio tooling or private workspaces. |
+| **Three-Part Clarity Contract** | A plain-English standard grounded in the Lucky 10,000 ethos: state what a rule does, show a concrete example, and explain why it protects the reader. |
