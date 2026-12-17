@@ -167,6 +167,76 @@ jobs:
             console.log(`Verified ${routes.length} compat route(s) and HTML marker in dist/.`);
           '
 
+      - name: Verify Ring-3 public-edge v1 snapshots
+        env:
+          EDGE_V1_ROOT: "dist"
+          EDGE_DOMAIN: "maxldale.com"
+          EDGE_REFRESH: "0"
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const rootDir = process.env.EDGE_V1_ROOT;
+            const expectedDomain = process.env.EDGE_DOMAIN;
+            const refreshEpoch = process.env.EDGE_REFRESH === "1";
+            const v1Dir = path.join(rootDir, "v1");
+            if (!fs.existsSync(v1Dir)) {
+              console.log(`[public-edge] ${v1Dir} absent; skipping refresh.`);
+              process.exit(0);
+            }
+            const MAX_BYTES = 65536;
+            const STATES = new Set(["operational", "degraded", "maintenance", "outage"]);
+            const BUCKETS = new Set(["<1m", "1-5m", "5-15m", ">15m", "unknown"]);
+            const safeEpoch = Math.ceil(Math.floor(Date.now() / 1000) / 3600) * 3600;
+            const reqFiles = ["status.json", "stats.json", "milestones.json", "build-craft.json"];
+            for (const name of reqFiles) {
+              const fp = path.join(v1Dir, name);
+              if (!fs.existsSync(fp)) throw new Error(`Missing required public-edge snapshot: ${fp}`);
+              const st = fs.lstatSync(fp);
+              if (st.isSymbolicLink() || !st.isFile()) throw new Error(`Refused non-regular snapshot file: ${fp}`);
+              if (st.size === 0 || st.size > MAX_BYTES) throw new Error(`Invalid snapshot byte size (${st.size}): ${fp}`);
+              const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
+              if (!doc || typeof doc !== "object" || Array.isArray(doc)) throw new Error(`Expected JSON object: ${fp}`);
+              if (doc.schema_v !== 1) throw new Error(`Unsupported schema_v in ${fp}`);
+              if (doc.domain !== expectedDomain) throw new Error(`Domain mismatch in ${fp}: ${doc.domain} !== ${expectedDomain}`);
+              if (!Number.isInteger(doc.updated_epoch) || doc.updated_epoch < 1000000000) {
+                throw new Error(`Invalid updated_epoch in ${fp}`);
+              }
+              if (name === "status.json") {
+                if (!STATES.has(doc.state) || typeof doc.headline !== "string" || !doc.headline.trim()) {
+                  throw new Error(`Invalid status.json payload: ${fp}`);
+                }
+              } else if (name === "stats.json") {
+                const s = doc.stats;
+                if (!s || !Number.isInteger(s.uptime_bp) || s.uptime_bp < 0 || s.uptime_bp > 10000 ||
+                    !Number.isInteger(s.active_projects) || s.active_projects < 0 ||
+                    !Number.isInteger(s.verified_builds_30d) || s.verified_builds_30d < 0 ||
+                    !BUCKETS.has(s.median_build_bucket)) {
+                  throw new Error(`Invalid stats.json payload: ${fp}`);
+                }
+                if (doc.etas !== undefined && !Array.isArray(doc.etas)) throw new Error(`Invalid etas in ${fp}`);
+              } else if (name === "milestones.json") {
+                if (!Array.isArray(doc.milestones)) throw new Error(`Invalid milestones in ${fp}`);
+              } else if (name === "build-craft.json") {
+                if (!Number.isInteger(doc.verified_suites) || doc.verified_suites < 0 ||
+                    !Number.isInteger(doc.passing_checks) || doc.passing_checks < 0 ||
+                    !Array.isArray(doc.projects)) {
+                  throw new Error(`Invalid build-craft.json payload: ${fp}`);
+                }
+              }
+              if (refreshEpoch) {
+                doc.updated_epoch = safeEpoch;
+                const out = `${JSON.stringify(doc)}\n`;
+                if (Buffer.byteLength(out, "utf8") > MAX_BYTES) throw new Error(`Refreshed snapshot exceeds 64 KiB: ${fp}`);
+                const tmp = `${fp}.tmp-${process.pid}`;
+                fs.writeFileSync(tmp, out, { encoding: "utf8", mode: 0o644 });
+                fs.renameSync(tmp, fp);
+              }
+            }
+            console.log(`[public-edge] verified ${reqFiles.length} v1/*.json snapshot(s) for ${expectedDomain}${refreshEpoch ? ` (updated_epoch=${safeEpoch})` : ""}.`);
+          '
+
       - name: Run fail-closed public leak & hygiene scan (source + dist)
         run: |
           set -euo pipefail
@@ -437,6 +507,80 @@ jobs:
             echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
             exit 1
           fi
+
+      - name: Refresh & verify Ring-3 public-edge v1 snapshots
+        env:
+          EDGE_V1_ROOT: "dist"
+          EDGE_DOMAIN: "maxldale.com"
+          EDGE_REFRESH: "1"
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const rootDir = process.env.EDGE_V1_ROOT;
+            const expectedDomain = process.env.EDGE_DOMAIN;
+            const refreshEpoch = process.env.EDGE_REFRESH === "1";
+            const v1Dir = path.join(rootDir, "v1");
+            if (!fs.existsSync(v1Dir)) {
+              console.log(`[public-edge] ${v1Dir} absent; skipping refresh.`);
+              process.exit(0);
+            }
+            const MAX_BYTES = 65536;
+            const STATES = new Set(["operational", "degraded", "maintenance", "outage"]);
+            const BUCKETS = new Set(["<1m", "1-5m", "5-15m", ">15m", "unknown"]);
+            const safeEpoch = Math.ceil(Math.floor(Date.now() / 1000) / 3600) * 3600;
+            const reqFiles = ["status.json", "stats.json", "milestones.json", "build-craft.json"];
+            for (const name of reqFiles) {
+              const fp = path.join(v1Dir, name);
+              if (!fs.existsSync(fp)) throw new Error(`Missing required public-edge snapshot: ${fp}`);
+              const st = fs.lstatSync(fp);
+              if (st.isSymbolicLink() || !st.isFile()) throw new Error(`Refused non-regular snapshot file: ${fp}`);
+              if (st.size === 0 || st.size > MAX_BYTES) throw new Error(`Invalid snapshot byte size (${st.size}): ${fp}`);
+              const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
+              if (!doc || typeof doc !== "object" || Array.isArray(doc)) throw new Error(`Expected JSON object: ${fp}`);
+              if (doc.schema_v !== 1) throw new Error(`Unsupported schema_v in ${fp}`);
+              if (doc.domain !== expectedDomain) throw new Error(`Domain mismatch in ${fp}: ${doc.domain} !== ${expectedDomain}`);
+              if (!Number.isInteger(doc.updated_epoch) || doc.updated_epoch < 1000000000) {
+                throw new Error(`Invalid updated_epoch in ${fp}`);
+              }
+              if (name === "status.json") {
+                if (!STATES.has(doc.state) || typeof doc.headline !== "string" || !doc.headline.trim()) {
+                  throw new Error(`Invalid status.json payload: ${fp}`);
+                }
+              } else if (name === "stats.json") {
+                const s = doc.stats;
+                if (!s || !Number.isInteger(s.uptime_bp) || s.uptime_bp < 0 || s.uptime_bp > 10000 ||
+                    !Number.isInteger(s.active_projects) || s.active_projects < 0 ||
+                    !Number.isInteger(s.verified_builds_30d) || s.verified_builds_30d < 0 ||
+                    !BUCKETS.has(s.median_build_bucket)) {
+                  throw new Error(`Invalid stats.json payload: ${fp}`);
+                }
+                if (doc.etas !== undefined && !Array.isArray(doc.etas)) throw new Error(`Invalid etas in ${fp}`);
+              } else if (name === "milestones.json") {
+                if (!Array.isArray(doc.milestones)) throw new Error(`Invalid milestones in ${fp}`);
+              } else if (name === "build-craft.json") {
+                if (!Number.isInteger(doc.verified_suites) || doc.verified_suites < 0 ||
+                    !Number.isInteger(doc.passing_checks) || doc.passing_checks < 0 ||
+                    !Array.isArray(doc.projects)) {
+                  throw new Error(`Invalid build-craft.json payload: ${fp}`);
+                }
+              }
+              if (refreshEpoch) {
+                doc.updated_epoch = safeEpoch;
+                const out = `${JSON.stringify(doc)}\n`;
+                if (Buffer.byteLength(out, "utf8") > MAX_BYTES) throw new Error(`Refreshed snapshot exceeds 64 KiB: ${fp}`);
+                const tmp = `${fp}.tmp-${process.pid}`;
+                fs.writeFileSync(tmp, out, { encoding: "utf8", mode: 0o644 });
+                fs.renameSync(tmp, fp);
+              }
+            }
+            console.log(`[public-edge] verified ${reqFiles.length} v1/*.json snapshot(s) for ${expectedDomain}${refreshEpoch ? ` (updated_epoch=${safeEpoch})` : ""}.`);
+          '
+
+      - name: Run fail-closed public leak scan before Pages preview upload
+        run: |
+          set -euo pipefail
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
@@ -810,6 +954,80 @@ jobs:
             exit 1
           fi
           rm -f dist/verified-release.json
+
+      - name: Refresh & verify Ring-3 public-edge v1 snapshots
+        env:
+          EDGE_V1_ROOT: "dist"
+          EDGE_DOMAIN: "maxldale.com"
+          EDGE_REFRESH: "1"
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const rootDir = process.env.EDGE_V1_ROOT;
+            const expectedDomain = process.env.EDGE_DOMAIN;
+            const refreshEpoch = process.env.EDGE_REFRESH === "1";
+            const v1Dir = path.join(rootDir, "v1");
+            if (!fs.existsSync(v1Dir)) {
+              console.log(`[public-edge] ${v1Dir} absent; skipping refresh.`);
+              process.exit(0);
+            }
+            const MAX_BYTES = 65536;
+            const STATES = new Set(["operational", "degraded", "maintenance", "outage"]);
+            const BUCKETS = new Set(["<1m", "1-5m", "5-15m", ">15m", "unknown"]);
+            const safeEpoch = Math.ceil(Math.floor(Date.now() / 1000) / 3600) * 3600;
+            const reqFiles = ["status.json", "stats.json", "milestones.json", "build-craft.json"];
+            for (const name of reqFiles) {
+              const fp = path.join(v1Dir, name);
+              if (!fs.existsSync(fp)) throw new Error(`Missing required public-edge snapshot: ${fp}`);
+              const st = fs.lstatSync(fp);
+              if (st.isSymbolicLink() || !st.isFile()) throw new Error(`Refused non-regular snapshot file: ${fp}`);
+              if (st.size === 0 || st.size > MAX_BYTES) throw new Error(`Invalid snapshot byte size (${st.size}): ${fp}`);
+              const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
+              if (!doc || typeof doc !== "object" || Array.isArray(doc)) throw new Error(`Expected JSON object: ${fp}`);
+              if (doc.schema_v !== 1) throw new Error(`Unsupported schema_v in ${fp}`);
+              if (doc.domain !== expectedDomain) throw new Error(`Domain mismatch in ${fp}: ${doc.domain} !== ${expectedDomain}`);
+              if (!Number.isInteger(doc.updated_epoch) || doc.updated_epoch < 1000000000) {
+                throw new Error(`Invalid updated_epoch in ${fp}`);
+              }
+              if (name === "status.json") {
+                if (!STATES.has(doc.state) || typeof doc.headline !== "string" || !doc.headline.trim()) {
+                  throw new Error(`Invalid status.json payload: ${fp}`);
+                }
+              } else if (name === "stats.json") {
+                const s = doc.stats;
+                if (!s || !Number.isInteger(s.uptime_bp) || s.uptime_bp < 0 || s.uptime_bp > 10000 ||
+                    !Number.isInteger(s.active_projects) || s.active_projects < 0 ||
+                    !Number.isInteger(s.verified_builds_30d) || s.verified_builds_30d < 0 ||
+                    !BUCKETS.has(s.median_build_bucket)) {
+                  throw new Error(`Invalid stats.json payload: ${fp}`);
+                }
+                if (doc.etas !== undefined && !Array.isArray(doc.etas)) throw new Error(`Invalid etas in ${fp}`);
+              } else if (name === "milestones.json") {
+                if (!Array.isArray(doc.milestones)) throw new Error(`Invalid milestones in ${fp}`);
+              } else if (name === "build-craft.json") {
+                if (!Number.isInteger(doc.verified_suites) || doc.verified_suites < 0 ||
+                    !Number.isInteger(doc.passing_checks) || doc.passing_checks < 0 ||
+                    !Array.isArray(doc.projects)) {
+                  throw new Error(`Invalid build-craft.json payload: ${fp}`);
+                }
+              }
+              if (refreshEpoch) {
+                doc.updated_epoch = safeEpoch;
+                const out = `${JSON.stringify(doc)}\n`;
+                if (Buffer.byteLength(out, "utf8") > MAX_BYTES) throw new Error(`Refreshed snapshot exceeds 64 KiB: ${fp}`);
+                const tmp = `${fp}.tmp-${process.pid}`;
+                fs.writeFileSync(tmp, out, { encoding: "utf8", mode: 0o644 });
+                fs.renameSync(tmp, fp);
+              }
+            }
+            console.log(`[public-edge] verified ${reqFiles.length} v1/*.json snapshot(s) for ${expectedDomain}${refreshEpoch ? ` (updated_epoch=${safeEpoch})` : ""}.`);
+          '
+
+      - name: Run fail-closed public leak scan before prod Pages upload
+        run: |
+          set -euo pipefail
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
