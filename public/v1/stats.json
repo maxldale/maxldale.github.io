@@ -1,0 +1,1 @@
+{"schema_v":1,"domain":"maxldale.com","updated_epoch":1797548400,"stats":{"uptime_bp":0,"active_projects":5,"verified_builds_30d":5,"median_build_bucket":"<1m"},"etas":[{"id":"continuous-edge-monitoring","label":"Automated 30-day uptime telemetry window","window_epoch":1798761600,"confidence_band":"high"}]}

@@ -218,3 +218,17 @@ test('/status sources stay <= 110 lines, skip restricted count, zero HTML sinks'
   const client = readFileSync(new URL('../src/lib/status/client.ts', import.meta.url), 'utf8');
   assert.ok(!/dataset\.[a-zA-Z]+\s*=\s*(?:JSON|bound)/.test(client));
 });
+
+test('live v1/*.json renders Operational, Tracking for uptime_bp=0, 99.95% for 9995, milestones, and craft', async () => {
+  const load = (f) => readFileSync(new URL(`../public/v1/${f}`, import.meta.url), 'utf8');
+  const files = { '/v1/status.json': load('status.json'), '/v1/stats.json': load('stats.json'), '/v1/milestones.json': load('milestones.json'), '/v1/build-craft.json': load('build-craft.json') };
+  const map = await mountWith(async (u) => files[u] ? { ok: true, headers: jsonHeaders(), text: async () => files[u] } : { ok: false, headers: new Headers(), text: async () => '{}' });
+  assert.equal(map.get('[data-status-badge]').textContent, 'Operational ✓');
+  assert.equal(map.get('[data-status-source]').textContent, 'Live edge snapshot');
+  assert.equal(map.get('[data-stat-uptime]').textContent, 'Tracking');
+  assert.ok(map.get('[data-milestones-list]').children.length > 0 && map.get('[data-milestones-list]').children[0]?.children[1]?.textContent !== 'Unavailable');
+  assert.ok(map.get('[data-craft-summary]').textContent.includes('328 checks passing across 5 suites'));
+  const st9995 = JSON.parse(files['/v1/stats.json']); st9995.stats.uptime_bp = 9995;
+  const map2 = await mountWith(async (u) => ({ ok: true, headers: jsonHeaders(), text: async () => u === '/v1/stats.json' ? JSON.stringify(st9995) : (files[u] ?? '{}') }));
+  assert.equal(map2.get('[data-stat-uptime]').textContent, '99.95%');
+});

@@ -77,7 +77,7 @@ export function mountStatusPage(root: HTMLElement): () => void {
     setText(root, '[data-status-headline]', status.headline); setText(root, '[data-status-domain]', status.domain);
     setText(root, '[data-status-updated]', formatEpochUtc(status.updated_epoch));
     setText(root, '[data-status-services]', status.services_ok !== undefined ? String(status.services_ok) : 'Unavailable');
-    setText(root, '[data-stat-uptime]', s ? `${(s.uptime_bp / 100).toFixed(2)}%` : 'Unavailable');
+    setText(root, '[data-stat-uptime]', s ? (s.uptime_bp > 0 ? `${(s.uptime_bp / 100).toFixed(2)}%` : 'Tracking') : 'Unavailable');
     setText(root, '[data-stat-projects]', s ? String(s.active_projects) : 'Unavailable');
     setText(root, '[data-stat-builds]', s ? String(s.verified_builds_30d) : 'Unavailable');
     setText(root, '[data-stat-bucket]', s ? formatBucket(s.median_build_bucket) : 'Unavailable');
