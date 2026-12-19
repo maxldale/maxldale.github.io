@@ -30,3 +30,5 @@ Desktop.ini
 /.cache/
 src/content/lyrics/*.txt
 src/content/lyrics/*.raw.json
+tools/ssg/target/
+

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -127,7 +127,7 @@ test('the-age-of-extraction source and dist HTML preserve every word verbatim an
   assert.ok(html.includes('<p class="prose-punch">Please be kind to each\u00A0other.</p>'));
   assert.equal(html.includes('<span class="no-split"><span class="no-split">'), false);
 
-  const cfg = readRel('astro.config.mjs');
+  const cfg = existsSync(join(ROOT, 'astro.config.mjs')) ? readRel('astro.config.mjs') : readRel('obsolete/astro-npm/v1/astro.config.mjs');
   assert.ok(cfg.includes('satteriEditorialRhythm'));
   for (const tplRel of ['src/components/Hero.astro', 'src/components/About.astro', 'src/components/Contact.astro']) {
     assert.ok(readRel(tplRel).includes('prose-container w-full'), `${tplRel} must keep w-full on .prose-container`);

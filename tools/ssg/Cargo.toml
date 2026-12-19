@@ -1,0 +1,7 @@
+[package]
+name = "maxldale-ssg"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free static site assembler: copies prebuilt pages and assets, writes redirects, verifies required routes."
+
+[dependencies]
