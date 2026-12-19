@@ -3,6 +3,7 @@
   "routes": [
     "/",
     "/404.html",
+    "/memoirs/",
     "/pieces/",
     "/pieces/handlebars/",
     "/pieces/if/",

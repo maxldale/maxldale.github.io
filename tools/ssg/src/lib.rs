@@ -1,8 +1,9 @@
 #![forbid(unsafe_code)]
-//! Dependency-free static site assembler: stage, verify required routes, then swap into place.
+//! Dependency-free static site assembler: stage, compile memoirs, verify required routes, swap.
 
 pub mod compat;
 pub mod fs_safe;
+pub mod memoirs;
 pub mod redirect;
 
 use std::fs;
@@ -12,9 +13,16 @@ use std::time::Instant;
 
 static SEQ: AtomicUsize = AtomicUsize::new(0);
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct BuildOptions {
+    pub include_drafts: bool,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct BuildReport {
     pub pages: usize,
+    pub memoirs: usize,
+    pub drafts_skipped: usize,
     pub redirects: usize,
     pub assets: usize,
     pub public_files: usize,
@@ -22,12 +30,15 @@ pub struct BuildReport {
     pub elapsed_ms: u128,
 }
 
-fn stage(root: &Path, staged: &Path) -> Result<BuildReport, String> {
+fn stage(root: &Path, staged: &Path, opts: BuildOptions) -> Result<BuildReport, String> {
     let mut report = BuildReport::default();
     fs::create_dir_all(staged).map_err(|e| format!("cannot create staging dir: {e}"))?;
     report.public_files = fs_safe::copy_tree(&root.join("public"), staged)?;
     report.assets = fs_safe::copy_tree(&root.join("site/assets"), staged)?;
     report.pages = fs_safe::copy_tree(&root.join("site/pages"), staged)?;
+    let mem = memoirs::compile(root, staged, opts.include_drafts)?;
+    report.memoirs = mem.entries;
+    report.drafts_skipped = mem.drafts_skipped;
     fs_safe::refuse_symlink(&root.join("compat-routes.json"))?;
     let raw = fs::read_to_string(root.join("compat-routes.json")).map_err(|e| format!("cannot read compat-routes.json: {e}"))?;
     let compat = compat::parse_compat(&raw)?;
@@ -44,6 +55,11 @@ fn stage(root: &Path, staged: &Path) -> Result<BuildReport, String> {
 
 /// Assembles `root` into `out`. Nothing under `out` changes unless staging and verification both succeed.
 pub fn build(root: &Path, out: &Path) -> Result<BuildReport, String> {
+    build_with_options(root, out, BuildOptions::default())
+}
+
+/// Assembles `root` into `out` with explicit build options.
+pub fn build_with_options(root: &Path, out: &Path, opts: BuildOptions) -> Result<BuildReport, String> {
     let start = Instant::now();
     fs_safe::refuse_symlink(root)?;
     fs_safe::refuse_symlink(out)?;
@@ -51,7 +67,7 @@ pub fn build(root: &Path, out: &Path) -> Result<BuildReport, String> {
     let parent: PathBuf = match out.parent() { Some(p) if !p.as_os_str().is_empty() => p.to_path_buf(), _ => PathBuf::from(".") };
     fs::create_dir_all(&parent).map_err(|e| format!("cannot create output parent: {e}"))?;
     let staged = parent.join(format!(".ssg-staging-{}-{}", std::process::id(), SEQ.fetch_add(1, Ordering::Relaxed)));
-    let result = stage(root, &staged).and_then(|report| {
+    let result = stage(root, &staged, opts).and_then(|report| {
         if fs::symlink_metadata(out).is_ok() { fs::remove_dir_all(out).map_err(|e| format!("cannot replace output: {e}"))?; }
         fs::rename(&staged, out).map_err(|e| format!("cannot publish output: {e}"))?;
         Ok(report)
