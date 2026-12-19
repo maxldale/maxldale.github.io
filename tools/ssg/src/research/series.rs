@@ -5,14 +5,14 @@ use crate::memoirs::escape::html_escape;
 use super::frontmatter::PaperDoc;
 
 pub const COMPANION_SERIES: &[(&str, &str, &str)] = &[
-    ("WP #1", "Deterministic Specification Compilation & Mechanical Anti-Fraud Gates", "https://athousandcarets.com/research/deterministic-specification-compilation"),
-    ("WP #2", "Compute-Once Deterministic Software Collapse & Closed-Loop Curation", "https://athousandcarets.com/research/compute-once-software-collapse"),
-    ("WP #3", "Generator-Only Languages, Strangler Bridges & Proof-Backed Context", "https://athousandcarets.com/research/generator-only-languages-strangler"),
-    ("WP #4", "Fractal State-Space Composition & Quotient Compression", "https://athousandcarets.com/research/fractal-state-space-quotient"),
-    ("WP #5", "Zero-Copy Semantic Knowledge Engines & Privacy-Scoped Shards", "https://athousandcarets.com/research/zero-copy-semantic-knowledge"),
-    ("WP #7", "Deterministic Graph Layout & Pure-SVG Verification", "https://athousandcarets.com/research/deterministic-graph-layout-svg"),
-    ("WP #8", "Instant Tiered Web & Local Loops", "https://athousandcarets.com/research/instant-tiered-web-and-local-loops"),
-    ("WP #9", "Offline Continuity & Rolling Last-Known-Good Snapshots", "https://athousandcarets.com/research/offline-continuity-rolling-lkg"),
+    ("WP #1", "Deterministic Specification Compilation & Mechanical Anti-Fraud Gates", "https://athousandcarets.com/research/deterministic-specification-compilation/"),
+    ("WP #2", "Compute-Once Deterministic Software Collapse & Closed-Loop Curation", "https://athousandcarets.com/research/compute-once-software-collapse/"),
+    ("WP #3", "Generator-Only Languages, Strangler Bridges & Proof-Backed Context", "https://athousandcarets.com/research/generator-only-languages-strangler/"),
+    ("WP #4", "Fractal State-Space Composition & Quotient Compression", "https://athousandcarets.com/research/fractal-state-space-quotient/"),
+    ("WP #5", "Zero-Copy Semantic Knowledge Engines & Privacy-Scoped Shards", "https://athousandcarets.com/research/zero-copy-semantic-knowledge/"),
+    ("WP #7", "Deterministic Graph Layout & Pure-SVG Verification", "https://athousandcarets.com/research/deterministic-graph-layout-svg/"),
+    ("WP #8", "Instant Tiered Web & Local Loops", "https://athousandcarets.com/research/instant-tiered-web-and-local-loops/"),
+    ("WP #9", "Offline Continuity & Rolling Last-Known-Good Snapshots", "https://athousandcarets.com/research/offline-continuity-rolling-lkg/"),
 ];
 
 pub fn render_companion_table() -> String {

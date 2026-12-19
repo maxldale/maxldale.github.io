@@ -82,7 +82,7 @@ pub fn render_markdown(body: &str) -> RenderedBody {
                 h2_seen += 1;
                 if h2_seen >= 2 {
                     if in_layer { out.push_str("</div>\n</details>\n"); }
-                    out.push_str(&format!("<details class=\"wp-layer\" open>\n<summary class=\"wp-layer-summary\" id=\"{eid}\"><span class=\"wp-layer-title\">{inner}</span>{tools}</summary>\n<div class=\"wp-layer-body\">\n"));
+                    out.push_str(&format!("<details class=\"wp-layer\" open>\n<summary class=\"wp-layer-summary\" id=\"{eid}\"><span class=\"wp-layer-title\">{inner}</span></summary>\n<div class=\"wp-layer-body\">\n<div class=\"wp-layer-actions\">{tools}</div>\n"));
                     in_layer = true;
                 } else { out.push_str(&format!("<h3 id=\"{eid}\">{inner}{tools}</h3>\n")); }
             } else { out.push_str(&format!("<h{lvl} id=\"{eid}\">{inner}{tools}</h{lvl}>\n")); }
