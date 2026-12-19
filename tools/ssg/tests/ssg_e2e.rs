@@ -90,11 +90,12 @@ fn symlinks_are_refused_everywhere() {
 
 #[test]
 fn redirect_page_escapes_html_and_js_contexts_and_is_not_tiny() {
-    let page = render_redirect("/pieces/x/\"><script>alert(1)</script>'\\\n");
+    let page = render_redirect("/pieces/x/\"><script>alert(1)</script>'\\\n").unwrap();
     assert!(page.len() >= 200 && !page.contains("<script>alert"), "{page}");
     assert!(page.contains("&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&#39;"));
     assert!(page.contains("\\u003cscript\\u003ealert(1)\\u003c/script\\u003e\\u0027\\\\\\n"));
-    assert!(render_redirect("/pieces/").len() >= 200);
+    assert!(render_redirect("/pieces/").unwrap().len() >= 200);
+    for bad in ["https://evil.example/", "//evil.example/", "javascript:alert(1)", ""] { assert!(render_redirect(bad).is_err(), "{bad}"); }
 }
 
 #[test]
@@ -122,4 +123,19 @@ fn builds_real_site_into_dist_when_present() {
     for f in ["dist/status/index.html", "dist/demos/collatz/index.html", "dist/research/deterministic-valid-state-manifolds/index.html"] {
         assert!(repo_root.join(f).is_file(), "{f}");
     }
+    let mut stack = vec![repo_root.join("site/pages")];
+    let mut checked = 0;
+    while let Some(dir) = stack.pop() {
+        for entry in fs::read_dir(&dir).unwrap() {
+            let p = entry.unwrap().path();
+            if p.is_dir() { stack.push(p); continue; }
+            if p.extension().is_none_or(|e| e != "html") { continue; }
+            let rel = p.strip_prefix(repo_root.join("site/pages")).unwrap();
+            let built = fs::read_to_string(repo_root.join("dist").join(rel)).unwrap();
+            if built.contains("http-equiv=\"refresh\"") { continue; }
+            for landmark in ["<main", "<footer", "aThousandCarets, LLC"] { assert!(built.contains(landmark), "{} lacks {landmark}", rel.display()); }
+            checked += 1;
+        }
+    }
+    assert!(checked >= 10, "landmark walk covered {checked} pages");
 }

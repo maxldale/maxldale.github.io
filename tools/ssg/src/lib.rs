@@ -35,7 +35,7 @@ fn stage(root: &Path, staged: &Path) -> Result<BuildReport, String> {
         let (Some(to), Some(file)) = (compat::resolve_redirect(route), compat::route_to_file(route)) else { continue };
         let path = staged.join(file);
         if let Some(dir) = path.parent() { fs::create_dir_all(dir).map_err(|e| format!("cannot create redirect dir: {e}"))?; }
-        fs::write(&path, redirect::render_redirect(&to)).map_err(|e| format!("cannot write redirect: {e}"))?;
+        fs::write(&path, redirect::render_redirect(&to)?).map_err(|e| format!("cannot write redirect: {e}"))?;
         report.redirects += 1;
     }
     report.compat_verified = compat::verify_compat_routes(staged, &compat)?;

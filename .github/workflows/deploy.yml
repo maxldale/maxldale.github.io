@@ -99,24 +99,15 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Install dependencies (lockfile-pinned)
+      - name: Build static site with the zero-dependency Rust SSG
         run: |
           set -euo pipefail
-          if [[ ! -f package-lock.json ]]; then
-            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+          if [[ ! -f tools/ssg/Cargo.toml ]]; then
+            echo "::error::tools/ssg/Cargo.toml is required; failing closed." >&2
             exit 1
           fi
-          npm ci
-
-      - name: Run Astro type & template checks
-        run: |
-          set -euo pipefail
-          npm run check
-
-      - name: Build static Astro site
-        run: |
-          set -euo pipefail
-          npm run build
+          cargo test --release --manifest-path tools/ssg/Cargo.toml
+          cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
 
       - name: Run unit & built-dist invariant tests
         run: |
@@ -494,17 +485,17 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Build static Astro output & pre-upload leak scan
+      - name: Build static site with the zero-dependency Rust SSG & pre-upload leak scan
         run: |
           set -euo pipefail
-          if [[ ! -f package-lock.json ]]; then
-            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+          if [[ ! -f tools/ssg/Cargo.toml ]]; then
+            echo "::error::tools/ssg/Cargo.toml is required; failing closed." >&2
             exit 1
           fi
-          npm ci
-          npm run build
+          cargo test --release --manifest-path tools/ssg/Cargo.toml
+          cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
           if [[ ! -d dist ]]; then
-            echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
+            echo "::error::Expected built site output directory 'dist/' missing; failing closed." >&2
             exit 1
           fi
 
@@ -940,17 +931,17 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Build static Astro output & pre-upload leak scan
+      - name: Build static site with the zero-dependency Rust SSG & pre-upload leak scan
         run: |
           set -euo pipefail
-          if [[ ! -f package-lock.json ]]; then
-            echo "::error::package-lock.json is required for reproducible npm ci; failing closed." >&2
+          if [[ ! -f tools/ssg/Cargo.toml ]]; then
+            echo "::error::tools/ssg/Cargo.toml is required; failing closed." >&2
             exit 1
           fi
-          npm ci
-          npm run build
+          cargo test --release --manifest-path tools/ssg/Cargo.toml
+          cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
           if [[ ! -d dist ]]; then
-            echo "::error::Expected built Astro output directory 'dist/' missing; failing closed." >&2
+            echo "::error::Expected built site output directory 'dist/' missing; failing closed." >&2
             exit 1
           fi
           rm -f dist/verified-release.json
