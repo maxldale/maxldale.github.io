@@ -119,10 +119,23 @@ fn builds_real_site_into_dist_when_present() {
     if !(repo_root.join("site/pages/index.html").is_file() && repo_root.join("compat-routes.json").is_file()) { return; }
     let rep = maxldale_ssg::build(repo_root, &repo_root.join("dist")).expect("real site build");
     eprintln!("SSG_BUILD_REPORT pages={} redirects={} assets={} public={} compat={} elapsed_ms={}", rep.pages, rep.redirects, rep.assets, rep.public_files, rep.compat_verified, rep.elapsed_ms);
-    assert!(rep.compat_verified >= 34 && rep.redirects >= 20 && rep.pages >= 17 && rep.assets >= 15, "{rep:?}");
-    for f in ["dist/status/index.html", "dist/demos/collatz/index.html", "dist/research/deterministic-valid-state-manifolds/index.html", "dist/memoirs/index.html", "dist/memoirs/index.json"] {
+    assert!(rep.compat_verified >= 38 && rep.research_papers >= 2 && rep.redirects >= 20 && rep.pages >= 17 && rep.assets >= 15, "{rep:?}");
+    for f in ["dist/status/index.html", "dist/demos/collatz/index.html", "dist/research/deterministic-valid-state-manifolds/index.html", "dist/research/index.html", "dist/research/deterministic-valid-state-manifolds-v06/index.html", "dist/research/delta-zero-bijective-grammars/index.html", "dist/white-papers/index.html", "dist/research.css", "dist/memoirs/index.html", "dist/memoirs/index.json"] {
         assert!(repo_root.join(f).is_file(), "{f}");
     }
+    let res_css = fs::read_to_string(repo_root.join("dist/research.css")).unwrap();
+    assert!(!res_css.contains("0.72rem") && res_css.contains("0.75rem") && res_css.contains("forced-colors") && res_css.contains("prefers-reduced-motion"));
+    let res_idx = fs::read_to_string(repo_root.join("dist/research/index.html")).unwrap();
+    for &(_, _, url) in maxldale_ssg::research::series::COMPANION_SERIES {
+        assert!(url.ends_with('/') && res_idx.contains(&format!("href=\"{url}\"")), "companion link missing trailing /: {url}");
+    }
+    let real_wp00 = fs::read_to_string(repo_root.join("dist/research/deterministic-valid-state-manifolds-v06/index.html")).unwrap();
+    assert_no_interactive_in_summary(&real_wp00);
+    for banned in ["Drop-In Delta", "Drop-In Merge Checklist", "(single-screen modules)"] {
+        assert!(!real_wp00.contains(banned), "WP-00 leaked {banned}");
+    }
+    assert!(real_wp00.contains("v0.5 to v0.6.3 Revision Summary"));
+    assert_no_interactive_in_summary(&fs::read_to_string(repo_root.join("dist/research/delta-zero-bijective-grammars/index.html")).unwrap());
     let mem_html = fs::read_to_string(repo_root.join("dist/memoirs/index.html")).unwrap();
     for mark in ["<main", "<footer", "aThousandCarets, LLC", "Living Book · Work in Progress", "Memoirs | Maxl Dale"] {
         assert!(mem_html.contains(mark), "memoirs/index.html lacks {mark}");
@@ -233,4 +246,46 @@ fn memoirs_foundational_anchor_enforces_uniqueness_and_wires_auto_links() {
 
     write(&root.join("content/memoirs/second-root.md"), "---\nid: root-2\nslug: second-root\nfoundational: true\ntitle: Second Root\nstatus: draft\n---\nDup.");
     assert!(maxldale_ssg::build(&root, &out).unwrap_err().contains("duplicate foundational memoir"));
+}
+
+fn assert_no_interactive_in_summary(html: &str) {
+    let (mut rest, mut count) = (html, 0usize);
+    while let Some(start) = rest.find("<summary") {
+        let after = &rest[start..];
+        let gt = after.find('>').expect("summary open tag");
+        let end = after[gt + 1..].find("</summary>").expect("closing </summary>");
+        let inner = &after[gt + 1..gt + 1 + end];
+        assert!(!inner.contains("<a ") && !inner.contains("<button "), "interactive child inside <summary>: {inner}");
+        count += 1;
+        rest = &after[gt + 1 + end + 10..];
+    }
+    assert!(count >= 1, "expected at least one <summary>");
+    assert!(html.contains("<div class=\"wp-layer-actions\">"), "missing .wp-layer-actions");
+}
+
+#[test]
+fn research_builds_wp00_wp06_index_tables_details_and_redirect() {
+    let root = site("research");
+    write(&root.join("content/research/wp00.md"), "---\nslug: deterministic-valid-state-manifolds-v06\npaper_id: WP-00\nversion: 0.6.3\ndate: 2026-12\nstatus: Staged Public Release\ntitle: Manifolds Addendum\nsummary: Backfill summary.\ncanonical: https://maxldale.com/research/deterministic-valid-state-manifolds-v06/\n---\n# Title\n\n## Overview\n\nIntro.\n\n## Empirical Table\n\n| Suite | Result |\n| :--- | ---: |\n| Verifier | 0 divergences |\n");
+    write(&root.join("content/research/wp06.md"), "---\nslug: delta-zero-bijective-grammars\npaper_id: WP-06\nversion: 0.3.0\ndate: 2026-12\nstatus: Staged Public Release\ntitle: Delta-Zero\nsummary: Bijective grammars.\ncanonical: https://maxldale.com/research/delta-zero-bijective-grammars/\n---\n# Delta-Zero\n\n## Overview\n\nPlain English.\n\n## Baseline\n\n| Check | Pass |\n| :--- | :--- |\n| Codebook | 38/38 |\n");
+    let out = root.join("dist");
+    let rep = maxldale_ssg::build(&root, &out).expect("research build");
+    assert_eq!(rep.research_papers, 2);
+    let idx = fs::read_to_string(out.join("research/index.html")).unwrap();
+    for want in ["Research &amp; White Papers", "v0.6.3", "v0.3.0", "WP-00", "WP-06", "<table>", "athousandcarets.com/research/"] {
+        assert!(idx.contains(want), "research/index.html missing {want}");
+    }
+    for &(_, _, url) in maxldale_ssg::research::series::COMPANION_SERIES {
+        assert!(url.ends_with('/') && idx.contains(&format!("href=\"{url}\"")), "companion link missing trailing /: {url}");
+    }
+    let wp00 = fs::read_to_string(out.join("research/deterministic-valid-state-manifolds-v06/index.html")).unwrap();
+    for want in ["v0.6.3", "WP-00", "<div class=\"wp-table-wrap\">", "<table>", "<thead>", "<tbody>", "data-align=\"right\"", "<details class=\"wp-layer\" open>"] {
+        assert!(wp00.contains(want), "wp00 missing {want}");
+    }
+    assert_no_interactive_in_summary(&wp00);
+    let wp06 = fs::read_to_string(out.join("research/delta-zero-bijective-grammars/index.html")).unwrap();
+    assert!(wp06.contains("v0.3.0") && wp06.contains("WP-06") && wp06.contains("<table>") && wp06.contains("<details class=\"wp-layer\" open>"));
+    assert_no_interactive_in_summary(&wp06);
+    let redir = fs::read_to_string(out.join("white-papers/index.html")).unwrap();
+    assert!(redir.contains("url=/research/\"") && redir.contains("https://maxldale.com/research/"));
 }

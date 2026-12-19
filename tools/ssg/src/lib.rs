@@ -5,6 +5,7 @@ pub mod compat;
 pub mod fs_safe;
 pub mod memoirs;
 pub mod redirect;
+pub mod research;
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -22,6 +23,7 @@ pub struct BuildOptions {
 pub struct BuildReport {
     pub pages: usize,
     pub memoirs: usize,
+    pub research_papers: usize,
     pub drafts_skipped: usize,
     pub redirects: usize,
     pub assets: usize,
@@ -39,6 +41,7 @@ fn stage(root: &Path, staged: &Path, opts: BuildOptions) -> Result<BuildReport, 
     let mem = memoirs::compile(root, staged, opts.include_drafts)?;
     report.memoirs = mem.entries;
     report.drafts_skipped = mem.drafts_skipped;
+    report.research_papers = research::compile(root, staged)?;
     fs_safe::refuse_symlink(&root.join("compat-routes.json"))?;
     let raw = fs::read_to_string(root.join("compat-routes.json")).map_err(|e| format!("cannot read compat-routes.json: {e}"))?;
     let compat = compat::parse_compat(&raw)?;

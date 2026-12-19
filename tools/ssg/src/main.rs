@@ -32,8 +32,8 @@ fn main() -> ExitCode {
     match maxldale_ssg::build_with_options(&root, &out, opts) {
         Ok(r) => {
             println!(
-                "{{\"ok\":true,\"pages\":{},\"memoirs\":{},\"drafts_skipped\":{},\"redirects\":{},\"assets\":{},\"public_files\":{},\"compat_verified\":{},\"elapsed_ms\":{}}}",
-                r.pages, r.memoirs, r.drafts_skipped, r.redirects, r.assets, r.public_files, r.compat_verified, r.elapsed_ms
+                "{{\"ok\":true,\"pages\":{},\"memoirs\":{},\"research_papers\":{},\"drafts_skipped\":{},\"redirects\":{},\"assets\":{},\"public_files\":{},\"compat_verified\":{},\"elapsed_ms\":{}}}",
+                r.pages, r.memoirs, r.research_papers, r.drafts_skipped, r.redirects, r.assets, r.public_files, r.compat_verified, r.elapsed_ms
             );
             ExitCode::SUCCESS
         }
