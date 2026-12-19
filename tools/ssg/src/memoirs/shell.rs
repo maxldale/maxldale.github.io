@@ -2,7 +2,7 @@
 
 use super::escape::html_escape;
 
-const THEME_INIT_SCRIPT: &str = r#"(function(){try{var r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');if(localStorage.getItem('maxldale_theme_v1')==='black-label'){r.setAttribute('data-theme','black-label');if(m)m.setAttribute('content','#050506');}else{r.removeAttribute('data-theme');if(m)m.setAttribute('content','#101012');}}catch(_){}})();"#;
+pub const THEME_INIT_SCRIPT: &str = r#"(function(){try{var r=document.documentElement,m=document.querySelector('meta[name="theme-color"]');if(localStorage.getItem('maxldale_theme_v1')==='black-label'){r.setAttribute('data-theme','black-label');if(m)m.setAttribute('content','#050506');}else{r.removeAttribute('data-theme');if(m)m.setAttribute('content','#101012');}}catch(_){}})();"#;
 
 pub fn wrap_page(title: &str, description: &str, canonical_path: &str, robots_noindex: bool, body: &str) -> String {
     let etitle = html_escape(title);

@@ -17,7 +17,7 @@ const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 test('piecesGraduation manifest preserves compat-routes.json parity and zero-tracking URLs', () => {
   const compat = JSON.parse(readFileSync(join(SITE_ROOT, 'compat-routes.json'), 'utf8'));
-  assert.equal(compat.routes.length, 34, 'compat-routes.json must preserve all 34 routes');
+  assert.equal(compat.routes.length, 38, 'compat-routes.json must preserve all 38 routes');
   assert.equal(siteConfig.companion.origin, 'https://earnedtruths.com');
   assert.equal(EARNED_TRUTHS_ORIGIN, 'https://earnedtruths.com');
   assert.ok(GRADUATED_PIECE_LINKS.length > 0);

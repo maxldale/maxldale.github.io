@@ -155,7 +155,7 @@ test('public drafts, sequential Fig 1..5 assets, modules, AAA diff tokens, and u
   }
 
   const compat = JSON.parse(readRel('compat-routes.json'));
-  assert.equal(compat.routes.some((r) => r.includes('research')), false, 'Research route must stay unlisted');
+  assert.equal(compat.routes.includes('/research/deterministic-valid-state-manifolds/'), false, 'Research route must stay unlisted');
   for (const navRel of ['src/components/SiteHeader.astro', 'src/components/SiteFooter.astro', 'src/pages/index.astro', 'src/pages/pieces/index.astro']) {
     assert.equal(readRel(navRel).includes('deterministic-valid-state-manifolds'), false, `Unlisted route leaked into ${navRel}`);
   }
