@@ -119,10 +119,16 @@ fn builds_real_site_into_dist_when_present() {
     if !(repo_root.join("site/pages/index.html").is_file() && repo_root.join("compat-routes.json").is_file()) { return; }
     let rep = maxldale_ssg::build(repo_root, &repo_root.join("dist")).expect("real site build");
     eprintln!("SSG_BUILD_REPORT pages={} redirects={} assets={} public={} compat={} elapsed_ms={}", rep.pages, rep.redirects, rep.assets, rep.public_files, rep.compat_verified, rep.elapsed_ms);
-    assert!(rep.compat_verified >= 33 && rep.redirects >= 20 && rep.pages >= 17 && rep.assets >= 15, "{rep:?}");
-    for f in ["dist/status/index.html", "dist/demos/collatz/index.html", "dist/research/deterministic-valid-state-manifolds/index.html"] {
+    assert!(rep.compat_verified >= 34 && rep.redirects >= 20 && rep.pages >= 17 && rep.assets >= 15, "{rep:?}");
+    for f in ["dist/status/index.html", "dist/demos/collatz/index.html", "dist/research/deterministic-valid-state-manifolds/index.html", "dist/memoirs/index.html", "dist/memoirs/index.json"] {
         assert!(repo_root.join(f).is_file(), "{f}");
     }
+    let mem_html = fs::read_to_string(repo_root.join("dist/memoirs/index.html")).unwrap();
+    for mark in ["<main", "<footer", "aThousandCarets, LLC", "Living Book · Work in Progress", "Memoirs | Maxl Dale"] {
+        assert!(mem_html.contains(mark), "memoirs/index.html lacks {mark}");
+    }
+    let mem_json = fs::read_to_string(repo_root.join("dist/memoirs/index.json")).unwrap();
+    assert!(mem_json.contains("\"schema_v\": 1") && mem_json.contains("\"section\": \"memoirs\""));
     let mut stack = vec![repo_root.join("site/pages")];
     let mut checked = 0;
     while let Some(dir) = stack.pop() {
@@ -138,4 +144,93 @@ fn builds_real_site_into_dist_when_present() {
         }
     }
     assert!(checked >= 10, "landmark walk covered {checked} pages");
+}
+
+#[test]
+fn memoirs_draft_living_published_filtering() {
+    let root = site("mem-filter");
+    write(&root.join("content/memoirs/_template-entry.md"), "---\nid: tmpl\ntitle: T\nstatus: living\n---\nBody");
+    write(&root.join("content/memoirs/README.md"), "# Guide\n");
+    write(&root.join("content/memoirs/draft-note.md"), "---\nid: draft-note\nslug: draft-note\nkind: entry\ntitle: Secret Draft\nstatus: draft\ndate: 2026-12-01\n---\nDraft body.");
+    write(&root.join("content/memoirs/chap-one.md"), "---\nid: chap-one\nslug: chap-one\nkind: chapter\ntitle: Chapter One\nstatus: living\norder: 1\n---\nLiving text.");
+    write(&root.join("content/memoirs/pub-note.md"), "---\nid: pub-note\nslug: pub-note\nkind: entry\ntitle: Pub Note\nstatus: published\ndate: 2026-12-02\n---\nPublished text.");
+    let out = root.join("dist");
+    let r1 = maxldale_ssg::build(&root, &out).expect("default build");
+    assert_eq!((r1.memoirs, r1.drafts_skipped), (2, 1));
+    assert!(!out.join("memoirs/draft-note/index.html").exists());
+    assert!(!out.join("memoirs/_template-entry/index.html").exists());
+    assert!(out.join("memoirs/chap-one/index.html").is_file());
+    let json1 = fs::read_to_string(out.join("memoirs/index.json")).unwrap();
+    assert!(!json1.contains("draft-note") && json1.contains("chap-one") && json1.contains("pub-note"));
+
+    let r2 = maxldale_ssg::build_with_options(&root, &out, maxldale_ssg::BuildOptions { include_drafts: true }).expect("drafts build");
+    assert_eq!((r2.memoirs, r2.drafts_skipped), (3, 0));
+    let draft_html = fs::read_to_string(out.join("memoirs/draft-note/index.html")).unwrap();
+    assert!(draft_html.contains("Draft Preview") && draft_html.contains("noindex"));
+}
+
+#[test]
+fn memoirs_anchors_copy_buttons_backlinks_and_catalog() {
+    let root = site("mem-graph");
+    write(&root.join("content/memoirs/early.md"), "---\nid: early-id\nslug: early\nkind: chapter\ntitle: Early Chapter\nstatus: living\norder: 1\n---\n# Opening {#custom-anchor}\n\nFirst paragraph.\n\n## Auto Heading\n\nSecond paragraph.");
+    write(&root.join("content/memoirs/later.md"), "---\nid: later-id\nslug: later\nkind: entry\ntitle: Later Note\nstatus: published\ndate: 2026-12-10\ncross_links:\n  - kind: chapter\n    target: early\n    anchor: custom-anchor\n  - kind: paper\n    target: /research/deterministic-valid-state-manifolds/\n---\nSee [Pieces](/pieces/) and [Ext](https://example.com/ref).");
+    let out = root.join("dist");
+    maxldale_ssg::build(&root, &out).expect("graph build");
+    let early_html = fs::read_to_string(out.join("memoirs/early/index.html")).unwrap();
+    for want in ["id=\"custom-anchor\"", "id=\"sec-auto-heading\"", "id=\"p-1\"", "data-copy-anchor=\"#custom-anchor\"", "Referenced by", "/memoirs/later/", "#custom-anchor", "data-memoir-id=\"early-id\""] {
+        assert!(early_html.contains(want), "early missing {want}");
+    }
+    let later_html = fs::read_to_string(out.join("memoirs/later/index.html")).unwrap();
+    for want in ["White Paper: Deterministic Valid-State Manifolds", "Writing: Pieces", "target=\"_blank\" rel=\"noopener noreferrer\""] {
+        assert!(later_html.contains(want), "later missing {want}");
+    }
+    let json = fs::read_to_string(out.join("memoirs/index.json")).unwrap();
+    assert!(json.contains("\"forward_links\":") && json.contains("\"backlinks\":") && json.contains("\"anchor\":\"custom-anchor\""));
+}
+
+#[test]
+fn memoirs_rejects_unsafe_urls_xss_duplicates_and_symlinks() {
+    let root = site("mem-safe");
+    write(&root.join("content/memoirs/xss.md"), "---\nid: xss\nslug: xss\ntitle: \"<script>alert(1)</script>\"\nstatus: published\n---\nText [click](javascript:alert(1)) and <img src=x>.");
+    let out = root.join("dist");
+    maxldale_ssg::build(&root, &out).expect("xss escaped");
+    let html = fs::read_to_string(out.join("memoirs/xss/index.html")).unwrap();
+    assert!(!html.contains("<script>alert") && !html.contains("href=\"javascript:") && html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
+
+    write(&root.join("content/memoirs/bad-link.md"), "---\nid: bad-link\nslug: bad-link\ntitle: Bad\nstatus: published\ncross_links:\n  - kind: external\n    target: javascript:alert(1)\n---\nBody");
+    assert!(maxldale_ssg::build(&root, &out).unwrap_err().contains("unsafe cross_link target"));
+    fs::remove_file(root.join("content/memoirs/bad-link.md")).unwrap();
+
+    write(&root.join("content/memoirs/dup.md"), "---\nid: xss\nslug: dup\ntitle: Dup\nstatus: published\n---\nBody");
+    assert!(maxldale_ssg::build(&root, &out).unwrap_err().contains("duplicate memoir id"));
+    fs::remove_file(root.join("content/memoirs/dup.md")).unwrap();
+
+    #[cfg(unix)]
+    {
+        let outside = tmp("mem-outside");
+        write(&outside.join("leak.md"), "---\nid: leak\nslug: leak\ntitle: Leak\nstatus: published\n---\nBody");
+        std::os::unix::fs::symlink(outside.join("leak.md"), root.join("content/memoirs/leak.md")).unwrap();
+        assert!(maxldale_ssg::build(&root, &out).unwrap_err().contains("refusing symlink"));
+    }
+}
+
+#[test]
+fn memoirs_foundational_anchor_enforces_uniqueness_and_wires_auto_links() {
+    let root = site("mem-root");
+    write(&root.join("content/memoirs/foundation.md"), "---\nid: root-id\nslug: foundation\nkind: chapter\norder: 0\nfoundational: true\ntitle: The Root\nstatus: living\n---\n# Premise {#core-premise}\n\nRoot text.");
+    write(&root.join("content/memoirs/chapter-two.md"), "---\nid: ch2\nslug: chapter-two\nkind: chapter\norder: 2\ntitle: Chapter Two\nstatus: published\n---\nImplicitly linked.");
+    write(&root.join("content/memoirs/anchored-note.md"), "---\nid: n1\nslug: anchored-note\nkind: entry\ndate: 2026-12-15\ntitle: Anchored Note\nstatus: published\ncross_links:\n  - kind: chapter\n    target: foundation\n    anchor: core-premise\n---\nExplicitly anchored.");
+    let out = root.join("dist");
+    maxldale_ssg::build(&root, &out).expect("foundational build");
+    let idx_html = fs::read_to_string(out.join("memoirs/index.html")).unwrap();
+    assert!(idx_html.contains("Foundational Anchor") && idx_html.contains("/memoirs/foundation/"));
+    let root_html = fs::read_to_string(out.join("memoirs/foundation/index.html")).unwrap();
+    assert!(root_html.contains("data-foundational=\"true\"") && root_html.contains("Chapter Two") && root_html.contains("Anchored Note") && root_html.contains("#core-premise"));
+    let ch2_html = fs::read_to_string(out.join("memoirs/chapter-two/index.html")).unwrap();
+    assert!(ch2_html.contains("↑ Foundational Anchor") && ch2_html.contains("The Root"));
+    let json = fs::read_to_string(out.join("memoirs/index.json")).unwrap();
+    assert!(json.contains("\"foundational_id\": \"root-id\"") && json.contains("\"foundational_path\": \"/memoirs/foundation/\"") && json.contains("\"foundational\": true"));
+
+    write(&root.join("content/memoirs/second-root.md"), "---\nid: root-2\nslug: second-root\nfoundational: true\ntitle: Second Root\nstatus: draft\n---\nDup.");
+    assert!(maxldale_ssg::build(&root, &out).unwrap_err().contains("duplicate foundational memoir"));
 }
