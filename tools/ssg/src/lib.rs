@@ -3,6 +3,7 @@
 
 pub mod compat;
 pub mod fs_safe;
+pub mod governance;
 pub mod memoirs;
 pub mod redirect;
 pub mod research;
@@ -42,6 +43,7 @@ fn stage(root: &Path, staged: &Path, opts: BuildOptions) -> Result<BuildReport, 
     report.memoirs = mem.entries;
     report.drafts_skipped = mem.drafts_skipped;
     report.research_papers = research::compile(root, staged)?;
+    report.pages += governance::compile(root, staged)?;
     fs_safe::refuse_symlink(&root.join("compat-routes.json"))?;
     let raw = fs::read_to_string(root.join("compat-routes.json")).map_err(|e| format!("cannot read compat-routes.json: {e}"))?;
     let compat = compat::parse_compat(&raw)?;

@@ -3,10 +3,13 @@
   "routes": [
     "/",
     "/404.html",
+    "/governance/",
     "/memoirs/",
     "/research/",
     "/research/deterministic-valid-state-manifolds-v06/",
     "/research/delta-zero-bijective-grammars/",
+    "/research/zk-creative-publishing-storefronts/",
+    "/research/precision-interactive-systems/",
     "/white-papers/",
     "/pieces/",
     "/pieces/handlebars/",

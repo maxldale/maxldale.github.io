@@ -3,7 +3,7 @@ slug: delta-zero-bijective-grammars
 paper_id: WP-06
 version: 0.3.0
 date: 2026-12
-status: Staged Public Release
+status: Published
 title: Delta-Zero: Audience-Aligned Writing & Bijective Tool Grammars
 summary: Mutual-fidelity prose calibration and 1:1 bijective tool grammars over one typed Canonical Action IR.
 canonical: https://maxldale.com/research/delta-zero-bijective-grammars/

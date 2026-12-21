@@ -13,7 +13,7 @@
 #     `npm_config_cache=${RUN_CACHE}/npm-cache` and `if: always()` cleanup; Cloudflare
 #     & GitHub tokens streamed solely through `0600` temp `curl -K` config files
 #     (zero secrets in argv or logs).
-#   - Stage 1 (`verify`): Astro check + Astro build + unit/build tests + 38 compat-routes
+#   - Stage 1 (`verify`): Astro check + Astro build + unit/build tests + 41 compat-routes
 #     verification + fail-closed public leak & hygiene scan (source + dist).
 #   - Stage 2 (`deploy-dev`): gated on `push` to `dev` + `vars.AUTO_CD_ENABLED == 'true'`
 #     (or manual `workflow_dispatch` on `dev`, `staging` environment); builds & scans
@@ -115,7 +115,7 @@ jobs:
           set -euo pipefail
           node --test tests/*.test.mjs
 
-      - name: Verify dist output & compat-routes manifest (38 routes)
+      - name: Verify dist output & compat-routes manifest (41 routes)
         run: |
           set -euo pipefail
           node -e '
@@ -129,8 +129,8 @@ jobs:
             const manifest = JSON.parse(fs.readFileSync("compat-routes.json", "utf8"));
             const minBytes = Number(manifest.min_bytes ?? 200);
             const routes = manifest.routes ?? [];
-            if (routes.length !== 38) {
-              throw new Error(`Expected exactly 38 routes in compat-routes.json, found ${routes.length}`);
+            if (routes.length !== 41) {
+              throw new Error(`Expected exactly 41 routes in compat-routes.json, found ${routes.length}`);
             }
             for (const route of routes) {
               const clean = route.replace(/^\/+/, "");

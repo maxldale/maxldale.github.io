@@ -13,6 +13,19 @@ pub const COMPANION_SERIES: &[(&str, &str, &str)] = &[
     ("WP #7", "Deterministic Graph Layout & Pure-SVG Verification", "https://athousandcarets.com/research/deterministic-graph-layout-svg/"),
     ("WP #8", "Instant Tiered Web & Local Loops", "https://athousandcarets.com/research/instant-tiered-web-and-local-loops/"),
     ("WP #9", "Offline Continuity & Rolling Last-Known-Good Snapshots", "https://athousandcarets.com/research/offline-continuity-rolling-lkg/"),
+    ("WP #10", "Sovereign Compute & Browser-Adaptive Shells", "https://athousandcarets.com/research/sovereign-compute-adaptive-shells/"),
+    ("WP #11", "Zero-Email From-Scratch Public Intake Services", "https://athousandcarets.com/research/zero-email-from-scratch-services/"),
+    ("WP #12", "Local-First Personal Workspaces", "https://athousandcarets.com/research/local-first-personal-workspaces/"),
+    ("WP #13", "Capability-Bounded Local Automation", "https://athousandcarets.com/research/capability-bounded-local-automation/"),
+    ("WP #14", "Bounded Multi-Agent Orchestration & Context Genetics", "https://athousandcarets.com/research/bounded-multi-agent-orchestration/"),
+    ("WP #15", "Lucky 10,000 Clarity Contract & Guided Onboarding", "https://athousandcarets.com/research/lucky-10000-clarity-contract/"),
+    ("WP #17", "Pure-Rust & WASM Personal Apps", "https://athousandcarets.com/research/pure-rust-wasm-personal-apps/"),
+    ("WP #18", "Subset Artifactory & k-Anonymous Ergonomics Telemetry", "https://athousandcarets.com/research/subset-artifactory-k-anon-telemetry/"),
+    ("WP #19", "Low-Stakes Canary Playgrounds", "https://athousandcarets.com/research/low-stakes-canary-playgrounds/"),
+    ("WP #20", "Wandering Path Craft & Stewardship", "https://athousandcarets.com/research/wandering-path-craft-stewardship/"),
+    ("WP #21", "Repairable Zero-Cloud Hardware", "https://athousandcarets.com/research/repairable-zero-cloud-hardware/"),
+    ("WP #22", "Clean-Room Post-Monolith Rewrites", "https://athousandcarets.com/research/clean-room-post-monolith-rewrites/"),
+    ("WP #23", "Two-Lane Intake & Vickrey Priority Review", "https://athousandcarets.com/research/two-lane-intake-vickrey-review/"),
 ];
 
 pub fn render_companion_table() -> String {
