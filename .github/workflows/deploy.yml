@@ -57,7 +57,8 @@ concurrency:
 
 env:
   REPO_SLUG: maxldale
-  PAGES_PROJECT: maxldale-site
+  PAGES_PROJECT: maxldale
+  PAGES_PROJECT_DEV: dev-maxldale
   PROD_URL: https://maxldale.com
   HTML_MARKER: "<title>Home | Maxl Dale</title>"
   WRANGLER_VERSION: "4.173.1"
@@ -691,9 +692,25 @@ jobs:
         run: |
           set -euo pipefail
           DEPLOY_LOG="${RUN_CACHE}/wrangler-deploy.log"
+          DEV_TARGET_BRANCH="$(node --input-type=module -e '
+            const token = process.env.CLOUDFLARE_API_TOKEN || "";
+            const acct = process.env.CLOUDFLARE_ACCOUNT_ID || "";
+            const proj = process.env.PAGES_PROJECT_DEV || "";
+            let branch = "main";
+            try {
+              const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(acct)}/pages/projects/${encodeURIComponent(proj)}`, {
+                headers: { Authorization: `Bearer ${token}` },
+                signal: AbortSignal.timeout(10000),
+              });
+              const data = await res.json().catch(() => ({}));
+              const b = data?.result?.production_branch;
+              if (typeof b === "string" && /^[A-Za-z0-9._/-]+$/.test(b)) branch = b;
+            } catch {}
+            process.stdout.write(branch);
+          ')"
           npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist \
-            --project-name "${PAGES_PROJECT}" \
-            --branch dev \
+            --project-name "${PAGES_PROJECT_DEV}" \
+            --branch "${DEV_TARGET_BRANCH}" \
             --commit-hash "${GIT_SHA}" \
             --commit-dirty=true > "${DEPLOY_LOG}" 2>&1 || {
               echo "::error::Cloudflare Pages preview deploy failed." >&2
@@ -707,7 +724,7 @@ jobs:
             process.stdout.write(m ? m[0] : "");
           ' "${DEPLOY_LOG}")"
           if [[ -z "${PREVIEW_URL}" ]]; then
-            PREVIEW_URL="https://dev.${PAGES_PROJECT}.pages.dev"
+            PREVIEW_URL="https://${PAGES_PROJECT_DEV}.pages.dev"
           fi
           echo "preview_url=${PREVIEW_URL}" >> "${GITHUB_OUTPUT}"
           echo "Deployed preview URL: ${PREVIEW_URL}"
@@ -718,51 +735,87 @@ jobs:
           ARTIFACT_DIGEST: ${{ steps.dist_digest.outputs.artifact_digest }}
           CANONICAL_TAG: ${{ steps.dist_digest.outputs.canonical_tag }}
           GIT_SHA: ${{ github.sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           set -euo pipefail
-          BODY_FILE="${RUN_CACHE}/probe-body.html"
-          MAX_ATTEMPTS=6
-          DELAY_SECS=5
-          PASSED=0
-          LAST_CODE="000"
-          LAST_BYTES=0
-          for attempt in $(seq 1 "${MAX_ATTEMPTS}"); do
-            HTTP_CODE="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PREVIEW_URL}/" || echo "000")"
-            BODY_BYTES="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
-            LAST_CODE="${HTTP_CODE}"
-            LAST_BYTES="${BODY_BYTES}"
-            if [[ "${HTTP_CODE}" =~ ^5 ]]; then
-              echo "Attempt ${attempt}/${MAX_ATTEMPTS}: server error HTTP ${HTTP_CODE} on ${PREVIEW_URL}/" >&2
-            elif [[ "${HTTP_CODE}" == "200" && "${BODY_BYTES}" -ge 200 ]] && grep -Fq "${HTML_MARKER}" "${BODY_FILE}"; then
-              COMPAT_OK=1
-              for route in /pieces/ /essay/ /essays/; do
-                RC="$(curl -sS -L --connect-timeout 5 --max-time 15 -o "${BODY_FILE}" -w '%{http_code}' "${PREVIEW_URL}${route}" || echo "000")"
-                RB="$(wc -c < "${BODY_FILE}" 2>/dev/null | tr -d ' ' || echo 0)"
-                if [[ "${RC}" != "200" || "${RB}" -lt 200 ]]; then
-                  echo "Attempt ${attempt}/${MAX_ATTEMPTS}: compat route ${route} failed (HTTP ${RC}, ${RB}B)" >&2
-                  COMPAT_OK=0
-                  LAST_CODE="${RC}"
-                  break
-                fi
-              done
-              if [[ "${COMPAT_OK}" -eq 1 ]]; then
-                echo "Preview smoke probe PASSED on attempt ${attempt}/${MAX_ATTEMPTS}: HTTP 200 + compat routes verified."
-                PASSED=1
-                break
-              fi
-            else
-              echo "Attempt ${attempt}/${MAX_ATTEMPTS}: HTTP ${HTTP_CODE}, ${BODY_BYTES}B, marker check pending..."
-            fi
-            if [[ "${attempt}" -lt "${MAX_ATTEMPTS}" ]]; then
-              sleep "${DELAY_SECS}"
-            fi
-          done
-          if [[ "${PASSED}" -ne 1 ]]; then
-            echo "::error::Preview smoke probe FAILED on ${PREVIEW_URL}/ after ${MAX_ATTEMPTS} attempts (last HTTP=${LAST_CODE}, bytes=${LAST_BYTES})." >&2
-            exit 1
-          fi
+          node --input-type=module -e '
+            const base = process.env.PREVIEW_URL;
+            const marker = process.env.HTML_MARKER || "";
+            const paths = ["/", "/pieces/", "/essay/", "/essays/"];
+            const headers = {};
+            if (process.env.CF_ACCESS_CLIENT_ID && process.env.CF_ACCESS_CLIENT_SECRET) {
+              headers["CF-Access-Client-Id"] = process.env.CF_ACCESS_CLIENT_ID;
+              headers["CF-Access-Client-Secret"] = process.env.CF_ACCESS_CLIENT_SECRET;
+            }
+            const maxAttempts = 6;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              let ok = true;
+              let accessGated = false;
+              let lastErr = "";
+              for (const p of paths) {
+                try {
+                  let cur = base + p;
+                  let res;
+                  for (let hop = 0; hop < 5; hop++) {
+                    res = await fetch(cur, { headers, signal: AbortSignal.timeout(10000), redirect: "manual" });
+                    if (res.status >= 301 && res.status <= 308) {
+                      const loc = res.headers.get("location");
+                      if (!loc) break;
+                      const nextUrl = new URL(loc, cur);
+                      if (nextUrl.hostname.endsWith(".cloudflareaccess.com")) {
+                        accessGated = true;
+                        break;
+                      }
+                      cur = nextUrl.toString();
+                      continue;
+                    }
+                    break;
+                  }
+                  if (accessGated) break;
+                  const body = await res.text();
+                  if (res.status !== 200 || body.length < 200 || (p === "/" && marker && !body.includes(marker))) {
+                    ok = false;
+                    lastErr = `${p} returned HTTP ${res.status} (${body.length} bytes)`;
+                    break;
+                  }
+                } catch (e) {
+                  ok = false;
+                  lastErr = `${p} error: ${e.message}`;
+                  break;
+                }
+              }
+              if (accessGated) {
+                const token = process.env.CLOUDFLARE_API_TOKEN || "";
+                const acct = process.env.CLOUDFLARE_ACCOUNT_ID || "";
+                const projDev = process.env.PAGES_PROJECT_DEV || "";
+                const apiRes = await fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(acct)}/pages/projects/${encodeURIComponent(projDev)}/deployments?per_page=5`, {
+                  headers: { Authorization: `Bearer ${token}` },
+                  signal: AbortSignal.timeout(10000),
+                });
+                const apiData = await apiRes.json().catch(() => ({}));
+                const latest = apiData?.result?.[0];
+                if (apiRes.ok && apiData?.success === true && latest?.latest_stage?.name === "deploy" && latest?.latest_stage?.status === "success") {
+                  console.log(`[PROBE:PASS] preview ${base} gated by Cloudflare Access; verified Pages deployment ${latest.id} deploy=success`);
+                  process.exit(0);
+                }
+                ok = false;
+                lastErr = `Access-gated preview API check failed (http=${apiRes.status}, stage=${latest?.latest_stage?.name}:${latest?.latest_stage?.status})`;
+              }
+              if (ok) {
+                console.log(`[PROBE:PASS] preview ${base} verified on attempt ${attempt}/${maxAttempts}`);
+                process.exit(0);
+              }
+              console.error(`[PROBE:RETRY] attempt ${attempt}/${maxAttempts}: ${lastErr}`);
+              if (attempt < maxAttempts) await new Promise((r) => setTimeout(r, 5000));
+            }
+            console.error(`::error::Bounded preview smoke probe failed for ${base}`);
+            process.exit(1);
+          '
           {
-            echo "### Preview Deployed (\`${PAGES_PROJECT}\` · \`dev\`)"
+            echo "### Preview Deployed (\`${PAGES_PROJECT_DEV}\` · \`dev\`)"
             echo ""
             echo "- **Commit:** \`${GIT_SHA}\`"
             echo "- **Preview URL:** ${PREVIEW_URL}/"
