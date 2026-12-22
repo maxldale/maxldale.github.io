@@ -34,11 +34,5 @@ fn js_escape(s: &str) -> String {
 pub fn render_redirect(to: &str) -> Result<String, String> {
     if !to.starts_with('/') || to.starts_with("//") { return Err("redirect target must be site-relative".into()); }
     let (h, j) = (html_escape(to), js_escape(to));
-    Ok(format!(
-        "<!doctype html>\n<html lang=\"en\" style=\"--surface-ground: #101012; --ink-secondary: #c8c2b9; --accent-amber: #d99b4e;\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    \
-<meta name=\"robots\" content=\"noindex, nofollow\" />\n    <meta http-equiv=\"refresh\" content=\"0;url={h}\" />\n    <link rel=\"canonical\" href=\"{ORIGIN}{h}\" />\n    <title>Redirecting…</title>\n    \
-<style>\n      body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--surface-ground); color: var(--ink-secondary); font-family: system-ui, -apple-system, sans-serif; font-size: 0.9rem; }}\n      \
-a {{ color: var(--accent-amber); text-underline-offset: 0.22em; }}\n    </style>\n    <script>\n      window.location.replace(\"{j}\" + window.location.search + window.location.hash);\n    </script>\n  </head>\n  \
-<body>\n    <p>Redirecting to <a href=\"{h}\">{h}</a>…</p>\n  </body>\n</html>\n"
-    ))
+    Ok(format!("<!doctype html>\n<html lang=\"en\" style=\"--surface-ground:#101012;--ink-secondary:#c8c2b9;--accent-amber:#d99b4e\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"robots\" content=\"noindex, nofollow\">\n  <meta http-equiv=\"refresh\" content=\"0;url={h}\">\n  <link rel=\"canonical\" href=\"{ORIGIN}{h}\">\n  <title>Redirecting</title>\n  <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--surface-ground);color:var(--ink-secondary);font-family:system-ui,-apple-system,sans-serif;font-size:.9rem}}a{{color:var(--accent-amber);text-underline-offset:.22em}}</style>\n  <script>window.location.replace(\"{j}\"+window.location.search+window.location.hash);</script>\n</head>\n<body><p>Redirecting to <a href=\"{h}\">{h}</a>.</p></body>\n</html>\n"))
 }

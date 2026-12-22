@@ -43,7 +43,7 @@ fn builds_pages_assets_public_redirects_and_verifies_compat() {
     assert!(!out.join("stale.txt").exists() && !out.join(".DS_Store").exists(), "old output replaced, junk skipped");
     assert!(out.join("_astro/app.js").is_file() && out.join("robots.txt").is_file());
     let redirect = fs::read_to_string(out.join("essay/story/index.html")).unwrap();
-    for want in ["http-equiv=\"refresh\" content=\"0;url=/pieces/story/\"", "href=\"https://maxldale.com/pieces/story/\"", "noindex, nofollow", "window.location.replace(\"/pieces/story/\" + window.location.search + window.location.hash)"] {
+    for want in ["http-equiv=\"refresh\" content=\"0;url=/pieces/story/\"", "href=\"https://maxldale.com/pieces/story/\"", "noindex, nofollow", "window.location.replace(\"/pieces/story/\"+window.location.search+window.location.hash)"] {
         assert!(redirect.contains(want), "missing {want}");
     }
     assert!(fs::read_to_string(out.join("essays/index.html")).unwrap().contains("url=/pieces/\""));
