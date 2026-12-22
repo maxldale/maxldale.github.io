@@ -1,0 +1,17 @@
+@MaxldaleSite
+  $site_title: str = "Maxl Dale"
+  $site_desc: str = "Writing, systems, and research by Maxl Dale."
+  $theme: str = "warm-basalt"
+  $routes: str = "/|Home,/memoirs|Memoirs,/research|Research"
+  $view_home: str = "Welcome to maxldale.com — compiled by Koban."
+  $view_memoirs: str = "Long-form memoirs and essays."
+  $view_research: str = "Systems architecture and applied research notes."
+  #Home -> go_memoirs -> #Memoirs
+  #Home -> go_research -> #Research
+  #Home -> go_home -> #Home
+  #Memoirs -> go_home -> #Home
+  #Memoirs -> go_research -> #Research
+  #Memoirs -> go_memoirs -> #Memoirs
+  #Research -> go_home -> #Home
+  #Research -> go_memoirs -> #Memoirs
+  #Research -> go_research -> #Research
