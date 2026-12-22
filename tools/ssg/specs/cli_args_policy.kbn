@@ -1,0 +1,34 @@
+@CliArgsPolicy
+  $is_root: bool = false
+  $is_out: bool = false
+  $is_drafts: bool = false
+  $is_help: bool = false
+
+  #pending -> parse_flag [$is_root] -> #set_root [final]
+  #pending -> parse_flag [!$is_root && $is_out] -> #set_out [final]
+  #pending -> parse_flag [!$is_root && !$is_out && $is_drafts] -> #enable_drafts [final]
+  #pending -> parse_flag [!$is_root && !$is_out && !$is_drafts && $is_help] -> #show_help [final]
+  #pending -> parse_flag [!$is_root && !$is_out && !$is_drafts && !$is_help] -> #unknown [final]
+
+test "include drafts enables drafts flag" {
+  set $is_drafts = true
+  send parse_flag
+  expect state #enable_drafts
+  expect final true
+}
+
+test "unrecognized flag fails closed as unknown" {
+  send parse_flag
+  expect state #unknown
+  expect final true
+}
+
+prop "seeded parse_flag always valid and final" seed = 241 trials = 100 {
+  gen $is_root in bool
+  gen $is_out in bool
+  gen $is_drafts in bool
+  gen $is_help in bool
+  send parse_flag
+  expect valid
+  expect final true
+}

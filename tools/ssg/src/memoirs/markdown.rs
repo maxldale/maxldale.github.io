@@ -4,6 +4,7 @@ use std::collections::HashSet;
 
 use super::escape::{html_escape, slugify, split_anchor_override};
 use super::inline::{plain_text, render_inline};
+use crate::koban_gen::memoir_block_policy as blk_pol;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Anchor { pub id: String, pub kind: String, pub label: String, pub level: u8 }
@@ -65,39 +66,44 @@ pub fn render_markdown(body: &str) -> RenderedBody {
     let (mut used, mut para_seq, mut i) = (HashSet::new(), 0usize, 0usize);
     while i < lines.len() {
         let line = lines[i];
-        if line.trim().is_empty() { i += 1; continue; }
-        if line.starts_with("```") {
-            let mut code = String::new();
-            i += 1;
-            while i < lines.len() && !lines[i].starts_with("```") { code.push_str(lines[i]); code.push('\n'); i += 1; }
-            if i < lines.len() { i += 1; }
-            out.push_str(&format!("<pre><code>{}</code></pre>\n", html_escape(&code)));
-        } else if let Some((lvl, rest)) = parse_heading(line) {
-            let (clean, ovr) = split_anchor_override(rest);
-            let label = plain_text(clean);
-            let base = ovr.map(str::to_string).unwrap_or_else(|| { let s = slugify(&label); if s.is_empty() { "section".into() } else { format!("sec-{s}") } });
-            let id = alloc_id(&base, &mut used);
-            out.push_str(&format!("<h{lvl} id=\"{}\">{}{}</h{lvl}>\n", html_escape(&id), render_inline(clean, &mut inline_links), anchor_tools(&id, &label)));
-            anchors.push(Anchor { id, kind: "heading".into(), label, level: lvl });
-            i += 1;
-        } else if is_hr(line) {
-            out.push_str("<hr />\n");
-            i += 1;
-        } else if line.starts_with('>') {
-            let mut q = Vec::new();
-            while i < lines.len() && lines[i].starts_with('>') { q.push(lines[i].trim_start_matches('>').trim_start()); i += 1; }
-            out.push_str(&format!("<blockquote><p>{}</p></blockquote>\n", render_inline(&q.join(" "), &mut inline_links)));
-        } else if line.starts_with("- ") || line.starts_with("* ") || ordered_item(line).is_some() {
-            out.push_str(&render_list(&lines, &mut i, ordered_item(line).is_some(), &mut inline_links));
-        } else {
-            let mut p = Vec::new();
-            while i < lines.len() && !is_block_start(lines[i]) { p.push(lines[i].trim()); i += 1; }
-            let joined = p.join(" ");
-            let (clean, ovr) = split_anchor_override(&joined);
-            let base = ovr.map(str::to_string).unwrap_or_else(|| { para_seq += 1; format!("p-{para_seq}") });
-            let id = alloc_id(&base, &mut used);
-            out.push_str(&format!("<p id=\"{}\">{}{}</p>\n", html_escape(&id), render_inline(clean, &mut inline_links), anchor_tools(&id, &format!("paragraph {id}"))));
-            anchors.push(Anchor { id, kind: "paragraph".into(), label: plain_text(clean), level: 0 });
+        let mut bctx = blk_pol::Context {
+            is_empty: line.trim().is_empty(), is_fence: line.starts_with("```"), is_heading: parse_heading(line).is_some(),
+            is_hr: is_hr(line), is_quote: line.starts_with('>'), is_list: line.starts_with("- ") || line.starts_with("* ") || ordered_item(line).is_some(),
+        };
+        let bkind = blk_pol::try_step(blk_pol::State::INITIAL, blk_pol::Event::ClassifyBlock, &mut bctx).map(|t| t.next).unwrap_or(blk_pol::State::Para);
+        match bkind {
+            blk_pol::State::Empty => i += 1,
+            blk_pol::State::Fence => {
+                let mut code = String::new(); i += 1;
+                while i < lines.len() && !lines[i].starts_with("```") { code.push_str(lines[i]); code.push('\n'); i += 1; }
+                if i < lines.len() { i += 1; }
+                out.push_str(&format!("<pre><code>{}</code></pre>\n", html_escape(&code)));
+            }
+            blk_pol::State::Heading => if let Some((lvl, rest)) = parse_heading(line) {
+                let (clean, ovr) = split_anchor_override(rest);
+                let label = plain_text(clean);
+                let base = ovr.map(str::to_string).unwrap_or_else(|| { let s = slugify(&label); if s.is_empty() { "section".into() } else { format!("sec-{s}") } });
+                let id = alloc_id(&base, &mut used);
+                out.push_str(&format!("<h{lvl} id=\"{}\">{}{}</h{lvl}>\n", html_escape(&id), render_inline(clean, &mut inline_links), anchor_tools(&id, &label)));
+                anchors.push(Anchor { id, kind: "heading".into(), label, level: lvl });
+                i += 1;
+            },
+            blk_pol::State::Hr => { out.push_str("<hr />\n"); i += 1; }
+            blk_pol::State::Quote => {
+                let mut q = Vec::new();
+                while i < lines.len() && lines[i].starts_with('>') { q.push(lines[i].trim_start_matches('>').trim_start()); i += 1; }
+                out.push_str(&format!("<blockquote><p>{}</p></blockquote>\n", render_inline(&q.join(" "), &mut inline_links)));
+            }
+            blk_pol::State::List => out.push_str(&render_list(&lines, &mut i, ordered_item(line).is_some(), &mut inline_links)),
+            _ => {
+                let mut p = Vec::new();
+                while i < lines.len() && !is_block_start(lines[i]) { p.push(lines[i].trim()); i += 1; }
+                let joined = p.join(" "); let (clean, ovr) = split_anchor_override(&joined);
+                let base = ovr.map(str::to_string).unwrap_or_else(|| { para_seq += 1; format!("p-{para_seq}") });
+                let id = alloc_id(&base, &mut used);
+                out.push_str(&format!("<p id=\"{}\">{}{}</p>\n", html_escape(&id), render_inline(clean, &mut inline_links), anchor_tools(&id, &format!("paragraph {id}"))));
+                anchors.push(Anchor { id, kind: "paragraph".into(), label: plain_text(clean), level: 0 });
+            }
         }
     }
     RenderedBody { html: out, anchors, inline_links }

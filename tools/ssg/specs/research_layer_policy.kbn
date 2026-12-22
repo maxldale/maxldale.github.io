@@ -1,0 +1,37 @@
+@ResearchLayerPolicy
+  $is_h3: bool = false
+  $second_plus: bool = false
+
+  #outside -> heading [$is_h3 && $second_plus] -> #inside
+  #outside -> heading [!$is_h3] -> #outside
+  #outside -> heading [$is_h3 && !$second_plus] -> #outside
+  #outside -> eof -> #outside
+
+  #inside -> heading [$is_h3 && $second_plus] -> #inside
+  #inside -> heading [!$is_h3] -> #inside
+  #inside -> heading [$is_h3 && !$second_plus] -> #inside
+  #inside -> eof -> #outside
+
+test "first h3 stays outside collapsible layer" {
+  set $is_h3 = true
+  send heading
+  expect state #outside
+}
+
+test "second h3 opens layer and eof closes it" {
+  set $is_h3 = true
+  set $second_plus = true
+  send heading
+  expect state #inside
+  send eof
+  expect state #outside
+}
+
+prop "seeded layer transitions always stay valid" seed = 233 trials = 100 {
+  gen $is_h3 in bool
+  gen $second_plus in bool
+  send heading
+  expect valid
+  send eof
+  expect state #outside
+}

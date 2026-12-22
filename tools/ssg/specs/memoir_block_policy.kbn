@@ -1,0 +1,41 @@
+@MemoirBlockPolicy
+  $is_empty: bool = false
+  $is_fence: bool = false
+  $is_heading: bool = false
+  $is_hr: bool = false
+  $is_quote: bool = false
+  $is_list: bool = false
+
+  #pending -> classify_block [$is_empty] -> #empty [final]
+  #pending -> classify_block [!$is_empty && $is_fence] -> #fence [final]
+  #pending -> classify_block [!$is_empty && !$is_fence && $is_heading] -> #heading [final]
+  #pending -> classify_block [!$is_empty && !$is_fence && !$is_heading && $is_hr] -> #hr [final]
+  #pending -> classify_block [!$is_empty && !$is_fence && !$is_heading && !$is_hr && $is_quote] -> #quote [final]
+  #pending -> classify_block [!$is_empty && !$is_fence && !$is_heading && !$is_hr && !$is_quote && $is_list] -> #list [final]
+  #pending -> classify_block [!$is_empty && !$is_fence && !$is_heading && !$is_hr && !$is_quote && !$is_list] -> #para [final]
+
+test "fence takes precedence over heading" {
+  set $is_fence = true
+  set $is_heading = true
+  send classify_block
+  expect state #fence
+  expect final true
+}
+
+test "plain line falls through to para" {
+  send classify_block
+  expect state #para
+  expect final true
+}
+
+prop "seeded classify_block always valid and final" seed = 239 trials = 100 {
+  gen $is_empty in bool
+  gen $is_fence in bool
+  gen $is_heading in bool
+  gen $is_hr in bool
+  gen $is_quote in bool
+  gen $is_list in bool
+  send classify_block
+  expect valid
+  expect final true
+}

@@ -2,6 +2,7 @@
 
 use std::collections::HashSet;
 
+use crate::koban_gen::research_layer_policy as layer_pol;
 use crate::memoirs::escape::{html_escape, slugify, split_anchor_override};
 use crate::memoirs::inline::{plain_text, render_inline};
 use crate::memoirs::markdown::{Anchor, RenderedBody};
@@ -62,7 +63,7 @@ fn render_list(lines: &[&str], i: &mut usize, ordered: bool, links: &mut Vec<Str
 pub fn render_markdown(body: &str) -> RenderedBody {
     let lines: Vec<&str> = body.lines().collect();
     let (mut out, mut anchors, mut inline_links) = (String::new(), Vec::new(), Vec::new());
-    let (mut used, mut h2_seen, mut in_layer, mut i) = (HashSet::new(), 0usize, false, 0usize);
+    let (mut used, mut h2_seen, mut layer_st, mut i) = (HashSet::new(), 0usize, layer_pol::State::INITIAL, 0usize);
     while i < lines.len() {
         let line = lines[i];
         if line.trim().is_empty() { i += 1; continue; }
@@ -78,14 +79,14 @@ pub fn render_markdown(body: &str) -> RenderedBody {
             let base = ovr.map(str::to_string).unwrap_or_else(|| { let s = slugify(&label); if s.is_empty() { "section".into() } else { format!("sec-{s}") } });
             let id = alloc_id(&base, &mut used);
             let (eid, inner, tools) = (html_escape(&id), render_inline(clean, &mut inline_links), anchor_tools(&id, &label));
-            if lvl == 3 {
-                h2_seen += 1;
-                if h2_seen >= 2 {
-                    if in_layer { out.push_str("</div>\n</details>\n"); }
-                    out.push_str(&format!("<details class=\"wp-layer\" open>\n<summary class=\"wp-layer-summary\" id=\"{eid}\"><span class=\"wp-layer-title\">{inner}</span></summary>\n<div class=\"wp-layer-body\">\n<div class=\"wp-layer-actions\">{tools}</div>\n"));
-                    in_layer = true;
-                } else { out.push_str(&format!("<h3 id=\"{eid}\">{inner}{tools}</h3>\n")); }
+            if lvl == 3 { h2_seen += 1; }
+            let mut lctx = layer_pol::Context { is_h3: lvl == 3, second_plus: h2_seen >= 2 };
+            let next_st = layer_pol::try_step(layer_st, layer_pol::Event::Heading, &mut lctx).map(|t| t.next).unwrap_or(layer_st);
+            if lvl == 3 && h2_seen >= 2 {
+                if layer_st == layer_pol::State::Inside { out.push_str("</div>\n</details>\n"); }
+                out.push_str(&format!("<details class=\"wp-layer\" open>\n<summary class=\"wp-layer-summary\" id=\"{eid}\"><span class=\"wp-layer-title\">{inner}</span></summary>\n<div class=\"wp-layer-body\">\n<div class=\"wp-layer-actions\">{tools}</div>\n"));
             } else { out.push_str(&format!("<h{lvl} id=\"{eid}\">{inner}{tools}</h{lvl}>\n")); }
+            layer_st = next_st;
             anchors.push(Anchor { id, kind: "heading".into(), label, level: lvl });
             i += 1;
         } else if is_hr(line) { out.push_str("<hr />\n"); i += 1; } else if line.starts_with('>') {
@@ -100,6 +101,6 @@ pub fn render_markdown(body: &str) -> RenderedBody {
             out.push_str(&format!("<p>{}</p>\n", render_inline(&p.join(" "), &mut inline_links)));
         }
     }
-    if in_layer { out.push_str("</div>\n</details>\n"); }
+    if layer_st == layer_pol::State::Inside && layer_pol::try_step(layer_st, layer_pol::Event::Eof, &mut layer_pol::Context::default()).is_ok_and(|t| t.next == layer_pol::State::Outside) { out.push_str("</div>\n</details>\n"); }
     RenderedBody { html: out, anchors, inline_links }
 }

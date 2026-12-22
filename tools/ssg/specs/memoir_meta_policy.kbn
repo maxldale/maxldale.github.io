@@ -1,0 +1,44 @@
+@MemoirMetaPolicy
+  $is_chapter: bool = false
+  $is_entry: bool = false
+  $is_draft: bool = false
+  $is_living: bool = false
+  $is_published: bool = false
+
+  #pending -> parse_kind [$is_chapter] -> #kind_chapter [final]
+  #pending -> parse_kind [!$is_chapter && $is_entry] -> #kind_entry [final]
+  #pending -> parse_kind [!$is_chapter && !$is_entry] -> #invalid [final]
+
+  #pending -> parse_status [$is_draft] -> #status_draft [final]
+  #pending -> parse_status [!$is_draft && $is_living] -> #status_living [final]
+  #pending -> parse_status [!$is_draft && !$is_living && $is_published] -> #status_published [final]
+  #pending -> parse_status [!$is_draft && !$is_living && !$is_published] -> #invalid [final]
+
+test "chapter kind parses cleanly" {
+  set $is_chapter = true
+  send parse_kind
+  expect state #kind_chapter
+  expect final true
+}
+
+test "living status parses cleanly" {
+  set $is_living = true
+  send parse_status
+  expect state #status_living
+  expect final true
+}
+
+test "unknown status fails closed" {
+  send parse_status
+  expect state #invalid
+  expect final true
+}
+
+prop "seeded parse_status always valid and final" seed = 227 trials = 100 {
+  gen $is_draft in bool
+  gen $is_living in bool
+  gen $is_published in bool
+  send parse_status
+  expect valid
+  expect final true
+}

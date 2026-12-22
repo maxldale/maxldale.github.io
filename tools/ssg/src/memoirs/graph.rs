@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use super::escape::{is_safe_href, is_valid_id};
 use super::frontmatter::{DeclaredLink, MemoirMeta};
 use super::markdown::RenderedBody;
+use crate::koban_gen::memoir_graph_policy as graph_pol;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MemoirDoc { pub meta: MemoirMeta, pub path: String, pub rendered: RenderedBody }
@@ -41,31 +42,31 @@ fn push_backlink(backlinks: &mut BTreeMap<String, Vec<ResolvedLink>>, target_slu
 }
 
 fn resolve_declared(link: &DeclaredLink, src: &MemoirDoc, by_key: &HashMap<&str, &MemoirDoc>, graph: &mut MemoirGraph) -> Result<Option<ResolvedLink>, String> {
-    if let Some(ref a) = link.anchor { if !is_valid_id(a) { return Err(format!("invalid cross_link anchor: {a}")); } }
     let kind = link.kind.trim().to_ascii_lowercase();
-    match kind.as_str() {
-        "chapter" | "entry" => {
-            if !is_valid_id(&link.target) { return Err(format!("invalid memoir target slug: {}", link.target)); }
+    let is_memoir_ref = matches!(kind.as_str(), "chapter" | "entry");
+    let is_ext_or_cat = matches!(kind.as_str(), "paper" | "project" | "external");
+    let mut ctx = graph_pol::Context {
+        anchor_ok: link.anchor.as_deref().is_none_or(is_valid_id), is_memoir_ref, is_ext_or_cat,
+        target_valid: if is_memoir_ref { is_valid_id(&link.target) } else { is_safe_href(&link.target) },
+        is_external: kind == "external", is_https: link.target.starts_with("https://"),
+    };
+    match graph_pol::try_step(graph_pol::State::INITIAL, graph_pol::Event::ResolveKind, &mut ctx).map_err(|e| format!("{e}"))?.next {
+        graph_pol::State::ErrAnchor => Err(format!("invalid cross_link anchor: {}", link.anchor.as_deref().unwrap_or(""))),
+        graph_pol::State::ErrTarget => Err(format!("invalid memoir target slug: {}", link.target)),
+        graph_pol::State::ErrUnsafe => Err(format!("unsafe cross_link target: {}", link.target)),
+        graph_pol::State::MemoirLink => {
             let Some(&tgt) = by_key.get(link.target.as_str()) else { return Ok(None); };
             let suffix = link.anchor.as_ref().map(|a| format!("#{a}")).unwrap_or_default();
             push_backlink(&mut graph.backlinks, &tgt.meta.slug, src, link.anchor.clone());
-            Ok(Some(ResolvedLink {
-                kind: tgt.meta.kind.as_str().into(), target: tgt.meta.slug.clone(),
-                href: format!("{}{suffix}", tgt.path),
-                label: link.label.clone().unwrap_or_else(|| tgt.meta.title.clone()),
-                anchor: link.anchor.clone(),
-            }))
+            Ok(Some(ResolvedLink { kind: tgt.meta.kind.as_str().into(), target: tgt.meta.slug.clone(), href: format!("{}{suffix}", tgt.path), label: link.label.clone().unwrap_or_else(|| tgt.meta.title.clone()), anchor: link.anchor.clone() }))
         }
-        "paper" | "project" | "external" => {
-            if !is_safe_href(&link.target) || (kind == "external" && !link.target.starts_with("https://")) {
-                return Err(format!("unsafe cross_link target: {}", link.target));
-            }
+        graph_pol::State::ExternalLink | graph_pol::State::CatalogLink => {
             let suffix = link.anchor.as_ref().filter(|_| !link.target.contains('#')).map(|a| format!("#{a}")).unwrap_or_default();
             let cat = catalog_match(&link.target);
             let label = link.label.clone().or_else(|| cat.map(|(_, l)| l.to_string())).unwrap_or_else(|| link.target.clone());
             Ok(Some(ResolvedLink { kind: cat.map(|(k, _)| k).unwrap_or(kind.as_str()).into(), target: link.target.clone(), href: format!("{}{suffix}", link.target), label, anchor: link.anchor.clone() }))
         }
-        other => Err(format!("invalid cross_link kind: {other}")),
+        _ => Err(format!("invalid cross_link kind: {kind}")),
     }
 }
 

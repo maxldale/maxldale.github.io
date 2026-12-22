@@ -2,6 +2,7 @@
 
 use super::escape::is_valid_id;
 pub use super::meta_types::{DeclaredLink, MemoirKind, MemoirMeta, MemoirStatus};
+use crate::koban_gen::memoir_meta_policy as meta_pol;
 
 fn unquote(s: &str) -> String {
     let t = s.trim();
@@ -69,14 +70,23 @@ pub fn parse_frontmatter<'a>(raw: &'a str, fallback_slug: &str) -> Result<(Memoi
             "updated" => meta.updated = opt_str(val),
             "era" => meta.era = opt_str(val),
             "summary" => meta.summary = opt_str(val),
-            "kind" => meta.kind = match unquote(val).to_ascii_lowercase().as_str() {
-                "chapter" => MemoirKind::Chapter, "entry" => MemoirKind::Entry,
-                other => return Err(format!("invalid memoir kind: {other}")),
-            },
-            "status" => meta.status = match unquote(val).to_ascii_lowercase().as_str() {
-                "draft" => MemoirStatus::Draft, "living" => MemoirStatus::Living, "published" => MemoirStatus::Published,
-                other => return Err(format!("invalid memoir status: {other}")),
-            },
+            "kind" => {
+                let raw_k = unquote(val).to_ascii_lowercase();
+                let mut ctx = meta_pol::Context { is_chapter: raw_k == "chapter", is_entry: raw_k == "entry", ..Default::default() };
+                meta_pol::try_step(meta_pol::State::INITIAL, meta_pol::Event::ParseKind, &mut ctx).map_err(|e| format!("{e}"))?.next
+                    .ne(&meta_pol::State::Invalid).then_some(()).ok_or_else(|| format!("invalid memoir kind: {raw_k}"))?;
+                meta.kind = if raw_k == "chapter" { MemoirKind::Chapter } else { MemoirKind::Entry };
+            }
+            "status" => {
+                let raw_s = unquote(val).to_ascii_lowercase();
+                let mut ctx = meta_pol::Context { is_draft: raw_s == "draft", is_living: raw_s == "living", is_published: raw_s == "published", ..Default::default() };
+                meta.status = match meta_pol::try_step(meta_pol::State::INITIAL, meta_pol::Event::ParseStatus, &mut ctx).map_err(|e| format!("{e}"))?.next {
+                    meta_pol::State::StatusDraft => MemoirStatus::Draft,
+                    meta_pol::State::StatusLiving => MemoirStatus::Living,
+                    meta_pol::State::StatusPublished => MemoirStatus::Published,
+                    _ => return Err(format!("invalid memoir status: {raw_s}")),
+                };
+            }
             "foundational" => meta.foundational = match unquote(val).to_ascii_lowercase().as_str() {
                 "true" => true, "false" => false,
                 other => return Err(format!("invalid foundational flag: {other}")),

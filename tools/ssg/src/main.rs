@@ -4,19 +4,23 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use maxldale_ssg::BuildOptions;
+use maxldale_ssg::{koban_gen::cli_args_policy as cli_pol, BuildOptions};
 
 fn parse_args(args: &[String]) -> Result<(PathBuf, Option<PathBuf>, BuildOptions), String> {
     let (mut root, mut out, mut opts) = (PathBuf::from("."), None, BuildOptions::default());
     let mut it = args.iter();
     while let Some(flag) = it.next() {
         let value = |it: &mut std::slice::Iter<String>| it.next().map(PathBuf::from).ok_or_else(|| format!("{flag} needs a directory"));
-        match flag.as_str() {
-            "--root" => root = value(&mut it)?,
-            "--out" => out = Some(value(&mut it)?),
-            "--include-drafts" => opts.include_drafts = true,
-            "-h" | "--help" => return Err("usage: maxldale-ssg [--root DIR] [--out DIR] [--include-drafts]".into()),
-            other => return Err(format!("unknown argument: {other}")),
+        let mut ctx = cli_pol::Context {
+            is_root: flag == "--root", is_out: flag == "--out",
+            is_drafts: flag == "--include-drafts", is_help: flag == "-h" || flag == "--help",
+        };
+        match cli_pol::try_step(cli_pol::State::INITIAL, cli_pol::Event::ParseFlag, &mut ctx).map_err(|e| format!("{e}"))?.next {
+            cli_pol::State::SetRoot => root = value(&mut it)?,
+            cli_pol::State::SetOut => out = Some(value(&mut it)?),
+            cli_pol::State::EnableDrafts => opts.include_drafts = true,
+            cli_pol::State::ShowHelp => return Err("usage: maxldale-ssg [--root DIR] [--out DIR] [--include-drafts]".into()),
+            _ => return Err(format!("unknown argument: {flag}")),
         }
     }
     Ok((root, out, opts))

@@ -1,0 +1,55 @@
+@MemoirGraphPolicy
+  $anchor_ok: bool = false
+  $is_memoir_ref: bool = false
+  $is_ext_or_cat: bool = false
+  $target_valid: bool = false
+  $is_external: bool = false
+  $is_https: bool = false
+
+  #pending -> resolve_kind [!$anchor_ok] -> #err_anchor [final]
+  #pending -> resolve_kind [$anchor_ok && $is_memoir_ref && !$target_valid] -> #err_target [final]
+  #pending -> resolve_kind [$anchor_ok && $is_memoir_ref && $target_valid] -> #memoir_link [final]
+  #pending -> resolve_kind [$anchor_ok && !$is_memoir_ref && $is_ext_or_cat && !$target_valid] -> #err_unsafe [final]
+  #pending -> resolve_kind [$anchor_ok && !$is_memoir_ref && $is_ext_or_cat && $target_valid && $is_external && !$is_https] -> #err_unsafe [final]
+  #pending -> resolve_kind [$anchor_ok && !$is_memoir_ref && $is_ext_or_cat && $target_valid && $is_external && $is_https] -> #external_link [final]
+  #pending -> resolve_kind [$anchor_ok && !$is_memoir_ref && $is_ext_or_cat && $target_valid && !$is_external] -> #catalog_link [final]
+  #pending -> resolve_kind [$anchor_ok && !$is_memoir_ref && !$is_ext_or_cat] -> #err_kind [final]
+
+test "bad anchor fails before kind dispatch" {
+  set $is_memoir_ref = true
+  set $target_valid = true
+  send resolve_kind
+  expect state #err_anchor
+  expect final true
+}
+
+test "external link without https fails closed" {
+  set $anchor_ok = true
+  set $is_ext_or_cat = true
+  set $target_valid = true
+  set $is_external = true
+  send resolve_kind
+  expect state #err_unsafe
+  expect final true
+}
+
+test "valid memoir ref resolves to memoir_link" {
+  set $anchor_ok = true
+  set $is_memoir_ref = true
+  set $target_valid = true
+  send resolve_kind
+  expect state #memoir_link
+  expect final true
+}
+
+prop "seeded resolve_kind always valid and final" seed = 229 trials = 100 {
+  gen $anchor_ok in bool
+  gen $is_memoir_ref in bool
+  gen $is_ext_or_cat in bool
+  gen $target_valid in bool
+  gen $is_external in bool
+  gen $is_https in bool
+  send resolve_kind
+  expect valid
+  expect final true
+}
