@@ -56,21 +56,28 @@ pub fn slugify(s: &str) -> String {
     out
 }
 
+use crate::koban_gen::href_safety_policy as href_pol;
+
 pub fn is_safe_href(href: &str) -> bool {
-    if href.is_empty() || href.chars().any(|c| c.is_control() || c.is_whitespace()) {
-        return false;
-    }
-    if href.starts_with('/') {
-        return !href.starts_with("//") && !href.contains("//") && !href.contains("..") && !href.contains('\\');
-    }
-    if let Some(frag) = href.strip_prefix('#') {
-        return !frag.is_empty() && frag.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');
-    }
-    if let Some(rest) = href.strip_prefix("https://") {
-        let host = rest.split('/').next().unwrap_or("");
-        return !host.is_empty() && !rest.contains('\\') && !href.contains('"') && !href.contains('<') && !href.contains('>');
-    }
-    false
+    let rest_https = href.strip_prefix("https://");
+    let frag = href.strip_prefix('#');
+    let mut ctx = href_pol::Context {
+        is_empty: href.is_empty(),
+        has_bad_char: href.chars().any(|c| c.is_control() || c.is_whitespace()),
+        is_root_rel: href.starts_with('/'),
+        root_safe: href.starts_with('/') && !href.starts_with("//") && !href.contains("//") && !href.contains("..") && !href.contains('\\'),
+        is_fragment: frag.is_some(),
+        frag_safe: frag.is_some_and(|f| !f.is_empty() && f.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')),
+        is_https: rest_https.is_some(),
+        https_safe: rest_https.is_some_and(|rest| {
+            let host = rest.split('/').next().unwrap_or("");
+            !host.is_empty() && !rest.contains('\\') && !href.contains('"') && !href.contains('<') && !href.contains('>')
+        }),
+    };
+    matches!(
+        href_pol::try_step(href_pol::State::INITIAL, href_pol::Event::CheckHref, &mut ctx).map(|t| t.next),
+        Ok(href_pol::State::SafeRoot | href_pol::State::SafeFrag | href_pol::State::SafeHttps)
+    )
 }
 
 /// Splits trailing `{#stable-id}` if valid, returning `(trimmed_text, Some(id))`.

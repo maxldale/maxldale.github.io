@@ -34,13 +34,19 @@ pub fn parse_compat(raw: &str) -> Result<Compat, String> {
     Ok(Compat { min_bytes, routes })
 }
 
+use crate::koban_gen::{compat_redirect_policy as redir_pol, compat_route_policy as route_pol};
+
 /// Legacy `/essay*` and `/essays*` routes map to `/pieces/...`; everything else has no redirect.
 pub fn resolve_redirect(route: &str) -> Option<String> {
     for prefix in ["/essays/", "/essay/"] {
         if let Some(rest) = route.strip_prefix(prefix) {
             let slug = rest.trim_end_matches('/');
-            if !route.ends_with('/') || slug.contains('/') { return None; }
-            return Some(if slug.is_empty() { "/pieces/".into() } else { format!("/pieces/{slug}/") });
+            let mut ctx = redir_pol::Context { has_prefix: true, ends_slash: route.ends_with('/'), slug_has_slash: slug.contains('/'), slug_empty: slug.is_empty() };
+            return match redir_pol::try_step(redir_pol::State::INITIAL, redir_pol::Event::Classify, &mut ctx).ok()?.next {
+                redir_pol::State::PiecesRoot => Some("/pieces/".into()),
+                redir_pol::State::PiecesSlug => Some(format!("/pieces/{slug}/")),
+                _ => None,
+            };
         }
     }
     None
@@ -48,11 +54,20 @@ pub fn resolve_redirect(route: &str) -> Option<String> {
 
 /// `/` -> `index.html`, `/404.html` -> `404.html`, `/a/b/` -> `a/b/index.html`; anything unsafe maps to `None`.
 pub fn route_to_file(route: &str) -> Option<String> {
-    let rest = route.strip_prefix('/')?;
-    if rest.contains("..") || rest.contains('\\') || rest.contains("//") { return None; }
-    if rest.is_empty() { return Some("index.html".into()); }
-    if rest.ends_with('/') { return Some(format!("{rest}index.html")); }
-    rest.ends_with(".html").then(|| rest.to_string())
+    let rest = route.strip_prefix('/').unwrap_or("");
+    let mut ctx = route_pol::Context {
+        starts_slash: route.starts_with('/'),
+        has_bad_seq: rest.contains("..") || rest.contains('\\') || rest.contains("//"),
+        is_empty: rest.is_empty(),
+        ends_slash: rest.ends_with('/'),
+        ends_html: rest.ends_with(".html"),
+    };
+    match route_pol::try_step(route_pol::State::INITIAL, route_pol::Event::MapRoute, &mut ctx).ok()?.next {
+        route_pol::State::IndexHtml => Some("index.html".into()),
+        route_pol::State::NestedIndex => Some(format!("{rest}index.html")),
+        route_pol::State::HtmlFile => Some(rest.to_string()),
+        _ => None,
+    }
 }
 
 /// Fails closed unless every route exists as a regular file of at least `min_bytes`. Returns the verified count.

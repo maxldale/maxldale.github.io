@@ -1,0 +1,49 @@
+@CompatRoutePolicy
+  $starts_slash: bool = false
+  $has_bad_seq: bool = false
+  $is_empty: bool = false
+  $ends_slash: bool = false
+  $ends_html: bool = false
+
+  #pending -> map_route [!$starts_slash] -> #invalid [final]
+  #pending -> map_route [$starts_slash && $has_bad_seq] -> #invalid [final]
+  #pending -> map_route [$starts_slash && !$has_bad_seq && $is_empty] -> #index_html [final]
+  #pending -> map_route [$starts_slash && !$has_bad_seq && !$is_empty && $ends_slash] -> #nested_index [final]
+  #pending -> map_route [$starts_slash && !$has_bad_seq && !$is_empty && !$ends_slash && $ends_html] -> #html_file [final]
+  #pending -> map_route [$starts_slash && !$has_bad_seq && !$is_empty && !$ends_slash && !$ends_html] -> #invalid [final]
+
+test "root path returns index_html" {
+  set $starts_slash = true
+  set $is_empty = true
+  send map_route
+  expect state #index_html
+  expect final true
+}
+
+test "traversal sequence maps to invalid" {
+  set $starts_slash = true
+  set $has_bad_seq = true
+  set $ends_slash = true
+  send map_route
+  expect state #invalid
+  expect final true
+}
+
+test "nested trailing slash maps to nested_index" {
+  set $starts_slash = true
+  set $ends_slash = true
+  send map_route
+  expect state #nested_index
+  expect final true
+}
+
+prop "seeded map_route always valid and final" seed = 191 trials = 100 {
+  gen $starts_slash in bool
+  gen $has_bad_seq in bool
+  gen $is_empty in bool
+  gen $ends_slash in bool
+  gen $ends_html in bool
+  send map_route
+  expect valid
+  expect final true
+}

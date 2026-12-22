@@ -27,19 +27,23 @@ fn split_pipe_row(line: &str) -> Vec<String> {
     cells
 }
 
+use crate::koban_gen::table_align_policy as align_pol;
+
 fn parse_align(cell: &str) -> Option<&'static str> {
     let t = cell.trim();
-    let (left, right) = (t.starts_with(':'), t.ends_with(':'));
     let core = t.trim_start_matches(':').trim_end_matches(':');
-    if core.is_empty() || !core.bytes().all(|b| b == b'-') {
-        return None;
+    let mut ctx = align_pol::Context {
+        core_valid: !core.is_empty() && core.bytes().all(|b| b == b'-'),
+        colon_left: t.starts_with(':'),
+        colon_right: t.ends_with(':'),
+    };
+    match align_pol::try_step(align_pol::State::INITIAL, align_pol::Event::ClassifyAlign, &mut ctx).ok()?.next {
+        align_pol::State::Center => Some("center"),
+        align_pol::State::Right => Some("right"),
+        align_pol::State::Left => Some("left"),
+        align_pol::State::Plain => Some(""),
+        _ => None,
     }
-    Some(match (left, right) {
-        (true, true) => "center",
-        (false, true) => "right",
-        (true, false) => "left",
-        (false, false) => "",
-    })
 }
 
 pub fn is_table_start(lines: &[&str], i: usize) -> bool {

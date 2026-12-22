@@ -1,0 +1,47 @@
+@FsEntryPolicy
+  $is_ds_store: bool = false
+  $is_symlink: bool = false
+  $is_dir: bool = false
+  $is_file: bool = false
+  $skip_name: bool = false
+
+  #pending -> classify [$is_ds_store] -> #skip [final]
+  #pending -> classify [!$is_ds_store && $is_symlink] -> #refuse_symlink [final]
+  #pending -> classify [!$is_ds_store && !$is_symlink && $is_dir] -> #recurse_dir [final]
+  #pending -> classify [!$is_ds_store && !$is_symlink && !$is_dir && $is_file && $skip_name] -> #skip [final]
+  #pending -> classify [!$is_ds_store && !$is_symlink && !$is_dir && $is_file && !$skip_name] -> #copy_file [final]
+  #pending -> classify [!$is_ds_store && !$is_symlink && !$is_dir && !$is_file] -> #refuse_special [final]
+
+test "symlink entry rejected fail-closed" {
+  set $is_symlink = true
+  set $is_file = true
+  send classify
+  expect state #refuse_symlink
+  expect final true
+}
+
+test "filtered regular file is skipped" {
+  set $is_file = true
+  set $skip_name = true
+  send classify
+  expect state #skip
+  expect final true
+}
+
+test "unfiltered regular file copies" {
+  set $is_file = true
+  send classify
+  expect state #copy_file
+  expect final true
+}
+
+prop "seeded classify always valid and final" seed = 197 trials = 100 {
+  gen $is_ds_store in bool
+  gen $is_symlink in bool
+  gen $is_dir in bool
+  gen $is_file in bool
+  gen $skip_name in bool
+  send classify
+  expect valid
+  expect final true
+}

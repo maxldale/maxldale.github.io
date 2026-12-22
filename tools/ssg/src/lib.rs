@@ -4,6 +4,7 @@
 pub mod compat;
 pub mod fs_safe;
 pub mod governance;
+pub mod koban_gen;
 pub mod memoirs;
 pub mod redirect;
 pub mod research;

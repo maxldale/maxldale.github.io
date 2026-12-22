@@ -1,0 +1,44 @@
+@ContentSkipPolicy
+  $is_ds_store: bool = false
+  $starts_under: bool = false
+  $is_readme: bool = false
+  $ends_md: bool = false
+
+  #pending -> filter_doc [$is_ds_store] -> #skip [final]
+  #pending -> filter_doc [!$is_ds_store && $starts_under] -> #skip [final]
+  #pending -> filter_doc [!$is_ds_store && !$starts_under && $is_readme] -> #skip [final]
+  #pending -> filter_doc [!$is_ds_store && !$starts_under && !$is_readme && !$ends_md] -> #skip [final]
+  #pending -> filter_doc [!$is_ds_store && !$starts_under && !$is_readme && $ends_md] -> #include [final]
+
+test "regular markdown file is included" {
+  set $ends_md = true
+  send filter_doc
+  expect state #include
+  expect final true
+}
+
+test "underscore draft markdown is skipped" {
+  set $starts_under = true
+  set $ends_md = true
+  send filter_doc
+  expect state #skip
+  expect final true
+}
+
+test "readme markdown is skipped" {
+  set $is_readme = true
+  set $ends_md = true
+  send filter_doc
+  expect state #skip
+  expect final true
+}
+
+prop "seeded filter_doc always valid and final" seed = 211 trials = 100 {
+  gen $is_ds_store in bool
+  gen $starts_under in bool
+  gen $is_readme in bool
+  gen $ends_md in bool
+  send filter_doc
+  expect valid
+  expect final true
+}

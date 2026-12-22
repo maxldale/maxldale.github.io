@@ -1,0 +1,56 @@
+@HrefSafetyPolicy
+  $is_empty: bool = false
+  $has_bad_char: bool = false
+  $is_root_rel: bool = false
+  $root_safe: bool = false
+  $is_fragment: bool = false
+  $frag_safe: bool = false
+  $is_https: bool = false
+  $https_safe: bool = false
+
+  #pending -> check_href [$is_empty] -> #unsafe [final]
+  #pending -> check_href [!$is_empty && $has_bad_char] -> #unsafe [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && $is_root_rel && $root_safe] -> #safe_root [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && $is_root_rel && !$root_safe] -> #unsafe [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && !$is_root_rel && $is_fragment && $frag_safe] -> #safe_frag [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && !$is_root_rel && $is_fragment && !$frag_safe] -> #unsafe [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && !$is_root_rel && !$is_fragment && $is_https && $https_safe] -> #safe_https [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && !$is_root_rel && !$is_fragment && $is_https && !$https_safe] -> #unsafe [final]
+  #pending -> check_href [!$is_empty && !$has_bad_char && !$is_root_rel && !$is_fragment && !$is_https] -> #unsafe [final]
+
+test "unknown scheme fails closed as unsafe" {
+  send check_href
+  expect state #unsafe
+  expect final true
+}
+
+test "safe https href is accepted" {
+  set $is_https = true
+  set $https_safe = true
+  send check_href
+  expect state #safe_https
+  expect final true
+}
+
+test "control char rejects even safe root" {
+  set $has_bad_char = true
+  set $is_root_rel = true
+  set $root_safe = true
+  send check_href
+  expect state #unsafe
+  expect final true
+}
+
+prop "seeded check_href always valid and final" seed = 199 trials = 100 {
+  gen $is_empty in bool
+  gen $has_bad_char in bool
+  gen $is_root_rel in bool
+  gen $root_safe in bool
+  gen $is_fragment in bool
+  gen $frag_safe in bool
+  gen $is_https in bool
+  gen $https_safe in bool
+  send check_href
+  expect valid
+  expect final true
+}

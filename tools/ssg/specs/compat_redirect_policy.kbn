@@ -1,0 +1,47 @@
+@CompatRedirectPolicy
+  $has_prefix: bool = false
+  $ends_slash: bool = false
+  $slug_has_slash: bool = false
+  $slug_empty: bool = false
+
+  #pending -> classify [!$has_prefix] -> #no_redirect [final]
+  #pending -> classify [$has_prefix && !$ends_slash] -> #no_redirect [final]
+  #pending -> classify [$has_prefix && $ends_slash && $slug_has_slash] -> #no_redirect [final]
+  #pending -> classify [$has_prefix && $ends_slash && !$slug_has_slash && $slug_empty] -> #pieces_root [final]
+  #pending -> classify [$has_prefix && $ends_slash && !$slug_has_slash && !$slug_empty] -> #pieces_slug [final]
+
+test "empty legacy slug redirects to pieces_root" {
+  set $has_prefix = true
+  set $ends_slash = true
+  set $slug_empty = true
+  send classify
+  expect state #pieces_root
+  expect final true
+}
+
+test "single-segment legacy slug redirects to pieces_slug" {
+  set $has_prefix = true
+  set $ends_slash = true
+  send classify
+  expect state #pieces_slug
+  expect final true
+}
+
+test "multi-segment legacy path does not redirect" {
+  set $has_prefix = true
+  set $ends_slash = true
+  set $slug_has_slash = true
+  send classify
+  expect state #no_redirect
+  expect final true
+}
+
+prop "seeded classify always valid and final" seed = 193 trials = 100 {
+  gen $has_prefix in bool
+  gen $ends_slash in bool
+  gen $slug_has_slash in bool
+  gen $slug_empty in bool
+  send classify
+  expect valid
+  expect final true
+}

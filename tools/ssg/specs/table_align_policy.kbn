@@ -1,0 +1,42 @@
+@TableAlignPolicy
+  $core_valid: bool = false
+  $colon_left: bool = false
+  $colon_right: bool = false
+
+  #pending -> classify_align [!$core_valid] -> #invalid [final]
+  #pending -> classify_align [$core_valid && $colon_left && $colon_right] -> #center [final]
+  #pending -> classify_align [$core_valid && !$colon_left && $colon_right] -> #right [final]
+  #pending -> classify_align [$core_valid && $colon_left && !$colon_right] -> #left [final]
+  #pending -> classify_align [$core_valid && !$colon_left && !$colon_right] -> #plain [final]
+
+test "both colons classify as center" {
+  set $core_valid = true
+  set $colon_left = true
+  set $colon_right = true
+  send classify_align
+  expect state #center
+  expect final true
+}
+
+test "non-dash delimiter is invalid" {
+  set $colon_left = true
+  send classify_align
+  expect state #invalid
+  expect final true
+}
+
+test "bare dashes classify as plain" {
+  set $core_valid = true
+  send classify_align
+  expect state #plain
+  expect final true
+}
+
+prop "seeded classify_align always valid and final" seed = 223 trials = 100 {
+  gen $core_valid in bool
+  gen $colon_left in bool
+  gen $colon_right in bool
+  send classify_align
+  expect valid
+  expect final true
+}

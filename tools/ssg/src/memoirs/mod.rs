@@ -26,8 +26,19 @@ pub struct MemoirsReport {
     pub backlinks: usize,
 }
 
+use crate::koban_gen::content_skip_policy as skip_pol;
+
 fn should_skip_file(name: &str) -> bool {
-    name.starts_with('_') || name.eq_ignore_ascii_case("README.md") || !name.ends_with(".md")
+    let mut ctx = skip_pol::Context {
+        is_ds_store: name == ".DS_Store",
+        starts_under: name.starts_with('_'),
+        is_readme: name.eq_ignore_ascii_case("README.md"),
+        ends_md: name.ends_with(".md"),
+    };
+    !matches!(
+        skip_pol::try_step(skip_pol::State::INITIAL, skip_pol::Event::FilterDoc, &mut ctx).map(|t| t.next),
+        Ok(skip_pol::State::Include)
+    )
 }
 
 pub fn compile(root: &Path, staged: &Path, include_drafts: bool) -> Result<MemoirsReport, String> {
