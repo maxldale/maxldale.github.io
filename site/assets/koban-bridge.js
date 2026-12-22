@@ -18,8 +18,24 @@
     const instantiateImpl = opts.instantiateImpl || (typeof global.WebAssembly === "object" ? global.WebAssembly.instantiate.bind(global.WebAssembly) : null);
     let exportsApi = null;
     let stateCode = 0;
+    const loadFsm = opts.lifecycleFsm || global.MaxldaleBridgeFsm || null;
+    let loadState = loadFsm ? loadFsm.INITIAL_STATE : "idle";
+
+    function advanceLoad(ev) {
+      if (loadFsm && typeof loadFsm.tryStep === "function") {
+        const res = loadFsm.tryStep(loadState, ev, loadFsm.defaultContext());
+        if (res && res.ok) loadState = res.next;
+        return loadState;
+      }
+      if (ev === "begin_load" && (loadState === "idle" || loadState === "fallback")) loadState = "loading";
+      else if (ev === "load_ok" && loadState === "loading") loadState = "ready";
+      else if (ev === "load_fail" && loadState === "loading") loadState = "fallback";
+      else if (ev === "dispose" && loadState === "ready") loadState = "idle";
+      return loadState;
+    }
 
     const getState = () => stateCode;
+    const getLoadState = () => loadState;
     const getStateName = () => states[stateCode] || String(stateCode);
     const syncElement = el => {
       if (el && el.dataset) el.dataset.kbnState = getStateName();
@@ -28,16 +44,20 @@
 
     async function load() {
       if (exportsApi) return true;
-      if (!fetchImpl || !instantiateImpl) return false;
+      advanceLoad("begin_load");
+      if (!fetchImpl || !instantiateImpl) { advanceLoad("load_fail"); return false; }
       try {
         const res = await fetchImpl(wasmUrl);
-        if (!res || (typeof res.ok === "boolean" && !res.ok)) return false;
+        if (!res || (typeof res.ok === "boolean" && !res.ok)) { advanceLoad("load_fail"); return false; }
         const result = await instantiateImpl(await res.arrayBuffer(), {});
         const inst = result && result.instance ? result.instance : result;
         exportsApi = inst && inst.exports ? inst.exports : null;
-        if (exportsApi && typeof exportsApi.initial === "function") stateCode = Number(exportsApi.initial()) || 0;
-        return Boolean(exportsApi);
+        if (!exportsApi) { advanceLoad("load_fail"); return false; }
+        if (typeof exportsApi.initial === "function") stateCode = Number(exportsApi.initial()) || 0;
+        advanceLoad("load_ok");
+        return true;
       } catch (_err) {
+        advanceLoad("load_fail");
         return false;
       }
     }
@@ -46,17 +66,26 @@
       if (exportsApi && typeof exportsApi.step === "function") stateCode = Number(exportsApi.step(stateCode, eventCode)) || 0;
       else if (eventCode === events.close || eventCode === events.reset) stateCode = 0;
       else if (eventCode === events.open || eventCode === events.step) stateCode = (stateCode + 1) % states.length;
+      advanceLoad(eventCode === events.close || eventCode === events.reset ? "reset" : "step");
       return stateCode;
+    }
+
+    function dispose() {
+      exportsApi = null;
+      stateCode = 0;
+      return advanceLoad("dispose");
     }
 
     return {
       wasmUrl,
       load,
       getState,
+      getLoadState,
       getStateName,
       send,
       step: () => send(events.open ?? events.step),
       reset: () => send(events.close ?? events.reset),
+      dispose,
       syncElement,
     };
   }

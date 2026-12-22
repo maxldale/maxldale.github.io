@@ -1,0 +1,46 @@
+@BridgeLoadFsm
+  #idle -> begin_load -> #loading
+  #idle -> step -> #fallback
+  #idle -> reset -> #idle
+  #idle -> * -> ~disable
+
+  #loading -> load_ok -> #ready
+  #loading -> load_fail -> #fallback
+  #loading -> * -> ~disable
+
+  #ready -> step -> #ready
+  #ready -> reset -> #ready
+  #ready -> dispose -> #idle
+  #ready -> * -> ~disable
+
+  #fallback -> begin_load -> #loading
+  #fallback -> step -> #fallback
+  #fallback -> reset -> #fallback
+  #fallback -> * -> ~disable
+
+test "idle loads into ready and steps cleanly" {
+  send begin_load
+  expect state #loading
+  send load_ok
+  expect state #ready
+  send step
+  expect state #ready
+}
+
+test "failed load falls back and allows retry" {
+  send begin_load
+  send load_fail
+  expect state #fallback
+  send begin_load
+  expect state #loading
+  send load_ok
+  expect state #ready
+}
+
+prop "seeded load sequence stays valid" seed = 277 trials = 60 {
+  send begin_load
+  send load_fail
+  send begin_load
+  send load_ok
+  expect valid
+}

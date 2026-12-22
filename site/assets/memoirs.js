@@ -18,7 +18,7 @@
     else root.removeAttribute('data-theme');
     if (meta) meta.setAttribute('content', black ? '#050506' : '#101012');
     if (persist) {
-      try { localStorage.setItem(KEY, black ? 'black-label' : 'default'); } catch {}
+      try { localStorage.setItem(KEY, black ? 'black-label' : 'default'); } catch { void 0; }
     }
     if (btn) {
       btn.setAttribute('aria-pressed', String(black));
@@ -58,8 +58,18 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch {}
+    try { document.execCommand('copy'); } catch { void 0; }
     ta.remove();
+  }
+
+  let copyPolicy = globalThis.MaxldaleCopyAnchorPolicy || null;
+  function decideCopy(hasTrigger, hasClip, hasHash) {
+    if (copyPolicy && typeof copyPolicy.tryStep === 'function') {
+      const res = copyPolicy.tryStep(copyPolicy.INITIAL_STATE, copyPolicy.Event.Click, { has_trigger: hasTrigger, has_clip: hasClip, has_hash: hasHash });
+      if (res && res.ok) return res.next;
+    }
+    if (!hasTrigger) return 'ignore';
+    return (hasClip ? 'clipboard_' : 'fallback_') + (hasHash ? 'pulse' : 'only');
   }
 
   function pulseTarget(hash) {
@@ -72,14 +82,18 @@
 
   document.addEventListener('click', async (ev) => {
     const trigger = ev.target instanceof Element ? ev.target.closest('[data-copy-anchor]') : null;
-    if (!trigger) return;
-    const hash = trigger.getAttribute('data-copy-anchor') || '';
+    const hash = trigger ? (trigger.getAttribute('data-copy-anchor') || '') : '';
+    const hasClip = Boolean(navigator.clipboard && navigator.clipboard.writeText);
+    const mode = decideCopy(Boolean(trigger), hasClip, Boolean(hash));
+    if (mode === 'ignore') return;
     const url = window.location.origin + window.location.pathname + hash;
-    try {
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
-      else copyFallback(url);
-    } catch { copyFallback(url); }
+    if (mode.startsWith('clipboard_')) {
+      try { await navigator.clipboard.writeText(url); }
+      catch { copyFallback(url); }
+    } else {
+      copyFallback(url);
+    }
     if (memoirStatus) memoirStatus.textContent = 'Link copied.';
-    pulseTarget(hash);
+    if (mode.endsWith('_pulse')) pulseTarget(hash);
   });
 })();

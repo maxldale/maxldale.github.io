@@ -1,0 +1,41 @@
+@CopyAnchorPolicy
+  $has_trigger: bool = false
+  $has_clip: bool = false
+  $has_hash: bool = false
+
+  #pending -> click [!$has_trigger] -> #ignore [final]
+  #pending -> click [$has_trigger && $has_clip && $has_hash] -> #clipboard_pulse [final]
+  #pending -> click [$has_trigger && $has_clip && !$has_hash] -> #clipboard_only [final]
+  #pending -> click [$has_trigger && !$has_clip && $has_hash] -> #fallback_pulse [final]
+  #pending -> click [$has_trigger && !$has_clip && !$has_hash] -> #fallback_only [final]
+
+test "missing trigger ignores click" {
+  send click
+  expect state #ignore
+  expect final true
+}
+
+test "trigger with clipboard and hash pulses target" {
+  set $has_trigger = true
+  set $has_clip = true
+  set $has_hash = true
+  send click
+  expect state #clipboard_pulse
+  expect final true
+}
+
+test "trigger without clipboard uses fallback copy" {
+  set $has_trigger = true
+  send click
+  expect state #fallback_only
+  expect final true
+}
+
+prop "seeded copy anchor click always valid and final" seed = 271 trials = 100 {
+  gen $has_trigger in bool
+  gen $has_clip in bool
+  gen $has_hash in bool
+  send click
+  expect valid
+  expect final true
+}
