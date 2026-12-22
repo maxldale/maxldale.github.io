@@ -1,0 +1,12 @@
+@MaxldaleCi
+  $repo_slug: str = "maxldale"
+  $pages_project: str = "maxldale"
+  $pages_project_dev: str = "dev-maxldale"
+  $prod_url: str = "https://maxldale.com"
+  $html_marker: str = "<title>Home | Maxl Dale</title>"
+  $runner: str = "ubuntu-latest"
+  $workflow_file: str = "deploy.yml"
+  #DevLocal -> push_dev -> #DevCi
+  #DevLocal -> push_main -> #DevLocal
+  #DevCi -> push_dev -> #DevCi
+  #DevCi -> push_main -> #ProdDeploy [final]
