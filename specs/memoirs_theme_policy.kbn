@@ -1,0 +1,43 @@
+@MemoirsThemePolicy
+  $is_black: bool = false
+  $stored_black: bool = false
+  $is_t: bool = false
+  $no_mod: bool = true
+  $not_prevented: bool = true
+  $not_editable: bool = true
+  $no_dialog: bool = true
+
+  #pending -> toggle [$is_black] -> #default [final]
+  #pending -> toggle [!$is_black] -> #black_label [final]
+
+  #pending -> resolve [$stored_black] -> #black_label [final]
+  #pending -> resolve [!$stored_black] -> #default [final]
+
+  #pending -> shortcut_gate [$is_t && $no_mod && $not_prevented && $not_editable && $no_dialog] -> #allow_toggle [final]
+  #pending -> shortcut_gate -> #ignore [final]
+
+test "shortcut toggles only outside editable and dialog" {
+  set $is_t = true
+  send shortcut_gate
+  expect state #allow_toggle
+  expect final true
+}
+
+test "editable target suppresses shortcut" {
+  set $is_t = true
+  set $not_editable = false
+  send shortcut_gate
+  expect state #ignore
+  expect final true
+}
+
+prop "seeded shortcut gate always valid and final" seed = 101 trials = 100 {
+  gen $is_t in bool
+  gen $no_mod in bool
+  gen $not_prevented in bool
+  gen $not_editable in bool
+  gen $no_dialog in bool
+  send shortcut_gate
+  expect valid
+  expect final true
+}

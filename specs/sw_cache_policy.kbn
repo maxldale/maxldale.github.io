@@ -1,0 +1,52 @@
+@SwCachePolicy
+  $is_get: bool = true
+  $no_auth_hdr: bool = true
+  $same_origin: bool = true
+  $no_query: bool = true
+  $is_bypassed: bool = false
+  $is_navigate: bool = false
+  $is_static: bool = false
+  $ok_200_basic: bool = false
+  $no_set_cookie: bool = false
+  $cc_cacheable: bool = false
+  $vary_safe: bool = false
+
+  #pending -> classify_req [!$is_get] -> #network_only [final]
+  #pending -> classify_req [$is_get && !$no_auth_hdr] -> #bypass [final]
+  #pending -> classify_req [$is_get && $no_auth_hdr && !$same_origin] -> #bypass [final]
+  #pending -> classify_req [$is_get && $no_auth_hdr && $same_origin && !$no_query] -> #bypass [final]
+  #pending -> classify_req [$is_get && $no_auth_hdr && $same_origin && $no_query && $is_bypassed] -> #bypass [final]
+  #pending -> classify_req [$is_get && $no_auth_hdr && $same_origin && $no_query && !$is_bypassed && $is_navigate] -> #nav_net_first [final]
+  #pending -> classify_req [$is_get && $no_auth_hdr && $same_origin && $no_query && !$is_bypassed && !$is_navigate && $is_static] -> #static_cache_first [final]
+  #pending -> classify_req -> #network_only [final]
+
+  #pending -> check_response [$ok_200_basic && $no_set_cookie && $cc_cacheable && $vary_safe] -> #cacheable [final]
+  #pending -> check_response -> #reject [final]
+
+test "bypassed path refuses caching even on GET same origin" {
+  set $is_bypassed = true
+  set $is_static = true
+  send classify_req
+  expect state #bypass
+  expect final true
+}
+
+test "response with all safety gates is cacheable" {
+  set $ok_200_basic = true
+  set $no_set_cookie = true
+  set $cc_cacheable = true
+  set $vary_safe = true
+  send check_response
+  expect state #cacheable
+  expect final true
+}
+
+prop "seeded check_response always valid and final" seed = 103 trials = 100 {
+  gen $ok_200_basic in bool
+  gen $no_set_cookie in bool
+  gen $cc_cacheable in bool
+  gen $vary_safe in bool
+  send check_response
+  expect valid
+  expect final true
+}
