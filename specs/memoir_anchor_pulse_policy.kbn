@@ -1,0 +1,29 @@
+@MemoirAnchorPulsePolicy
+  $has_hash_prefix: bool = false
+  $has_el: bool = false
+
+  #pending -> decide [$has_hash_prefix && $has_el] -> #pulse [final]
+  #pending -> decide -> #skip [final]
+
+test "valid hash with target element triggers pulse" {
+  set $has_hash_prefix = true
+  set $has_el = true
+  send decide
+  expect state #pulse
+  expect final true
+}
+
+test "missing hash or element skips pulse" {
+  set $has_hash_prefix = true
+  send decide
+  expect state #skip
+  expect final true
+}
+
+prop "seeded anchor pulse decision always valid and final" seed = 433 trials = 100 {
+  gen $has_hash_prefix in bool
+  gen $has_el in bool
+  send decide
+  expect valid
+  expect final true
+}

@@ -1,0 +1,36 @@
+@BridgeMountPolicy
+  $has_doc: bool = false
+  $has_host: bool = false
+
+  #pending -> mount [!$has_doc] -> #no_doc [final]
+  #pending -> mount [$has_doc && $has_host] -> #mount [final]
+  #pending -> mount -> #no_host [final]
+
+test "missing document yields no_doc" {
+  send mount
+  expect state #no_doc
+  expect final true
+}
+
+test "document without host yields no_host" {
+  set $has_doc = true
+  send mount
+  expect state #no_host
+  expect final true
+}
+
+test "document with host mounts bridges" {
+  set $has_doc = true
+  set $has_host = true
+  send mount
+  expect state #mount
+  expect final true
+}
+
+prop "seeded bridge mount decision always valid and final" seed = 439 trials = 100 {
+  gen $has_doc in bool
+  gen $has_host in bool
+  send mount
+  expect valid
+  expect final true
+}

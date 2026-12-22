@@ -91,9 +91,10 @@
   }
 
   function autoMount(doc = global.document) {
-    if (!doc || typeof doc.querySelector !== "function") return null;
-    const host = doc.querySelector('[data-kbn-machine="project_modal"]');
-    if (!host) return null;
+    const has_doc = Boolean(doc && typeof doc.querySelector === "function"), host = has_doc ? doc.querySelector('[data-kbn-machine="project_modal"]') : null;
+    const mp = global.MaxldaleBridgeMountPolicy;
+    const decision = mp ? mp.tryStep(mp.INITIAL_STATE, mp.Event.Mount, { has_doc, has_host: Boolean(host) }).next : (!has_doc ? "no_doc" : host ? "mount" : "no_host");
+    if (decision !== "mount") return null;
     const modal = createWasmBridge({ wasmUrl: MODAL_WASM_URL, states: MODAL_STATES, events: MODAL_EVENTS });
     const site = createWasmBridge({ wasmUrl: SITE_WASM_URL, states: SITE_STATES, events: SITE_EVENTS });
     modal.syncElement(host);

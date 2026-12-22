@@ -83,11 +83,10 @@
   }
 
   function pulseTarget(hash) {
-    const el = hash.startsWith('#') ? document.getElementById(hash.slice(1)) : null;
-    if (!el) return;
-    el.classList.remove('memoir-anchor-pulse');
-    void el.offsetWidth;
-    el.classList.add('memoir-anchor-pulse');
+    const ok = hash.startsWith('#'), el = ok ? document.getElementById(hash.slice(1)) : null, pp = globalThis.MaxldaleMemoirPulsePolicy;
+    const act = pp ? pp.tryStep(pp.INITIAL_STATE, pp.Event.Decide, { has_hash_prefix: ok, has_el: Boolean(el) }).next : (ok && el ? 'pulse' : 'skip');
+    if (act !== 'pulse') return;
+    el.classList.remove('memoir-anchor-pulse'); void el.offsetWidth; el.classList.add('memoir-anchor-pulse');
   }
 
   document.addEventListener('click', async (ev) => {
