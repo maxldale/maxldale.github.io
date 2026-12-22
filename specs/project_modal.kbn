@@ -1,0 +1,13 @@
+@project_modal
+#closed -> open -> #open
+#closed -> inspect -> #closed
+#closed -> back -> #closed
+#closed -> close -> #closed
+#open -> open -> #open
+#open -> inspect -> #inspecting
+#open -> back -> #open
+#open -> close -> #closed
+#inspecting -> open -> #inspecting
+#inspecting -> inspect -> #inspecting
+#inspecting -> back -> #open
+#inspecting -> close -> #closed

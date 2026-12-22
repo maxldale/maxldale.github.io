@@ -1,0 +1,5 @@
+@site_theme
+#warm_basalt -> toggle -> #sunlit_linen
+#sunlit_linen -> toggle -> #black_label
+#black_label -> toggle -> #paper
+#paper -> toggle -> #warm_basalt
