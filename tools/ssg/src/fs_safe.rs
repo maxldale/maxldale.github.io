@@ -28,6 +28,11 @@ pub fn list_sorted(dir: &Path) -> Result<BTreeSet<PathBuf>, String> {
 /// Copies `src` into `dst` (merging), refusing symlinks and special files. Missing `src` copies nothing.
 /// Returns the number of regular files copied.
 pub fn copy_tree(src: &Path, dst: &Path) -> Result<usize, String> {
+    copy_tree_filtered(src, dst, |_| false)
+}
+
+/// Copies `src` into `dst` while skipping file names for which `skip` returns `true`.
+pub fn copy_tree_filtered(src: &Path, dst: &Path, skip: fn(&str) -> bool) -> Result<usize, String> {
     let meta = match fs::symlink_metadata(src) {
         Ok(m) => m,
         Err(e) if e.kind() == ErrorKind::NotFound => return Ok(0),
@@ -45,8 +50,9 @@ pub fn copy_tree(src: &Path, dst: &Path) -> Result<usize, String> {
         if m.file_type().is_symlink() {
             return Err(format!("refusing symlink: {}", entry.display()));
         } else if m.is_dir() {
-            copied += copy_tree(&entry, &target)?;
+            copied += copy_tree_filtered(&entry, &target, skip)?;
         } else if m.is_file() {
+            if name.to_str().is_some_and(skip) { continue; }
             fs::copy(&entry, &target).map_err(|e| format!("cannot copy {}: {e}", entry.display()))?;
             copied += 1;
         } else {

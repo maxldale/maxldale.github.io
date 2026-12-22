@@ -43,7 +43,9 @@ fn stage(root: &Path, staged: &Path, opts: BuildOptions) -> Result<BuildReport, 
         let src = root.join(src_rel);
         if src.is_dir() {
             fs_safe::refuse_symlink(&src)?;
-            report.assets += fs_safe::copy_tree(&src, &staged.join(dst_rel))?;
+            report.assets += fs_safe::copy_tree_filtered(&src, &staged.join(dst_rel), |name| {
+                name == "_headers" || name.ends_with(".emit.json")
+            })?;
         }
     }
     let mem = memoirs::compile(root, staged, opts.include_drafts)?;
