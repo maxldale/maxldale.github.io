@@ -7,9 +7,18 @@
   const themeStatus = document.querySelector('[data-theme-status]');
   const memoirStatus = document.querySelector('[data-memoir-status]');
 
+  let themePolicy = globalThis.MaxldaleMemoirsThemePolicy || null;
+  function thStep(ev, f, fb) {
+    if (themePolicy && typeof themePolicy.tryStep === 'function') {
+      const r = themePolicy.tryStep(themePolicy.INITIAL_STATE, ev, { ...themePolicy.defaultContext(), ...f });
+      if (r && r.ok) return r.next;
+    }
+    return fb;
+  }
   function readTheme() {
-    try { return localStorage.getItem(KEY) === 'black-label' ? 'black-label' : 'default'; }
-    catch { return 'default'; }
+    let stored = false;
+    try { stored = localStorage.getItem(KEY) === 'black-label'; } catch { stored = false; }
+    return thStep('resolve', { stored_black: stored }, stored ? 'black_label' : 'default') === 'black_label' ? 'black-label' : 'default';
   }
 
   function applyTheme(mode, persist, announce) {
@@ -36,18 +45,19 @@
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.hasAttribute('contenteditable');
   }
 
+  const nextTheme = () => {
+    const black = root.getAttribute('data-theme') === 'black-label';
+    return thStep('toggle', { is_black: black }, black ? 'default' : 'black_label') === 'black_label' ? 'black-label' : 'default';
+  };
   applyTheme(readTheme(), false, false);
-  btn?.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'black-label' ? 'default' : 'black-label';
-    applyTheme(next, true, true);
-  });
+  btn?.addEventListener('click', () => applyTheme(nextTheme(), true, true));
 
   document.addEventListener('keydown', (ev) => {
-    if ((ev.key !== 't' && ev.key !== 'T') || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    if (isEditable(ev.target) || document.querySelector('[role="dialog"]:not([hidden]), dialog[open]')) return;
+    const f = { is_t: ev.key === 't' || ev.key === 'T', no_mod: !ev.ctrlKey && !ev.metaKey && !ev.altKey, not_prevented: !ev.defaultPrevented, not_editable: !isEditable(ev.target), no_dialog: !document.querySelector('[role="dialog"]:not([hidden]), dialog[open]') };
+    const gate = thStep('shortcut_gate', f, f.is_t && f.no_mod && f.not_prevented && f.not_editable && f.no_dialog ? 'allow_toggle' : 'ignore');
+    if (gate !== 'allow_toggle') return;
     ev.preventDefault();
-    const next = root.getAttribute('data-theme') === 'black-label' ? 'default' : 'black-label';
-    applyTheme(next, true, true);
+    applyTheme(nextTheme(), true, true);
   });
 
   function copyFallback(text) {
