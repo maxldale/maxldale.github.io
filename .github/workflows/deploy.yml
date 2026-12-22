@@ -35,11 +35,16 @@ deploy-dev:
     needs: verify
     if: github.ref == 'refs/heads/dev' && vars.AUTO_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     environment: staging
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24"
       - run: cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
       - name: Deploy Cloudflare Pages (dev)
         env:
@@ -50,6 +55,8 @@ deploy-main:
     needs: verify
     if: github.ref == 'refs/heads/main' && vars.AUTO_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     environment: production
     steps:
       - name: Fail-closed MAIN_HALTED gate
@@ -58,6 +65,9 @@ deploy-main:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: "24"
       - run: cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
       - name: Deploy Cloudflare Pages (main)
         env:
