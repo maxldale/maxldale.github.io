@@ -1,0 +1,47 @@
+@MemoirStatusPolicy
+  $is_draft: bool = false
+  $is_living: bool = false
+  $is_published: bool = false
+  $include_drafts: bool = false
+
+  #pending -> visibility [$is_published] -> #include [final]
+  #pending -> visibility [!$is_published && $is_living] -> #include [final]
+  #pending -> visibility [!$is_published && !$is_living && $is_draft && $include_drafts] -> #include [final]
+  #pending -> visibility -> #skip [final]
+
+  #pending -> classify [$is_published && !$is_living && !$is_draft] -> #published [final]
+  #pending -> classify [!$is_published && $is_living && !$is_draft] -> #living [final]
+  #pending -> classify [!$is_published && !$is_living && $is_draft] -> #draft [final]
+  #pending -> classify -> #invalid [final]
+
+test "draft is skipped unless include_drafts is true" {
+  set $is_draft = true
+  send visibility
+  expect state #skip
+  expect final true
+}
+
+test "draft is included when include_drafts is true" {
+  set $is_draft = true
+  set $include_drafts = true
+  send visibility
+  expect state #include
+  expect final true
+}
+
+test "living is always included" {
+  set $is_living = true
+  send visibility
+  expect state #include
+  expect final true
+}
+
+prop "seeded memoir visibility always valid and final" seed = 241 trials = 100 {
+  gen $is_draft in bool
+  gen $is_living in bool
+  gen $is_published in bool
+  gen $include_drafts in bool
+  send visibility
+  expect valid
+  expect final true
+}

@@ -1,0 +1,51 @@
+@HrefSafetyPolicy
+  $safe_chars: bool = true
+  $is_root_rel: bool = false
+  $rel_clean: bool = false
+  $is_hash: bool = false
+  $hash_clean: bool = false
+  $is_https: bool = false
+  $https_clean: bool = false
+
+  #pending -> validate [$safe_chars && $is_root_rel && $rel_clean] -> #allow_rel [final]
+  #pending -> validate [$safe_chars && !$is_root_rel && $is_hash && $hash_clean] -> #allow_hash [final]
+  #pending -> validate [$safe_chars && !$is_root_rel && !$is_hash && $is_https && $https_clean] -> #allow_https [final]
+  #pending -> validate -> #deny [final]
+
+test "clean root-relative href allowed" {
+  set $is_root_rel = true
+  set $rel_clean = true
+  send validate
+  expect state #allow_rel
+  expect final true
+}
+
+test "clean https href allowed" {
+  set $is_https = true
+  set $https_clean = true
+  send validate
+  expect state #allow_https
+  expect final true
+}
+
+test "unsafe characters deny even root-relative href" {
+  set $safe_chars = false
+  set $is_root_rel = true
+  set $rel_clean = true
+  send validate
+  expect state #deny
+  expect final true
+}
+
+prop "seeded href safety decision always valid and final" seed = 251 trials = 100 {
+  gen $safe_chars in bool
+  gen $is_root_rel in bool
+  gen $rel_clean in bool
+  gen $is_hash in bool
+  gen $hash_clean in bool
+  gen $is_https in bool
+  gen $https_clean in bool
+  send validate
+  expect valid
+  expect final true
+}
