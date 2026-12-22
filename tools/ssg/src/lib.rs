@@ -39,6 +39,13 @@ fn stage(root: &Path, staged: &Path, opts: BuildOptions) -> Result<BuildReport, 
     report.public_files = fs_safe::copy_tree(&root.join("public"), staged)?;
     report.assets = fs_safe::copy_tree(&root.join("site/assets"), staged)?;
     report.pages = fs_safe::copy_tree(&root.join("site/pages"), staged)?;
+    for (src_rel, dst_rel) in [("site/koban-shell", "koban-shell"), ("minted", "minted")] {
+        let src = root.join(src_rel);
+        if src.is_dir() {
+            fs_safe::refuse_symlink(&src)?;
+            report.assets += fs_safe::copy_tree(&src, &staged.join(dst_rel))?;
+        }
+    }
     let mem = memoirs::compile(root, staged, opts.include_drafts)?;
     report.memoirs = mem.entries;
     report.drafts_skipped = mem.drafts_skipped;
