@@ -1,5 +1,7 @@
 {
   "min_bytes": 200,
+  "origin": "https://maxldale.com",
+  "redirect_prefixes": ["/essays/ -> /pieces/", "/essay/ -> /pieces/"],
   "routes": [
     "/",
     "/404.html",
