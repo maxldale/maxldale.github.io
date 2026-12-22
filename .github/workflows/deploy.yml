@@ -46,6 +46,8 @@ jobs:
         with:
           node-version: "24"
       - run: cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
+      - name: Stamp live v1 snapshot epoch
+        run: EPOCH=$(date -u +%s); for f in dist/v1/*.json; do [ -f "$f" ] && sed -i -E "s/(updated_epoch[^0-9]+)[0-9]+/\\1$EPOCH/g" "$f"; done
       - name: Deploy Cloudflare Pages (dev)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -69,6 +71,8 @@ jobs:
         with:
           node-version: "24"
       - run: cargo run --release --manifest-path tools/ssg/Cargo.toml -- --root . --out dist
+      - name: Stamp live v1 snapshot epoch
+        run: EPOCH=$(date -u +%s); for f in dist/v1/*.json; do [ -f "$f" ] && sed -i -E "s/(updated_epoch[^0-9]+)[0-9]+/\\1$EPOCH/g" "$f"; done
       - name: Deploy Cloudflare Pages (main)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
