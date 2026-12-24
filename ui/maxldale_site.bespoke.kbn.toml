@@ -107,3 +107,10 @@ lines = [
 
 [[nodes]]
 kind = "footer"
+links = [
+  { text = "© 2026 ", sep = false },
+  { label = "aThousandCarets, LLC.", href = "https://athousandcarets.com" },
+  { label = "Privacy Notice", href = "https://athousandcarets.com/legal/privacy/" },
+  { label = "Terms", href = "https://athousandcarets.com/legal/terms/" },
+  { label = "Status", href = "/status/" }
+]
