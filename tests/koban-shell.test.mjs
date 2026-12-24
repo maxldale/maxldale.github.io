@@ -23,7 +23,7 @@ test("maxldale koban-shell emit receipt matches disk and koban-bridge passes hyg
   assert.equal(src.includes("8" + "8"), false);
   assert.equal(src.includes("/" + "Users" + "/"), false);
 
-  const siteReceipt = JSON.parse(readRepo("site/koban-shell/maxldale_site.site.emit.json"));
+  const siteReceipt = JSON.parse(readRepo("site/koban-shell/maxldale_site.bespoke-app.emit.json"));
   assert.equal(siteReceipt.schema, "atc.emit.v1");
   for (const f of siteReceipt.files) {
     const buf = readFileSync(join(ROOT, "site/koban-shell", f.file));
@@ -52,7 +52,7 @@ test("koban-bridge instantiates real maxldale_site.wasm and project_modal.wasm a
 
   const site = createWasmBridge({
     wasmUrl: SITE_WASM_URL, states: SITE_STATES, events: SITE_EVENTS,
-    fetchImpl: async () => ({ ok: true, arrayBuffer: async () => loadBuf("site/koban-shell/maxldale_site.wasm") }),
+    fetchImpl: async () => ({ ok: true, arrayBuffer: async () => loadBuf("site/koban-shell/index.wasm") }),
   });
   assert.equal(await site.load(), true);
   assert.equal(site.getStateName(), "Home");
@@ -84,7 +84,7 @@ test("koban-bridge instantiates real maxldale_site.wasm and project_modal.wasm a
   assert.equal(offline.reset(), 0);
 
   assert.ok(existsSync(join(ROOT, "dist/koban-bridge.js")));
-  assert.ok(existsSync(join(ROOT, "dist/koban-shell/maxldale_site.wasm")));
+  assert.ok(existsSync(join(ROOT, "dist/koban-shell/index.wasm")));
   assert.ok(existsSync(join(ROOT, "dist/minted/project_modal/project_modal.wasm")));
   assert.ok(readRepo("dist/index.html").includes('src="/koban-bridge.js"'));
 });

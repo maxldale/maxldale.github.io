@@ -1,0 +1,80 @@
+# Pure-Koban WASM Logic for `people/maxldale` (`/koban-shell/`)
+
+[[buffers]]
+name = "meta"
+elem = "i32"
+len = 8
+# meta: 0=view_state(0=Home,1=Memoirs,2=Research), 1=modal_state(0=closed,1=open), 2=day_int
+
+[[functions]]
+name = "initial"
+params = []
+export = true
+body = """
+return 0;
+"""
+
+[[functions]]
+name = "step"
+params = ["st", "ev"]
+export = true
+body = """
+return fsm_step(site_shell, st, ev);
+"""
+
+[[functions]]
+name = "init_app"
+params = ["day_int", "saved_best"]
+export = true
+body = """
+meta[0] = 0;
+meta[1] = 0;
+meta[2] = day_int;
+return 0;
+"""
+
+[[functions]]
+name = "set_mode"
+params = ["m"]
+export = true
+body = """
+meta[0] = fsm_step(site_shell, meta[0], m);
+return meta[0];
+"""
+
+[[functions]]
+name = "get_mode"
+params = []
+export = true
+body = """
+return meta[0];
+"""
+
+[[functions]]
+name = "toggle_modal"
+params = []
+export = true
+body = """
+if meta[1] == 0 {
+  meta[1] = fsm_step(project_modal, meta[1], 3);
+} else {
+  meta[1] = fsm_step(project_modal, meta[1], 1);
+}
+return meta[1];
+"""
+
+[[functions]]
+name = "get_modal"
+params = []
+export = true
+body = """
+return meta[1];
+"""
+
+[[functions]]
+name = "get_status_code"
+params = []
+export = true
+body = """
+return meta[0];
+"""

@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  const SITE_WASM_URL = "/koban-shell/maxldale_site.wasm";
+  const SITE_WASM_URL = "/koban-shell/index.wasm";
   const MODAL_WASM_URL = "/minted/project_modal/project_modal.wasm";
   const THEME_CSS_URL = "/minted/site_theme/site_theme.css";
   const SITE_STATES = Object.freeze(["Home", "Memoirs", "Research"]);

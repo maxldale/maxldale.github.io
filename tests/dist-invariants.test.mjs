@@ -38,10 +38,10 @@ test('built dist/index.html and compat-routes.json satisfy public invariants', (
 });
 
 test('dist koban-shell and minted skip edge _headers and emit receipts while root stays Astro-free', () => {
-  for (const rel of ['koban-shell/_headers', 'koban-shell/maxldale_site.site.emit.json', 'minted/project_modal/project_modal.wasm-ui.emit.json', 'minted/site_theme/site_theme.style.emit.json']) {
+  for (const rel of ['koban-shell/_headers', 'koban-shell/maxldale_site.bespoke-app.emit.json', 'minted/project_modal/project_modal.wasm-ui.emit.json', 'minted/site_theme/site_theme.style.emit.json']) {
     assert.equal(existsSync(join(DIST, rel)), false, `dist/${rel} must not ship`);
   }
-  for (const name of ['index.html', 'maxldale_site.css', 'maxldale_site.boot.js', 'maxldale_site.wasm']) {
+  for (const name of ['index.html', 'index.css', 'index.boot.js', 'index.wasm']) {
     assert.ok(readFileSync(join(DIST, 'koban-shell', name)).equals(readFileSync(join(ROOT, 'site/koban-shell', name))), `dist/koban-shell/${name} mismatch`);
   }
   for (const legacy of ['package.json', 'package-lock.json', 'astro.config.mjs', 'tsconfig.json', 'node_modules', '.astro']) {

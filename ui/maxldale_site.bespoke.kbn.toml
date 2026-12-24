@@ -1,0 +1,109 @@
+[app]
+slug = "index"
+base_path = "/koban-shell"
+title = "Maxl Dale"
+subtitle = "Writing, systems, and research by Maxl Dale."
+description = "Writing, systems, and research by Maxl Dale."
+author = "Maxl Dale"
+copyright = "© 2026 aThousandCarets, LLC."
+default_theme = "basalt"
+footer = "© 2026 aThousandCarets, LLC. · maxldale.com"
+logic = "maxldale_site.logic.kbn.toml"
+specs_dir = "../specs"
+ignore_specs = ["ci_pipeline.kbn"]
+capabilities = ["storage", "clock", "clipboard"]
+status_messages = [
+  "Welcome to maxldale.com — compiled by Koban.",
+  "Long-form memoirs and essays.",
+  "Systems architecture and applied research notes."
+]
+
+[[specs]]
+alias = "site_shell"
+file = "../specs/site_shell.kbn"
+[[specs]]
+alias = "site_theme"
+file = "../specs/site_theme.kbn"
+[[specs]]
+alias = "project_modal"
+file = "../specs/project_modal.kbn"
+[[specs]]
+alias = "bridge_load"
+file = "../specs/bridge_load_fsm.kbn"
+[[specs]]
+alias = "bridge_mount"
+file = "../specs/bridge_mount_policy.kbn"
+[[specs]]
+alias = "copy_anchor"
+file = "../specs/copy_anchor_policy.kbn"
+[[specs]]
+alias = "href_safety"
+file = "../specs/href_safety_policy.kbn"
+[[specs]]
+alias = "memoir_pulse"
+file = "../specs/memoir_anchor_pulse_policy.kbn"
+[[specs]]
+alias = "memoir_status"
+file = "../specs/memoir_status_policy.kbn"
+[[specs]]
+alias = "memoirs_theme"
+file = "../specs/memoirs_theme_policy.kbn"
+[[specs]]
+alias = "sw_cache"
+file = "../specs/sw_cache_policy.kbn"
+
+[[themes]]
+id = "basalt"
+label = "Warm Basalt"
+scheme = "dark"
+vars = { bg = "#171514", card = "#221f1d", ink = "#f4efe6", muted = "#c2b8aa", rule = "#46403a", accent = "#eab308", accent-ink = "#171514", focus = "#f59e0b" }
+
+[[themes]]
+id = "oled"
+label = "Black Label OLED"
+scheme = "dark"
+vars = { bg = "#000000", card = "#0a0a0c", ink = "#ffffff", muted = "#d4d4dc", rule = "#52525b", accent = "#fde047", accent-ink = "#000000", focus = "#fbbf24" }
+
+[[themes]]
+id = "linen"
+label = "Sunlit Linen"
+scheme = "light"
+vars = { bg = "#f6f3ea", card = "#fffdf8", ink = "#17231e", muted = "#46544c", rule = "#b7b3a4", accent = "#1f4d3d", accent-ink = "#fffdf8", focus = "#9a3412" }
+
+[[nodes]]
+kind = "header"
+actions = [
+  { kind = "button", label = "Theme", action = "cycle_theme" },
+  { kind = "button", label = "?", action = "open_dialog", val = "about-dialog" }
+]
+
+[[nodes]]
+kind = "panel"
+label = "Maxl Dale shell"
+children = [
+  { kind = "toolbar", children = [
+    { kind = "segmented", label = "View", action = "set_mode", wasm_read = "get_mode", options = [
+      { label = "Home", value = 0, active = true },
+      { label = "Memoirs", value = 1, active = false },
+      { label = "Research", value = 2, active = false }
+    ] },
+    { kind = "button", label = "Toggle Modal", action = "toggle_modal" }
+  ] },
+  { kind = "hud", children = [
+    { kind = "stat", label = "Active View", value = "0", wasm_read = "get_mode" },
+    { kind = "stat", label = "Modal State", value = "0", wasm_read = "get_modal" }
+  ] },
+  { kind = "status_bar", text = "Welcome to maxldale.com — compiled by Koban." }
+]
+
+[[nodes]]
+kind = "dialog"
+id = "about-dialog"
+title = "Maxl Dale"
+lines = [
+  "Writing, systems, and research by Maxl Dale.",
+  "Pure-WASM Koban shell compiled with zero runtime dependencies."
+]
+
+[[nodes]]
+kind = "footer"
